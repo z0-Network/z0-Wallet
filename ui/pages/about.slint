@@ -1,0 +1,66 @@
+// About: version, licence, the network notice (none on main) and the proof notice of this build.
+import { ScrollView } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { WalletState } from "../state.slint";
+import { Card, Heading, Muted, Caption, FieldLabel, PageHeader, Banner, Pill, SectionTitle } from "../components.slint";
+
+export component AboutPage inherits Rectangle {
+    property <bool> narrow: root.width < 760px;
+    ScrollView {
+        HorizontalLayout {
+            alignment: center;
+            VerticalLayout {
+                width: min(root.width, 820px);
+                padding: root.narrow ? Theme.page-padding-narrow : Theme.page-padding;
+                padding-top: Theme.content-top;
+                spacing: Theme.gap;
+                alignment: start;
+
+                PageHeader { title: "About"; }
+
+                Card {
+                    pad: 24px;
+                    HorizontalLayout {
+                        spacing: 18px;
+                        Image {
+                            source: @image-url("../icons/logo.svg");
+                            width: 64px;
+                            height: 64px;
+                            accessible-role: image;
+                            accessible-label: "z0 logo";
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            spacing: 6px;
+                            Text { text: "z0 Wallet"; font-size: 22px; font-weight: 750; color: Theme.text; }
+                            Muted { text: "Private post-quantum cash, desktop"; }
+                            HorizontalLayout {
+                                spacing: 8px;
+                                alignment: start;
+                                Pill { text: "v" + WalletState.app-version; tone: 4; }
+                                Pill { text: WalletState.network; tone: WalletState.network-main ? 1 : 2; dot: true; }
+                            }
+                        }
+                    }
+                }
+
+                if WalletState.network-notice != "" : Banner {
+                    kind: 2;
+                    title: WalletState.network-notice-title + ": not for value";
+                    text: WalletState.network-notice;
+                }
+                if WalletState.proof-notice != "" : Banner {
+                    kind: 0;
+                    title: "Proof parameters";
+                    text: "This version: " + WalletState.proof-notice + ".";
+                }
+
+                Card {
+                    pad: 22px;
+                    SectionTitle { title: "Licences"; }
+                    Muted { text: "z0 Wallet: MIT licence."; }
+                }
+            }
+        }
+    }
+}

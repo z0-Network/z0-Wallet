@@ -1,0 +1,87 @@
+// Opening splash: a field of raised square pixels in slow motion, dense toward the top-left and
+// bottom-right corners and scattered between them, like the z0 brand image. After about two
+// seconds the pixels settle and fade, the z0 wordmark rises from below into the centre, and the
+// splash fades out over the wallet.
+import { Theme } from "theme.slint";
+
+export component Splash inherits Rectangle {
+    // The splash has finished; the window removes it.
+    callback finished();
+    property <bool> done: false;
+    // Design preview: a fixed time instead of the running clock (negative = live).
+    in property <duration> preview-time: -1ms;
+
+    property <duration> start: 0ms;
+    property <duration> t: root.preview-time >= 0ms ? root.preview-time : animation-tick() - root.start;
+    property <float> ms: root.t / 1ms;
+
+    // Timeline (ms): pixels 0..2300, logo rises 1700..2500, everything fades 2900..3400.
+    property <float> pixels-in: clamp(root.ms / 400, 0, 1);
+    property <float> pixels-out: 1 - clamp((root.ms - 1900) / 600, 0, 1);
+    property <float> logo-in: clamp((root.ms - 1700) / 800, 0, 1);
+    // Ease-out cubic for the logo's rise.
+    property <float> logo-ease: 1 - (1 - root.logo-in) * (1 - root.logo-in) * (1 - root.logo-in);
+    property <float> fade: 1 - clamp((root.ms - 2900) / 500, 0, 1);
+
+    // The pixel grid.
+    property <length> cell: 18px;
+    property <length> dot: 11px;
+    property <int> cols: ceil(root.width / root.cell);
+    property <int> rows: ceil(root.height / root.cell);
+
+    background: Theme.zero-white;
+    opacity: root.fade;
+    init => { root.start = animation-tick(); }
+
+    // Swallow input while the splash is up.
+    TouchArea { }
+
+    for i in root.cols * root.rows : Rectangle {
+        property <int> cx: mod(i, root.cols);
+        property <int> cy: floor(i / root.cols);
+        property <float> nx: (self.cx + 0.5) / root.cols;
+        property <float> ny: (self.cy + 0.5) / root.rows;
+        // Two dense corner clusters (elliptical falloff), speckles elsewhere.
+        property <float> tl: 1 - Math.sqrt((self.nx / 0.48) * (self.nx / 0.48) + (self.ny / 0.62) * (self.ny / 0.62));
+        property <float> br: 1 - Math.sqrt(((1 - self.nx) / 0.48) * ((1 - self.nx) / 0.48) + ((1 - self.ny) / 0.62) * ((1 - self.ny) / 0.62));
+        property <float> dens: max(0.07, max(self.tl, self.br) * 1.35);
+        // Stable pseudo-random numbers per cell.
+        property <float> r1: Math.mod(Math.abs(Math.sin(i * 78.233deg) * 43758.5453), 1.0);
+        property <float> r2: Math.mod(Math.abs(Math.sin(i * 12.9898deg + 4.1deg) * 24634.6345), 1.0);
+        property <bool> on: self.r1 < self.dens;
+        // Waves travelling across the clusters; scattered pixels drift gently.
+        property <float> wave: Math.sin((root.ms * 0.18 + self.cx * 23 - self.cy * 31 + self.r2 * 360) * 1deg);
+        property <float> lift: self.dens > 0.3 ? self.wave : self.wave * 0.4;
+        property <float> tone: clamp(0.15 + 0.75 * self.r2 * min(1, self.dens * 1.4) + 0.2 * self.lift, 0, 1);
+        visible: self.on;
+        x: self.cx * root.cell + (root.cell - root.dot) / 2;
+        y: self.cy * root.cell + (root.cell - root.dot) / 2 - self.lift * 3.5px;
+        width: root.dot;
+        height: root.dot;
+        border-radius: 2px;
+        // From near-white to carbon, by depth.
+        background: Theme.pure-white.mix(Theme.carbon, 1 - self.tone);
+        border-width: 1px;
+        border-color: Theme.platinum.mix(Theme.carbon, 1 - self.tone * 0.85);
+        opacity: root.pixels-in * root.pixels-out;
+    }
+
+    // The wordmark rises from below into the centre.
+    Image {
+        source: @image-url("icons/wordmark.svg");
+        width: 132px;
+        height: 72px;
+        x: (root.width - self.width) / 2;
+        y: (root.height - self.height) / 2 + (1 - root.logo-ease) * 90px;
+        opacity: root.logo-in;
+        colorize: Theme.carbon;
+        accessible-role: image;
+        accessible-label: "z0";
+    }
+
+    Timer {
+        interval: 3400ms;
+        running: root.preview-time < 0ms && !root.done;
+        triggered => { root.done = true; root.finished(); }
+    }
+}

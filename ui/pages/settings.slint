@@ -1,0 +1,445 @@
+// Settings: node, security (recovery phrase, backup, auto-lock), payment prover, contacts,
+// appearance, the wallet file and About.
+import { ScrollView } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { WalletState, NodeState } from "../state.slint";
+import { Card, Icon, Heading, Muted, Caption, FieldLabel, PageHeader, Banner, PathField, NodeIndicator, ZButton, ButtonKind,
+    TextField, TextArea, Field, Segmented, SectionTitle, Pill, Divider, StatusDot, Dots } from "../components.slint";
+
+// A row inside a settings card: title and description on the left, a control on the right.
+component SettingRow inherits HorizontalLayout {
+    in property <string> title;
+    in property <string> text;
+    in property <bool> narrow;
+    spacing: 16px;
+    VerticalLayout {
+        alignment: center;
+        spacing: 3px;
+        horizontal-stretch: 1;
+        Text { text: root.title; color: Theme.text; font-weight: 600; wrap: word-wrap; }
+        if root.text != "" : Caption { text: root.text; }
+    }
+    @children
+}
+
+export component SettingsPage inherits Rectangle {
+    callback open-contacts;
+    callback open-about;
+    property <bool> narrow: root.width < 760px;
+    property <string> url: WalletState.node-url;
+    property <string> token: WalletState.token-file;
+    property <string> backup: WalletState.backup-path-for(WalletState.wallet-path);
+    property <string> key: WalletState.key-path-for(WalletState.wallet-path);
+    property <string> prover: WalletState.prover-path;
+    property <string> toml: WalletState.openvm-toml;
+    property <string> vmexe: WalletState.vmexe;
+    property <string> backup-pass;
+    property <string> phrase-pass;
+    // 0 the built-in node (release builds), 1 your own node, 2 public nodes (light wallet).
+    property <int> node-mode: WalletState.node-public ? 2 : 1;
+    property <string> public-urls: WalletState.public-urls;
+    property <bool> view-full: false;
+    property <string> view-path: WalletState.view-key-path-for(WalletState.wallet-path);
+    property <string> view-pass;
+    property <string> proof-text;
+
+    ScrollView {
+        HorizontalLayout {
+            alignment: center;
+            VerticalLayout {
+                width: min(root.width, 820px);
+                padding: root.narrow ? Theme.page-padding-narrow : Theme.page-padding;
+                padding-top: Theme.content-top;
+                spacing: Theme.gap;
+                alignment: start;
+
+                PageHeader {
+                    title: "Settings";
+                    subtitle: "Saved in " + WalletState.settings-path;
+                }
+
+                // Node
+                Card {
+                    pad: 22px;
+                    space: 14px;
+                    SectionTitle {
+                        title: "Node";
+                        icon: @image-url("../icons/server.svg");
+                        if !root.narrow : Text { text: WalletState.node-provider; color: Theme.faint; font-size: Theme.size-small; vertical-alignment: center; }
+                    }
+                    Rectangle {
+                        border-radius: Theme.radius-small;
+                        background: WalletState.node-state == NodeState.online ? Theme.success-soft : WalletState.node-state == NodeState.unknown ? Theme.surface-alt : Theme.warning-soft;
+                        HorizontalLayout {
+                            padding: 12px;
+                            spacing: 10px;
+                            VerticalLayout { alignment: center; StatusDot { state: WalletState.node-state; } }
+                            VerticalLayout { horizontal-stretch: 1; alignment: center; Text { text: WalletState.node-text; color: Theme.text; font-size: Theme.size-small; font-weight: 600; wrap: word-wrap; vertical-alignment: center; } }
+                        }
+                    }
+                    SettingRow {
+                        title: "Network";
+                        text: WalletState.network-main ? "The z0 main network." : WalletState.network-notice;
+                        VerticalLayout {
+                            alignment: center;
+                            Pill { text: WalletState.network + (WalletState.network-badge != "" ? ", " + WalletState.network-badge : ""); tone: WalletState.network-main ? 1 : 2; dot: true; }
+                        }
+                    }
+                    Divider { }
+                    Segmented {
+                        label: "How the wallet reaches the chain";
+                        options: ["Built-in node", "My own node", "Public node"];
+                        selected: root.node-mode;
+                        select(i) => { root.node-mode = i; }
+                    }
+                    if root.node-mode == 0 : Banner {
+                        kind: 0;
+                        icon: @image-url("../icons/monitor.svg");
+                        title: "Built-in node: comes with the release builds";
+                        text: "The installer will include z0d. The wallet will start it in the background, keep it in sync while the wallet is open (and while auto-attest is on), and stop it when you quit. Until then, run z0d yourself and choose My own node.";
+                    }
+                    if root.node-mode == 1 : Caption { text: "The wallet reads the chain from your own z0d over its RPC. Start z0d first. It writes rpc-token into its data directory. Use only a node you run: it sees which of your notes you spend."; }
+                    if root.node-mode == 1 : Field {
+                        label: "RPC URL";
+                        TextField { text <=> root.url; label: "RPC URL"; placeholder: "http://127.0.0.1:9930"; mono: true; }
+                    }
+                    if root.node-mode == 1 && WalletState.url-warning(root.url) != "" : Banner { kind: 1; text: WalletState.url-warning(root.url); }
+                    if root.node-mode == 1 : Field {
+                        label: "RPC TOKEN FILE";
+                        PathField { purpose: "token-file"; text <=> root.token; label: "RPC token file"; placeholder: "<z0d data dir>/rpc-token"; }
+                    }
+                    if root.node-mode == 1 : HorizontalLayout {
+                        alignment: end;
+                        ZButton {
+                            text: "Save and reconnect";
+                            kind: ButtonKind.primary;
+                            icon: @image-url("../icons/sync.svg");
+                            wide: root.narrow;
+                            clicked => { WalletState.save-settings(root.url, root.token); }
+                        }
+                    }
+                    if root.node-mode == 2 : Caption { text: "Send and receive without a node of your own. Your keys and the search for your payments stay on this computer. Staking needs your own node."; }
+                    if root.node-mode == 2 : Field {
+                        label: "PUBLIC NODES";
+                        hint: "One or more, separated by commas. The next one is used when one is down.";
+                        TextField { text <=> root.public-urls; label: "Public nodes"; placeholder: "https://node.z0.network"; mono: true; }
+                    }
+                    if root.node-mode == 2 : HorizontalLayout {
+                        alignment: end;
+                        ZButton {
+                            text: "Save and connect";
+                            kind: ButtonKind.primary;
+                            icon: @image-url("../icons/sync.svg");
+                            wide: root.narrow;
+                            enabled: root.public-urls != "";
+                            clicked => { WalletState.save-public(root.public-urls); }
+                        }
+                    }
+                }
+
+                // Security
+                Card {
+                    pad: 22px;
+                    space: 14px;
+                    SectionTitle { title: "Security"; icon: @image-url("../icons/shield.svg"); }
+                    SettingRow {
+                        title: "Auto-lock";
+                        text: "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup.";
+                        VerticalLayout { alignment: center; Pill { text: "15 min"; tone: 1; dot: true; } }
+                    }
+                    Divider { }
+                    VerticalLayout {
+                        spacing: 10px;
+                        SettingRow {
+                            title: "Recovery phrase";
+                            text: WalletState.has-phrase
+                                ? "Show this wallet's 24 words again. They restore it anywhere: never type them into a website or share them."
+                                : "This wallet was made without a recovery phrase: its keys are random and cannot be shown as words. Keep its backup files instead.";
+                        }
+                        if WalletState.has-phrase : HorizontalLayout {
+                            spacing: 8px;
+                            TextField {
+                                text <=> root.phrase-pass;
+                                input-type: password;
+                                label: "Passphrase to show the recovery phrase";
+                                icon: @image-url("../icons/lock.svg");
+                                placeholder: "Passphrase";
+                                enabled: !WalletState.busy;
+                                accepted => {
+                                    if root.phrase-pass != "" {
+                                        WalletState.show-phrase(root.phrase-pass);
+                                        root.phrase-pass = "";
+                                    }
+                                }
+                            }
+                            ZButton {
+                                text: "Show words";
+                                icon: @image-url("../icons/eye.svg");
+                                enabled: !WalletState.busy && root.phrase-pass != "";
+                                clicked => {
+                                    WalletState.show-phrase(root.phrase-pass);
+                                    root.phrase-pass = "";
+                                }
+                            }
+                        }
+                    }
+                    Divider { }
+                    VerticalLayout {
+                        spacing: 12px;
+                        SettingRow {
+                            title: "Backup files";
+                            text: "The sealed key backup and its recovery key, as two files. Either alone is useless. Together they restore the wallet with a new passphrase.";
+                        }
+                        Field {
+                            label: "BACKUP FILE";
+                            PathField { purpose: "save-backup"; text <=> root.backup; label: "Backup file"; enabled: !WalletState.busy; }
+                        }
+                        Field {
+                            label: "RECOVERY KEY FILE";
+                            PathField { purpose: "save-recovery-key"; text <=> root.key; label: "Recovery key file"; enabled: !WalletState.busy; }
+                        }
+                        Banner { kind: 1; text: "Store both files offline (USB stick, paper) and in different places. Anyone holding both can take this wallet."; }
+                        HorizontalLayout {
+                            spacing: 8px;
+                            TextField {
+                                text <=> root.backup-pass;
+                                input-type: password;
+                                label: "Passphrase to export the backup";
+                                icon: @image-url("../icons/lock.svg");
+                                placeholder: "Passphrase";
+                                enabled: !WalletState.busy;
+                            }
+                            ZButton {
+                                text: "Export";
+                                kind: ButtonKind.primary;
+                                loading: WalletState.busy;
+                                enabled: !WalletState.busy && root.backup-pass != "" && root.backup != "" && root.key != "";
+                                clicked => {
+                                    WalletState.export-backup(root.backup-pass, root.backup, root.key);
+                                    root.backup-pass = "";
+                                }
+                            }
+                        }
+                        if WalletState.busy : Caption { text: WalletState.busy-text; }
+                    }
+                }
+
+                // Prover
+                Card {
+                    pad: 22px;
+                    space: 14px;
+                    SectionTitle {
+                        title: "Payment prover";
+                        icon: @image-url("../icons/zap.svg");
+                        VerticalLayout {
+                            alignment: center;
+                            Pill {
+                                text: WalletState.prover-state == 1 ? "Ready" : WalletState.prover-state == 2 ? "Problem" : WalletState.prover-state == 3 ? "Not set up" : "Checking";
+                                tone: WalletState.prover-state == 1 ? 1 : WalletState.prover-state == 2 ? 3 : 2;
+                                dot: true;
+                            }
+                        }
+                    }
+                    Caption { text: "Every payment is proved on this computer before it is sent. The fast prover uses your graphics card when it can and the processor otherwise. The wallet checks its keys against your node."; }
+                    Rectangle {
+                        border-radius: Theme.radius-small;
+                        background: WalletState.prover-state == 1 ? Theme.success-soft : WalletState.prover-state == 2 ? Theme.danger-soft : Theme.surface-alt;
+                        HorizontalLayout {
+                            padding: 12px;
+                            spacing: 12px;
+                            VerticalLayout {
+                                alignment: center;
+                                Icon {
+                                    source: WalletState.prover-state == 1 ? @image-url("../icons/check-circle.svg") : WalletState.prover-state == 2 ? @image-url("../icons/alert.svg") : @image-url("../icons/zap.svg");
+                                    size: 18px;
+                                    colorize: WalletState.prover-state == 1 ? Theme.success : WalletState.prover-state == 2 ? Theme.danger : Theme.muted;
+                                }
+                            }
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 2px;
+                                alignment: center;
+                                Text { text: WalletState.prover-kind + (WalletState.prove-estimate != "" && WalletState.prover-state == 1 ? ", one payment takes " + WalletState.prove-estimate : ""); color: Theme.text; font-weight: 600; font-size: Theme.size-small; wrap: word-wrap; }
+                                Text { text: WalletState.prover-text; color: Theme.muted; font-size: Theme.size-small; wrap: word-wrap; }
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                ZButton { text: "Check again"; small: true; kind: ButtonKind.ghost; icon: @image-url("../icons/sync.svg"); clicked => { WalletState.check-prover(); } }
+                            }
+                        }
+                    }
+                    if !WalletState.prover-fast : FieldLabel { text: "DEVELOPER SETUP: OPENVM PROVER"; }
+                    if !WalletState.prover-fast : Field {
+                        label: "PROVER (z0-openvm-prover)";
+                        PathField { purpose: "open-file"; text <=> root.prover; label: "Prover"; placeholder: "pipeline/prover/target/release/z0-openvm-prover"; }
+                    }
+                    if !WalletState.prover-fast : Field {
+                        label: "GUEST CONFIG (openvm.toml)";
+                        PathField { purpose: "open-file"; text <=> root.toml; label: "Guest config"; placeholder: "pipeline/guest/openvm.toml"; }
+                    }
+                    if !WalletState.prover-fast : Field {
+                        label: "GUEST PROGRAM (.vmexe)";
+                        PathField { purpose: "open-file"; text <=> root.vmexe; label: "Guest program"; placeholder: "pipeline/guest/openvm/release/z0-openvm-payment-guest.vmexe"; }
+                    }
+                    if !WalletState.prover-fast : HorizontalLayout {
+                        alignment: end;
+                        ZButton {
+                            text: "Save prover";
+                            kind: ButtonKind.primary;
+                            wide: root.narrow;
+                            clicked => { WalletState.save-prover(root.prover, root.toml, root.vmexe); }
+                        }
+                    }
+                }
+
+                // Proofs and view keys
+                Card {
+                    pad: 22px;
+                    space: 14px;
+                    SectionTitle { title: "Proofs and view keys"; icon: @image-url("../icons/eye.svg"); }
+                    VerticalLayout {
+                        spacing: 10px;
+                        SettingRow {
+                            title: "Check a payment proof";
+                            text: "Someone says they paid you, or a shop wants to see that your payment arrived? Paste the payment proof (z0pay1) and your node checks it against the chain. Make one for a payment you received with the shield button on Balance.";
+                        }
+                        TextArea {
+                            text <=> root.proof-text;
+                            label: "Payment proof";
+                            placeholder: "z0pay1";
+                            mono: true;
+                            min-area: 64px;
+                            font-size: Theme.size-small;
+                            edited => { WalletState.verify-payment(""); }
+                        }
+                        if WalletState.proof-check != 0 : Banner {
+                            kind: WalletState.proof-check == 1 ? 3 : 2;
+                            text: WalletState.proof-check-text;
+                        }
+                        HorizontalLayout {
+                            alignment: end;
+                            ZButton {
+                                text: "Check proof";
+                                icon: @image-url("../icons/check-circle.svg");
+                                loading: WalletState.proof-checking;
+                                enabled: root.proof-text != "" && !WalletState.proof-checking;
+                                clicked => { WalletState.verify-payment(root.proof-text); }
+                            }
+                        }
+                    }
+                    Divider { }
+                    VerticalLayout {
+                        spacing: 12px;
+                        SettingRow {
+                            title: "View key";
+                            text: "Lets an accountant, an auditor or a watch-only wallet see your payments without being able to spend. Incoming shows what arrives. Full also shows what you spend (the exact balance).";
+                        }
+                        Segmented {
+                            label: "View key level";
+                            options: ["Incoming only", "Full (incoming and spent)"];
+                            selected: root.view-full ? 1 : 0;
+                            select(i) => { root.view-full = i == 1; }
+                        }
+                        Field {
+                            label: "SAVE AS";
+                            PathField { purpose: "save-view-key"; text <=> root.view-path; label: "View key file"; enabled: !WalletState.busy; }
+                        }
+                        Banner { kind: 1; text: "A view key reveals your whole payment history to whoever holds it. It can never spend, and it cannot be taken back: share it only with someone you trust."; }
+                        HorizontalLayout {
+                            spacing: 8px;
+                            TextField {
+                                text <=> root.view-pass;
+                                input-type: password;
+                                label: "Passphrase to export the view key";
+                                icon: @image-url("../icons/lock.svg");
+                                placeholder: "Passphrase";
+                                enabled: !WalletState.busy;
+                            }
+                            ZButton {
+                                text: "Export view key";
+                                kind: ButtonKind.secondary;
+                                enabled: !WalletState.busy && root.view-pass != "" && root.view-path != "";
+                                clicked => {
+                                    WalletState.export-view-key(root.view-full, root.view-path, root.view-pass);
+                                    root.view-pass = "";
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Contacts, appearance
+                Card {
+                    pad: 22px;
+                    space: 14px;
+                    SectionTitle { title: "Preferences"; icon: @image-url("../icons/settings.svg"); }
+                    SettingRow {
+                        title: "Contacts";
+                        text: WalletState.all-contacts.length == 0 ? "No contacts saved yet." : WalletState.all-contacts.length + (WalletState.all-contacts.length == 1 ? " contact" : " contacts") + " saved, encrypted next to the wallet file.";
+                        VerticalLayout {
+                            alignment: center;
+                            ZButton { text: "Manage"; small: true; icon: @image-url("../icons/book.svg"); clicked => { root.open-contacts(); } }
+                        }
+                    }
+                    Divider { }
+                    if !root.narrow : SettingRow {
+                        title: "Theme";
+                        text: "System follows your operating system's light or dark mode.";
+                        VerticalLayout {
+                            alignment: center;
+                            Segmented {
+                                width: 260px;
+                                label: "Theme";
+                                options: ["System", "Light", "Dark"];
+                                selected: WalletState.theme-mode;
+                                select(i) => { WalletState.set-theme(i); }
+                            }
+                        }
+                    }
+                    if root.narrow : VerticalLayout {
+                        spacing: 10px;
+                        SettingRow { title: "Theme"; text: "System follows your operating system."; }
+                        Segmented {
+                            label: "Theme";
+                            options: ["System", "Light", "Dark"];
+                            selected: WalletState.theme-mode;
+                            select(i) => { WalletState.set-theme(i); }
+                        }
+                    }
+                }
+
+                // Wallet file
+                Card {
+                    pad: 22px;
+                    space: 14px;
+                    SectionTitle { title: "Wallet file"; icon: @image-url("../icons/key.svg"); }
+                    Rectangle {
+                        border-radius: Theme.radius-small;
+                        background: Theme.surface-alt;
+                        HorizontalLayout {
+                            padding: 12px;
+                            Text {
+                                text: WalletState.wallet-path;
+                                color: Theme.muted;
+                                font-family: Theme.mono;
+                                font-size: Theme.size-small;
+                                overflow: elide;
+                            }
+                        }
+                    }
+                    Caption { text: "Only the passphrase-sealed keys are stored in it. Signing out closes the wallet. Open it again from Sign in."; }
+                    HorizontalLayout {
+                        spacing: 10px;
+                        alignment: end;
+                        ZButton { text: "About"; kind: ButtonKind.ghost; icon: @image-url("../icons/info.svg"); clicked => { root.open-about(); } }
+                        ZButton {
+                            text: "Sign out";
+                            icon: @image-url("../icons/logout.svg");
+                            clicked => { WalletState.sign-out(); }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

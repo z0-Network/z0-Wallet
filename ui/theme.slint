@@ -1,0 +1,128 @@
+// The z0 design system, shared with z0.network, the explorer and the pool: a monochrome
+// palette (Carbon, Graphite, Titanium, Steel, Silver, Platinum on Zero White), square
+// geometry, serif display type and mono labels. Light and dark follow Palette.color-scheme,
+// which follows the operating system unless the user picks a theme in Settings. Every
+// text/background pair used by the pages meets WCAG AA (4.5:1 for body text).
+import { Palette } from "std-widgets.slint";
+
+export global Theme {
+    out property <bool> dark: Palette.color-scheme == ColorScheme.dark;
+
+    // ---- Brand palette (z0.network) ----------------------------------------------------------
+    out property <color> carbon: #17191D;
+    out property <color> graphite: #383A40;
+    out property <color> titanium: #5E6067;
+    out property <color> steel: #96999F;
+    out property <color> silver: #BCBFC5;
+    out property <color> platinum: #E0E0E2;
+    out property <color> zero-white: #F5F5F6;
+    out property <color> pure-white: #FFFFFF;
+
+    // ---- Surfaces (back to front) ------------------------------------------------------------
+    out property <color> bg: dark ? #111215 : zero-white;
+    out property <brush> backdrop: transparent;
+    out property <color> surface: dark ? #17191D : pure-white;
+    // Raised (popovers, sheets) and inset (fields, wells, table stripes).
+    out property <color> raised: dark ? #1d1f24 : pure-white;
+    out property <color> surface-alt: dark ? #1d1f24 : #F0F0F1;
+    out property <color> hover: dark ? #24262c : #EBEBED;
+    out property <color> pressed: dark ? #2c2e35 : platinum;
+    out property <color> border: dark ? #2a2c32 : platinum;
+    out property <color> border-strong: dark ? #3a3c43 : silver;
+    out property <color> input: dark ? #141518 : pure-white;
+    out property <color> scrim: dark ? #000000a6 : #17191D73;
+
+    // The floating navigation bar: a slightly translucent surface over the content.
+    out property <color> bar: dark ? #17191Df2 : #FFFFFFf2;
+    out property <color> bar-border: dark ? #2a2c32 : platinum;
+
+    // ---- Text ---------------------------------------------------------------------------------
+    out property <color> text: dark ? #F2F2F3 : carbon;
+    out property <color> muted: dark ? #B4B6BB : titanium;
+    // Still AA on every surface (captions, hints); never for anything the user must act on.
+    out property <color> faint: dark ? #8F9298 : #63666D;
+    out property <color> on-accent: dark ? carbon : pure-white;
+
+    // ---- Accent: Carbon in light mode, white in dark mode -------------------------------------
+    out property <color> accent: dark ? #F2F2F3 : carbon;
+    out property <color> accent-hover: dark ? #FFFFFF : graphite;
+    out property <color> accent-pressed: dark ? platinum : #000000;
+    out property <color> accent-text: dark ? #F2F2F3 : carbon;
+    out property <color> accent-soft: dark ? #FFFFFF14 : #17191D0d;
+    out property <color> accent-line: dark ? #FFFFFF40 : silver;
+    out property <color> aqua: dark ? #B4B6BB : graphite;
+    out property <color> focus: dark ? #F2F2F3 : carbon;
+    // The balance hero: one solid carbon block (no gradients in the z0 brand).
+    out property <brush> brand: dark ? #1d1f24 : carbon;
+    out property <color> brand-glow: transparent;
+    // Text on the brand block.
+    out property <color> on-brand-muted: #FFFFFFc7;
+
+    // ---- States (muted, so the palette stays monochrome) --------------------------------------
+    out property <color> success: dark ? #6fcf97 : #1e6b46;
+    out property <color> success-soft: dark ? #6fcf971f : #1e6b4614;
+    out property <color> warning: dark ? #e0b45c : #7a5410;
+    out property <color> warning-soft: dark ? #e0b45c1f : #7a54101a;
+    out property <color> danger: dark ? #f08a8a : #a8322d;
+    out property <color> danger-fill: dark ? #c2453f : #a8322d;
+    out property <color> danger-soft: dark ? #f08a8a1f : #a8322d14;
+
+    // Data colours (charts, legend dots): miner, development, staking, received.
+    out property <color> data-miner: dark ? #F2F2F3 : carbon;
+    out property <color> data-dev: dark ? #8F9298 : steel;
+    out property <color> data-stake: dark ? #B4B6BB : titanium;
+    out property <color> data-received: dark ? #5f6168 : silver;
+
+    // ---- Elevation: borders do the work, shadows stay faint -----------------------------------
+    out property <color> shadow-1: transparent;
+    out property <color> shadow-2: dark ? #00000080 : #17191D14;
+    out property <color> shadow-3: dark ? #000000a0 : #17191D24;
+
+    // ---- Spacing (4-point scale) --------------------------------------------------------------
+    out property <length> s1: 4px;
+    out property <length> s2: 8px;
+    out property <length> s3: 12px;
+    out property <length> s4: 16px;
+    out property <length> s5: 20px;
+    out property <length> s6: 24px;
+    out property <length> s7: 32px;
+    out property <length> s8: 40px;
+
+    // ---- Radii: square, like the site ---------------------------------------------------------
+    out property <length> radius-xs: 0px;
+    out property <length> radius-small: 2px;
+    out property <length> radius: 2px;
+    out property <length> radius-large: 3px;
+
+    // ---- Layout ---------------------------------------------------------------------------------
+    out property <length> gap: 16px;
+    out property <length> page-padding: 28px;
+    out property <length> page-padding-narrow: 16px;
+    // The floating bar: its height, its distance from the window top, and where page content
+    // starts (below the bar with generous spacing; content scrolls underneath it).
+    out property <length> bar-height: 58px;
+    out property <length> bar-top: 16px;
+    out property <length> content-top: bar-top + bar-height + 26px;
+    // Widest the page content grows; it is centred on wider windows.
+    out property <length> content-max: 1080px;
+    // Controls
+    out property <length> control-height: 42px;
+    out property <length> control-height-small: 34px;
+
+    // ---- Type: Inter for text, a serif for display numbers and titles, mono for labels ---------
+    out property <string> font: "Inter";
+    out property <string> serif: "Georgia";
+    out property <string> mono: "monospace";
+    out property <length> size-display: 44px;
+    out property <length> size-title: 30px;
+    out property <length> size-h2: 19px;
+    out property <length> size-heading: 15px;
+    out property <length> size-body: 14px;
+    out property <length> size-small: 12.5px;
+    out property <length> size-overline: 10.5px;
+
+    // ---- Motion ---------------------------------------------------------------------------------
+    out property <duration> fast: 120ms;
+    out property <duration> base: 180ms;
+    out property <duration> slow: 280ms;
+}

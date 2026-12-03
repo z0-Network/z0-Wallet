@@ -1,0 +1,208 @@
+// Contacts: the address book, a sub-view of Send (also reachable from Receive, Settings and the
+// "more" menu). Labelled z0 addresses, stored encrypted by the core next to the wallet file.
+import { ListView } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { WalletState, ContactRow, RecipientCheck } from "../state.slint";
+import { Card, Icon, Heading, Muted, Caption, FieldLabel, PageHeader, Banner, ZButton, ButtonKind, IconButton, TextField,
+    TextArea, Field, Avatar, EmptyState, SectionTitle } from "../components.slint";
+
+component ContactLine inherits Rectangle {
+    in property <ContactRow> contact;
+    in property <bool> confirming;
+    in property <bool> copied;
+    in property <bool> narrow;
+    callback copy;
+    callback edit;
+    callback ask-delete;
+    callback delete;
+    callback keep;
+    height: 68px;
+    background: touch.has-hover ? Theme.hover.with-alpha(0.6) : transparent;
+    accessible-role: list-item;
+    accessible-label: root.contact.label + ", " + root.contact.fingerprint;
+    touch := TouchArea { }
+    HorizontalLayout {
+        padding-left: 18px;
+        padding-right: 12px;
+        spacing: 14px;
+        VerticalLayout {
+            alignment: center;
+            Avatar { initial: root.contact.initial; seed: root.contact.index; }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 3px;
+            horizontal-stretch: 1;
+            Text { text: root.contact.label; color: Theme.text; font-weight: 650; overflow: elide; }
+            Text { text: root.contact.fingerprint; color: Theme.muted; font-family: Theme.mono; font-size: Theme.size-small; overflow: elide; }
+        }
+        if root.confirming : HorizontalLayout {
+            spacing: 8px;
+            alignment: end;
+            if !root.narrow : Text { text: "Delete " + root.contact.label + "?"; color: Theme.danger; vertical-alignment: center; font-size: Theme.size-small; }
+            VerticalLayout { alignment: center; ZButton { text: "Delete"; small: true; kind: ButtonKind.danger; clicked => { root.delete(); } } }
+            VerticalLayout { alignment: center; ZButton { text: "Keep"; small: true; clicked => { root.keep(); } } }
+        }
+        if !root.confirming : HorizontalLayout {
+            spacing: 2px;
+            alignment: end;
+            if root.copied : Text { text: "Copied"; color: Theme.success; font-size: Theme.size-small; vertical-alignment: center; }
+            VerticalLayout { alignment: center; IconButton { icon: root.copied ? @image-url("../icons/check.svg") : @image-url("../icons/copy.svg"); label: "Copy " + root.contact.label + "'s address"; clicked => { root.copy(); } } }
+            VerticalLayout { alignment: center; IconButton { icon: @image-url("../icons/edit.svg"); label: "Edit " + root.contact.label; clicked => { root.edit(); } } }
+            VerticalLayout { alignment: center; IconButton { icon: @image-url("../icons/trash.svg"); label: "Delete " + root.contact.label; tone: Theme.danger; clicked => { root.ask-delete(); } } }
+        }
+    }
+    Rectangle {
+        x: 72px;
+        y: parent.height - 1px;
+        width: parent.width - 90px;
+        height: 1px;
+        background: Theme.border;
+    }
+}
+
+export component ContactsPage inherits Rectangle {
+    in property <string> back-label: "Send";
+    callback go-back;
+    property <bool> narrow: root.width < 720px;
+    // Editor state: index being edited (-1 new).
+    property <int> editing: -1;
+    property <string> edit-label;
+    property <string> edit-identity;
+    property <int> confirm-delete: -1;
+    property <int> copied: -1;
+    property <string> query;
+    property <RecipientCheck> edit-check: WalletState.check-recipient(root.edit-identity);
+
+    function open-editor(index: int, label: string, identity: string) {
+        root.editing = index;
+        root.edit-label = label;
+        root.edit-identity = identity;
+        WalletState.contact-editor-open = true;
+    }
+
+    VerticalLayout {
+        padding: root.narrow ? Theme.page-padding-narrow : Theme.page-padding;
+        padding-top: Theme.content-top;
+        spacing: Theme.gap;
+
+        PageHeader {
+            title: "Contacts";
+            subtitle: "People and pools you pay, by name. Saved encrypted next to your wallet file.";
+            back: root.back-label;
+            go-back => {
+                WalletState.contact-editor-open = false;
+                root.go-back();
+            }
+            if !WalletState.contact-editor-open : VerticalLayout {
+                alignment: end;
+                ZButton {
+                    text: root.narrow ? "Add" : "Add contact";
+                    kind: ButtonKind.primary;
+                    icon: @image-url("../icons/user-plus.svg");
+                    clicked => { root.open-editor(-1, "", ""); }
+                }
+            }
+        }
+
+        if WalletState.contact-editor-open : Card {
+            pad: 22px;
+            space: 14px;
+            SectionTitle {
+                title: root.editing < 0 ? "New contact" : "Edit contact";
+                icon: @image-url("../icons/user-plus.svg");
+            }
+            Field {
+                label: "NAME";
+                TextField {
+                    text <=> root.edit-label;
+                    label: "Contact name";
+                    placeholder: "e.g. Alice or Mining pool";
+                }
+            }
+            Field {
+                label: "Z0 ADDRESS";
+                error: !root.edit-check.ok ? root.edit-check.text : "";
+                success: root.edit-check.ok ? "Fingerprint " + root.edit-check.text : "";
+                hint: "Paste it from the other wallet's Receive page. Older hex identities are converted. Compare the fingerprint with its owner.";
+                TextArea {
+                    text <=> root.edit-identity;
+                    label: "Z0 address";
+                    mono: true;
+                    min-area: 88px;
+                    font-size: 12px;
+                    invalid: !root.edit-check.ok && root.edit-check.text != "";
+                    placeholder: WalletState.address-prefix + "";
+                }
+            }
+            if WalletState.contact-error != "" : Banner { kind: 2; text: WalletState.contact-error; }
+            HorizontalLayout {
+                alignment: end;
+                spacing: 10px;
+                ZButton {
+                    text: "Cancel";
+                    kind: ButtonKind.ghost;
+                    clicked => { WalletState.contact-editor-open = false; }
+                }
+                ZButton {
+                    text: "Save contact";
+                    kind: ButtonKind.primary;
+                    icon: @image-url("../icons/check.svg");
+                    enabled: root.edit-label != "" && root.edit-check.ok;
+                    clicked => { WalletState.save-contact(root.editing, root.edit-label, root.edit-identity); }
+                }
+            }
+        }
+
+        Card {
+            pad: 0px;
+            space: 0px;
+            vertical-stretch: 1;
+            HorizontalLayout {
+                padding: 14px;
+                spacing: 10px;
+                TextField {
+                    text <=> root.query;
+                    label: "Search contacts";
+                    icon: @image-url("../icons/search.svg");
+                    placeholder: "Search by name, fingerprint or address";
+                    edited(text) => { WalletState.search-contacts(text); }
+                }
+            }
+            Rectangle { height: 1px; background: Theme.border; }
+            if WalletState.all-contacts.length == 0 : EmptyState {
+                vertical-stretch: 1;
+                icon: @image-url("../icons/book.svg");
+                title: "No contacts yet";
+                text: "Save the z0 addresses of people and pools you pay. Send lets you pick them by name, and shows their fingerprint so you can check it.";
+                ZButton { text: "Add your first contact"; kind: ButtonKind.primary; icon: @image-url("../icons/user-plus.svg"); clicked => { root.open-editor(-1, "", ""); } }
+            }
+            if WalletState.all-contacts.length > 0 && WalletState.contacts.length == 0 : EmptyState {
+                vertical-stretch: 1;
+                icon: @image-url("../icons/search.svg");
+                title: "No match";
+                text: "No contact's name, fingerprint or address contains \"" + root.query + "\".";
+            }
+            if WalletState.contacts.length > 0 : ListView {
+                vertical-stretch: 1;
+                for c[i] in WalletState.contacts : ContactLine {
+                    contact: c;
+                    narrow: root.narrow;
+                    confirming: root.confirm-delete == c.index;
+                    copied: root.copied == c.index;
+                    copy => {
+                        WalletState.copy-text(c.capability);
+                        root.copied = c.index;
+                    }
+                    edit => { root.open-editor(c.index, c.label, c.capability); }
+                    ask-delete => { root.confirm-delete = c.index; }
+                    delete => {
+                        WalletState.delete-contact(c.index);
+                        root.confirm-delete = -1;
+                    }
+                    keep => { root.confirm-delete = -1; }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,75 @@
+[package]
+name = "z0-wallet-gui"
+description = "z0 desktop wallet: a Slint GUI shell over the z0-wallet core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.94.1"
+publish = false
+# Third-party notices ship with the release (packaging/desktop/THIRD-PARTY.txt).
+license = "MIT"
+repository = "https://github.com/z0-Network/z0-Wallet"
+build = "build.rs"
+
+[lib]
+name = "z0_wallet_gui"
+path = "src/lib.rs"
+
+[[bin]]
+name = "z0-wallet-gui"
+path = "src/main.rs"
+
+[dependencies]
+z0-wallet = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0" }
+# Desktop backend (winit) with the OpenGL (femtovg) and software renderers. No Qt, no system
+# tray, no Skia download. Android/iOS later add their backend features here.
+slint = { version = "=1.18.1", default-features = false, features = ["std", "backend-winit", "renderer-femtovg", "renderer-software", "accessibility", "compat-1-2"] }
+zeroize = { version = "=1.9.1", features = ["alloc"] }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.145"
+hex = "=0.4.3"
+# QR codes of z0 addresses on the Receive page (alphanumeric mode, no dependencies).
+qrcodegen = "=1.8.0"
+# Not used directly: pins Slint's vtable crates to the last release that builds on the
+# workspace's Rust 1.94.1 (0.5.1 needs 1.95), so a newer cargo does not re-resolve them.
+vtable = "=0.5.0"
+vtable-macro = "=0.5.0"
+
+# Native file dialogs on desktop only (xdg-portal over D-Bus on Linux: no GTK needed).
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+rfd = { version = "=0.17.2", default-features = false, features = ["xdg-portal"] }
+
+# Windows: the recovery words go on the clipboard excluded from clipboard history, cloud sync
+# and monitors (the same arboard Slint's winit backend uses there).
+[target.'cfg(windows)'.dependencies]
+arboard = { version = "=3.7.0", default-features = false }
+
+# Linux/BSD: Slint's font stack loads fontconfig at run time instead of linking it, so building
+# needs no libfontconfig development package. (A feature of Slint's internal i-slint-common,
+# pinned to the same version as slint.)
+[target.'cfg(all(unix, not(any(target_os = "macos", target_os = "ios", target_os = "android"))))'.dependencies]
+i-slint-common = { version = "=1.18.1", features = ["fontconfig-dlopen"] }
+
+[dev-dependencies]
+# Reads the Receive page's QR code back in tests (no image crate).
+rqrr = { version = "=0.10.1", default-features = false }
+# The preview example writes offscreen-rendered screenshots as PNG.
+png = "=0.18.1"
+# tests/exact_note.rs: an embedded z0d with the test-double payment verifier (z0-node's
+# tests/wallet_flow helpers).
+z0-node = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0" }
+z0-mining = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0" }
+z0-ledger = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0" }
+z0-relation = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0" }
+sha3 = { version = "=0.12.0", default-features = false }
+
+[build-dependencies]
+slint-build = "=1.18.1"
+
+[profile.release]
+overflow-checks = true
+lto = "thin"
+
+[profile.test]
+opt-level = 2
+debug-assertions = true
+overflow-checks = true

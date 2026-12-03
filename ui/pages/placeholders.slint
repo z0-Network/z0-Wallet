@@ -1,0 +1,23 @@
+// Vault: a planned feature, shown so the layout is settled.
+import { Theme } from "../theme.slint";
+import { WalletState } from "../state.slint";
+import { PageHeader, ComingSoon } from "../components.slint";
+
+export component VaultPage inherits Rectangle {
+    property <bool> narrow: root.width < 760px;
+    VerticalLayout {
+        padding: root.narrow ? Theme.page-padding-narrow : Theme.page-padding;
+        padding-top: Theme.content-top;
+        spacing: Theme.gap;
+        alignment: start;
+        PageHeader {
+            title: "Vault";
+            subtitle: "Protected funds that take time or more than one approval to move.";
+        }
+        ComingSoon {
+            icon: @image-url("../icons/vault.svg");
+            title: "Vault is coming after private payments";
+            text: "Time-locked and multi-party protected coins: a waiting period, or a second device's approval, before they can move.";
+        }
+    }
+}

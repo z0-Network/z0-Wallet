@@ -1,0 +1,369 @@
+// The floating top navigation: a detached, centred "pill" bar over the page content.
+// Items show icon and label; when the window is narrow they collapse to icons, and when even
+// that does not fit the bar scrolls sideways. About, the theme and sign-out live in the
+// overflow menu (the "more" button). Contacts is not a top-level item: it is a sub-view of
+// Send (and is reachable from Receive and Settings).
+import { Theme } from "theme.slint";
+import { WalletState, NodeState } from "state.slint";
+import { Icon, StatusDot, Segmented, Avatar } from "components.slint";
+
+component NavRing inherits Rectangle {
+    in property <length> w;
+    in property <length> h;
+    x: -3px;
+    y: -3px;
+    width: root.w + 6px;
+    height: root.h + 6px;
+    border-radius: Theme.radius;
+    border-width: 2px;
+    border-color: Theme.focus;
+}
+
+export component NavButton inherits Rectangle {
+    in property <string> label;
+    in property <image> icon;
+    in property <bool> selected;
+    in property <bool> compact;
+    in property <bool> soon;
+    callback clicked;
+    height: 42px;
+    min-width: 42px;
+    border-radius: Theme.radius;
+    background: root.selected ? Theme.accent : touch.pressed ? Theme.pressed : touch.has-hover ? Theme.hover : transparent;
+    drop-shadow-blur: root.selected ? 14px : 0px;
+    drop-shadow-offset-y: 4px;
+    drop-shadow-color: root.selected ? Theme.brand-glow : transparent;
+    animate background { duration: Theme.base; }
+    accessible-role: tab;
+    accessible-label: root.label;
+    accessible-item-selected: root.selected;
+    accessible-description: root.soon ? "coming soon" : "";
+    accessible-action-default => { root.clicked(); }
+    fs := FocusScope {
+        focus-on-click: false;
+        key-pressed(e) => {
+            if e.text == Key.Return || e.text == " " {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    HorizontalLayout {
+        padding-left: root.compact ? 12px : 14px;
+        padding-right: root.compact ? 12px : 17px;
+        spacing: 8px;
+        alignment: center;
+        VerticalLayout {
+            alignment: center;
+            Icon {
+                source: root.icon;
+                size: 18px;
+                colorize: root.selected ? Theme.on-accent : touch.has-hover ? Theme.text : Theme.muted;
+            }
+        }
+        if !root.compact : Text {
+            text: root.label;
+            vertical-alignment: center;
+            font-size: Theme.size-body;
+            font-weight: root.selected ? 650 : 550;
+            color: root.selected ? Theme.on-accent : Theme.text;
+        }
+    }
+    // "Soon": a small dot in the corner.
+    if root.soon && !root.selected : Rectangle {
+        x: parent.width - 12px;
+        y: 8px;
+        width: 6px;
+        height: 6px;
+        border-radius: Theme.radius-small;
+        background: Theme.faint;
+    }
+    if fs.has-focus : NavRing { w: parent.width; h: parent.height; }
+}
+
+component RoundButton inherits Rectangle {
+    in property <image> icon;
+    in property <string> label;
+    in property <bool> active;
+    callback clicked;
+    width: 42px;
+    height: 42px;
+    border-radius: Theme.radius-large;
+    background: root.active ? Theme.accent-soft : touch.pressed ? Theme.pressed : touch.has-hover ? Theme.hover : transparent;
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-action-default => { root.clicked(); }
+    fs := FocusScope {
+        focus-on-click: false;
+        key-pressed(e) => {
+            if e.text == Key.Return || e.text == " " {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    Icon {
+        source: root.icon;
+        size: 18px;
+        colorize: root.active ? Theme.accent-text : Theme.muted;
+    }
+    if fs.has-focus : NavRing { w: parent.width; h: parent.height; }
+}
+
+component MenuRow inherits Rectangle {
+    in property <string> label;
+    in property <string> note;
+    in property <image> icon;
+    in property <color> tone: Theme.text;
+    callback clicked;
+    height: 40px;
+    border-radius: Theme.radius-small;
+    background: touch.pressed ? Theme.pressed : touch.has-hover || fs.has-focus ? Theme.hover : transparent;
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-action-default => { root.clicked(); }
+    fs := FocusScope {
+        focus-on-click: false;
+        key-pressed(e) => {
+            if e.text == Key.Return || e.text == " " {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 10px;
+        spacing: 12px;
+        VerticalLayout {
+            alignment: center;
+            Icon { source: root.icon; size: 17px; colorize: root.tone == Theme.text ? Theme.muted : root.tone; }
+        }
+        Text { text: root.label; color: root.tone; vertical-alignment: center; font-size: Theme.size-body; font-weight: 550; horizontal-stretch: 1; }
+        if root.note != "" : Text { text: root.note; color: Theme.faint; vertical-alignment: center; font-size: Theme.size-small; }
+    }
+}
+
+// The overflow menu's contents (shown in a PopupWindow by the bar).
+export component MoreMenu inherits Rectangle {
+    callback navigate(int);
+    callback close();
+    width: 290px;
+    height: menu.preferred-height;
+    background: Theme.raised;
+    border-radius: Theme.radius;
+    border-width: 1px;
+    border-color: Theme.bar-border;
+    drop-shadow-blur: 36px;
+    drop-shadow-offset-y: 14px;
+    drop-shadow-color: Theme.shadow-3;
+    menu := VerticalLayout {
+        padding: 8px;
+        spacing: 2px;
+        HorizontalLayout {
+            padding: 10px;
+            padding-bottom: 12px;
+            spacing: 12px;
+            VerticalLayout {
+                alignment: center;
+                Image { source: @image-url("icons/wordmark.svg"); colorize: Theme.text; width: 40px; height: 22px; }
+            }
+            VerticalLayout {
+                spacing: 3px;
+                alignment: center;
+                horizontal-stretch: 1;
+                Text { text: "Wallet"; color: Theme.text; font-family: Theme.serif; font-size: 17px; }
+                Text { text: WalletState.fingerprint; color: Theme.muted; font-family: Theme.mono; font-size: Theme.size-small; overflow: elide; }
+            }
+        }
+        Rectangle {
+            border-radius: Theme.radius-small;
+            background: Theme.surface-alt;
+            HorizontalLayout {
+                padding: 10px;
+                spacing: 10px;
+                VerticalLayout { alignment: center; StatusDot { state: WalletState.node-state; } }
+                VerticalLayout { horizontal-stretch: 1; alignment: center; Text { text: WalletState.node-text; color: Theme.muted; font-size: Theme.size-small; wrap: word-wrap; vertical-alignment: center; } }
+            }
+        }
+        VerticalLayout {
+            padding: 6px;
+            padding-top: 12px;
+            padding-bottom: 10px;
+            spacing: 8px;
+            Text { text: "APPEARANCE"; color: Theme.faint; font-size: Theme.size-overline; font-weight: 700; letter-spacing: 0.8px; }
+            Segmented {
+                small: true;
+                label: "Theme";
+                options: ["System", "Light", "Dark"];
+                selected: WalletState.theme-mode;
+                select(i) => { WalletState.set-theme(i); }
+            }
+        }
+        Rectangle { height: 1px; background: Theme.border; }
+        VerticalLayout {
+            padding-top: 4px;
+            spacing: 2px;
+            MenuRow { label: "Contacts"; icon: @image-url("icons/book.svg"); note: WalletState.all-contacts.length; clicked => { root.navigate(4); root.close(); } }
+            MenuRow { label: "About z0 Wallet"; icon: @image-url("icons/info.svg"); clicked => { root.navigate(7); root.close(); } }
+            MenuRow { label: "Sign out"; icon: @image-url("icons/logout.svg"); tone: Theme.danger; clicked => { root.close(); WalletState.sign-out(); } }
+        }
+    }
+}
+
+export component NavBar inherits Rectangle {
+    // The page whose item is highlighted (a sub-view highlights its parent).
+    in property <int> page;
+    in property <bool> compact;
+    // Widest the bar may be (the window width minus margins).
+    in property <length> limit;
+    callback navigate(int);
+
+    property <length> full: row.preferred-width;
+    property <bool> scrolls: root.full > root.limit;
+    width: min(root.full, root.limit);
+    height: Theme.bar-height;
+    border-radius: Theme.radius;
+    background: Theme.bar;
+    border-width: 1px;
+    border-color: Theme.bar-border;
+    drop-shadow-blur: 32px;
+    drop-shadow-offset-y: 10px;
+    drop-shadow-color: Theme.shadow-2;
+    clip: true;
+    accessible-role: tab-list;
+    accessible-label: "Main navigation";
+
+    Flickable {
+        width: parent.width;
+        height: parent.height;
+        content-width: max(root.full, root.width);
+        content-height: self.height;
+        interactive: root.scrolls;
+        row := HorizontalLayout {
+            height: Theme.bar-height;
+            padding: 7px;
+            padding-left: 8px;
+            spacing: 2px;
+            alignment: start;
+            // Logo
+            VerticalLayout {
+                alignment: center;
+                padding-left: 8px;
+                padding-right: 12px;
+                Image {
+                    source: @image-url("icons/wordmark.svg"); colorize: Theme.text;
+                    width: 30px;
+                    height: 16px;
+                    accessible-role: image;
+                    accessible-label: "z0 Wallet";
+                }
+            }
+            NavButton { label: "Balance"; icon: @image-url("icons/balance.svg"); compact: root.compact; selected: root.page == 0; clicked => { root.navigate(0); } }
+            NavButton { label: "Send"; icon: @image-url("icons/send.svg"); compact: root.compact; selected: root.page == 1; soon: !WalletState.prover-configured; clicked => { root.navigate(1); } }
+            NavButton { label: "Receive"; icon: @image-url("icons/receive.svg"); compact: root.compact; selected: root.page == 2; clicked => { root.navigate(2); } }
+            NavButton { label: "Stake"; icon: @image-url("icons/stake.svg"); compact: root.compact; selected: root.page == 5; clicked => { root.navigate(5); } }
+            NavButton { label: "Vault"; icon: @image-url("icons/vault.svg"); compact: root.compact; selected: root.page == 3; soon: true; clicked => { root.navigate(3); } }
+            NavButton { label: "Settings"; icon: @image-url("icons/settings.svg"); compact: root.compact; selected: root.page == 6; clicked => { root.navigate(6); } }
+            // Divider
+            VerticalLayout {
+                alignment: center;
+                padding-left: 6px;
+                padding-right: 6px;
+                Rectangle { width: 1px; height: 24px; background: Theme.border; }
+            }
+            // A payment under way: its progress, a click opens Send.
+            if WalletState.send-state >= 1 && WalletState.send-state <= 3 : VerticalLayout {
+                alignment: center;
+                padding-left: 4px;
+                Rectangle {
+                    height: 28px;
+                    width: sending.preferred-width + 20px;
+                    border-radius: Theme.radius-large;
+                    background: sending-touch.has-hover ? Theme.hover : Theme.surface-alt;
+                    accessible-role: button;
+                    accessible-label: "Payment in progress, open Send";
+                    sending := Text {
+                        text: WalletState.send-state == 2 ? (root.compact ? round(WalletState.send-progress * 100) + "%" : "Sending " + round(WalletState.send-progress * 100) + "%") : (root.compact ? "Sending" : "Sending");
+                        color: Theme.text;
+                        font-size: Theme.size-small;
+                        font-weight: 650;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                    sending-touch := TouchArea { clicked => { root.navigate(1); } }
+                }
+            }
+            // Node status: a dot, plus the network badge (not on main) when there is room.
+            Rectangle {
+                width: status.preferred-width;
+                accessible-role: AccessibleRole.text;
+                accessible-label: WalletState.node-text;
+                status := HorizontalLayout {
+                    spacing: 8px;
+                    padding-left: 8px;
+                    padding-right: 8px;
+                    alignment: center;
+                    VerticalLayout {
+                        alignment: center;
+                        StatusDot { state: WalletState.node-state; }
+                    }
+                    // The network badge (TEST, DEV); none on the main network.
+                    if !root.compact && WalletState.network-badge != "" : VerticalLayout {
+                        alignment: center;
+                        Rectangle {
+                            height: 22px;
+                            width: badge.preferred-width + 16px;
+                            border-radius: Theme.radius-large;
+                            background: Theme.warning-soft;
+                            accessible-role: AccessibleRole.text;
+                            accessible-label: WalletState.network-notice-title;
+                            badge := Text {
+                                text: WalletState.network-badge;
+                                color: Theme.warning;
+                                font-size: Theme.size-overline;
+                                font-weight: 750;
+                                letter-spacing: 0.9px;
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                            }
+                        }
+                    }
+                }
+            }
+            RoundButton {
+                icon: @image-url("icons/more.svg");
+                label: "More: contacts, theme, about, sign out";
+                active: root.page == 7 || root.page == 4;
+                clicked => { menu.show(); }
+            }
+        }
+    }
+
+    // Below the bar's right end (popups are not clipped by the bar).
+    menu := PopupWindow {
+        x: root.width - 290px;
+        y: root.height + 10px;
+        width: 290px;
+        close-policy: close-on-click-outside;
+        MoreMenu {
+            navigate(p) => { root.navigate(p); }
+            close => { menu.close(); }
+        }
+    }
+}

@@ -1,0 +1,237 @@
+// z0 Wallet main window: the welcome flow, or the signed-in shell: a floating "pill" navigation
+// bar centred at the top, hovering over the page content below it.
+import "fonts/Inter-Variable.ttf";
+import { Palette } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { WalletState, NodeState, SyncState, NoteRow, ContactRow, AddressRow, FeeTier, Strength, RecipientCheck, BondRow, ClaimRow, PaymentRequestView } from "state.slint";
+import { Icon } from "components.slint";
+import { NavBar } from "nav.slint";
+import { WelcomePage } from "pages/welcome.slint";
+import { BalancePage } from "pages/balance.slint";
+import { SendPage } from "pages/send.slint";
+import { ReceivePage } from "pages/receive.slint";
+import { VaultPage } from "pages/placeholders.slint";
+import { StakePage } from "pages/stake.slint";
+import { ContactsPage } from "pages/contacts.slint";
+import { SettingsPage } from "pages/settings.slint";
+import { AboutPage } from "pages/about.slint";
+import { PhraseDialog } from "pages/phrase.slint";
+import { Splash } from "splash.slint";
+
+export { WalletState, NodeState, SyncState, NoteRow, ContactRow, AddressRow, FeeTier, Strength, RecipientCheck, BondRow, ClaimRow, PaymentRequestView }
+
+export component AppWindow inherits Window {
+    title: WalletState.window-title;
+    icon: @image-url("icons/logo.svg");
+    preferred-width: 1180px;
+    preferred-height: 780px;
+    // Small windows work down to 420 px: the bar collapses to icons, pages stack.
+    min-width: 400px;
+    min-height: 560px;
+    background: Theme.bg;
+    default-font-family: Theme.font;
+    default-font-size: Theme.size-body;
+
+    // 0 Balance, 1 Send, 2 Receive, 3 Vault, 4 Contacts (sub-view of Send), 5 Stake,
+    // 6 Settings, 7 About
+    in-out property <int> page: 0;
+    // The page Contacts goes back to.
+    in-out property <int> contacts-origin: 1;
+    // UI-only flow state, exposed so the design preview can show each step.
+    // Send: 0 compose, 1 review. Welcome: 0 choose, 1 create, 2 sign in, 3 backup, 4 words.
+    in-out property <int> send-step: 0;
+    // The Send draft survives switching pages.
+    in-out property <string> send-to;
+    in-out property <string> send-amount;
+    in-out property <int> welcome-mode: 0;
+    // Receive: the "New address" form is open; the payment request being made.
+    in-out property <bool> receive-new: false;
+    in-out property <string> request-amount;
+    in-out property <string> request-label;
+    in-out property <string> request-message;
+    // Send: the contact picker is open. Create: 0 passphrase, 1 backup. Phrase: 0 words, 1 quiz.
+    in-out property <bool> send-picker: false;
+    in-out property <int> create-step: 0;
+    in-out property <int> phrase-step: 0;
+    // The opening splash (pixels, then the wordmark); splash-time fixes its clock for previews.
+    in-out property <bool> splash: true;
+    in property <duration> splash-time: -1ms;
+    // Icons only below this width (labels need about 1,020 px).
+    property <bool> compact: root.width < 1040px;
+
+    // Theme: 0 follows the system, 1 light, 2 dark.
+    public function apply-theme(mode: int) {
+        Palette.color-scheme = mode == 1 ? ColorScheme.light : mode == 2 ? ColorScheme.dark : ColorScheme.unknown;
+    }
+
+    // Clipboard through a hidden text input (Slint has no other portable clipboard API).
+    public function copy-to-clipboard(text: string) {
+        clip.text = text;
+        clip.select-all();
+        clip.copy();
+        clip.clear-selection();
+        clip.text = "";
+    }
+
+    function open-contacts(origin: int) {
+        root.contacts-origin = origin;
+        root.page = 4;
+    }
+
+    clip := TextInput {
+        x: 0;
+        y: 0;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        read-only: true;
+        accessible-role: none;
+    }
+
+
+    if !WalletState.signed-in : WelcomePage {
+        width: root.width;
+        height: root.height;
+        mode <=> root.welcome-mode;
+        create-step <=> root.create-step;
+    }
+
+    // Page content: centred, at most Theme.content-max wide; each page leaves Theme.content-top
+    // free at its top for the bar (scrolling pages scroll underneath it).
+    if WalletState.signed-in : Rectangle {
+        x: max(0px, (root.width - self.width) / 2);
+        width: min(root.width, Theme.content-max);
+        height: root.height;
+        if root.page == 0 : BalancePage {
+            width: parent.width;
+            height: parent.height;
+            open-receive => { root.page = 2; }
+            open-send => { root.page = 1; }
+            open-stake => { root.page = 5; }
+        }
+        if root.page == 1 : SendPage {
+            width: parent.width;
+            height: parent.height;
+            step <=> root.send-step;
+            to-text <=> root.send-to;
+            amount-text <=> root.send-amount;
+            picker-open <=> root.send-picker;
+            open-contacts => { root.open-contacts(1); }
+            open-settings => { root.page = 6; }
+            open-receive => { root.page = 2; }
+            sent => { root.page = 0; }
+        }
+        if root.page == 2 : ReceivePage {
+            width: parent.width;
+            height: parent.height;
+            new-open <=> root.receive-new;
+            req-amount <=> root.request-amount;
+            req-label <=> root.request-label;
+            req-message <=> root.request-message;
+            open-contacts => { root.open-contacts(2); }
+        }
+        if root.page == 3 : VaultPage { width: parent.width; height: parent.height; }
+        if root.page == 4 : ContactsPage {
+            width: parent.width;
+            height: parent.height;
+            back-label: root.contacts-origin == 2 ? "Receive" : root.contacts-origin == 6 ? "Settings" : "Send";
+            go-back => { root.page = root.contacts-origin; }
+        }
+        if root.page == 5 : StakePage {
+            width: parent.width;
+            height: parent.height;
+        }
+        if root.page == 6 : SettingsPage {
+            width: parent.width;
+            height: parent.height;
+            open-contacts => { root.open-contacts(6); }
+            open-about => { root.page = 7; }
+        }
+        if root.page == 7 : AboutPage { width: parent.width; height: parent.height; }
+    }
+
+    if WalletState.signed-in : NavBar {
+        x: (root.width - self.width) / 2;
+        y: Theme.bar-top;
+        page: root.page == 4 ? 1 : root.page;
+        compact: root.compact;
+        limit: root.width - 24px;
+        navigate(p) => {
+            if p == 4 {
+                root.open-contacts(root.page == 4 ? root.contacts-origin : root.page);
+            } else {
+                root.page = p;
+            }
+        }
+    }
+
+    PhraseDialog {
+        width: root.width;
+        height: root.height;
+        step <=> root.phrase-step;
+    }
+
+    // Toast: success (check) or error (alert), bottom centre, above everything.
+    if WalletState.toast != "" : toast := Rectangle {
+        property <bool> err: WalletState.toast-error;
+        x: (root.width - self.width) / 2;
+        y: root.height - self.height - 24px;
+        width: min(560px, root.width - 32px);
+        height: toast-layout.preferred-height;
+        border-radius: Theme.radius;
+        background: Theme.dark ? #1d1f24 : Theme.carbon;
+        border-width: 1px;
+        border-color: Theme.dark ? #2a2c32 : Theme.carbon;
+        drop-shadow-blur: 28px;
+        drop-shadow-offset-y: 10px;
+        drop-shadow-color: Theme.shadow-3;
+        accessible-role: AccessibleRole.text;
+        accessible-label: WalletState.toast;
+        // Accent bar on the left edge.
+        Rectangle {
+            x: 0;
+            width: 4px;
+            height: parent.height;
+            border-top-left-radius: parent.border-radius;
+            border-bottom-left-radius: parent.border-radius;
+            background: toast.err ? #f08a8a : #6fcf97;
+        }
+        toast-layout := HorizontalLayout {
+            padding: 14px;
+            padding-left: 18px;
+            spacing: 12px;
+            VerticalLayout {
+                alignment: start;
+                Rectangle {
+                    width: 26px;
+                    height: 26px;
+                    border-radius: Theme.radius-large;
+                    background: toast.err ? #f08a8a26 : #6fcf9726;
+                    Icon {
+                        source: toast.err ? @image-url("icons/alert.svg") : @image-url("icons/check.svg");
+                        size: 16px;
+                        colorize: toast.err ? #f08a8a : #6fcf97;
+                    }
+                }
+            }
+            VerticalLayout {
+                horizontal-stretch: 1;
+                alignment: center;
+                Text {
+                    text: WalletState.toast;
+                    color: #F5F5F6;
+                    font-size: Theme.size-body;
+                    wrap: word-wrap;
+                    vertical-alignment: center;
+                                    }
+            }
+        }
+    }
+
+    if root.splash : Splash {
+        width: root.width;
+        height: root.height;
+        preview-time: root.splash-time;
+        finished => { root.splash = false; }
+    }
+}

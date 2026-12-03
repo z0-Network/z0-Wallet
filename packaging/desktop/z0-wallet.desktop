@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=z0 Wallet
+GenericName=Wallet
+Comment=Private post-quantum cash
+Exec=z0-wallet-gui
+Icon=z0-wallet
+Terminal=false
+Categories=Office;Finance;
+StartupWMClass=z0-wallet-gui

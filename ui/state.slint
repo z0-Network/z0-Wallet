@@ -1,0 +1,321 @@
+// The one interface between the UI and Rust: data the Rust view model fills in, and callbacks
+// the UI raises. Pages read and call only this global, so they stay free of logic.
+
+export enum NodeState { unknown, online, offline, problem }
+export enum SyncState { idle, syncing, synced, failed }
+
+export struct NoteRow {
+    height: string,
+    role: string,
+    amount: string,
+    mature: bool,
+    status: string,
+    commitment: string,
+    // 0 miner reward, 1 development reward, 2 staking claim, 3 payment received, 4 founder
+    // reward, 5 launch reserve (emission v2).
+    kind: int,
+    // Spendable, Maturing, Confirming, Sending or Spent.
+    badge: string,
+    // "10,077 blocks, ~7 days" until spendable; empty when nothing is left.
+    eta: string,
+    progress: float,
+    // The full note commitment (a payment proof is made for it).
+    id: string,
+}
+
+// A pasted z0: payment-request link (Send): is-link when the text starts with "z0:", ok when it
+// is valid for this network; then the address, the amount (plain decimal or empty) and the
+// payee's label and message (display only, never on chain).
+export struct PaymentRequestView {
+    is-link: bool,
+    ok: bool,
+    error: string,
+    address: string,
+    amount: string,
+    label: string,
+    message: string,
+}
+
+export struct ContactRow {
+    index: int,
+    label: string,
+    initial: string,
+    // Short form of the address (display fingerprint).
+    fingerprint: string,
+    // The full z0 address.
+    capability: string,
+}
+
+// One of the wallet's receive addresses (index 0 is the primary address).
+export struct AddressRow {
+    index: int,
+    label: string,
+    fingerprint: string,
+}
+
+// A standard fee step: label ("Normal"), the amount passed to send-payment, a note.
+export struct FeeTier {
+    label: string,
+    amount: string,
+    note: string,
+}
+
+// What a pasted recipient (or a typed amount) is: ok and its fingerprint (or contact, or the
+// total), or why it is refused. Empty text gives ok = false and an empty text.
+export struct RecipientCheck {
+    ok: bool,
+    text: string,
+}
+
+// One stake on the Stake page. tone: 1 active, 2 waiting, 3 slashed, 4 done.
+export struct BondRow {
+    index: int,
+    amount: string,
+    status: string,
+    tone: int,
+    claims: string,
+    left: string,
+    can-unstake: bool,
+    can-withdraw: bool,
+}
+
+export struct ClaimRow {
+    epoch: string,
+    bond: string,
+    amount: string,
+    status: string,
+    mature: bool,
+}
+
+export struct Strength {
+    score: int,
+    label: string,
+}
+
+export global WalletState {
+    // App
+    in property <string> app-version;
+    in property <bool> busy;
+    in property <string> busy-text;
+    in property <string> form-error;
+    in property <string> toast;
+    in property <bool> toast-error;
+    in property <int> toast-serial;
+
+    // Wallet (public data only)
+    in property <bool> signed-in;
+    in property <string> network: "z0-main";
+    // Driven by the network profile (src/network.rs): the badge in the bar ("" on the main
+    // network, else TEST or DEV), the window title, a notice shown on Welcome, Balance and
+    // About (empty on main), and the address prefix for hints ("z01", "z0dev1", ...).
+    in property <bool> network-main;
+    in property <string> network-badge;
+    in property <string> window-title: "z0 Wallet";
+    in property <string> network-notice-title;
+    in property <string> network-notice;
+    in property <string> address-prefix: "z01";
+    // What is not final about the proofs of this build (About), on every network.
+    in property <string> proof-notice;
+    in property <string> prefix-note;
+    in property <string> wallet-path;
+    // Short form of the primary address, e.g. z0dev1lk92d47d...pk2sput2, and the same in groups
+    // of four for reading aloud.
+    in property <string> fingerprint;
+    in property <string> fingerprint-chunked;
+    // The primary z0 address (lower case).
+    in property <string> address;
+    in property <int> address-chars;
+    // The address shown on Receive (the primary one or a subaddress): its label, address,
+    // grouped address, fingerprint and QR code (alphanumeric mode, upper case).
+    in property <[AddressRow]> addresses;
+    in property <int> receive-index;
+    in property <string> receive-label;
+    in property <string> receive-address;
+    in property <string> receive-chunked;
+    in property <string> receive-fingerprint;
+    // Receive shows a short address (the primary once registered, or a tagged subaddress).
+    in property <bool> receive-short;
+    // The primary (long) address in groups of five, for Advanced.
+    in property <string> primary-chunked;
+    // Short address registry (note version 3 chains): supported, 0 not registered,
+    // 1 confirming, 2 final; the burn it costs.
+    in property <bool> reg-supported;
+    in property <int> reg-state;
+    in property <string> reg-burn;
+    in property <string> short-address;
+    in property <image> address-qr;
+    in property <string> address-qr-info;
+    // The raw capability (legacy hex, e.g. for getblocktemplate's payout).
+    in property <string> capability-hex;
+    in property <int> capability-bytes;
+    in property <string> ticker: "Z0";
+    in property <string> total: "0.00000000";
+    in property <string> spendable: "0.00000000";
+    in property <string> immature: "0.00000000";
+    // Spendable share of the total, 0 to 1 (the balance bar).
+    in property <float> spendable-share;
+    in property <string> miner: "0.00000000";
+    in property <string> development: "0.00000000";
+    in property <string> staking: "0.00000000";
+    in property <string> received: "0.00000000";
+    in property <string> pending-out: "0.00000000";
+    in property <int> pending-count;
+    in property <string> largest-note: "0.00000000";
+
+    // Send: 0 idle, 1 preparing, 2 proving, 3 submitting, 4 submitted, 5 cancelled, 6 failed.
+    in property <bool> prover-configured;
+    // The prover's status: 0 checking, 1 ready, 2 problem, 3 not set up; what it is ("Fast
+    // prover, graphics card"), one line of detail, how long a proof takes, and whether it is the
+    // fast prover (no paths to set).
+    in property <int> prover-state;
+    in property <string> prover-kind;
+    in property <string> prover-text;
+    in property <string> prove-estimate: "about 20 minutes";
+    in property <bool> prover-fast;
+    in property <string> prover-path;
+    in property <string> openvm-toml;
+    in property <string> vmexe;
+    in property <int> send-state;
+    in property <string> send-text;
+    in property <float> send-progress;
+    in property <[FeeTier]> fee-tiers;
+    in property <string> tip-height: "";
+    in property <[NoteRow]> notes;
+
+    // Node and sync
+    in property <NodeState> node-state;
+    in property <string> node-text: "Connecting";
+    in property <SyncState> sync-state;
+    in property <string> sync-text: "Not synced yet";
+    in property <string> last-sync;
+
+    // Stake. stake-dev-native: the node verifies stake natively (dev networks only, NOT private).
+    in property <bool> stake-dev-native;
+    in property <bool> stake-enabled;
+    in property <string> stake-height: "";
+    in property <int> stake-epoch;
+    in property <string> stake-window: "Waiting for the node";
+    in property <bool> stake-window-open;
+    in property <string> stake-bonded: "0.00000000";
+    in property <string> stake-unbonding: "0.00000000";
+    in property <string> stake-claimed: "0.00000000";
+    in property <string> stake-estimate: "0.00000000";
+    in property <[BondRow]> bonds;
+    in property <[ClaimRow]> claims;
+    // A Stake in progress: its last step, and bonds still queued.
+    in property <bool> stake-running;
+    in property <string> stake-progress;
+    in property <int> stake-queued;
+    in property <bool> auto-attest;
+    in property <string> daemon-text;
+    in property <bool> daemon-problem;
+
+    // Contacts (the address book)
+    in property <[ContactRow]> contacts;
+    in property <[ContactRow]> all-contacts;
+    in property <[string]> contact-labels;
+    in-out property <bool> contact-editor-open;
+    in property <string> contact-error;
+
+    // Settings
+    in property <string> node-url;
+    in property <string> token-file;
+    // Light wallet: public nodes instead of the own node (staking off).
+    in property <bool> node-public;
+    in property <string> public-urls;
+    in property <string> node-provider;
+    in property <int> theme-mode;
+    in property <string> settings-path;
+
+    // Recovery phrase sheet (Create, Settings): the words while shown, whether the quiz runs,
+    // and the three quiz positions (0-based).
+    in property <[string]> phrase-words;
+    in property <bool> phrase-quiz;
+    in property <[int]> phrase-quiz-positions: [0, 1, 2];
+    in property <bool> has-phrase;
+
+    // Defaults for the welcome forms
+    in property <string> last-wallet-path;
+    in property <string> new-wallet-path;
+
+    // Welcome
+    callback create-wallet(/* path */ string, /* pass */ string, /* confirm */ string, /* write backup */ bool, /* backup */ string, /* key */ string);
+    callback sign-in(/* path */ string, /* pass */ string);
+    callback restore-wallet(/* path */ string, /* backup */ string, /* key */ string, /* pass */ string, /* confirm */ string);
+    pure callback strength(string) -> Strength;
+    pure callback backup-path-for(string) -> string;
+    pure callback key-path-for(string) -> string;
+    callback clear-form-error();
+    callback restore-phrase(/* path */ string, /* words */ string, /* birthday */ string, /* pass */ string, /* confirm */ string);
+    callback show-phrase(/* pass */ string);
+    callback phrase-done();
+
+    // Signed in
+    callback sign-out();
+    callback sync-now();
+    callback copy-text(string);
+    // Copy the 24 words; the clipboard is cleared again a minute later.
+    callback copy-phrase();
+    callback export-backup(/* pass */ string, /* backup */ string, /* key */ string);
+    callback save-settings(/* url */ string, /* token file */ string);
+    callback save-public(/* public node URLs, one per line or comma separated */ string);
+    callback set-theme(int);
+    pure callback url-warning(string) -> string;
+
+    // Receive: show address `index` (0 primary), or derive a new one.
+    callback select-address(int);
+    callback new-address(/* label */ string, /* pass */ string);
+    callback register-address(/* pass */ string);
+
+    // Send
+    callback send-payment(/* recipient: contact label, z0 address or hex */ string, /* amount */ string, /* fee */ string, /* pass */ string);
+    // Live check of a pasted recipient (z0 address or legacy hex) for this wallet's network.
+    pure callback check-recipient(string) -> RecipientCheck;
+    // Live check of an amount with a fee against the largest spendable note.
+    pure callback check-amount(/* amount */ string, /* fee */ string) -> RecipientCheck;
+    // The most one payment can send with this fee ("" if nothing is spendable).
+    pure callback max-amount(/* fee */ string) -> string;
+    // The contact name an address (or label) is saved under, "" if none.
+    pure callback saved-contact(string) -> string;
+    // Contacts matching a search (recipient picker).
+    pure callback filter-contacts(string) -> [ContactRow];
+    callback cancel-send();
+    // Back to an idle Send page after a payment finished, failed or was cancelled.
+    callback send-reset();
+    callback save-prover(/* prover */ string, /* openvm.toml */ string, /* vmexe */ string);
+
+    // Stake: an amount (empty resumes the queue), unstake or withdraw one stake.
+    callback stake(/* amount */ string, /* pass */ string);
+    callback cancel-stake();
+    callback unstake(/* bond */ int, /* pass */ string);
+    callback withdraw(/* bond */ int, /* pass */ string);
+    callback set-auto-attest(/* on */ bool, /* pass */ string);
+    pure callback check-stake(string) -> RecipientCheck;
+
+    // Contacts
+    callback search-contacts(string);
+    callback save-contact(/* index, -1 = new */ int, /* label */ string, /* identity */ string);
+    callback delete-contact(int);
+
+    // Desktop file pickers: return the chosen path, or `current` if cancelled.
+    callback browse(/* purpose */ string, /* current */ string) -> string;
+
+    // Payment-request links (z0: URIs). Receive: the link for an address with an optional
+    // amount, label and message (ok + link, or why not). Send: what a pasted link asks for.
+    pure callback request-link(/* address */ string, /* amount */ string, /* label */ string, /* message */ string) -> RecipientCheck;
+    pure callback parse-request(string) -> PaymentRequestView;
+
+    // Payment proofs: make one for a note (Balance; the proof is copied), check one (Settings).
+    callback prove-payment(/* note id */ string);
+    callback verify-payment(/* proof */ string);
+    in property <bool> proof-checking;
+    in property <int> proof-check: 0;
+    in property <string> proof-check-text;
+
+    // Prover status (Settings: "Check again").
+    callback check-prover();
+
+    // View keys (Settings): incoming-only or full, written to a file; needs the passphrase.
+    callback export-view-key(/* full */ bool, /* path */ string, /* pass */ string);
+    pure callback view-key-path-for(/* wallet path */ string) -> string;
+}

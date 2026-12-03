@@ -1,0 +1,747 @@
+// Send: a private payment in three steps: compose (recipient from contacts or pasted, amount
+// with Max, a standard fee tier), review (fingerprint, totals, passphrase), then the proving
+// screen (in the background, cancellable). All logic is in the z0-wallet core;
+// this page only collects input and shows the view model.
+import { ScrollView } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { WalletState, RecipientCheck, ContactRow, PaymentRequestView } from "../state.slint";
+import { Card, Icon, Heading, Title2, Muted, Caption, FieldLabel, PageHeader, Banner, Amount, Pill, ZButton, ButtonKind,
+    IconButton, LinkButton, TextField, Field, Chip, Avatar, KeyValue, Divider, ProgressBar, Emblem, Stepper, Dots,
+    FingerprintText } from "../components.slint";
+
+component SectionTitle2 inherits HorizontalLayout {
+    spacing: 10px;
+    VerticalLayout {
+        alignment: center;
+        Icon { source: @image-url("../icons/shield.svg"); size: 18px; colorize: Theme.accent-text; }
+    }
+    Heading { text: "Private by design"; vertical-alignment: center; }
+}
+
+component PickerRow inherits Rectangle {
+    in property <ContactRow> contact;
+    callback picked;
+    height: 52px;
+    border-radius: Theme.radius-small;
+    background: touch.pressed ? Theme.pressed : touch.has-hover || fs.has-focus ? Theme.hover : transparent;
+    accessible-role: list-item;
+    accessible-label: "Pay " + root.contact.label + ", " + root.contact.fingerprint;
+    accessible-action-default => { root.picked(); }
+    fs := FocusScope {
+        focus-on-click: false;
+        key-pressed(e) => {
+            if e.text == Key.Return || e.text == " " {
+                root.picked();
+                return accept;
+            }
+            reject
+        }
+    }
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.picked(); }
+    }
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 12px;
+        spacing: 12px;
+        VerticalLayout {
+            alignment: center;
+            Avatar { initial: root.contact.initial; seed: root.contact.index; size: 34px; }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 2px;
+            horizontal-stretch: 1;
+            Text { text: root.contact.label; color: Theme.text; font-weight: 600; overflow: elide; }
+            Text { text: root.contact.fingerprint; color: Theme.muted; font-family: Theme.mono; font-size: Theme.size-small; overflow: elide; }
+        }
+        VerticalLayout {
+            alignment: center;
+            Icon { source: @image-url("../icons/chevron.svg"); size: 16px; colorize: Theme.faint; }
+        }
+    }
+}
+
+// The proving / result screen.
+component ProgressView inherits Card {
+    callback open-receive;
+    callback retry;
+    in property <bool> narrow;
+    property <int> st: WalletState.send-state;
+    // Stage for the stepper: 0 build, 1 prove, 2 submit, 3 done.
+    property <int> stage: st == 1 ? 0 : st == 2 ? 1 : st == 3 ? 2 : 3;
+    pad: 32px;
+    space: 16px;
+    HorizontalLayout {
+        alignment: center;
+        Emblem {
+            size: 96px;
+            icon: root.st == 4 ? @image-url("../icons/check.svg") : root.st >= 5 ? @image-url("../icons/alert.svg") : @image-url("../icons/zap.svg");
+            tone: root.st == 4 ? Theme.success : root.st == 6 ? Theme.danger : root.st == 5 ? Theme.muted : Theme.accent-text;
+        }
+    }
+    Text {
+        text: root.st == 1 ? "Preparing your payment"
+            : root.st == 2 ? "Proving your payment"
+            : root.st == 3 ? "Submitting to your node"
+            : root.st == 4 ? "Payment submitted"
+            : root.st == 5 ? "Payment cancelled" : "Payment failed";
+        font-size: Theme.size-h2;
+        font-weight: 750;
+        color: Theme.text;
+        horizontal-alignment: center;
+    }
+    if root.st <= 4 : HorizontalLayout {
+        alignment: center;
+        Stepper {
+            steps: ["Build", "Prove", "Submit", "Done"];
+            current: root.stage;
+            compact: root.narrow;
+        }
+    }
+    if root.st == 2 : VerticalLayout {
+        spacing: 8px;
+        padding-top: 4px;
+        ProgressBar { progress: WalletState.send-progress; }
+        HorizontalLayout {
+            Caption { text: "Runs in the background. You can leave this page and keep using the wallet. Cancel stops it and nothing is sent."; horizontal-stretch: 1; }
+            Text {
+                text: round(WalletState.send-progress * 100) + "%";
+                color: Theme.text;
+                font-weight: 700;
+                font-size: Theme.size-small;
+            }
+        }
+    }
+    if root.st == 1 || root.st == 3 : HorizontalLayout {
+        alignment: center;
+        padding: 6px;
+        Dots { dot: 8px; }
+    }
+    Text {
+        text: WalletState.send-text;
+        color: root.st == 6 ? Theme.danger : Theme.muted;
+        font-size: Theme.size-body;
+        horizontal-alignment: center;
+        wrap: word-wrap;
+    }
+    HorizontalLayout {
+        alignment: center;
+        spacing: 10px;
+        padding-top: 6px;
+        if root.st == 2 : ZButton {
+            text: "Cancel payment";
+            kind: ButtonKind.secondary;
+            clicked => { WalletState.cancel-send(); }
+        }
+        if root.st == 4 : ZButton {
+            text: "Send another";
+            kind: ButtonKind.primary;
+            icon: @image-url("../icons/send.svg");
+            clicked => { WalletState.send-reset(); }
+        }
+        if root.st >= 5 : ZButton {
+            text: "Back to the payment";
+            kind: ButtonKind.primary;
+            clicked => { root.retry(); }
+        }
+    }
+}
+
+export component SendPage inherits Rectangle {
+    callback open-contacts;
+    callback open-settings;
+    callback open-receive;
+    // A payment was handed to the prover: the app leaves this page, proving runs in the background.
+    callback sent;
+    // 0 compose, 1 review (the proving screen shows whenever a payment is under way or done).
+    in-out property <int> step: 0;
+
+    property <bool> narrow: root.width < 820px;
+    property <bool> working: WalletState.send-state >= 1 && WalletState.send-state <= 3;
+    property <bool> ready: WalletState.prover-configured && !root.working;
+
+    // Recipient: a picked contact, or pasted / typed text.
+    property <int> picked: -1;
+    property <string> picked-label;
+    property <string> picked-initial;
+    property <string> picked-fp;
+    property <string> picked-address;
+    in-out property <string> to-text;
+    in-out property <bool> picker-open;
+    property <[ContactRow]> matches: WalletState.filter-contacts(root.to-text);
+    // Re-checked when the contacts change ("saved as ...").
+    property <RecipientCheck> to-check: WalletState.all-contacts.length >= 0 ? WalletState.check-recipient(root.to-text) : { ok: false, text: "" };
+    property <bool> to-ok: root.picked >= 0 || root.to-check.ok;
+    property <bool> saved: root.picked >= 0 || root.to-check.text.is-empty || root.to-check.text.starts-with("Contact ") || WalletState.saved-contact(root.to-text) != "";
+    property <string> recipient: root.picked >= 0 ? root.picked-address : root.to-text;
+    property <bool> saving;
+    property <string> save-label;
+    // A pasted z0: payment link: it fills the address and the amount; its label and message
+    // are shown (display only, never on chain). `link` is the field's text read as a link.
+    property <PaymentRequestView> link: WalletState.parse-request(root.to-text);
+    property <bool> req-active;
+    property <string> req-label;
+    property <string> req-message;
+    property <string> req-amount;
+
+    // Amount and fee.
+    in-out property <string> amount-text;
+    property <int> fee-index: 0;
+    property <string> fee: WalletState.fee-tiers.length > root.fee-index ? WalletState.fee-tiers[root.fee-index].amount : "0";
+    property <RecipientCheck> amount-check: WalletState.check-amount(root.amount-text, root.fee);
+    property <string> pass-text;
+
+    function pick(c: ContactRow) {
+        root.picked = c.index;
+        root.picked-label = c.label;
+        root.picked-initial = c.initial;
+        root.picked-fp = c.fingerprint;
+        root.picked-address = c.capability;
+        root.picker-open = false;
+    }
+    function clear-pick() {
+        root.picked = -1;
+        root.to-text = "";
+        root.req-active = false;
+    }
+    // A valid z0: link in the field: keep its address, take its amount, show who asks.
+    function take-link() {
+        if root.link.ok {
+            root.req-active = true;
+            root.req-label = root.link.label;
+            root.req-message = root.link.message;
+            root.req-amount = root.link.amount;
+            if root.link.amount != "" {
+                root.amount-text = root.link.amount;
+            }
+            root.to-text = root.link.address;
+            root.picker-open = false;
+        }
+    }
+
+    // A link handed over before the page opened (a z0: link opened with the app, the preview).
+    init => { root.take-link(); }
+
+    ScrollView {
+        VerticalLayout {
+            padding: root.narrow ? Theme.page-padding-narrow : Theme.page-padding;
+            padding-top: Theme.content-top;
+            spacing: Theme.gap;
+            alignment: start;
+
+            PageHeader {
+                title: "Send";
+                subtitle: "A private payment to another z0 wallet: the amount and both parties are encrypted on chain.";
+                if !root.narrow && WalletState.send-state == 0 : VerticalLayout {
+                    alignment: center;
+                    Stepper { steps: ["Details", "Review", "Prove"]; current: root.step; }
+                }
+            }
+
+            if !WalletState.prover-configured && WalletState.send-state == 0 : Banner {
+                kind: 1;
+                title: "Set up the payment prover first";
+                text: "Each payment is proved on this computer before it is sent, so no one else ever holds your keys. Settings shows the prover and what it needs.";
+                VerticalLayout {
+                    alignment: center;
+                    ZButton { text: "Open Settings"; small: true; clicked => { root.open-settings(); } }
+                }
+            }
+
+            if WalletState.send-state != 0 : ProgressView {
+                narrow: root.width < 560px;
+                retry => {
+                    WalletState.send-reset();
+                    root.step = 1;
+                }
+            }
+
+            if WalletState.send-state == 0 : HorizontalLayout {
+                spacing: Theme.gap;
+                alignment: stretch;
+
+                // ---- Compose ----
+                if root.step == 0 : Card {
+                    horizontal-stretch: 2;
+                    pad: root.narrow ? 18px : 24px;
+                    space: 18px;
+
+                    // Recipient
+                    VerticalLayout {
+                        spacing: 8px;
+                        HorizontalLayout {
+                            FieldLabel { text: "TO"; vertical-alignment: center; horizontal-stretch: 1; }
+                            LinkButton {
+                                text: "Manage contacts";
+                                icon: @image-url("../icons/book.svg");
+                                clicked => { root.open-contacts(); }
+                            }
+                        }
+                        if root.picked >= 0 : Rectangle {
+                            height: 60px;
+                            border-radius: Theme.radius-small;
+                            background: Theme.accent-soft;
+                            border-width: 1px;
+                            border-color: Theme.accent-line;
+                            HorizontalLayout {
+                                padding-left: 12px;
+                                padding-right: 8px;
+                                spacing: 12px;
+                                VerticalLayout {
+                                    alignment: center;
+                                    Avatar { initial: root.picked-initial; seed: root.picked; size: 36px; }
+                                }
+                                VerticalLayout {
+                                    alignment: center;
+                                    spacing: 2px;
+                                    horizontal-stretch: 1;
+                                    Text { text: root.picked-label; color: Theme.text; font-weight: 650; overflow: elide; }
+                                    Text { text: root.picked-fp; color: Theme.muted; font-family: Theme.mono; font-size: Theme.size-small; overflow: elide; }
+                                }
+                                VerticalLayout {
+                                    alignment: center;
+                                    IconButton {
+                                        icon: @image-url("../icons/close.svg");
+                                        label: "Choose another recipient";
+                                        clicked => { root.clear-pick(); }
+                                    }
+                                }
+                            }
+                        }
+                        if root.picked < 0 : to-field := TextField {
+                            text <=> root.to-text;
+                            label: "Recipient";
+                            icon: @image-url("../icons/user.svg");
+                            placeholder: WalletState.all-contacts.length > 0 ? "Paste an address or a z0: link, or search your contacts" : "Paste a z0 address (" + WalletState.address-prefix + ") or a z0: payment link";
+                            enabled: root.ready;
+                            mono: root.to-check.ok;
+                            invalid: !root.to-check.ok && root.to-check.text != "" && (root.matches.length == 0 || root.link.is-link);
+                            edited => {
+                                root.picker-open = !root.link.is-link;
+                                root.take-link();
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                LinkButton {
+                                    text: "Paste";
+                                    icon: @image-url("../icons/paste.svg");
+                                    enabled: root.ready;
+                                    clicked => { to-field.paste-clipboard(); }
+                                }
+                            }
+                            if WalletState.all-contacts.length > 0 : VerticalLayout { alignment: center; IconButton {
+                                size: 32px;
+                                icon: @image-url("../icons/book.svg");
+                                label: "Pick from contacts";
+                                tone: root.picker-open ? Theme.accent-text : Theme.muted;
+                                clicked => { root.picker-open = !root.picker-open; }
+                            } }
+                        }
+                        // Contact picker (inline, searchable through the field above).
+                        if root.picked < 0 && root.picker-open && !root.to-check.ok && !root.link.is-link && WalletState.all-contacts.length > 0 : Rectangle {
+                            border-radius: Theme.radius-small;
+                            border-width: 1px;
+                            border-color: Theme.border;
+                            background: Theme.raised;
+                            drop-shadow-blur: 18px;
+                            drop-shadow-offset-y: 6px;
+                            drop-shadow-color: Theme.shadow-2.with-alpha(0.18);
+                            VerticalLayout {
+                                padding: 6px;
+                                spacing: 2px;
+                                HorizontalLayout {
+                                    padding-left: 10px;
+                                    padding-top: 4px;
+                                    padding-bottom: 4px;
+                                    Text {
+                                        text: root.matches.length == 0 ? "No contact matches \"" + root.to-text + "\"" : root.to-text == "" ? "YOUR CONTACTS" : "MATCHING CONTACTS";
+                                        color: Theme.faint;
+                                        font-size: Theme.size-overline;
+                                        font-weight: 700;
+                                        letter-spacing: 0.8px;
+                                    }
+                                }
+                                for c[i] in root.matches : PickerRow {
+                                    visible: i < 5;
+                                    height: i < 5 ? 52px : 0px;
+                                    contact: c;
+                                    picked => { root.pick(c); }
+                                }
+                            }
+                        }
+                        if root.picked < 0 && root.to-check.ok : HorizontalLayout {
+                            spacing: 8px;
+                            VerticalLayout {
+                                alignment: center;
+                                Icon { source: @image-url("../icons/check-circle.svg"); size: 15px; colorize: Theme.success; }
+                            }
+                            Text {
+                                text: "Valid address, " + root.to-check.text;
+                                color: Theme.success;
+                                font-size: Theme.size-small;
+                                font-family: Theme.mono;
+                                vertical-alignment: center;
+                                overflow: elide;
+                                horizontal-stretch: 1;
+                            }
+                            if !root.saved && !root.saving : LinkButton {
+                                text: "Save to contacts";
+                                icon: @image-url("../icons/user-plus.svg");
+                                clicked => {
+                                    root.save-label = "";
+                                    root.saving = true;
+                                    WalletState.contact-editor-open = true;
+                                }
+                            }
+                        }
+                        if root.picked < 0 && !root.to-check.ok && root.to-check.text != "" && (root.matches.length == 0 || root.link.is-link) : HorizontalLayout {
+                            spacing: 8px;
+                            VerticalLayout {
+                                alignment: start;
+                                padding-top: 1px;
+                                Icon { source: @image-url("../icons/alert.svg"); size: 15px; colorize: Theme.danger; }
+                            }
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                alignment: center;
+                                Text {
+                                    text: root.link.is-link ? "This payment link cannot be used: " + root.link.error : root.to-check.text;
+                                    color: Theme.danger;
+                                    font-size: Theme.size-small;
+                                    wrap: word-wrap;
+                                                                    }
+                            }
+                        }
+                        // What a pasted payment link asks for.
+                        if root.picked < 0 && root.req-active && root.to-check.ok : Rectangle {
+                            border-radius: Theme.radius-small;
+                            background: Theme.surface-alt;
+                            border-width: 1px;
+                            border-color: Theme.border;
+                            accessible-role: AccessibleRole.text;
+                            accessible-label: "Payment request " + root.req-label + " " + root.req-message;
+                            // Wrapped text inside nested layouts can be measured short on narrow windows.
+                            min-height: root.width < 560px ? 124px : 0px;
+                            VerticalLayout {
+                                padding: 12px;
+                                spacing: 6px;
+                                HorizontalLayout {
+                                    spacing: 12px;
+                                    VerticalLayout {
+                                        alignment: start;
+                                        Rectangle {
+                                            width: 32px;
+                                            height: 32px;
+                                            border-radius: Theme.radius-large;
+                                            background: Theme.accent-soft;
+                                            Icon { source: @image-url("../icons/external.svg"); size: 16px; colorize: Theme.accent-text; }
+                                        }
+                                    }
+                                    VerticalLayout {
+                                        horizontal-stretch: 1;
+                                        spacing: 3px;
+                                        alignment: center;
+                                        Text {
+                                            text: root.req-label != "" ? "Payment request from " + root.req-label : "Payment request";
+                                            color: Theme.text;
+                                            font-weight: 650;
+                                            wrap: word-wrap;
+                                        }
+                                        if root.req-message != "" : Text { text: "\"" + root.req-message + "\""; color: Theme.muted; font-size: Theme.size-small; wrap: word-wrap; }
+                                    }
+                                    VerticalLayout {
+                                        alignment: start;
+                                        IconButton {
+                                            icon: @image-url("../icons/close.svg");
+                                            label: "Clear the payment link";
+                                            clicked => {
+                                                root.req-active = false;
+                                                root.to-text = "";
+                                                if root.req-amount != "" && root.amount-text == root.req-amount {
+                                                    root.amount-text = "";
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                Caption {
+                                    text: (root.req-amount != "" ? "It asks for " + root.req-amount + " " + WalletState.ticker + ". " : "It names no amount: enter one below. ")
+                                        + (root.narrow ? "Check the fingerprint with the payee." : "The name and message come from the link, not from the chain: check the fingerprint with the payee.");
+                                    color: Theme.faint;
+                                }
+                            }
+                        }
+                        // Save the pasted address as a contact.
+                        if root.saving && WalletState.contact-editor-open && root.to-check.ok : Rectangle {
+                            border-radius: Theme.radius-small;
+                            background: Theme.surface-alt;
+                            VerticalLayout {
+                                padding: 12px;
+                                spacing: 8px;
+                                FieldLabel { text: "SAVE AS CONTACT"; }
+                                HorizontalLayout {
+                                    spacing: 8px;
+                                    TextField {
+                                        text <=> root.save-label;
+                                        label: "Contact name";
+                                        placeholder: "Name, e.g. Alice or Mining pool";
+                                        accepted => {
+                                            if root.save-label != "" {
+                                                WalletState.save-contact(-1, root.save-label, root.to-text);
+                                            }
+                                        }
+                                    }
+                                    ZButton {
+                                        text: "Save";
+                                        kind: ButtonKind.primary;
+                                        enabled: root.save-label != "";
+                                        clicked => { WalletState.save-contact(-1, root.save-label, root.to-text); }
+                                    }
+                                    ZButton {
+                                        text: "Cancel";
+                                        kind: ButtonKind.ghost;
+                                        clicked => {
+                                            root.saving = false;
+                                            WalletState.contact-editor-open = false;
+                                        }
+                                    }
+                                }
+                                if WalletState.contact-error != "" : Text {
+                                    text: WalletState.contact-error;
+                                    color: Theme.danger;
+                                    font-size: Theme.size-small;
+                                    wrap: word-wrap;
+                                }
+                            }
+                        }
+                    }
+
+                    // Amount
+                    VerticalLayout {
+                        spacing: 8px;
+                        HorizontalLayout {
+                            FieldLabel { text: "AMOUNT"; vertical-alignment: center; horizontal-stretch: 1; }
+                            Text {
+                                text: "Max in one payment: " + WalletState.largest-note + " " + WalletState.ticker;
+                                color: Theme.faint;
+                                font-size: Theme.size-small;
+                                vertical-alignment: center;
+                                overflow: elide;
+                            }
+                        }
+                        TextField {
+                            height: 56px;
+                            font-size: 22px;
+                            text <=> root.amount-text;
+                            label: "Amount in " + WalletState.ticker;
+                            placeholder: "0.00";
+                            enabled: root.ready;
+                            invalid: !root.amount-check.ok && root.amount-check.text != "";
+                            Text {
+                                text: WalletState.ticker;
+                                color: Theme.muted;
+                                font-weight: 700;
+                                vertical-alignment: center;
+                            }
+                            Rectangle { width: 4px; }
+                            VerticalLayout {
+                                alignment: center;
+                                ZButton {
+                                    text: "Max";
+                                    small: true;
+                                    kind: ButtonKind.soft;
+                                    enabled: root.ready && WalletState.max-amount(root.fee) != "";
+                                    clicked => { root.amount-text = WalletState.max-amount(root.fee); }
+                                }
+                            }
+                        }
+                        if root.amount-check.text != "" : Text {
+                            text: (root.amount-check.ok ? "Total with fee: " : "") + root.amount-check.text;
+                            color: root.amount-check.ok ? Theme.muted : Theme.danger;
+                            font-size: Theme.size-small;
+                            wrap: word-wrap;
+                        }
+                    }
+
+                    // Fee
+                    VerticalLayout {
+                        spacing: 8px;
+                        FieldLabel { text: "NETWORK FEE"; }
+                        HorizontalLayout {
+                            spacing: 8px;
+                            for t[i] in WalletState.fee-tiers : Chip {
+                                min-width: 64px;
+                                title: t.label;
+                                note: t.note;
+                                selected: root.fee-index == i;
+                                enabled: root.ready;
+                                clicked => { root.fee-index = i; }
+                            }
+                        }
+                        Caption {
+                            text: "The fee goes to the miner who includes your payment. Everyone picks from the same four steps, so your fee does not single out your payment.";
+                            color: Theme.faint;
+                        }
+                    }
+
+                    HorizontalLayout {
+                        alignment: end;
+                        spacing: 10px;
+                        ZButton {
+                            text: "Review payment";
+                            kind: ButtonKind.primary;
+                            wide: root.narrow;
+                            enabled: root.ready && root.to-ok && root.amount-check.ok;
+                            clicked => {
+                                root.picker-open = false;
+                                root.step = 1;
+                            }
+                        }
+                    }
+                }
+
+                // ---- Review ----
+                if root.step == 1 : Card {
+                    horizontal-stretch: 2;
+                    pad: root.narrow ? 18px : 28px;
+                    space: 16px;
+                    VerticalLayout {
+                        spacing: 6px;
+                        FieldLabel { text: "YOU ARE SENDING"; }
+                        Amount { value: root.amount-text; size: 34px; weight: 750; }
+                    }
+                    Rectangle {
+                        border-radius: Theme.radius-small;
+                        background: Theme.surface-alt;
+                        HorizontalLayout {
+                            padding: 14px;
+                            spacing: 12px;
+                            VerticalLayout {
+                                alignment: center;
+                                if root.picked >= 0 : Avatar { initial: root.picked-initial; seed: root.picked; size: 40px; }
+                                if root.picked < 0 : Rectangle {
+                                    width: 40px;
+                                    height: 40px;
+                                    border-radius: Theme.radius-large;
+                                    background: Theme.accent-soft;
+                                    Icon { source: @image-url("../icons/user.svg"); size: 19px; colorize: Theme.accent-text; }
+                                }
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                spacing: 4px;
+                                horizontal-stretch: 1;
+                                Text {
+                                    text: root.picked >= 0 ? "To " + root.picked-label : root.req-active ? "To the address in the payment link" : "To a pasted address";
+                                    color: Theme.text;
+                                    font-weight: 650;
+                                    overflow: elide;
+                                }
+                                FingerprintText {
+                                    value: root.picked >= 0 ? root.picked-fp : root.to-check.text;
+                                    size: Theme.size-small;
+                                    tone: Theme.muted;
+                                }
+                                if root.picked < 0 && root.req-active && (root.req-label != "" || root.req-message != "") : Text {
+                                    text: "Request" + (root.req-label != "" ? " from " + root.req-label : "") + (root.req-message != "" ? ": \"" + root.req-message + "\"" : "");
+                                    color: Theme.muted;
+                                    font-size: Theme.size-small;
+                                    wrap: word-wrap;
+                                }
+                            }
+                        }
+                    }
+                    VerticalLayout {
+                        spacing: 0px;
+                        KeyValue { key: "Amount"; value: root.amount-text + " " + WalletState.ticker; }
+                        KeyValue { key: "Network fee"; value: (WalletState.fee-tiers.length > root.fee-index ? WalletState.fee-tiers[root.fee-index].label + ", " : "") + root.fee + " " + WalletState.ticker; }
+                        Divider { }
+                        KeyValue { key: "Total"; value: root.amount-check.text; strong: true; }
+                        KeyValue { key: "Proof"; value: "Made on this computer, " + WalletState.prove-estimate; tone: Theme.muted; }
+                    }
+                    Banner {
+                        kind: 0;
+                        icon: @image-url("../icons/fingerprint.svg");
+                        title: "Compare the fingerprint with the recipient";
+                        text: "They see the same start and end of their address on their Receive page. Payments cannot be reversed.";
+                    }
+                    Field {
+                        label: "PASSPHRASE";
+                        hint: "Unlocks the spending key for this payment only.";
+                        TextField {
+                            text <=> root.pass-text;
+                            label: "Passphrase";
+                            input-type: password;
+                            icon: @image-url("../icons/lock.svg");
+                            placeholder: "Your wallet passphrase";
+                            accepted => {
+                                if root.pass-text != "" {
+                                    WalletState.send-payment(root.recipient, root.amount-text, root.fee, root.pass-text);
+                                    root.pass-text = "";
+                                    root.sent();
+                                }
+                            }
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: 10px;
+                        alignment: end;
+                        ZButton {
+                            text: "Back";
+                            icon: @image-url("../icons/arrow-left.svg");
+                            kind: ButtonKind.ghost;
+                            clicked => {
+                                root.pass-text = "";
+                                root.step = 0;
+                            }
+                        }
+                        ZButton {
+                            text: "Prove and send";
+                            icon: @image-url("../icons/zap.svg");
+                            kind: ButtonKind.primary;
+                            enabled: root.ready && root.pass-text != "" && root.to-ok && root.amount-check.ok;
+                            clicked => {
+                                WalletState.send-payment(root.recipient, root.amount-text, root.fee, root.pass-text);
+                                root.pass-text = "";
+                                root.sent();
+                            }
+                        }
+                    }
+                }
+
+                // ---- Summary (wide windows) ----
+                if !root.narrow : VerticalLayout {
+                    width: 330px;
+                    spacing: Theme.gap;
+                    alignment: stretch;
+                    Card {
+                        vertical-stretch: 0;
+                        FieldLabel { text: "AVAILABLE TO SEND"; }
+                        Amount { value: WalletState.spendable; size: 24px; }
+                        Caption { text: "Largest single note " + WalletState.largest-note + " " + WalletState.ticker + ". One note pays one payment. Its change comes back to you."; }
+                        if WalletState.pending-count > 0 : Pill {
+                            text: WalletState.pending-count + " pending, " + WalletState.pending-out + " " + WalletState.ticker + " locked";
+                            tone: 2;
+                            dot: true;
+                        }
+                    }
+                    Card {
+                        vertical-stretch: 1;
+                        SectionTitle2 { }
+                        for line in [
+                            "Only you and the recipient see the amount.",
+                            "No address appears on chain: only a commitment and an encrypted note.",
+                            "Your computer proves the payment. No one else holds your keys."
+                        ] : Rectangle {
+                            height: cap.preferred-height + 6px;
+                            Icon { x: 0; y: 2px; source: @image-url("../icons/check.svg"); size: 15px; colorize: Theme.success; }
+                            cap := Caption { x: 25px; y: 0; width: parent.width - 25px; text: line; }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

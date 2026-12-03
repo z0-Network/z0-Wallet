@@ -1,0 +1,489 @@
+// Receive: the address to give a payer (the primary address or a subaddress), its QR code, its
+// fingerprint in groups of four, copy actions, and new addresses for telling payers apart.
+import { ScrollView } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { WalletState, AddressRow, RecipientCheck } from "../state.slint";
+import { Card, Icon, Heading, Muted, Caption, FieldLabel, PageHeader, Banner, Pill, ZButton, ButtonKind, CopyButton,
+    LinkButton, TextField, Field, SectionTitle, FingerprintText } from "../components.slint";
+
+component QrCard inherits Card {
+    // Two screen pixels per module keep the code crisp (the image has one pixel per module).
+    in property <int> scale: 2;
+    pad: 18px;
+    space: 12px;
+    HorizontalLayout {
+        alignment: center;
+        Rectangle {
+            width: WalletState.address-qr.width * root.scale * 1px + 16px;
+            height: WalletState.address-qr.height * root.scale * 1px + 16px;
+            background: white;
+            border-radius: Theme.radius;
+            border-width: 1px;
+            border-color: #E0E0E2;
+            Image {
+                source: WalletState.address-qr;
+                width: WalletState.address-qr.width * root.scale * 1px;
+                height: WalletState.address-qr.height * root.scale * 1px;
+                image-rendering: pixelated;
+                accessible-role: image;
+                accessible-label: "QR code of " + WalletState.receive-label;
+            }
+        }
+    }
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: center;
+        VerticalLayout {
+            alignment: center;
+            Icon { source: @image-url("../icons/qr.svg"); size: 15px; colorize: Theme.accent-text; }
+        }
+        Text {
+            text: "Scan with a z0 wallet";
+            color: Theme.text;
+            font-weight: 650;
+            vertical-alignment: center;
+        }
+    }
+    Text {
+        text: WalletState.address-qr-info;
+        color: Theme.faint;
+        font-size: Theme.size-small;
+        horizontal-alignment: center;
+        wrap: word-wrap;
+    }
+}
+
+component AddressCard inherits Card {
+    in property <bool> narrow;
+    property <bool> advanced;
+    property <bool> show-long: !WalletState.receive-short || root.advanced;
+    pad: root.narrow ? 18px : 24px;
+    space: 14px;
+    HorizontalLayout {
+        spacing: 10px;
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            spacing: 3px;
+            FieldLabel { text: WalletState.receive-index == 0 ? (WalletState.receive-short ? "YOUR SHORT ADDRESS" : "YOUR Z0 ADDRESS") : "RECEIVE ADDRESS #" + WalletState.receive-index; }
+            Text { text: WalletState.receive-label; color: Theme.muted; font-size: Theme.size-small; overflow: elide; }
+        }
+        VerticalLayout {
+            alignment: center;
+            Pill { text: WalletState.network; tone: WalletState.network-main ? 1 : 2; dot: true; }
+        }
+    }
+    // The fingerprint: what payer and payee compare.
+    Rectangle {
+        border-radius: Theme.radius-small;
+        background: Theme.accent-soft;
+        border-width: 1px;
+        border-color: Theme.accent-line;
+        VerticalLayout {
+            padding: 16px;
+            spacing: 8px;
+            FieldLabel { text: "FINGERPRINT"; color: Theme.accent-text; }
+            FingerprintText {
+                value: WalletState.receive-fingerprint;
+                size: root.narrow ? 16px : 20px;
+            }
+            Caption { text: "The start and end of the address. The payer must see exactly these groups before paying: compare side by side or read them aloud."; }
+        }
+    }
+    HorizontalLayout {
+        spacing: 10px;
+        alignment: start;
+        CopyButton {
+            value: WalletState.receive-address;
+            idle-text: "Copy address";
+            kind: ButtonKind.primary;
+            wide: root.narrow;
+        }
+        if WalletState.receive-index == 0 : CopyButton {
+            value: WalletState.capability-hex;
+            idle-text: root.narrow ? "Raw hex" : "Copy raw hex";
+            wide: root.narrow;
+        }
+    }
+    if WalletState.receive-short : Rectangle {
+        background: Theme.surface-alt;
+        border-radius: Theme.radius-small;
+        Text {
+            x: 14px;
+            width: parent.width - 28px;
+            height: parent.height;
+            text: WalletState.receive-address;
+            font-family: Theme.mono;
+            font-size: 12.5px;
+            color: Theme.text;
+            wrap: word-wrap;
+            vertical-alignment: center;
+        }
+        height: root.narrow ? 64px : 44px;
+    }
+    if WalletState.receive-short : HorizontalLayout {
+        alignment: start;
+        LinkButton {
+            text: root.advanced ? "Hide full address" : "Advanced";
+            clicked => { root.advanced = !root.advanced; }
+        }
+    }
+    if root.show-long : VerticalLayout {
+        spacing: 8px;
+        HorizontalLayout {
+            FieldLabel { text: "FULL ADDRESS"; vertical-alignment: center; horizontal-stretch: 1; }
+            Text { text: WalletState.address-chars + " characters"; color: Theme.faint; font-size: Theme.size-small; }
+        }
+        Rectangle {
+            height: 128px;
+            background: Theme.surface-alt;
+            border-radius: Theme.radius-small;
+            sv := ScrollView {
+                content-width: self.visible-width;
+                content-height: full.preferred-height + 24px;
+                full := TextInput {
+                    x: 14px;
+                    y: 12px;
+                    width: sv.visible-width - 28px;
+                    text: WalletState.receive-short ? WalletState.primary-chunked : WalletState.receive-chunked;
+                    read-only: true;
+                    single-line: false;
+                    wrap: word-wrap;
+                    font-family: Theme.mono;
+                    font-size: 11.5px;
+                    color: Theme.muted;
+                    selection-background-color: Theme.accent-line;
+                    selection-foreground-color: Theme.text;
+                    accessible-label: "Full z0 address";
+                }
+            }
+        }
+        Caption {
+            text: "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces.";
+            color: Theme.faint;
+        }
+    }
+}
+
+// Ask for a payment: a z0: link with an optional amount, who asks and what for. The payer's
+// wallet fills the address and amount from it and shows the label and message; neither is ever
+// sent on chain.
+component RequestCard inherits Card {
+    in property <bool> narrow;
+    in-out property <string> amount;
+    in-out property <string> label;
+    in-out property <string> message;
+    property <RecipientCheck> link: WalletState.request-link(WalletState.receive-address, root.amount, root.label, root.message);
+    pad: root.narrow ? 18px : 24px;
+    space: 14px;
+    SectionTitle {
+        title: "Request a payment";
+        icon: @image-url("../icons/external.svg");
+    }
+    Caption { text: "Make a link that fills in this address and, if you like, the amount. The name and message are shown to the payer only. They never go on chain."; }
+    if !root.narrow : HorizontalLayout {
+        spacing: 12px;
+        Field {
+            width: 200px;
+            label: "AMOUNT (OPTIONAL)";
+            TextField { text <=> root.amount; label: "Requested amount"; placeholder: "0.00"; }
+        }
+        Field {
+            horizontal-stretch: 1;
+            label: "FROM (YOUR NAME OR SHOP)";
+            TextField { text <=> root.label; label: "Requester name"; placeholder: "e.g. Alice's bakery"; }
+        }
+    }
+    if root.narrow : Field {
+        label: "AMOUNT (OPTIONAL)";
+        TextField { text <=> root.amount; label: "Requested amount"; placeholder: "0.00"; }
+    }
+    if root.narrow : Field {
+        label: "FROM (YOUR NAME OR SHOP)";
+        TextField { text <=> root.label; label: "Requester name"; placeholder: "e.g. Alice's bakery"; }
+    }
+    Field {
+        label: "MESSAGE (OPTIONAL)";
+        TextField { text <=> root.message; label: "Message"; placeholder: "e.g. Order 42"; }
+    }
+    if !root.link.ok : HorizontalLayout {
+        spacing: 8px;
+        VerticalLayout { alignment: start; padding-top: 1px; Icon { source: @image-url("../icons/alert.svg"); size: 15px; colorize: Theme.danger; } }
+        Text { text: root.link.text; color: Theme.danger; font-size: Theme.size-small; wrap: word-wrap; horizontal-stretch: 1; }
+    }
+    if root.link.ok : Rectangle {
+        background: Theme.surface-alt;
+        border-radius: Theme.radius-small;
+        HorizontalLayout {
+            padding: 12px;
+            spacing: 12px;
+            Text {
+                text: root.link.text;
+                color: Theme.muted;
+                font-family: Theme.mono;
+                font-size: Theme.size-small;
+                overflow: elide;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+                accessible-label: "Payment link";
+            }
+            CopyButton { value: root.link.text; idle-text: "Copy link"; kind: ButtonKind.primary; small: true; }
+        }
+    }
+    Caption {
+        text: "Send the link as text (chat, e-mail, invoice). The QR code above holds the address only: with an amount and a message the link is too long for one QR code.";
+        color: Theme.faint;
+    }
+}
+
+// Register the short address once (note version 3 chains): a payment to this wallet that
+// burns the registry fee. Gone once the registration is final.
+component RegisterCard inherits Card {
+    property <string> pass;
+    property <bool> sending: WalletState.send-state >= 1 && WalletState.send-state <= 3;
+    HorizontalLayout {
+        SectionTitle {
+            title: "Short address";
+            icon: @image-url("../icons/qr.svg");
+            Pill { text: WalletState.reg-state == 1 ? "Confirming" : "Not registered"; tone: WalletState.reg-state == 1 ? 2 : 4; dot: true; }
+        }
+    }
+    Text {
+        text: WalletState.short-address;
+        font-family: Theme.mono;
+        font-size: Theme.size-small;
+        color: Theme.muted;
+        wrap: word-wrap;
+    }
+    if WalletState.reg-state == 0 : Caption { text: "Register once to be paid at this address. " + WalletState.reg-burn + " Z0 is burned."; }
+    if WalletState.reg-state == 0 : HorizontalLayout {
+        spacing: 10px;
+        TextField {
+            horizontal-stretch: 1;
+            text <=> root.pass;
+            input-type: password;
+            icon: @image-url("../icons/lock.svg");
+            label: "Passphrase";
+            placeholder: "Passphrase";
+        }
+        ZButton {
+            text: root.sending ? WalletState.send-text : "Register";
+            kind: ButtonKind.primary;
+            enabled: root.pass != "" && !root.sending && !WalletState.busy;
+            clicked => {
+                WalletState.register-address(root.pass);
+                root.pass = "";
+            }
+        }
+    }
+}
+
+component AddressLine inherits Rectangle {
+    in property <AddressRow> entry;
+    in property <bool> selected;
+    callback clicked;
+    height: 56px;
+    border-radius: Theme.radius-small;
+    background: root.selected ? Theme.accent-soft : touch.pressed ? Theme.pressed : touch.has-hover || fs.has-focus ? Theme.hover : transparent;
+    border-width: root.selected ? 1px : 0px;
+    border-color: Theme.accent-line;
+    accessible-role: list-item;
+    accessible-label: root.entry.label + ", " + root.entry.fingerprint;
+    accessible-item-selected: root.selected;
+    accessible-action-default => { root.clicked(); }
+    fs := FocusScope {
+        focus-on-click: false;
+        key-pressed(e) => {
+            if e.text == Key.Return || e.text == " " {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 12px;
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 32px;
+                height: 32px;
+                border-radius: Theme.radius-large;
+                background: root.selected ? Theme.accent : Theme.surface-alt;
+                Text {
+                    text: root.entry.index == 0 ? "1" : "#" + root.entry.index;
+                    color: root.selected ? Theme.on-accent : Theme.muted;
+                    font-size: Theme.size-small;
+                    font-weight: 700;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 2px;
+            horizontal-stretch: 1;
+            Text { text: root.entry.label; color: Theme.text; font-weight: 600; overflow: elide; }
+            Text { text: root.entry.fingerprint; color: Theme.muted; font-family: Theme.mono; font-size: Theme.size-small; overflow: elide; }
+        }
+        if root.selected : VerticalLayout {
+            alignment: center;
+            Icon { source: @image-url("../icons/check.svg"); size: 17px; colorize: Theme.accent-text; }
+        }
+    }
+}
+
+component AddressesCard inherits Card {
+    in-out property <bool> new-open;
+    property <string> label;
+    property <string> pass;
+    HorizontalLayout {
+        SectionTitle {
+            title: "Your addresses";
+            note: WalletState.addresses.length;
+            icon: @image-url("../icons/qr.svg");
+            if !root.new-open : ZButton {
+                text: "New address";
+                icon: @image-url("../icons/plus.svg");
+                small: true;
+                kind: ButtonKind.soft;
+                clicked => { root.new-open = true; }
+            }
+        }
+    }
+    Caption { text: "Give each payer their own address to tell their payments apart. All of them pay into this wallet. Someone who holds two of your addresses can tell they belong together."; }
+    if root.new-open : Rectangle {
+        border-radius: Theme.radius-small;
+        background: Theme.surface-alt;
+        VerticalLayout {
+            padding: 14px;
+            spacing: 12px;
+            Field {
+                label: "LABEL (ONLY YOU SEE IT)";
+                TextField { text <=> root.label; placeholder: "e.g. Shop, Alice, Pool payouts"; label: "Address label"; }
+            }
+            Field {
+                label: "PASSPHRASE";
+                hint: "Deriving an address needs the keys for a moment.";
+                TextField {
+                    text <=> root.pass;
+                    input-type: password;
+                    icon: @image-url("../icons/lock.svg");
+                    label: "Passphrase";
+                    accepted => {
+                        if root.pass != "" {
+                            WalletState.new-address(root.label, root.pass);
+                            root.pass = "";
+                            root.label = "";
+                            root.new-open = false;
+                        }
+                    }
+                }
+            }
+            HorizontalLayout {
+                alignment: end;
+                spacing: 8px;
+                ZButton {
+                    text: "Cancel";
+                    kind: ButtonKind.ghost;
+                    clicked => {
+                        root.pass = "";
+                        root.new-open = false;
+                    }
+                }
+                ZButton {
+                    text: "Create address";
+                    kind: ButtonKind.primary;
+                    enabled: root.pass != "" && !WalletState.busy;
+                    clicked => {
+                        WalletState.new-address(root.label, root.pass);
+                        root.pass = "";
+                        root.label = "";
+                        root.new-open = false;
+                    }
+                }
+            }
+        }
+    }
+    VerticalLayout {
+        spacing: 4px;
+        for a in WalletState.addresses : AddressLine {
+            entry: a;
+            selected: a.index == WalletState.receive-index;
+            clicked => { WalletState.select-address(a.index); }
+        }
+    }
+}
+
+export component ReceivePage inherits Rectangle {
+    in-out property <bool> new-open;
+    // The payment request being made (kept while switching pages).
+    in-out property <string> req-amount;
+    in-out property <string> req-label;
+    in-out property <string> req-message;
+    callback open-contacts;
+    property <bool> narrow: root.width < 880px;
+    ScrollView {
+        VerticalLayout {
+            padding: root.narrow ? Theme.page-padding-narrow : Theme.page-padding;
+            padding-top: Theme.content-top;
+            spacing: Theme.gap;
+            alignment: start;
+
+            PageHeader {
+                title: "Receive";
+                subtitle: "Share an address with a payer, a miner or a pool. Payments arrive privately.";
+                if !root.narrow : VerticalLayout {
+                    alignment: center;
+                    ZButton {
+                        text: "Contacts";
+                        icon: @image-url("../icons/book.svg");
+                        small: true;
+                        kind: ButtonKind.ghost;
+                        clicked => { root.open-contacts(); }
+                    }
+                }
+            }
+
+            if !root.narrow : HorizontalLayout {
+                spacing: Theme.gap;
+                alignment: stretch;
+                VerticalLayout {
+                    alignment: stretch;
+                    spacing: Theme.gap;
+                    QrCard { vertical-stretch: 1; }
+                }
+                AddressCard { horizontal-stretch: 1; }
+            }
+            if root.narrow : VerticalLayout {
+                spacing: Theme.gap;
+                QrCard { scale: root.width < 480px ? 2 : 2; }
+                AddressCard { narrow: true; }
+            }
+
+            if WalletState.reg-supported && WalletState.reg-state != 2 : RegisterCard { }
+
+            RequestCard {
+                narrow: root.narrow;
+                amount <=> root.req-amount;
+                label <=> root.req-label;
+                message <=> root.req-message;
+            }
+
+            AddressesCard { new-open <=> root.new-open; }
+
+            if WalletState.prefix-note != "" : Banner {
+                kind: 1;
+                title: WalletState.network-notice-title + " address";
+                text: WalletState.prefix-note;
+            }
+        }
+    }
+}
