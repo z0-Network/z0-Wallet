@@ -13,6 +13,7 @@ root=$(cd "$here/../.." && pwd)
 cd "$root"
 version=$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json,sys; print(next(p["version"] for p in json.load(sys.stdin)["packages"] if p["name"]=="z0-wallet-gui"))')
 dist="$root/dist"
+tdir="${CARGO_TARGET_DIR:-$root/target}"
 notices="$root/ui/fonts"
 mkdir -p "$dist"
 build() { cargo build --release --locked -p z0-wallet-gui --bin z0-wallet-gui --target "$1"; }
@@ -23,7 +24,7 @@ linux)
     build $t
     d="$dist/z0-wallet-$version-$t"
     rm -rf "$d"; mkdir -p "$d/bin" "$d/share/applications" "$d/share/icons/hicolor/256x256/apps" "$d/share/icons/hicolor/512x512/apps" "$d/share/icons/hicolor/scalable/apps"
-    install -m 755 "target/$t/release/z0-wallet-gui" "$d/bin/"
+    install -m 755 "$tdir/$t/release/z0-wallet-gui" "$d/bin/"
     install -m 644 "$here/z0-wallet.desktop" "$d/share/applications/"
     install -m 644 "$here/z0-wallet-256.png" "$d/share/icons/hicolor/256x256/apps/z0-wallet.png"
     install -m 644 "$here/z0-wallet-512.png" "$d/share/icons/hicolor/512x512/apps/z0-wallet.png"
@@ -37,7 +38,7 @@ windows)
     build $t
     d="$dist/z0-wallet-$version-$t"
     rm -rf "$d"; mkdir -p "$d"
-    cp "target/$t/release/z0-wallet-gui.exe" "$d/z0 Wallet.exe"
+    cp "$tdir/$t/release/z0-wallet-gui.exe" "$d/z0 Wallet.exe"
     cp "$here/z0-wallet.ico" "$here/THIRD-PARTY.txt" "$notices/OFL.txt" "$d/"
     (cd "$d" && sha256sum "z0 Wallet.exe" z0-wallet.ico THIRD-PARTY.txt OFL.txt > SHA256SUMS)
     (cd "$dist" && rm -f "$(basename "$d").zip" && python3 -c 'import shutil,sys; shutil.make_archive(sys.argv[1], "zip", ".", sys.argv[1])' "$(basename "$d")")
@@ -47,7 +48,7 @@ macos)
     app="$dist/z0 Wallet.app"
     rm -rf "$app"; mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
     lipo -create -output "$app/Contents/MacOS/z0-wallet-gui" \
-        target/aarch64-apple-darwin/release/z0-wallet-gui target/x86_64-apple-darwin/release/z0-wallet-gui
+        "$tdir/aarch64-apple-darwin/release/z0-wallet-gui" "$tdir/x86_64-apple-darwin/release/z0-wallet-gui"
     sed "s/@VERSION@/$version/g" "$here/Info.plist" > "$app/Contents/Info.plist"
     cp "$here/z0-wallet.icns" "$here/THIRD-PARTY.txt" "$notices/OFL.txt" "$app/Contents/Resources/"
     # Ad-hoc signature (Apple Silicon refuses unsigned code). A Developer ID signature and
