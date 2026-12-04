@@ -3,6 +3,9 @@
 The desktop wallet for z0. It keeps your keys on your computer, talks to your own `z0d` node or
 a public node, and sends, receives and stakes Z0.
 
+Written in Rust with a [Slint](https://slint.dev) interface: one native codebase for Windows,
+Linux and macOS, with no web runtime inside.
+
 ## Downloads
 
 The releases page has the Windows wallet. Unpack the zip, start `z0 Wallet.exe`, then create a
@@ -42,7 +45,7 @@ The interface is built with [Slint](https://slint.dev), used under the Slint Roy
 Desktop, Mobile, and Web Applications License 2.0
 ([LicenseRef-Slint-Royalty-free-2.0](https://github.com/slint-ui/slint/blob/master/LICENSES/LicenseRef-Slint-Royalty-free-2.0.md)).
 
-[![Made with Slint](https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-whitebg.png)](https://slint.dev)
+<a href="https://slint.dev"><img src="https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-whitebg.png" alt="Made with Slint" width="140"></a>
 
 https://z0.network
 https://discord.gg/3CmJRzxSU4
