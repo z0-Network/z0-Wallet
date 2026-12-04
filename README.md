@@ -5,16 +5,24 @@ a public node, and sends, receives and stakes Z0.
 
 ## Downloads
 
-Builds for Windows and Linux are on the releases page. Check the `SHA256SUMS` inside the
-archive.
+The releases page has the Windows wallet. Unpack the zip, start `z0 Wallet.exe`, then create a
+wallet or restore one from its 24 words. Check the archive against its `.sha256`.
 
-## Requirements
+The wallet works right away through the public nodes. It also runs its own node, `z0d`, which
+ships in the archive: the node syncs in the background and the wallet switches to it once it has
+caught up. Closing the window keeps the wallet in the tray, so the node stays in sync.
 
-Rust 1.94.1 or newer, git and a C toolchain. Linux builds need the X11 or Wayland development
-libraries. The wallet core comes from the [z0](https://github.com/z0-Network/z0) repository at
-the tag named in `Cargo.toml`. Cargo fetches it.
+Linux: the `z0` release archive has `z0d` and the command line wallet `z0-wallet`.
 
-## Build and run
+## Connect
+
+Settings lists the node in use. Point it at your own `z0d` with its RPC address and the
+`rpc-token` from its data directory, or at a public node such as `https://node1.z0.network`.
+
+## Build
+
+The wallet core and the built-in node come from the [z0](https://github.com/z0-Network/z0)
+repository, which opens with mainnet. From then on:
 
 ```
 git clone https://github.com/z0-Network/z0-Wallet
@@ -22,10 +30,8 @@ cd z0-Wallet
 cargo run --release --locked
 ```
 
-Point the wallet at a node in Settings: your own `z0d` (RPC address and its `rpc-token`) or a
-public node.
-
-Release archives: `packaging/desktop/build.sh linux`, `windows` or `macos`. They land in `dist/`.
+Rust 1.94.1 or newer, git and a C toolchain. Linux builds need the X11 or Wayland development
+libraries. Release archives: `packaging/desktop/build.sh linux` or `windows`, into `dist/`.
 
 ## License
 
