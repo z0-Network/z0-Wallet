@@ -32,5 +32,11 @@ Release archives: `packaging/desktop/build.sh linux`, `windows` or `macos`. They
 MIT, see [LICENSE](LICENSE). Fonts and other bundled files keep their own licenses, see
 `packaging/desktop/THIRD-PARTY.txt`.
 
+The interface is built with [Slint](https://slint.dev), used under the Slint Royalty-free
+Desktop, Mobile, and Web Applications License 2.0
+([LicenseRef-Slint-Royalty-free-2.0](https://github.com/slint-ui/slint/blob/master/LICENSES/LicenseRef-Slint-Royalty-free-2.0.md)).
+
+[![Made with Slint](https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-whitebg.png)](https://slint.dev)
+
 https://z0.network
 https://discord.gg/3CmJRzxSU4
