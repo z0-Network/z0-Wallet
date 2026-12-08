@@ -19,16 +19,21 @@ name = "z0-wallet-gui"
 path = "src/main.rs"
 
 [dependencies]
-z0-wallet = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0" }
-# Desktop backend (winit) with the OpenGL (femtovg) and software renderers. No Qt, no system
-# tray, no Skia download. Android/iOS later add their backend features here.
-slint = { version = "=1.18.1", default-features = false, features = ["std", "backend-winit", "renderer-femtovg", "renderer-software", "accessibility", "compat-1-2"] }
+z0-wallet = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.1" }
+# Desktop backend (winit) with the OpenGL (femtovg) and software renderers. No Qt, no Skia
+# download. Android/iOS later add their backend features here. The winit accessor raises the
+# window when the tray icon or a second launch asks for it.
+slint = { version = "=1.18.1", default-features = false, features = ["std", "backend-winit", "renderer-femtovg", "renderer-software", "accessibility", "compat-1-2", "unstable-winit-030"] }
 zeroize = { version = "=1.9.1", features = ["alloc"] }
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = "=1.0.145"
 hex = "=0.4.3"
+# Key manifest digests of the bundled provers' key packages.
+sha3 = { version = "=0.12.0", default-features = false }
 # QR codes of z0 addresses on the Receive page (alphanumeric mode, no dependencies).
 qrcodegen = "=1.8.0"
+# The tray icon image, decoded from the wallet's .ico.
+png = "=0.18.1"
 # Not used directly: pins Slint's vtable crates to the last release that builds on the
 # workspace's Rust 1.94.1 (0.5.1 needs 1.95), so a newer cargo does not re-resolve them.
 vtable = "=0.5.0"
@@ -38,10 +43,19 @@ vtable-macro = "=0.5.0"
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 rfd = { version = "=0.17.2", default-features = false, features = ["xdg-portal"] }
 
+# Tray icon: the notification area on Windows, StatusNotifierItem over D-Bus on Linux (no GTK).
+[target.'cfg(any(windows, target_os = "linux"))'.dependencies]
+tray-icon = { version = "=0.28.0", default-features = false, features = ["ksni"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "=5.19.0", default-features = false, features = ["blocking-api", "async-io"] }
+
 # Windows: the recovery words go on the clipboard excluded from clipboard history, cloud sync
 # and monitors (the same arboard Slint's winit backend uses there).
 [target.'cfg(windows)'.dependencies]
 arboard = { version = "=3.7.0", default-features = false }
+# A second launch lets the running wallet take the foreground.
+windows-sys = { version = "=0.61.2", features = ["Win32_UI_WindowsAndMessaging"] }
 
 # Linux/BSD: Slint's font stack loads fontconfig at run time instead of linking it, so building
 # needs no libfontconfig development package. (A feature of Slint's internal i-slint-common,
@@ -52,18 +66,19 @@ i-slint-common = { version = "=1.18.1", features = ["fontconfig-dlopen"] }
 [dev-dependencies]
 # Reads the Receive page's QR code back in tests (no image crate).
 rqrr = { version = "=0.10.1", default-features = false }
-# The preview example writes offscreen-rendered screenshots as PNG.
-png = "=0.18.1"
 # tests/exact_note.rs: an embedded z0d with the test-double payment verifier (z0-node's
 # tests/wallet_flow helpers).
-z0-node = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0" }
-z0-mining = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0" }
-z0-ledger = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0" }
-z0-relation = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0" }
-sha3 = { version = "=0.12.0", default-features = false }
+z0-node = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.1" }
+z0-mining = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.1" }
+z0-ledger = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.1" }
+z0-relation = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.1" }
 
 [build-dependencies]
 slint-build = "=1.18.1"
+
+[features]
+# Main with the one-day timing (z0-core `one-day`).
+one-day = ["z0-wallet/one-day"]
 
 [profile.release]
 overflow-checks = true

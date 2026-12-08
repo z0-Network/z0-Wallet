@@ -8,3 +8,8 @@ Icon=z0-wallet
 Terminal=false
 Categories=Office;Finance;
 StartupWMClass=z0-wallet-gui
+Actions=test;
+
+[Desktop Action test]
+Name=z0 Wallet (test network)
+Exec=z0-wallet-gui --test

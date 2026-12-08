@@ -86,6 +86,22 @@ pub fn chunk_fingerprint(fp: &str) -> String {
 
 /// How far a reward note is through its maturity of `maturity_blocks` (the chain's: 10,080 dev,
 /// 20,160 main), in thousandths (0 to 1,000), from the blocks still left.
+/// How long rewards take to mature, in words: "a day" on test, "about a week" on main and the
+/// dev (from the maturity in blocks and the block time, never a fixed text).
+pub fn maturity_span(maturity_blocks: u64, block_seconds: u64) -> String {
+    let secs = maturity_blocks.saturating_mul(block_seconds);
+    let hours = secs.saturating_add(1_800) / 3_600;
+    match hours {
+        _ if secs < 3_600 => "less than an hour".into(),
+        1 => "about an hour".into(),
+        2..=23 => format!("about {hours} hours"),
+        24 => "a day".into(),
+        25..=155 => format!("about {} days", hours.div_ceil(24)),
+        156..=180 => "about a week".into(),
+        _ => format!("about {} days", hours / 24),
+    }
+}
+
 pub fn maturity_permille(blocks_left: u64, maturity_blocks: u64) -> u16 {
     if maturity_blocks == 0 || blocks_left >= maturity_blocks {
         0
@@ -266,6 +282,17 @@ mod tests {
         assert_eq!(short_hex(h, 4), "0011\u{2026}eeff");
         assert_eq!(short_hex("abcd", 4), "abcd");
         assert_eq!(short_hex("abcdefghi", 4), "abcdefghi");
+    }
+
+    #[test]
+    fn maturity_spans() {
+        let span = |t: z0_wallet::ChainTiming| maturity_span(t.reward_maturity, t.block_seconds);
+        assert_eq!(span(z0_wallet::ChainTiming::for_network("z0-main").unwrap()), if cfg!(feature = "one-day") { "a day" } else { "about a week" });
+        assert_eq!(span(z0_wallet::ChainTiming::for_network("z0-test").unwrap()), "a day");
+        assert_eq!(span(z0_wallet::ChainTiming::dev()), "about a week");
+        assert_eq!(maturity_span(60, 30), "less than an hour");
+        assert_eq!(maturity_span(150, 30), "about an hour");
+        assert_eq!(maturity_span(5_760, 30), "about 2 days");
     }
 
     #[test]

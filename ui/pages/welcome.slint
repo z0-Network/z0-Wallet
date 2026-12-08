@@ -204,7 +204,7 @@ export component WelcomePage inherits Rectangle {
                         wrap: word-wrap;
                     }
                     Muted {
-                        text: "Your keys stay on this computer, sealed with your passphrase. The wallet reads the chain from your own z0 node.";
+                        text: "Your keys stay on this computer, sealed with your passphrase.";
                         font-size: 16px;
                     }
                     VerticalLayout {
@@ -212,7 +212,7 @@ export component WelcomePage inherits Rectangle {
                         padding-top: 6px;
                         Feature { icon: @image-url("../icons/eye-off.svg"); title: "Private payments"; text: "Payment amounts, senders and recipients are encrypted. The chain sees commitments and fees."; }
                         Feature { icon: @image-url("../icons/shield.svg"); title: "Post-quantum keys"; text: "ML-KEM-1024 and ML-DSA-87: built for the era after quantum computers."; }
-                        Feature { icon: @image-url("../icons/server.svg"); title: "Your node, your keys"; text: "No server sees your balance: the wallet talks only to your own z0d."; }
+                        Feature { icon: @image-url("../icons/server.svg"); title: "Your node, your keys"; text: "The wallet runs its own node. No server sees your balance."; }
                     }
                 }
                 VerticalLayout {
@@ -272,7 +272,7 @@ export component WelcomePage inherits Rectangle {
                     wrap: word-wrap;
                 }
                 Muted {
-                    text: "Your keys stay on this computer, sealed with your passphrase. The wallet reads the chain from your own z0 node.";
+                    text: "Your keys stay on this computer, sealed with your passphrase.";
                     horizontal-alignment: center;
                 }
                 Rectangle { height: 6px; }

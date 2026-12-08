@@ -1,0 +1,212 @@
+{
+  "form": {
+    "binding": "pa2-d2-pqzk",
+    "note_version": 3
+  },
+  "seeds": [
+    {
+      "d2_binding": "576e9fcc03f9864aa870fece61310c6079c98a0de077769fa4cd8dabe0b1c1cab1688ce31ad310b87068d197992e22cdb57454eee3a7ca48c2d29449a2d99005",
+      "ml_dsa_pk_sha3_256": "a66720500b0fbccb1078b8c446b7dc97ea08de656b1dde24a668b1cba37afc62",
+      "ml_kem_pk_sha3_256": "28cb421a2023227a0ab6a4c6434f38609c2e84ab189159fd7a9a233ddae99c50",
+      "name": "zero",
+      "networks": {
+        "z0-main": {
+          "address": "z010cxletuptzuut32dlt7fzj8yv85c2h9lrr4rn4dk577eqw7a9fc9x5rlzm2fv3hgdtmw685y33rrwmsvldcxwuz64qktn8ddgnd47mhq0edft9zgfdxhj9pz4wchffmm49njce8mqjdql7awzlr60j2msw2lcq5dpdnhpwx875s34wra7fael84vjedjqnzpz86lrm5p9gz9gnq4g4yplzaykmper8tashag3p7taeylzty9mjzs5p6068yvk8wchy4fyywyxuzu8nawksq7rn3m0u0zvu9fuuk4hy99qk60t9m2httln64kf3ctpjp2qcv8lxtsjtna63y306aqrds8vlv4ym4aj8lkn36kdgm3fegqsk3slef699q6rd3ghc7nnj4tqalz0af07r4cns7ft46p7xtz78s7qyag3qxvvlvlwt70avglnhjlyjhscxd80wder5s9zpa0mghflnslczhlzle7rju5jsxw7z9fnr9q6wwtsyq3g4q7sn5fgcam9z4h6cjgxd4ltj27j5trhn72p2xxlu9quc0k0rare33jh236wj5pnsenxflgut8w5qhd4xraqwkwn6gvq5y74v7eay7p20reqdcz39evgkjzq3qv2r3lhq3vv90ln738mpxaslfz6mpnd62fka7x5497szrj38yxpzvwq9x0yh0kswlnccuchum5t4yu0era46833ag2t8d32kgerthmzcfr473llel4mwytyhfpwk998rk3klqra48v3jmxqetsrc7q732gzc65jkm4furpk84p8as954m9lwjlqhgzchcmcyejqykh07nnmt0q0752xztrrdv3jzgm77gzksfuwyf75w06av43c6wgfcfnj6vmrugfcrfmj75xqzsdp3fv0tfpe2jjnwsn2f35vjhuu7mwr8hf588hr0mqkjeeuwy7ykne332s5tk57qj7xaezx46k8s6f6ufxz56l75wrdjpgycdeuntfken7egnp86tyrvmc7dfghz8w44qh2l2k227l0qh7p4lny42t70cj8f3340p2xrph939g5jwkfgq5nckz6g8h4xnp4py3stxj8rqlsa7jyuu2cwuh59pl8jxw9ym3m3x5j7deet8u655ydklzwj66qfhqz5aclmz7y6v7q96esfahdlqc8ju8377xqq6v85kp342xhrpum7ag93j8kn7zjld5wjtfq27tn2krk66l87vfqh9h37z8hhfzz9gv2w4ua54pcf6har05z3w9pnd72fh7c7sc872hjfe5457dfnheq8g0yzyqh6gkffmytm8tujglt62qeal32qxzcfhwn9km9kpu2trty2tcsvm9htrjx3t3hs73gr6xxr9g7fzl5k83hdxdqkx9akdmfmmjhz79xvvpl3x8u5y0r0ep4qh2uaavpmgqw4dtlfh06admvx0dg70mpvc0wjxju4q9ryd8z4juujw2vms5lguntcjc2xcjywk22yal9njyx52um7c2vzj99fl028l5090lr53yf43vgsy8rl2q34h0lj9pz0hys0ypsvtc4z8rvzac6w60jvtqvyqz37l4j9t00wepxzchl8te0gamjnqau638rxf9akjx8q8f7kckqnlj8w3vxc2jln6k3tv2hmx5hfjft3jnn2h258v5qt2ww4uzc6pvnfy6cjpsjzua528shq2y72336fkkzxqdsazsqtaex3mpa3krj9zmvrjkn4wdar75ena0jm4xjdtxlhs7zf6g82cxhkt5y2sj5c8fetqygdwx2danrj8rezgmr0r6eqffnekpg0g4sqj8lsdgynkthn64gzn8vljk05hqkwqr5yag386kwffwjqyg3xlavmrumgq96pn2veh4zawra7y564ps3hp4u5nsn4cxq80lhqzjzcwj55d6zc7gjje8c7r2fxxk2yghyfqcj8927hutwev7g0wtnyyrg00r0p77x3jdck9fs8cqlud8lnkppnsmq7hgpxfvp3qu4vcr0rzx30aus786tsg7qxvgf02wtpvs2n59uzd7hl4djua45walufl694gdmwacqsdtttkfgumgdz0h8ss5ln5llyalu2hvcg4fgdvq5q2m8rjmgzdp3tmtzer7jkgqjz0gv8n8u49z8fqcgmn9ef54lcetcrgezrfgw0t2skes2t0hs2gny3j8rnjnvw3w383trkex7yxv0u4rd4cyv4f4gw783ytclagcn9z48q47hr2428tdppwvlxwh6p8dxydvk5zs3hht9tanhqnvjv84pkapmp82n8y52j69jfz75jke0gl58hfcmsm7qe84l7v7yqnyht63qywusutpatyxhksudkcehypylqnuhdjuk3n833a7dsk3nny27mucw87sdp60xkey757fkfgm3amwx0mehakdtan7tatg7uxjwsq87uthqj8h5h4xs06tyt3s5rzmqt9w7zsgwa6kwch9rdge6upxassa0wpevy7k6zkyxn43y9xyj28wf9ujf3jc6u7f4sxlckqrskt5n25zf8axtqfhz2waff867xjqv0etc495djyv8ctu0m88y2c90497h6w9d9a2kudxngm5ffx0dqyuag7k93rk3p0ljkrrw8cjwqwl0z0fm5mk4p2e6xkgsnqm3t09cufah379rzppetukru6y8pnxgskchqndlukzkykwt80z8alnyvaw75h2fp9gf2zy3wnq5c6ryfffdsx6k4jqu44fdcrcja2vc395rlnty5ddl3g9as2um5nekkf7m83p05m2pd3ma9vahqlrzmuzat3duqt8xavkrx9yrjd6kqunzngxrww6dp438djguxh287zwp3",
+          "capability_sha3_256": "bf2064ad7403af5dae8d843700adbf9ea6d7540fb9cb9c6199f1fb59f82b81d7",
+          "chain_id": "7a302d6d61696e00000000000000000000000000000000000000000000000000",
+          "handle": "bb25175e7136a4d17ad957f59c5d5313d60342a4a5d2ba32c5cd161d5ab8daa3",
+          "short": "z01zzaj2967wym2f5t6m9tlt8za2vfavq6z5jja9w3jchx3v826hrd2xp2uk7c",
+          "tagged": [
+            {
+              "index": 1,
+              "short": "z01zxaj2967wym2f5t6m9tlt8za2vfavq6z5jja9w3jchx3v826hrd2xgkeu4hsrnwkt9",
+              "tag": "22d9e56f"
+            },
+            {
+              "index": 2,
+              "short": "z01zxaj2967wym2f5t6m9tlt8za2vfavq6z5jja9w3jchx3v826hrd2xdyppeuq6vx2ma",
+              "tag": "34810e78"
+            },
+            {
+              "index": 3,
+              "short": "z01zxaj2967wym2f5t6m9tlt8za2vfavq6z5jja9w3jchx3v826hrd28hngqf3qlykdmm",
+              "tag": "de680262"
+            }
+          ],
+          "tags": [
+            [
+              1,
+              "22d9e56f"
+            ],
+            [
+              2,
+              "34810e78"
+            ],
+            [
+              3,
+              "de680262"
+            ],
+            [
+              4,
+              "ad0c7929"
+            ],
+            [
+              5,
+              "4c420540"
+            ]
+          ]
+        },
+        "z0-test": {
+          "address": "z0t1xpl3y88cuym0rdf8sr5qgz8w7zh787hd7q5le02pamntffdlvnjvqwpgxslau3ccjmlrrhytzzj6wagqqlqq5rzrrrvp7jxnf3eet0am0uycsvx7xyyygyalrn3pr32q3ah8pcx4hc72lfmf8d06fntrjeyancv526wdnczleuggxg8de40djdsy5xlkpvlfsgrcjqhpcrpdh0zfawnh9h5k9fm0x88a4cq0p54rh6uapg6he5xxlgj3zuryguku8n38m0evkxr4hpwur59j7se40kq6gxaq33r66g2amhhy72ww2w844cprnjvaxuqnyak3yyqk643jp4ahx2y6znak3krfwz6ax53ch99q8e0d8e5f8pvjkl4jnp7pfc6d0ygte5n6gxluu0qtfgurvq8vekw263g0s80xt0yxc4xlamshvyplallyqjhn36k6q2ux3zup4ww33ahea8v42ce9cw8p7l569nqenm788gkj672w4az8faurc7ad9lf7awkjsw5y0uma0y60aqhuvfugtmykw7kv9hvehyd03fsc7mpe2g8er3x3nv3qzw6maj8ug34jj0tpv78snmnes03djz9glg3jmmlt4eua0e09qanw8myrurkqyz9qy8wnw4mwhm098rnywwp9ex2uelkphj7j9qch9vhllvkysc3n2cw4sykmacv5smhulght4wfhl060wq0uat33utyc8wug68enlqzyszj8rd3l8hah0anng3uma7f76m7etafunf6eukl2kwr2wz8k2cy8ru6t7z3u7mpu34lcrh76g73hyfkzmfvecvg2y8psgh2vf5vzcq5yrck0kwvm6750608x3q839qmhgm27ypngpkjgmy940k35hmu82munxmkaz0pptgxftxy73mzhf666zcrqqfalfkn5sxay7378nffxt8sfm6a0q78c3jxcqr5rdv2f8tgdn2g38uudjz2lrutv4fvufwllrc9fnsun99kajswsjcmwrq876xsscfy92g5np3x9uy5wydrt3r43hmm7xaa9p50axfuu7uzt8xqeps7dtcw3th66nya8s4gucjeu0ke97kxks9nlnvqm228qukcejql654pqsx9hdgqfw6xkhqp7yqk97mkmmh4jmjjwq9l3yh45t27t0l64v7hqp5vylxrfw2kg89pz03y524dvw7hg0rtly2mj8fqhl2jq2epte5635j0yscpz8rru4dcqlqtxeunpyv7grd6s4n2u05lv4v60crnqlcf5rsnp2qvnjw62v3r9zhdjmvtdxcts5vpt62lgplersysvl6uuncc4xwqlge5az2wekcygkrsprj6tm7ukzpppapqpxkh6dflav4l2unp4rxcvh9gdj46zt3qfwxnxmga52lsp2ctu8z95vnl6rp0lj85h6grh2t2ymguypzmnt3tptsvwp6mr5h6eva8wwukyv4ghy6annwaaa20gmtuf6gj9rvuc6ng07wt227gq5zuugg27nree5vvysg09a23uud2y6p3dmucwr6ngdw2qlhekh7c3ppwfkq0h2dqzkkr0qu629s3qftps3m6ghdaw5zenf7r23ylesrz9ythq4jvtesspynppw60dkqza3k4kqhg84nvh9hfpusuh49rwl9lsutlfluk2ttsyqgqlwpfz9ay73lpqafac6m4lg026phc7tc0zv900zs9w6v78dp2gwmgc4hav84z2tulsshuz8ku3ejez0g8xmlgl2qdmlgjlmxrgsechmrm9jt9l54lskltw8ukfeppegsv24rv4r5au4ayt685ad9fnjmcg2njpcd25at3sk60a3v206jmv0jwjakscz8894590e0shrfd2nt993e5qpjukztwqp3lykyhr68nhkr22k9my9tvxvhs3t843x9dqweccwftwvjp39qszh0xngptrzpfw8zw4h48n5jdfd40fpnfq3qmh9gutvylyags6ppqd54vyjjmzf6kcxc705jfxyu9jsr5tm9y0ltwkzaf5qca8uwgf9x235zsnp2p7allwre6jqp9yeaxwr2l9ps2z7h6kmfg2cuwssmhfk2jyhauvx84v67ygynr4y3pv087x0fa60n0atr7085xjtqh8cjnaafg609r50tg4rg0mvpgceg5kdw2u0cu958e6l2l2wva6wkuqdrw9t5nw7zdm5933khwls9xg5vmnnsyehuj8v0mr93243h49feff2s2cdp9u0955wg5kjlrntrx0f3k6697rh5fzcp5mucp4rla0dl5qsnwltsxzcgm3h29wefwnccfm8hukja8h798j9te4y3gxqh5n08kj6knqmp6u5xf5qeg523npfyjvw3pcpggc6tpeynutssgk46ltv9zws2nwrth8da87h39zcj8znfn4h32s787f7se2r8xezs3qr5xdqceegq44w222qhz3wx2jukj76k29fcdae988jx7x05z789lk6h9zlve27frjn8aqfte3u5fgp9wl25ktdtn2r9jdxfwzwhhcmel5jfh5h5ej4936760r7f7h3jcjld2d4pppqznae3p340sfmk5c6wtfhmtpgz6c7yp36rr8uj7femj4c4w0u4wntzhv8uee27lf4s038ndvq3l7lj5rcjhmck8k4l3rjn7xc2tkz9qga6cw04hkqqlvm6g9pu2e6y75s6u9ck3lllkjaxqy5jcuukzzn9u5kedyhutpd4z0gkgvlnyh8khfgd08hgn5msy6wsmzvru3dm9axrdle9wt2yjgdpl02efy5lu829xv60ja6mnpd2d6kqkvw44xjvjtzm3tdewkjtghy4g5m22vuj",
+          "capability_sha3_256": "636f672f9f81814cb3da1cab419d43d5c476c12fdbb0dff2b14b846acb18d9f3",
+          "chain_id": "7a302d7465737400000000000000000000000000000000000000000000000000",
+          "handle": "8f42b57d56bf796196a2dec962d8a5ea73c25faf2593751cd431d5861ab652aa",
+          "short": "z0t1zz859dta26lhjcvk5t0vjckc5h488sjl4ujexagu6scatps6kef2530mfxm",
+          "tagged": [
+            {
+              "index": 1,
+              "short": "z0t1zx859dta26lhjcvk5t0vjckc5h488sjl4ujexagu6scatps6kef25gkeu4hsarq0nm",
+              "tag": "22d9e56f"
+            },
+            {
+              "index": 2,
+              "short": "z0t1zx859dta26lhjcvk5t0vjckc5h488sjl4ujexagu6scatps6kef25dyppeuqyugnrr",
+              "tag": "34810e78"
+            },
+            {
+              "index": 3,
+              "short": "z0t1zx859dta26lhjcvk5t0vjckc5h488sjl4ujexagu6scatps6kef24hngqf3qp5c5r9",
+              "tag": "de680262"
+            }
+          ],
+          "tags": [
+            [
+              1,
+              "22d9e56f"
+            ],
+            [
+              2,
+              "34810e78"
+            ],
+            [
+              3,
+              "de680262"
+            ],
+            [
+              4,
+              "ad0c7929"
+            ],
+            [
+              5,
+              "4c420540"
+            ]
+          ]
+        }
+      },
+      "nullifier_secret_sha3_256": "b0a1028f358d26c7b98c94637ebeb8fbdd0564dd5687e3c657cce568896187d8",
+      "phrase": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art"
+    },
+    {
+      "d2_binding": "50be6010916b0fef5a58698a2df624297e8df75570b49236993d592d2f33ea77a9af2cd32ee74eadb607f08d72ceeebbd8c754815373670dcf471438a6efdeff",
+      "ml_dsa_pk_sha3_256": "b222d2a4b3cabbd77017f7727f325ab5e14b5b78dcc0251a0a1eae542735bd8c",
+      "ml_kem_pk_sha3_256": "0aa565618845e26ffbda56fba1124f108864d4571ab19ed0c6fa0e17abd528bc",
+      "name": "0x42",
+      "networks": {
+        "z0-main": {
+          "address": "z01a8qem42gp54srugru6l4a58jvssvxqva9wv4y25u33k9cysmkatpy2rphy54qq53specv0f2hl7ueyq8785nzlwjay6g3pzd9kswewfv5t3d20rqj3mdqg9nhjls5mkp9lr7gg0e0kuv6pg7s2e6qgps4yhf7llezkudmwvakfpvufyjelpjp03532ff5mgv8ns27gn5rk28mzttf4a5ywral8y9yvhhgtevpcxz3a73hunzv3a6f40rzcfsafntm3xrydr8rygax8rjy4xlx4hvl6ehz6lr782vzutrgu3fse7sjpae64uljnrqj8gl58zva0q7ysnfa0kxh8me8kqr7f7kmeeqqtvvgz06rcr0seykgnh087tysa7y7kpw0sghtqh73q8040v328k057yqypkpzlt9zlqa9z4xhsm3mx0dt6hrvhmu732af0kml9z33huv447j3pjcan6dkzk2ccvxcls2xcutxjzhvpdqtcwtunmwc6dadlaamtcx06qrfstrk65qxy9gqljr30p5w60zgywyj7hw58yt97mq82gky6jy9u5l0wkc9e2k2vgprq99uv9sj77tlkseyu055p78emrn05wr6a58w3ep47kuhn8wh2scqu2evgq0gtx2hdh55zke77p7jeq3nv68h8ga4e5h0j2jlh7nkty93azggaqq8x8nc038lzzr693ha9upwn4et7zz3vgt2z35tqv53j5pswy4aq956d2w2kpyv8jc86350f86ah4vl4q945xn7arjrmlf8x5thzh6yxfanyyu7xzgghfpqnpuxpc3zyxyg4um7j0m0uj5xnjajystsr0vt4ftt8kg74e0egll7gxp47m5a389g665jxc3qc7uc6atc6shuw295cuw4n4adkr7ddk2thfkgjddn5a8dcf3gl6swe7g2c98pvxhdurl36rtf97sfv53ssem9z823rmhvsaffzapgg2fyuvj07za9u60gjz6t40h2wjhqedqv25q3tcgcdp0zms4mkgmj3m93lqeqwlr2endvmpw2wx4mdhcqqlght8v08fxtw7sk4qkz77m3ws2rs7ry58nk0d0adpgu8zkhwtur3au0rtlr3hu93msaswwlfsxlfakdcxfvrje8fsgdzdnx5q6l2h32pap6kljd7dwjyxeuw2n2pl486m27p49774k8yux243334gcyvl49nasw6n03yk5faetxz48466jzp2hgehd9cfehpp8mklrgx4r708g98u63mnnac8ek4g20jzljt0g984h0treg3eyalz82xq447evsd7uxhlesyacaky60y5wwls5fz0pujpg78z25ry580930vcqw63ywd2rh57dp4sacgqxtvs8m68hc6uyzderm7ywc9zh2a6hu6uunzm24fgw9zl7vvczldnq8t4d527p46k3fykaqa3agy0cazp464hymw9jrhth8xzyn94jmk2jr7nns44scwgj0e7vrsl2myjf7m72x66hq37xgthcg29l29k22uquhx587mt86lfypp0exfg4zfftpkuelj8wwmffn7sprenk7x5g27tx4ruzect9pj9gm3hkhg5g8937ms60e6ajct92p5k4u6zczz270enw2f2ajh70srzx6w59wqnxlq2qvkhlf0p85mxw7v9vvea4sh490ug89qll76zqcl033mu354ye750uz0x2r9emn36d6255ld8k4ad3emsp6n3m5w39edkdwr8hjmy2ytdsk6nzghyyx7ltfa6jad9u2d2zsfkdqfzns6aa4259k7kc0uenue5wugdypqk93xuztu0yvz72hsv4kpa3w08w6wa0yst8pkfjcflswkq4vmzl526fk9ezyvwqkx0zjjveesu8gr9kqxs9zs3aw6hccd8ljwukqtnrwrxcvtkry5rymyxre8n2m22a86l7zaztdtc4qpgjha49azn4t5chgl8nhysdwjj0u326ej9wc33dysff6a95kylkjhdnl7pr9rycqyz8vjrcc4x9trgq4xtdj4dezezmu7mhnlcqda48mg7ra2puzx7fzx9d4dre4snu4qp68jr5thg4tepejn9xx6c7yyrwgp5z82vnnk3p0ymavxd3qvw6c8t3q0k4sr47punpc72urgyt205kl76z60lxlzlmgr3h7jfnl4zfn2zr60w9mh5jzuun29dsv559k0h42evhh4j06yt293m2a2z6jagu07efhf5vwh34xl8dwq8wfmjk5pffshgcqn6u3zr8yq6gplgg3d4rpww2y6l9ze2rhh7hruxcuxrjtz6xv2uw0e9mup8y937lugmsuxw6ve46lhdxaz5mmt0t0dhez84hhncwah3kdfqz328fr8hqc6sneasgxt3mvpug7te36gsa4v7m8kjy67m6m3wkyfjppzhxnnq32zc7cm6mrx66x6tfplakk369w98nx5uwy34lrv2dz97jq6ryp6djcacdc9wp39450xcjc75cyaj6vqwlvnufru2udygvwsjmpwp3ddv3kt0rdrt3g7l978uwvn4xqfu23dnqlgctkd32x08sjg3kr405auf82fm3jdksxuq93ggcz3ypxfqqu4thwcutk2lgsknmlyqf222qdkxqezegmtm4m0un4vfy7flm83cce4ghhf2zfgyj0nuwjprppgt9eg8q7jvvunyc6cq48cxps40sssnlyn9dtt4kmdgtsn249rvhafu0hd7fdgz26yle43xdpzlv66het389zppzggqfqlduws8hq2ajwe03yx57xhpdlwzpw654pxs68ahj50wwu9j9ww4jr6q7e7k4ytjruqu5pun8e7",
+          "capability_sha3_256": "7ed5d9feb4774cbd5b93ef25479679bf0ca9456bdd0f4a869285352791128a57",
+          "chain_id": "7a302d6d61696e00000000000000000000000000000000000000000000000000",
+          "handle": "c6c01a9a1a1c33bc1eb7bce500f989ddd70b00eb1c0c8c49ff58d1ad32b4c84e",
+          "short": "z01zrrvqx56rgwr80q7k77w2q8e38wawzcqavwqerzflavdrtfjknyyuxvxsph",
+          "tagged": [
+            {
+              "index": 1,
+              "short": "z01z8rvqx56rgwr80q7k77w2q8e38wawzcqavwqerzflavdrtfjknyyunwe3hkqaxvsvk",
+              "tag": "4dd98dec"
+            },
+            {
+              "index": 2,
+              "short": "z01z8rvqx56rgwr80q7k77w2q8e38wawzcqavwqerzflavdrtfjknyyuxfm3z4qdqj2d3",
+              "tag": "193b88aa"
+            },
+            {
+              "index": 3,
+              "short": "z01z8rvqx56rgwr80q7k77w2q8e38wawzcqavwqerzflavdrtfjknyyuzhyx8ms6xd8cg",
+              "tag": "0ae431f7"
+            }
+          ],
+          "tags": [
+            [
+              1,
+              "4dd98dec"
+            ],
+            [
+              2,
+              "193b88aa"
+            ],
+            [
+              3,
+              "0ae431f7"
+            ],
+            [
+              4,
+              "142b82aa"
+            ],
+            [
+              5,
+              "4d311066"
+            ]
+          ]
+        },
+        "z0-test": {
+          "address": "z0t1qv64lldanjh6mgx5ddxd3r0rqglk6fw90ufx67e5kr3pjacc3hqh646as9ycma8yrn2mk8lf7493jvxn0flzutjl42vl98w3d4etcfgfz2hhkmef6jwyr2a0z9v8vrse5txt66k3qyw5y0jaut2dqsjhs8p7us86pzxj8q2dpmhpeqjc2fwrhm40syu9mame0l3t6l8m50a8v4zm0rzxl4tklt8833rann5l5hmndfrxvpx98j4rux3gs9g9adkhyx9ptj4ckwsmzx2hs2zxkanyt3fhauxtppcrcrd40xa3fa4asahq9c3ervexkumkq64ww7765hgvquxtk4fharkempgnkalad35zatq0ahtawnhnc58vz0vmjke8c0qsmt4n3nzeqywn5uyckynf4wtdhlv59q86pchjw6yd27dq4qrwmpur29u7uhrt3n02kjwm8y6xte4h3tdh8kkk3vcxujr9aap3c520z8rvnxqahpl3fg2h3p6lmc2hlfhgscfr0l7q0sqs27xzrnucn89u9p7m9trs67xdj79my86jdjegj7xpwx9hyvvnxurfm7g07yjran2uzqyfr5mxe6nyxcnd2f6r990prnretp03vcdsfjg89ux7uyyet6960vxqqfm2etgt0sm4wu7wfsaucx2nhce34l0y3uzvgvmam3ncq0fvq5jlx4g2qy4szxd4h6dafpvc30s449ljk5gfdmuytpeye3e46ryyq6d94fsstpqyhy9qhahz8hfkwwyyg799x5a0clsp8pzwux3v0f0p43ep4jqg090g8u2rpq0r9c38m65nlrsfsmdcp9rt4flmrjguunwqf8vn2n9hd4sc6edk5dh2evfm79rwm0gh8gzfh8uxyyuae35ldxn46ld8kkpmtv7adm347gszx5r9uh3escwslsq5p9qhphmk4jxlddprcg3w95fwpzfhpefz0w8wstnjputzeuvv8fva9ujltlrqxu5wt8h3zaawffy0kh7fwxpeu5pnrasduh0nqsr65excczmf0w04yk88y0m8tzt8fp0f7z08sycr3xlh5gr4533kd9acnghcgvtrm4ytjvcn0nts9rkd2mxe0phm57dat9ft35m5taphhazwnvyh9j9ygt8mq8e5uuk0wyjrt9g8wtwma0zv0x6nqd39kh5203gqketu3mra8jayxqerh4vala2du5d76ldhxh9jkc205fm8405wjdmjaw3ahn5ln8lk87993ggy4xus6phhdrfdx60ckt88ytv5vdcecx6jm9nrjvq2z4fvh7zutztesstr6q32anujcndx67zhsltx9uv53sslmgecq9w9xe8v8t3vy42n5x559yl4yc3fahtz5hdgunrs83jmwsxyx28vu25stzqlgetxqqdsf2srzwr3pnxqst67g3zucpd78gp3mqvp6n60y7n7qlu6584ngwmgumsrjllh70zmkvhcw55dcycpjjg5q6mj9kpewtyjmnf6j5cr5hqt04hgxwp9lmrquyctrzcu054phzvwr4ja5v5e77kt90v42m0xcrzmdnjf3ewlascngsnzua3f84h5kqea8lcpvuk4gfyvzl6f7jdu9gqt53zu3kwq6nqw26n0a5ttyuyfp907ckavt54u9q67urdsagzh4xe527476efvcnd3gxqae3dneyknqwg47hh5pgkmc5w37ta8jdjqtj3zzll9lrsaeuv2wp2pfugxdf0fs3j6vgfzg46ptrgcekh0usu2h9zvrazp07trzd5jpuk5k6dvshfr3jpyrupktf9zq76w9k0ly84zhuen6krjqrr27nw4rswfw0au4y7efe3vfnvpxfgryj387l7hgznyghvkd4gw82d2dt3jv5uekucfglsvtz2un7hdm5p4xwtcsjgc8d5m9tyqkktcnmcry3nru47296hgvvzhjwym6udvjgl9wxeezdl4x92fvyr9jc48dunuuhwqlx470cdk9y6wak0qny97xh0tqkldvcxnajqgfjgfytrvezgfyrs3psjx5lz9xrekqlr59vkw8fprpmjq50hl38xem0j525rdz5ypaeunmxtz9cqlw8lmlnvltqeyutum3ey60qy4w5r5wghxdfmm93f2ah7gyx2wvy9l2jhj0w0tupjjxc3jrt4l8me7dl2a4xqh55elra2pgkgappwtlywut0ay4uml6k0hn5a9vzej0h3x6yvqxfe98003gp0n973us94crdtl77fx72h5p7k7684v3hdt6dkxc3j6gnzfvuss3s6rlk00eqey6gqwjw93xgglhstr9qzanjqhddlxff9k4l3l3233ctuu0hg3d4arpyqs9v8dpumcxr3va8k9l2v7m2l355mx3zj646ealxzruvqhgy6395l8c6x33vuc83cjqc0g0v9xecrqv5ylr4cy6gnsp80yxjgpefgglpqkqf7yeu3773jsc0tjmhdmgjh765q5kdtzevf9pxlpt2u8dcaexstwy57xuef6r77n52xv0frhdfteslud4ueqjh3kn3eeavl4ve7cvag4zdc87mntpaqt72s3qrvj368tjlfu7wagyveff5u3v83ccyqsge4e4qqjzv6wjqqfemj23annsg8rvqdkvju45gy8tj5v4q8zfpvany2s9t30agudx0mzg6fnz3sy9x4l4uquzv4jyjnra6snx2xtuwwqcznhapts7d4ekwmw4s394ypqq46vjtdtfyjrf9gkm79g9z4nmvzp8sqegpqfljstv5y3v48gk933wef7auklknpvgxya0tz2r6qypy8dgx053f6eyjcfn6se9c38cj5fnqc9zk",
+          "capability_sha3_256": "cf4e99a79902854ec09a498c20924685fa01cc65fe971a8377b3f6061fc27c65",
+          "chain_id": "7a302d7465737400000000000000000000000000000000000000000000000000",
+          "handle": "64abb27b8714b61e7929718b00949122f9adb88c821c08d3a782b80fb3055354",
+          "short": "z0t1zpj2hvnmsu2tv8ne99cckqy5jy30ntdc3jppczxn57ptsranq4f4g856ggw",
+          "tagged": [
+            {
+              "index": 1,
+              "short": "z0t1z9j2hvnmsu2tv8ne99cckqy5jy30ntdc3jppczxn57ptsranq4f4gnwe3hkqjp9amw",
+              "tag": "4dd98dec"
+            },
+            {
+              "index": 2,
+              "short": "z0t1z9j2hvnmsu2tv8ne99cckqy5jy30ntdc3jppczxn57ptsranq4f4gxfm3z4qz8m86f",
+              "tag": "193b88aa"
+            },
+            {
+              "index": 3,
+              "short": "z0t1z9j2hvnmsu2tv8ne99cckqy5jy30ntdc3jppczxn57ptsranq4f4gzhyx8ms4py20s",
+              "tag": "0ae431f7"
+            }
+          ],
+          "tags": [
+            [
+              1,
+              "4dd98dec"
+            ],
+            [
+              2,
+              "193b88aa"
+            ],
+            [
+              3,
+              "0ae431f7"
+            ],
+            [
+              4,
+              "142b82aa"
+            ],
+            [
+              5,
+              "4d311066"
+            ]
+          ]
+        }
+      },
+      "nullifier_secret_sha3_256": "b58fa28b3a3e669b9d74170555bd1ae7a6e697fe9247cc5ea6efe40175c93861",
+      "phrase": "drastic bamboo mountain loyal category cancel animal embark drastic bamboo mountain loyal category cancel animal embark drastic bamboo mountain loyal category cancel animal embark"
+    }
+  ]
+}

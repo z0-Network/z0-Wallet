@@ -78,7 +78,7 @@ component ProgressView inherits Card {
         Emblem {
             size: 96px;
             icon: root.st == 4 ? @image-url("../icons/check.svg") : root.st >= 5 ? @image-url("../icons/alert.svg") : @image-url("../icons/zap.svg");
-            tone: root.st == 4 ? Theme.success : root.st == 6 ? Theme.danger : root.st == 5 ? Theme.muted : Theme.accent-text;
+            tone: root.st == 4 ? Theme.success : root.st == 6 ? Theme.danger : root.st == 5 || root.st == 7 ? Theme.muted : Theme.accent-text;
         }
     }
     Text {
@@ -86,7 +86,8 @@ component ProgressView inherits Card {
             : root.st == 2 ? "Proving your payment"
             : root.st == 3 ? "Submitting to your node"
             : root.st == 4 ? "Payment submitted"
-            : root.st == 5 ? "Payment cancelled" : "Payment failed";
+            : root.st == 5 ? "Payment cancelled"
+            : root.st == 7 ? "Payment sent, not confirmed" : "Payment failed";
         font-size: Theme.size-h2;
         font-weight: 750;
         color: Theme.text;
@@ -135,13 +136,13 @@ component ProgressView inherits Card {
             kind: ButtonKind.secondary;
             clicked => { WalletState.cancel-send(); }
         }
-        if root.st == 4 : ZButton {
-            text: "Send another";
+        if root.st == 4 || root.st == 7 : ZButton {
+            text: root.st == 4 ? "Send another" : "Close";
             kind: ButtonKind.primary;
             icon: @image-url("../icons/send.svg");
             clicked => { WalletState.send-reset(); }
         }
-        if root.st >= 5 : ZButton {
+        if root.st == 5 || root.st == 6 : ZButton {
             text: "Back to the payment";
             kind: ButtonKind.primary;
             clicked => { root.retry(); }

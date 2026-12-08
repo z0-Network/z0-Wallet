@@ -389,7 +389,7 @@ export component BalancePage inherits Rectangle {
 
         PageHeader {
             title: "Balance";
-            subtitle: root.narrow ? "" : "Rewards and payments found by your own node.";
+            subtitle: root.narrow ? "" : "Rewards and payments found on this computer.";
             VerticalLayout {
                 alignment: center;
                 HorizontalLayout {
@@ -431,7 +431,7 @@ export component BalancePage inherits Rectangle {
                 tone: Theme.warning;
                 label: "MATURING";
                 value: WalletState.immature;
-                note: "Rewards unlock about a week after their block, so a reorganisation cannot take them back.";
+                note: "Rewards unlock " + WalletState.maturity-span + " after their block, so a reorganisation cannot take them back.";
             }
             InfoCard {
                 icon: @image-url("../icons/server.svg");
@@ -460,7 +460,7 @@ export component BalancePage inherits Rectangle {
                                             }
                 }
             }
-            Caption { text: "Maturing rewards unlock about a week after their block."; }
+            Caption { text: "Maturing rewards unlock " + WalletState.maturity-span + " after their block."; }
         }
 
         // Activity
@@ -505,8 +505,8 @@ export component BalancePage inherits Rectangle {
             if WalletState.notes.length == 0 && WalletState.sync-state == SyncState.failed : EmptyState {
                 vertical-stretch: 1;
                 icon: @image-url("../icons/alert.svg");
-                title: "Could not reach your node";
-                text: WalletState.sync-text + ". Check that z0d is running and the RPC settings are right.";
+                title: "Could not reach the network";
+                text: WalletState.sync-text + ". Check the node in Settings.";
                 ZButton { text: "Try again"; icon: @image-url("../icons/sync.svg"); clicked => { WalletState.sync-now(); } }
             }
             if WalletState.notes.length == 0 && !root.first-sync && WalletState.sync-state != SyncState.failed : EmptyState {

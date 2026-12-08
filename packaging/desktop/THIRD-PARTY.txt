@@ -4,11 +4,11 @@ Inter font
 Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
 Licensed under the SIL Open Font License, Version 1.1. The full text is in OFL.txt.
 
-Slint
-Copyright (c) SixtyFPS GmbH (https://slint.dev)
-Used under the Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0
-(LicenseRef-Slint-Royalty-free-2.0):
-https://github.com/slint-ui/slint/blob/master/LICENSES/LicenseRef-Slint-Royalty-free-2.0.md
+Slint, https://slint.dev
+Copyright SixtyFPS GmbH
+Used under the Slint Royalty-free Desktop, Mobile, and Web Applications License,
+version 2.0. The wallet meets its attribution condition by showing the AboutSlint
+widget on the About screen.
 
 The Rust crates the wallet is built from keep their own licences, listed in the
 source repository (Cargo.lock).

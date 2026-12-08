@@ -1,4 +1,5 @@
-//! Shared wallet send flow for `wallet_send.rs` (test-double proofs): an embedded z0d with easy PoW, a reward note paying wallet A matured
+//! Shared wallet send flow for `wallet_send.rs` (test-double proofs), `wallet_send_pa2.rs` and
+//! the exchange and recovery tests: an embedded z0d with easy PoW, a reward note paying wallet A matured
 //! for 10080 blocks, A sends to B (one input -> recipient + change), the payment is submitted
 //! over the node's RPC handler, mined, and both wallets see the result.
 #![allow(dead_code)]
@@ -162,15 +163,17 @@ pub fn check_after_mining(node: &Mutex<Node>, a: &mut Wallet, b: &mut Wallet, se
     assert_eq!((bb.total, bb.received, bb.spendable), (p.amount, p.amount, 0));
 }
 
-/// Mine past finality: the pending send completes and B's note becomes spendable.
-pub fn finalize(node: &Mutex<Node>, a: &mut Wallet, b: &mut Wallet) {
+/// Mine past the anchor depth: B's note and A's change become spendable. Depth makes nothing
+/// final (this chain has no stake checkpoints), so A's send stays pending, mined.
+pub fn settle(node: &Mutex<Node>, a: &mut Wallet, b: &mut Wallet) {
     let depth = node.lock().unwrap().params().finality_depth.unwrap();
     for _ in 0..depth {
         mine(node, "someone-else");
     }
     let mut rpc = InProcess(node);
-    assert_eq!(sync(a, &mut rpc).unwrap().completed_pending, 1);
-    assert!(a.scan().pending.is_empty());
+    assert_eq!(sync(a, &mut rpc).unwrap().completed_pending, 0);
+    assert_eq!(a.scan().finalized, 0);
+    assert!(matches!(a.scan().pending.as_slice(), [p] if p.mined_height.is_some()));
     sync(b, &mut rpc).unwrap();
     assert_eq!(b.balance().spendable, b.balance().received);
     assert_eq!(a.balance().spendable, a.balance().received);

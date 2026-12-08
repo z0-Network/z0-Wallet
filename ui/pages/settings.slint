@@ -4,7 +4,7 @@ import { ScrollView } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { WalletState, NodeState } from "../state.slint";
 import { Card, Icon, Heading, Muted, Caption, FieldLabel, PageHeader, Banner, PathField, NodeIndicator, ZButton, ButtonKind,
-    TextField, TextArea, Field, Segmented, SectionTitle, Pill, Divider, StatusDot, Dots } from "../components.slint";
+    TextField, TextArea, Field, Segmented, SectionTitle, Pill, Divider, StatusDot, Dots, Toggle } from "../components.slint";
 
 // A row inside a settings card: title and description on the left, a control on the right.
 component SettingRow inherits HorizontalLayout {
@@ -35,8 +35,8 @@ export component SettingsPage inherits Rectangle {
     property <string> vmexe: WalletState.vmexe;
     property <string> backup-pass;
     property <string> phrase-pass;
-    // 0 the built-in node (release builds), 1 your own node, 2 public nodes (light wallet).
-    property <int> node-mode: WalletState.node-public ? 2 : 1;
+    // 0 the built-in node, 1 public nodes only (light wallet), 2 your own node.
+    property <int> node-mode: WalletState.node-builtin ? 0 : WalletState.node-public ? 1 : 2;
     property <string> public-urls: WalletState.public-urls;
     property <bool> view-full: false;
     property <string> view-path: WalletState.view-key-path-for(WalletState.wallet-path);
@@ -88,43 +88,28 @@ export component SettingsPage inherits Rectangle {
                     Divider { }
                     Segmented {
                         label: "How the wallet reaches the chain";
-                        options: ["Built-in node", "My own node", "Public node"];
+                        options: ["Built-in node", "Public nodes only", "Your own node"];
                         selected: root.node-mode;
                         select(i) => { root.node-mode = i; }
                     }
-                    if root.node-mode == 0 : Banner {
-                        kind: 0;
-                        icon: @image-url("../icons/monitor.svg");
-                        title: "Built-in node: comes with the release builds";
-                        text: "The installer will include z0d. The wallet will start it in the background, keep it in sync while the wallet is open (and while auto-attest is on), and stop it when you quit. Until then, run z0d yourself and choose My own node.";
-                    }
-                    if root.node-mode == 1 : Caption { text: "The wallet reads the chain from your own z0d over its RPC. Start z0d first. It writes rpc-token into its data directory. Use only a node you run: it sees which of your notes you spend."; }
-                    if root.node-mode == 1 : Field {
-                        label: "RPC URL";
-                        TextField { text <=> root.url; label: "RPC URL"; placeholder: "http://127.0.0.1:9930"; mono: true; }
-                    }
-                    if root.node-mode == 1 && WalletState.url-warning(root.url) != "" : Banner { kind: 1; text: WalletState.url-warning(root.url); }
-                    if root.node-mode == 1 : Field {
-                        label: "RPC TOKEN FILE";
-                        PathField { purpose: "token-file"; text <=> root.token; label: "RPC token file"; placeholder: "<z0d data dir>/rpc-token"; }
-                    }
-                    if root.node-mode == 1 : HorizontalLayout {
+                    if root.node-mode == 0 : Caption { text: "The wallet runs its own z0 node in the background. Until it has synced, the public nodes serve you."; }
+                    if root.node-mode == 0 && !WalletState.node-builtin : HorizontalLayout {
                         alignment: end;
                         ZButton {
-                            text: "Save and reconnect";
+                            text: "Use the built-in node";
                             kind: ButtonKind.primary;
                             icon: @image-url("../icons/sync.svg");
                             wide: root.narrow;
-                            clicked => { WalletState.save-settings(root.url, root.token); }
+                            clicked => { WalletState.save-builtin(); }
                         }
                     }
-                    if root.node-mode == 2 : Caption { text: "Send and receive without a node of your own. Your keys and the search for your payments stay on this computer. Staking needs your own node."; }
-                    if root.node-mode == 2 : Field {
+                    if root.node-mode == 1 : Caption { text: "Send and receive without a node on this computer. Your keys and the search for your payments stay here. Staking needs your own node."; }
+                    if root.node-mode == 1 : Field {
                         label: "PUBLIC NODES";
                         hint: "One or more, separated by commas. The next one is used when one is down.";
-                        TextField { text <=> root.public-urls; label: "Public nodes"; placeholder: "https://node.z0.network"; mono: true; }
+                        TextField { text <=> root.public-urls; label: "Public nodes"; placeholder: "https://node1.z0.network"; mono: true; }
                     }
-                    if root.node-mode == 2 : HorizontalLayout {
+                    if root.node-mode == 1 : HorizontalLayout {
                         alignment: end;
                         ZButton {
                             text: "Save and connect";
@@ -133,6 +118,26 @@ export component SettingsPage inherits Rectangle {
                             wide: root.narrow;
                             enabled: root.public-urls != "";
                             clicked => { WalletState.save-public(root.public-urls); }
+                        }
+                    }
+                    if root.node-mode == 2 : Caption { text: "The wallet reads the chain from a z0d you run, over its RPC. z0d writes rpc-token into its data directory."; }
+                    if root.node-mode == 2 : Field {
+                        label: "RPC URL";
+                        TextField { text <=> root.url; label: "RPC URL"; placeholder: "http://127.0.0.1:9930"; mono: true; }
+                    }
+                    if root.node-mode == 2 && WalletState.url-warning(root.url) != "" : Banner { kind: 1; text: WalletState.url-warning(root.url); }
+                    if root.node-mode == 2 : Field {
+                        label: "RPC TOKEN FILE";
+                        PathField { purpose: "token-file"; text <=> root.token; label: "RPC token file"; placeholder: "<z0d data dir>/rpc-token"; }
+                    }
+                    if root.node-mode == 2 : HorizontalLayout {
+                        alignment: end;
+                        ZButton {
+                            text: "Save and reconnect";
+                            kind: ButtonKind.primary;
+                            icon: @image-url("../icons/sync.svg");
+                            wide: root.narrow;
+                            clicked => { WalletState.save-settings(root.url, root.token); }
                         }
                     }
                 }
@@ -379,6 +384,19 @@ export component SettingsPage inherits Rectangle {
                         VerticalLayout {
                             alignment: center;
                             ZButton { text: "Manage"; small: true; icon: @image-url("../icons/book.svg"); clicked => { root.open-contacts(); } }
+                        }
+                    }
+                    Divider { }
+                    SettingRow {
+                        title: "Short address";
+                        text: "Create it with your first Z0. This burns a small registration fee once.";
+                        VerticalLayout {
+                            alignment: center;
+                            Toggle {
+                                label: "Create the short address automatically";
+                                checked: WalletState.auto-register;
+                                toggled => { WalletState.set-auto-register(!WalletState.auto-register); }
+                            }
                         }
                     }
                     Divider { }

@@ -317,6 +317,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "arc-swap"
+version = "1.9.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "84a22b5d51209f6de83d37a0b33d320acb8da88823e42a94c075140708f032a5"
+dependencies = [
+ "rustversion",
+]
+
+[[package]]
 name = "argon2"
 version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1136,6 +1145,15 @@ name = "crossbeam-epoch"
 version = "0.9.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2d6914041f254d6e9176c01941b21115dcfb7089e55135a35411081bd106ef3f"
+dependencies = [
+ "crossbeam-utils",
+]
+
+[[package]]
+name = "crossbeam-queue"
+version = "0.3.14"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "03e8bd762f7479489c70ed6c768ddca99d7296857de437a68dcb2a94365b3fae"
 dependencies = [
  "crossbeam-utils",
 ]
@@ -2214,7 +2232,7 @@ dependencies = [
  "i-slint-renderer-software",
  "imgref",
  "lyon_path",
- "muda",
+ "muda 0.19.3",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
  "objc2-foundation 0.3.2",
@@ -2882,10 +2900,40 @@ dependencies = [
 ]
 
 [[package]]
+name = "keyboard-types"
+version = "0.8.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0fbe853b403ae61a04233030ae8a79d94975281ed9770a1f9e246732b534b28d"
+dependencies = [
+ "bitflags 2.10.0",
+ "serde",
+]
+
+[[package]]
 name = "khronos_api"
 version = "3.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
+
+[[package]]
+name = "ksni"
+version = "0.3.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d49a7ac89853917f01d75f6bac3e7c8e282ae621dd63fbbfc50fe331304fa580"
+dependencies = [
+ "arc-swap",
+ "async-executor",
+ "async-io",
+ "async-lock",
+ "crossbeam-queue",
+ "futures-channel",
+ "futures-lite",
+ "futures-util",
+ "pastey",
+ "serde",
+ "task-local",
+ "zbus",
+]
 
 [[package]]
 name = "kurbo"
@@ -3182,12 +3230,30 @@ checksum = "1dd04e60bc0b07438a6771710ee1698f98f6ebbc7f89b61264af1563b8aeb878"
 dependencies = [
  "crossbeam-channel",
  "dpi",
- "keyboard-types",
+ "keyboard-types 0.7.0",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
  "objc2-core-foundation",
  "objc2-foundation 0.3.2",
  "once_cell",
+ "png",
+ "thiserror 2.0.21",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "muda"
+version = "0.22.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fe2b1ef95ccb2983c8459d869337c0d5a9e2a2c52b32a994f185111cb59f9b52"
+dependencies = [
+ "crossbeam-channel",
+ "dpi",
+ "keyboard-types 0.8.3",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-core-foundation",
+ "objc2-foundation 0.3.2",
  "png",
  "thiserror 2.0.21",
  "windows-sys 0.61.2",
@@ -3791,6 +3857,12 @@ dependencies = [
  "rand_core 0.6.4",
  "subtle",
 ]
+
+[[package]]
+name = "pastey"
+version = "0.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2ee67f1008b1ba2321834326597b8e186293b049a023cdef258527550b9935b4"
 
 [[package]]
 name = "pbkdf2"
@@ -4748,6 +4820,7 @@ dependencies = [
  "const-field-offset",
  "i-slint-backend-linuxkms",
  "i-slint-backend-selector",
+ "i-slint-backend-winit",
  "i-slint-common",
  "i-slint-core",
  "i-slint-core-macros",
@@ -5078,6 +5151,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "task-local"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2972044a9e5e448a506a7ff6f0d03b566d8ef4cd6918a58fc59835a0f8666626"
+dependencies = [
+ "pin-project-lite",
+]
+
+[[package]]
 name = "tempfile"
 version = "3.27.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5320,6 +5402,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "db97caf9d906fbde555dd62fa95ddba9eecfd14cb388e4f491a66d74cd5fb79a"
 dependencies = [
  "once_cell",
+]
+
+[[package]]
+name = "tray-icon"
+version = "0.28.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0c4ea5f492c12baa44222dfec8412992f5f5ddec759282c5d270e52ab0211ebd"
+dependencies = [
+ "crossbeam-channel",
+ "ksni",
+ "muda 0.22.1",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "objc2-foundation 0.3.2",
+ "png",
+ "thiserror 2.0.21",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -6553,7 +6654,7 @@ dependencies = [
 [[package]]
 name = "z0-address"
 version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0#80bc10be7a96d391cfb3e0337d4e39bea99b1415"
+source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.1#7496ad36497901ce4b84fcd3a436b52e65f9bd92"
 dependencies = [
  "blake2b_simd",
  "z0-relation",
@@ -6562,12 +6663,12 @@ dependencies = [
 [[package]]
 name = "z0-core"
 version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0#80bc10be7a96d391cfb3e0337d4e39bea99b1415"
+source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.1#7496ad36497901ce4b84fcd3a436b52e65f9bd92"
 
 [[package]]
 name = "z0-crypto"
 version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0#80bc10be7a96d391cfb3e0337d4e39bea99b1415"
+source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.1#7496ad36497901ce4b84fcd3a436b52e65f9bd92"
 dependencies = [
  "aes-gcm",
  "getrandom 0.4.3",
@@ -6581,7 +6682,7 @@ dependencies = [
 [[package]]
 name = "z0-ledger"
 version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0#80bc10be7a96d391cfb3e0337d4e39bea99b1415"
+source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.1#7496ad36497901ce4b84fcd3a436b52e65f9bd92"
 dependencies = [
  "getrandom 0.4.3",
  "ml-dsa",
@@ -6596,7 +6697,7 @@ dependencies = [
 [[package]]
 name = "z0-mining"
 version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0#80bc10be7a96d391cfb3e0337d4e39bea99b1415"
+source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.1#7496ad36497901ce4b84fcd3a436b52e65f9bd92"
 dependencies = [
  "scrypt",
  "sha2",
@@ -6609,11 +6710,12 @@ dependencies = [
 [[package]]
 name = "z0-node"
 version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0#80bc10be7a96d391cfb3e0337d4e39bea99b1415"
+source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.1#7496ad36497901ce4b84fcd3a436b52e65f9bd92"
 dependencies = [
  "aes-gcm",
  "getrandom 0.4.3",
  "hex",
+ "libc",
  "ml-dsa",
  "ml-kem",
  "serde",
@@ -6634,7 +6736,7 @@ dependencies = [
 [[package]]
 name = "z0-qpow"
 version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0#80bc10be7a96d391cfb3e0337d4e39bea99b1415"
+source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.1#7496ad36497901ce4b84fcd3a436b52e65f9bd92"
 dependencies = [
  "primitive-types",
  "qp-poseidon-core",
@@ -6643,7 +6745,7 @@ dependencies = [
 [[package]]
 name = "z0-relation"
 version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0#80bc10be7a96d391cfb3e0337d4e39bea99b1415"
+source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.1#7496ad36497901ce4b84fcd3a436b52e65f9bd92"
 dependencies = [
  "getrandom 0.4.3",
  "sha3",
@@ -6655,7 +6757,7 @@ dependencies = [
 [[package]]
 name = "z0-stake"
 version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0#80bc10be7a96d391cfb3e0337d4e39bea99b1415"
+source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.1#7496ad36497901ce4b84fcd3a436b52e65f9bd92"
 dependencies = [
  "getrandom 0.4.3",
  "sha3",
@@ -6668,7 +6770,7 @@ dependencies = [
 [[package]]
 name = "z0-wallet"
 version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0#80bc10be7a96d391cfb3e0337d4e39bea99b1415"
+source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.1#7496ad36497901ce4b84fcd3a436b52e65f9bd92"
 dependencies = [
  "aes-gcm",
  "argon2",
@@ -6687,6 +6789,8 @@ dependencies = [
  "z0-core",
  "z0-crypto",
  "z0-ledger",
+ "z0-mining",
+ "z0-node",
  "z0-relation",
  "z0-stake",
  "zeroize",
@@ -6708,13 +6812,16 @@ dependencies = [
  "sha3",
  "slint",
  "slint-build",
+ "tray-icon",
  "vtable",
  "vtable-macro",
+ "windows-sys 0.61.2",
  "z0-ledger",
  "z0-mining",
  "z0-node",
  "z0-relation",
  "z0-wallet",
+ "zbus",
  "zeroize",
 ]
 

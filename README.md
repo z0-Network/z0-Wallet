@@ -8,14 +8,15 @@ Linux and macOS, with no web runtime inside.
 
 ## Downloads
 
-The releases page has the Windows wallet. Unpack the zip, start `z0 Wallet.exe`, then create a
-wallet or restore one from its 24 words. Check the archive against its `.sha256`.
+The releases page has the wallet for Windows and Linux. On Windows unpack the zip and start
+`z0 Wallet.exe`, on Linux unpack the tarball and start `bin/z0-wallet-gui`. Then create a wallet
+or restore one from its 24 words. Check the archive against `SHA256SUMS`.
 
 The wallet works right away through the public nodes. It also runs its own node, `z0d`, which
 ships in the archive: the node syncs in the background and the wallet switches to it once it has
 caught up. Closing the window keeps the wallet in the tray, so the node stays in sync.
 
-Linux: the `z0` release archive has `z0d` and the command line wallet `z0-wallet`.
+Linux servers: the `z0` release archive has `z0d` and the command line wallet `z0-wallet`.
 
 ## Connect
 

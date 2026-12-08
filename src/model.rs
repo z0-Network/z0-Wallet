@@ -5,7 +5,7 @@ use std::path::Path;
 
 use z0_wallet::stake::{self, BondStatus, StakingInfo};
 use z0_wallet::stake_daemon::{AttestEvent, StepReport};
-use z0_wallet::{AddressBook, Wallet, WalletError};
+use z0_wallet::{AddressBook, Wallet, WalletError, WalletKeys};
 
 use crate::format;
 use crate::qr::{address_qr, QrMatrix};
@@ -88,7 +88,7 @@ pub struct WalletView {
     pub launch_reserve: String,
     pub received: String,
     pub pending_out: String,
-    /// Submitted payments not final yet.
+    /// Submitted payments not mined yet (their inputs are locked).
     pub pending: usize,
     /// Synced tip height (`None` before the first sync).
     pub tip: Option<u64>,
@@ -99,10 +99,14 @@ pub struct WalletView {
     /// The largest single spendable note in atoms: one note pays one payment, so this bounds
     /// amount + fee (the Send page's "Max").
     pub largest_spendable: u64,
+    /// The spendable balance in atoms (Stake: Max and the quick amounts).
+    pub spendable_atoms: u64,
     /// Spendable share of the total in thousandths (the Balance bar; 0 when the total is 0).
     pub spendable_share: u16,
     /// The primary address and the generated subaddresses, oldest first.
     pub addresses: Vec<AddressRow>,
+    /// How long rewards take to mature on this wallet's chain ("a day", "about a week").
+    pub maturity_span: String,
 }
 
 impl WalletView {
@@ -120,13 +124,13 @@ impl WalletView {
                 } else if scan.is_pending(n) {
                     (false, "Sending".to_string(), "Sending", String::new(), 1000)
                 } else if !n.is_reward() {
-                    if n.height <= scan.finalized {
+                    if n.height <= scan.spendable_height() {
                         (true, "Spendable".to_string(), "Spendable", String::new(), 1000)
                     } else {
-                        (false, "Confirming".to_string(), "Confirming", "Waiting for finality".to_string(), 500)
+                        (false, "Confirming".to_string(), "Confirming", "Waiting for confirmations".to_string(), 500)
                     }
                 } else {
-                    let timing = z0_wallet::ChainTiming::for_maturity(scan.maturity());
+                    let timing = wallet.chain_timing();
                     let m = format::maturity(n.height, b.tip, timing.reward_maturity);
                     let eta = if m.mature { String::new() } else { format!("{} blocks, {}", format::count(m.blocks_left), blocks_duration(m.blocks_left, timing.block_seconds)) };
                     (m.mature, m.label(), if m.mature { "Spendable" } else { "Maturing" }, eta, format::maturity_permille(m.blocks_left, timing.reward_maturity))
@@ -181,12 +185,17 @@ impl WalletView {
             received: format::amount(b.received),
             pending_out: format::amount(b.pending_out),
             has_phrase: wallet.has_phrase(),
-            pending: scan.pending.len(),
+            pending: scan.pending.iter().filter(|p| p.mined_height.is_none()).count(),
             tip: synced.then_some(b.tip),
             notes,
             largest_spendable,
+            spendable_atoms: b.spendable,
             spendable_share: if b.total == 0 { 0 } else { (u128::from(b.spendable) * 1000 / u128::from(b.total)) as u16 },
             addresses,
+            maturity_span: {
+                let t = wallet.chain_timing();
+                format::maturity_span(t.reward_maturity, t.block_seconds)
+            },
         }
     }
 }
@@ -253,16 +262,47 @@ impl DaemonStatus {
     }
 }
 
+/// Where a short address stands in the node's address registry.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum RegState {
+    /// Not registered, and no registration of this wallet is under way.
+    #[default]
+    NotCreated,
+    /// A registration was sent or is mined, and is not final yet.
+    Confirming,
+    /// Final: payable by the short form.
+    Ready,
+    /// The node did not say, or said something the wallet does not accept. Nothing can be
+    /// created from this state.
+    Unavailable,
+}
+
+impl RegState {
+    /// 0 not created, 1 confirming, 2 ready, 3 status unavailable.
+    pub fn code(self) -> i32 {
+        match self {
+            Self::NotCreated => 0,
+            Self::Confirming => 1,
+            Self::Ready => 2,
+            Self::Unavailable => 3,
+        }
+    }
+}
+
 /// This wallet's short address and its state in the node's address registry (note version 3).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct RegistrationView {
     /// The chain has a registry and the wallet a version 3 capability.
     pub supported: bool,
     pub short: String,
-    /// 0 not registered, 1 registered and not final yet, 2 final (payable by the short form).
-    pub state: u8,
-    /// The registry burn, formatted.
+    pub state: RegState,
+    /// The registry burn, the network fee of the registration payment and their sum,
+    /// formatted: exactly what the payment spends.
     pub burn: String,
+    pub fee: String,
+    pub total: String,
+    /// A spendable note covers the total.
+    pub funded: bool,
 }
 
 /// Everything the Stake screen shows. Public data only.
@@ -311,9 +351,13 @@ impl StakeView {
         let none = StakingInfo::default();
         let info = info.unwrap_or(&none);
         let next = info.height + 1;
-        // The chain's epoch length and block time (the node's epoch_blocks; the wallet's learned
-        // maturity when the node has not answered).
-        let timing = if info.epoch_blocks > 0 { z0_wallet::ChainTiming::for_epoch_blocks(info.epoch_blocks) } else { z0_wallet::ChainTiming::for_maturity(wallet.scan().maturity()) };
+        // The chain's epoch length, block time and maturity: the network's on main and test, the
+        // node's epoch_blocks on a dev network (the wallet's learned maturity when it has not
+        // answered).
+        let timing = match z0_wallet::ChainTiming::for_network(wallet.network()) {
+            None if info.epoch_blocks > 0 => z0_wallet::ChainTiming::for_epoch_blocks(info.epoch_blocks),
+            _ => wallet.chain_timing(),
+        };
         let secs = timing.block_seconds;
         let (window, blocks_to_window) = if info.context.is_some() {
             let left = info.window_last.saturating_sub(info.height);
@@ -336,13 +380,17 @@ impl StakeView {
             _ if v.unstake_requested || v.unbond_epoch.is_some() => Phase::Unbonding,
             BondStatus::Submitted | BondStatus::PendingActivation => Phase::Starting,
             BondStatus::Active => Phase::Active,
+            BondStatus::Ejected => Phase::Ejected,
         };
         let bonds = views
             .iter()
             .map(|v| {
                 let p = phase(v);
                 // An unbond request not mined yet: assume it is mined in its request epoch.
-                let pending = unbonds.get(&v.index).filter(|_| v.unstake_requested).map(|u| (u.request_epoch + z0_wallet::stake::UNBOND_EXIT_EPOCHS) * timing.epoch_blocks);
+                let pending = unbonds.get(&v.index).filter(|_| v.unstake_requested).map(|u| {
+                    let lag = wallet.staking().bond(v.index).map_or(info.unlock_lag_epochs, |b| b.unlock_lag_epochs);
+                    (u.request_epoch + 1 + lag) * timing.epoch_blocks
+                });
                 let left = match v.exit_height.or(pending) {
                     Some(h) if p == Phase::Unbonding => format!("{} left", blocks_duration(h.saturating_sub(next), secs)),
                     _ => String::new(),
@@ -355,6 +403,7 @@ impl StakeView {
                     Phase::Withdrawing => ("Withdrawing", 2),
                     Phase::Withdrawn => ("Withdrawn", 4),
                     Phase::Slashed => ("Slashed", 3),
+                    Phase::Ejected => ("Removed from staking", 3),
                 };
                 BondRow {
                     index: v.index,
@@ -367,7 +416,7 @@ impl StakeView {
                         format!("{} claim{}, {} {}", v.claims, if v.claims == 1 { "" } else { "s" }, format::amount(v.claimed), z0_wallet::TICKER)
                     },
                     left,
-                    can_unstake: p == Phase::Active && v.open,
+                    can_unstake: matches!(p, Phase::Active | Phase::Ejected) && v.open,
                     can_withdraw: p == Phase::Withdrawable,
                 }
             })
@@ -419,6 +468,7 @@ enum Phase {
     Withdrawing,
     Withdrawn,
     Slashed,
+    Ejected,
 }
 
 /// The live check of the Stake page's amount: how it splits into bonds, or why it cannot.
@@ -443,6 +493,18 @@ pub fn check_stake(amount: &str) -> RecipientCheck {
     }
 }
 
+/// The most a new stake can take from `spendable` atoms, less the bond fees (a plain decimal
+/// for the amount field, empty below the smallest bond), and that in whole Z0.
+pub fn stake_max(spendable: u64) -> (String, u64) {
+    let (menu, _) = stake::menu_for(true);
+    let bonds = stake::split_amount(spendable, &menu, stake::MAX_BONDS_PER_STAKE).bonds.len() as u64;
+    let max = spendable.saturating_sub(bonds.saturating_mul(stake::DEFAULT_STAKE_FEE));
+    if stake::plan_stake(max, &menu, stake::MAX_BONDS_PER_STAKE).is_err() {
+        return (String::new(), 0);
+    }
+    (format::plain_amount(max), max / z0_wallet::send::parse_amount("1").unwrap_or(1))
+}
+
 /// The newest daemon events, for a status list (newest first).
 pub fn recent_events(events: &[AttestEvent], n: usize) -> Vec<String> {
     events.iter().rev().take(n).map(|e| format!("Epoch {}, bond #{}, {}{}", e.epoch, e.bond, e.status, if e.detail.is_empty() { String::new() } else { format!(", {}", e.detail) })).collect()
@@ -461,12 +523,16 @@ pub enum SendStatus {
     Proving { elapsed_secs: u64, percent: u8 },
     Submitting,
     Submitted { id: String, valid_until: u64, prove_secs: u64 },
+    /// Sent, and the node's answer was lost: the payment stays pending until it is mined or
+    /// its window passes.
+    Unconfirmed { id: String, valid_until: u64 },
     Cancelled,
     Failed(String),
 }
 
 impl SendStatus {
-    /// 0 idle, 1 preparing, 2 proving, 3 submitting, 4 submitted, 5 cancelled, 6 failed.
+    /// 0 idle, 1 preparing, 2 proving, 3 submitting, 4 submitted, 5 cancelled, 6 failed,
+    /// 7 sent without the node's confirmation.
     pub fn code(&self) -> i32 {
         match self {
             Self::Idle => 0,
@@ -476,6 +542,7 @@ impl SendStatus {
             Self::Submitted { .. } => 4,
             Self::Cancelled => 5,
             Self::Failed(_) => 6,
+            Self::Unconfirmed { .. } => 7,
         }
     }
 
@@ -495,10 +562,15 @@ impl SendStatus {
             ),
             Self::Submitting => "Submitting the proven payment to your node".into(),
             Self::Submitted { id, valid_until, prove_secs } => format!(
-                "Payment {} submitted after {}m{:02}s of proving. It can be mined until height {}; the sent note is locked until then.",
+                "Payment {} submitted after {}m{:02}s of proving. It can be mined until height {}. The sent note is locked until then.",
                 format::short_hex(id, 6),
                 prove_secs / 60,
                 prove_secs % 60,
+                format::count(*valid_until)
+            ),
+            Self::Unconfirmed { id, valid_until } => format!(
+                "Payment {} was sent and the node did not confirm it. It stays pending until it is mined or height {} passes. Do not send it again before then.",
+                format::short_hex(id, 6),
                 format::count(*valid_until)
             ),
             Self::Cancelled => "Payment cancelled. Nothing was submitted.".into(),
@@ -610,7 +682,7 @@ pub fn fee_tiers() -> Vec<FeeTier> {
 /// The live check of the Send page's amount: `ok` with the total (amount + fee, with ticker), or why the
 /// payment cannot be made. `largest` is the largest single spendable note in atoms (one note
 /// pays one payment). Empty input gives ok = false and an empty text.
-pub fn check_amount(amount: &str, fee: &str, largest: u64) -> RecipientCheck {
+pub fn check_amount(amount: &str, fee: &str, largest: u64, maturity_span: &str) -> RecipientCheck {
     if amount.trim().is_empty() {
         return RecipientCheck { ok: false, text: String::new() };
     }
@@ -622,7 +694,7 @@ pub fn check_amount(amount: &str, fee: &str, largest: u64) -> RecipientCheck {
     let f = z0_wallet::send::parse_fee(fee).unwrap_or(0);
     match a.checked_add(f) {
         Some(total) if total <= largest => RecipientCheck { ok: true, text: format!("{} {}", format::amount(total), z0_wallet::TICKER) },
-        _ if largest == 0 => RecipientCheck { ok: false, text: "Nothing is spendable yet: rewards mature about a week after their block.".into() },
+        _ if largest == 0 => RecipientCheck { ok: false, text: format!("Nothing is spendable yet: rewards mature {maturity_span} after their block.") },
         _ => RecipientCheck { ok: false, text: format!("Above the largest spendable note ({} {}). One note pays one payment.", format::amount(largest), z0_wallet::TICKER) },
     }
 }
@@ -795,9 +867,11 @@ impl NodeStatus {
     /// Map a core error from talking to the node.
     pub fn from_error(e: &WalletError) -> Self {
         match e {
+            WalletError::Node(m) if m.starts_with("no public node") => Self::Offline("Public nodes not reachable".into()),
             WalletError::Node(m) if m.contains("cannot reach") => Self::Offline("Node offline: z0d is not reachable".into()),
             WalletError::Node(m) if m.contains("unauthorized") => Self::Problem("Node refused the RPC token".into()),
             WalletError::Node(m) if m.contains("RPC token file") => Self::Problem("No RPC token: check the token file in Settings".into()),
+            WalletError::Node(m) if m.starts_with("the node is syncing") => Self::Problem("Node syncing, balance kept".into()),
             WalletError::WrongChain { node, .. } => Self::Problem(format!("Wrong network: node serves {node}")),
             WalletError::Node(m) => Self::Problem(format!("Node error: {m}")),
             other => Self::Problem(other.to_string()),
@@ -847,10 +921,70 @@ impl SyncStatus {
     }
 }
 
+/// A test network wallet's address on the main network: what `z0-wallet address --network
+/// main` prints for the same words, so an allocation can be handed over from the test wallet.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct MainnetAddress {
+    pub address: String,
+    pub short: String,
+    pub capability_hex: String,
+    pub fingerprint: String,
+}
+
+/// [`MainnetAddress`] of `wallet`, with the owner binding of `binder` (the payment prover's).
+/// Only on the test network: the main network never shows another network's address.
+pub fn mainnet_address(wallet: &Wallet, keys: &WalletKeys, binder: &dyn Fn(&[u8]) -> Result<[u8; 64], WalletError>) -> Result<MainnetAddress, WalletError> {
+    if crate::network::Kind::of(wallet.network()) != crate::network::Kind::Test {
+        return Err(WalletError::Format("only a test network wallet shows its mainnet address".into()));
+    }
+    let a = wallet.address_on(keys, "main", binder)?;
+    Ok(MainnetAddress { fingerprint: z0_wallet::fingerprint(&a.capability), capability_hex: hex::encode(&a.capability), address: a.address, short: a.short })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use z0_wallet::KdfParams;
+
+    /// The mainnet address a test wallet shows is the golden vector of its words on z0-main,
+    /// and what `z0-wallet address --network main` derives (`Wallet::address_on`).
+    #[test]
+    fn mainnet_address_of_a_test_wallet() {
+        use sha3::{Digest, Sha3_256};
+        let golden: serde_json::Value = serde_json::from_str(include_str!("../tests/data/address-golden.json")).unwrap();
+        let binder = |pk: &[u8]| -> Result<[u8; 64], WalletError> {
+            let id = hex::encode(Sha3_256::digest(pk));
+            golden["seeds"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|s| s["ml_dsa_pk_sha3_256"] == id.as_str())
+                .and_then(|s| hex::decode(s["d2_binding"].as_str()?).ok()?.try_into().ok())
+                .ok_or_else(|| WalletError::Format("no pinned binding".into()))
+        };
+        let pass = b"mainnet address test";
+        for seed in golden["seeds"].as_array().unwrap() {
+            let phrase = seed["phrase"].as_str().unwrap();
+            let main = &seed["networks"]["z0-main"];
+            let form = || z0_wallet::CapabilityForm::V3(Some((z0_wallet::node::MAIN_PAYMENT_KIND, &binder)));
+            let w = Wallet::restore_from_phrase_as("z0-test", phrase, pass, KdfParams::insecure_for_tests(), 0, form()).unwrap();
+            let keys = w.unlock(pass).unwrap();
+            let a = mainnet_address(&w, &keys, &binder).unwrap();
+            assert_eq!(a.address, main["address"].as_str().unwrap());
+            assert_eq!(a.short, main["short"].as_str().unwrap());
+            let cap = hex::decode(&a.capability_hex).unwrap();
+            assert_eq!(hex::encode(Sha3_256::digest(&cap)), main["capability_sha3_256"].as_str().unwrap());
+            assert_eq!(a.fingerprint, z0_wallet::fingerprint(&cap));
+            let cli = w.address_on(&keys, "main", &binder).unwrap();
+            assert_eq!((cli.address, cli.short, cli.capability), (a.address.clone(), a.short.clone(), cap));
+            assert_ne!(a.address, w.address());
+            // A main wallet never shows another network's address.
+            let m = Wallet::restore_from_phrase_as("z0-main", phrase, pass, KdfParams::insecure_for_tests(), 0, form()).unwrap();
+            assert_eq!(m.address(), a.address);
+            let mkeys = m.unlock(pass).unwrap();
+            assert!(mainnet_address(&m, &mkeys, &binder).is_err());
+        }
+    }
 
     #[test]
     fn request_links_round_trip() {
@@ -892,7 +1026,7 @@ mod tests {
     fn recipient_checks() {
         let me = Wallet::create("z0-dev", b"view model test", KdfParams::insecure_for_tests()).unwrap();
         let friend = Wallet::create("z0-dev", b"view model test", KdfParams::insecure_for_tests()).unwrap();
-        let other = Wallet::create("z0-test", b"view model test", KdfParams::insecure_for_tests()).unwrap();
+        let other = Wallet::create_with_phrase_as("z0-test", b"view model test", KdfParams::insecure_for_tests(), z0_wallet::CapabilityForm::main_for_tests()).unwrap().0;
         let mut book = AddressBook::new(&me);
         book.add("Friend", &friend.address(), me.chain_id()).unwrap();
         let rows = contact_rows(&book, "");
@@ -939,14 +1073,14 @@ mod tests {
         }
 
         let largest = 100_000_000_000; // 1,000 Z0
-        assert_eq!(check_amount("", "0", largest), RecipientCheck { ok: false, text: String::new() });
-        assert!(check_amount("12.5", "0.0001", largest).ok);
-        assert!(check_amount("12.5", "0.0001", largest).text.contains("12.50010000"));
-        assert!(!check_amount("1000", "0.0001", largest).ok);
-        assert!(check_amount("1000", "0", largest).ok);
-        assert!(!check_amount("abc", "0", largest).ok);
-        assert!(!check_amount("0", "0", largest).ok);
-        assert!(check_amount("1", "0", 0).text.contains("mature"));
+        assert_eq!(check_amount("", "0", largest, "a day"), RecipientCheck { ok: false, text: String::new() });
+        assert!(check_amount("12.5", "0.0001", largest, "a day").ok);
+        assert!(check_amount("12.5", "0.0001", largest, "a day").text.contains("12.50010000"));
+        assert!(!check_amount("1000", "0.0001", largest, "a day").ok);
+        assert!(check_amount("1000", "0", largest, "a day").ok);
+        assert!(!check_amount("abc", "0", largest, "a day").ok);
+        assert!(!check_amount("0", "0", largest, "a day").ok);
+        assert!(check_amount("1", "0", 0, "a day").text.contains("mature a day after"));
         assert_eq!(max_amount("0.0001", largest), "999.9999");
         assert_eq!(max_amount("0", largest), "1000");
         assert_eq!(max_amount("0", 0), "");
@@ -962,6 +1096,8 @@ mod tests {
         assert!(matches!(nt, NodeStatus::Problem(m) if m.starts_with("No RPC token")));
         let wc = NodeStatus::from_error(&WalletError::WrongChain { wallet: "z0-dev".into(), node: "other (protocol 1)".into() });
         assert!(wc.label().contains("Wrong network"));
+        let behind = NodeStatus::from_error(&WalletError::Node("the node is syncing: at height 900, this wallet is at 1200".into()));
+        assert_eq!(behind.label(), "Node syncing, balance kept");
         let on = NodeStatus::Online { network: "z0-dev".into(), height: 12_345 };
         assert_eq!(on.label(), "Online, z0-dev, height 12,345");
         assert!(on.is_online());
@@ -1004,6 +1140,21 @@ mod tests {
     }
 
     #[test]
+    fn stake_max_and_quick_amounts() {
+        let z0 = |n: u64| n * z0_wallet::send::parse_amount("1").unwrap();
+        assert_eq!(stake_max(0), (String::new(), 0));
+        assert_eq!(stake_max(z0(99)), (String::new(), 0));
+        let (max, whole) = stake_max(z0(12_345) + 5);
+        assert_eq!(whole, 12_345);
+        assert!(check_stake(&max).ok, "{max}");
+        let fees = stake::DEFAULT_STAKE_FEE * stake::MAX_BONDS_PER_STAKE as u64;
+        assert!((z0(12_345) + 5 - fees..=z0(12_345) + 5).contains(&z0_wallet::send::parse_amount(&max).unwrap()), "{max}");
+        // The quick amounts that fit: 1,000 and 10,000, not 100,000.
+        assert!([1_000, 10_000].iter().all(|q| *q <= whole) && 100_000 > whole);
+        assert!(check_stake("1000").ok && check_stake("10000").ok && check_stake("100000").ok);
+    }
+
+    #[test]
     fn stake_view_rows_through_unbonding() {
         use z0_wallet::stake::{BondEntry, UnbondEntry};
         let mut w = Wallet::create("z0-dev", b"view model test", KdfParams::insecure_for_tests()).unwrap();
@@ -1016,11 +1167,13 @@ mod tests {
             unlock_epoch,
             commitment: "ab".repeat(64),
             exit_tag: "cd".repeat(64),
+            unlock_lag_epochs: 7,
             creation: None,
             registered_height: registered,
             exit: None,
             exited_height: None,
             slashed,
+            ejected: false,
         };
         let open = u64::MAX;
         w.staking_mut().bonds = vec![

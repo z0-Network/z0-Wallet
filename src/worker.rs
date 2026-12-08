@@ -45,24 +45,25 @@ use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
 use z0_wallet::prover::ProofOutput;
-use z0_wallet::send::{prepare_send_with, resolve_address, resolve_recipient, submit_suite, SendOptions, MAX_INPUTS};
+use z0_wallet::send::{prepare_send_with, resolve_address, resolve_recipient, submit_and_record, SendOptions, SubmitOutcome, MAX_INPUTS};
 use z0_wallet::store::{refuse_existing, write_private};
 use z0_wallet::viewkey::{ViewKey, ViewLevel};
 use z0_wallet::consolidate::{consolidate_for_payment, plan_for_payment};
 use z0_wallet::prover_slot::ProverSlot;
 use z0_wallet::{
-    check_suite, node::node_info, parse_amount, payproof, prepare_send_inputs, prove, receive, record_pending, sync, AddressBook,
+    check_suite, node::node_info, parse_amount, payproof, prepare_send_inputs, prove, receive, sync, AddressBook,
     BackupFile, KdfParams, PreparedSend, ProveProgress, ProverConfig, SendRequest, Wallet, WalletError,
 };
 use zeroize::Zeroizing;
 
-use crate::model::{contact_rows, ContactRow, DaemonStatus, NodeStatus, ProverStatus, RegistrationView, SendStatus, StakeView, SyncStatus, WalletView};
+use crate::model::{contact_rows, ContactRow, DaemonStatus, NodeStatus, ProverStatus, RegState, RegistrationView, SendStatus, StakeView, SyncStatus, WalletView};
 use z0_wallet::stake::{self, StakingInfo};
+use z0_wallet::stake_prover;
 use z0_wallet::stake_daemon::{DaemonConfig, StakingDaemon};
-use crate::platform::node::{Connector, NodeProvider};
+use crate::platform::node::{Connector, LocalNode, NodeProvider};
 use crate::schedule::SyncScheduler;
 use crate::secret::{AutoLock, Secret};
-use crate::settings::{NodeConfig, Settings, ThemeMode};
+use crate::settings::{NodeConfig, NodeMode, Settings, ThemeMode};
 
 #[derive(Debug)]
 pub enum Command {
@@ -80,6 +81,8 @@ pub enum Command {
     SyncNow,
     ExportBackup { pass: Secret, backup: PathBuf, recovery_key: PathBuf },
     SaveSettings { node: NodeConfig, theme: ThemeMode },
+    /// Register the short address with the first funds (on by default).
+    SetAutoRegister(bool),
     AddContact { label: String, capability: String },
     UpdateContact { index: usize, label: String, capability: String },
     DeleteContact { index: usize },
@@ -117,6 +120,8 @@ pub enum Command {
     CheckProver,
     /// Write a view key file (incoming-only or full; never spends). Needs the passphrase.
     ExportViewKey { full: bool, path: PathBuf, pass: Secret },
+    /// The test network wallet's mainnet address (needs the passphrase and the payment prover).
+    MainnetAddress { pass: Secret },
     Shutdown,
 }
 
@@ -165,6 +170,10 @@ pub enum Event {
     ProofCheck { ok: bool, text: String },
     /// The payment prover's status (Settings, Send).
     Prover(ProverStatus),
+    /// The built-in node: its sync progress, and whether the wallet uses it yet.
+    Local(LocalNode),
+    /// The mainnet address of a test network wallet, or why not.
+    MainnetAddress(Result<crate::model::MainnetAddress, String>),
     /// An action finished: a message for the user, or an error.
     Done { op: Op, result: Result<String, String> },
 }
@@ -173,6 +182,8 @@ struct Open {
     path: PathBuf,
     wallet: Wallet,
     book: AddressBook,
+    /// The spending keys from sign-in, until the first sync has used them.
+    keys: Option<z0_wallet::WalletKeys>,
 }
 
 /// A new wallet's address format: note version, and the payment prover and suite kind that
@@ -183,9 +194,10 @@ type NewWalletForm = (u16, Option<(PathBuf, String)>);
 /// --binding-prover --binding-kind`).
 fn with_form<T>(form: &NewWalletForm, f: impl FnOnce(z0_wallet::CapabilityForm<'_>) -> Result<T, WalletError>) -> Result<T, WalletError> {
     match form {
-        (3, Some((exe, kind))) => f(z0_wallet::CapabilityForm::V3(Some(&|pk: &[u8]| z0_wallet::prover::owner_binding(exe, kind, pk)))),
+        (3, Some((exe, kind))) => f(z0_wallet::CapabilityForm::V3(Some((kind, &|pk: &[u8]| z0_wallet::prover::owner_binding(exe, kind, pk))))),
         (3, None) => f(z0_wallet::CapabilityForm::V3(None)),
-        _ => f(z0_wallet::CapabilityForm::V2),
+        (2, None) => f(z0_wallet::CapabilityForm::V2),
+        (v, _) => Err(WalletError::Format(format!("this wallet cannot make addresses for note version {v}"))),
     }
 }
 
@@ -236,6 +248,7 @@ fn proving_copy(p: &PreparedSend, prover_input: Zeroizing<Vec<u8>>) -> PreparedS
         recipient: p.recipient.clone(),
         recipient_commitment: p.recipient_commitment.clone(),
         recipient_opening: p.recipient_opening.clone(),
+        registration: p.registration,
     }
 }
 
@@ -269,13 +282,16 @@ pub struct Core {
     daemon_due: Option<Instant>,
     daemon_poll: Duration,
     stake_info: Option<StakingInfo>,
-    /// The network new and restored wallets are made for ([`crate::DEFAULT_NETWORK`]).
+    /// The network new and restored wallets are made for ([`crate::network`]).
     network: String,
     merging: Option<MergeJob>,
     stake_job: Option<StakeJob>,
     /// How often the merge and stake threads check whether their payments are final.
     merge_poll: Duration,
     prove_override: Option<ProveOverride>,
+    local: LocalNode,
+    /// The short address last seen final in the registry: it stays so while the node is away.
+    reg_ready: Option<String>,
 }
 
 /// Write the backup file and recovery key as `z0-wallet backup` does (same formats: backup
@@ -314,6 +330,53 @@ fn contacts_event(book: &AddressBook, query: &str) -> Event {
 /// step that needs a claim reports the missing prover.
 fn bind_owner(wallet: &mut Wallet, rpc: &mut dyn z0_wallet::NodeRpc, pa2: Option<&Path>) {
     let _ = z0_wallet::node::attach_owner_binder(wallet, rpc, pa2);
+}
+
+/// Network fee of the registration payment in atoms, on top of the registry burn.
+pub const REGISTRATION_FEE: u64 = 0;
+
+/// The short address `short` of `wallet` as the node's registry has it, with the cost of
+/// creating it. An error is "status unavailable": the node did not answer, serves another
+/// chain, reports a burn that is not the profile's, or holds another address under the handle.
+fn registration_view(wallet: &Wallet, rpc: &mut dyn z0_wallet::NodeRpc, short: &str) -> Result<RegistrationView, WalletError> {
+    let info = node_info(rpc)?;
+    if info.chain_id != wallet.chain_id() {
+        return Err(WalletError::WrongChain { wallet: wallet.network().into(), node: info.network });
+    }
+    let Some(burn) = z0_wallet::registry_burn(wallet, &info)? else {
+        return Ok(RegistrationView::default());
+    };
+    let entry = rpc.call("resolveaddress", serde_json::json!({ "address": short }))?;
+    let flag = |k: &str| entry.get(k).and_then(serde_json::Value::as_bool);
+    let found = flag("found").ok_or_else(|| WalletError::Format("node: resolveaddress answer".into()))?;
+    if found && entry.get("capability").and_then(serde_json::Value::as_str) != Some(wallet.capability_hex()) {
+        return Err(WalletError::Node("the node answered another address for this short address".into()));
+    }
+    let state = match (found, flag("final") == Some(true)) {
+        (true, true) => RegState::Ready,
+        (true, false) => RegState::Confirming,
+        (false, _) if wallet.scan().registration_pending() => RegState::Confirming,
+        (false, _) => RegState::NotCreated,
+    };
+    // The payment's fee floor is burned too.
+    let fee = REGISTRATION_FEE.checked_add(z0_wallet::fee_floor(wallet, &info, 1)?);
+    let (fee, total) = fee.and_then(|f| Some((f, burn.checked_add(f)?))).ok_or_else(|| WalletError::Format("registration cost overflows".into()))?;
+    // One input per payment: a single spendable note has to cover the whole cost.
+    let scan = wallet.scan();
+    let funded = scan.notes.iter().any(|n| scan.is_spendable(n) && n.amount >= total);
+    let amount = crate::format::amount;
+    Ok(RegistrationView { supported: true, short: short.to_string(), state, burn: amount(burn), fee: amount(fee), total: amount(total), funded })
+}
+
+/// The payment that registers the short address, when the wallet's funds allow it
+/// ([`z0_wallet::auto_register_when_funded`], best effort). `suite`: a prover whose keys must
+/// be the ones the node pins.
+fn registration_with_funds(wallet: &Wallet, keys: &z0_wallet::WalletKeys, rpc: &mut dyn z0_wallet::NodeRpc, suite: Option<&ProverConfig>) -> Option<PreparedSend> {
+    let (req, opts, _) = z0_wallet::auto_register_when_funded(wallet, rpc).ok()??;
+    if let Some(cfg) = suite {
+        check_suite(cfg, rpc).ok()?;
+    }
+    prepare_send_with(wallet, keys, rpc, &req, MAX_INPUTS, &opts).ok()
 }
 
 /// Extend the claim keys of open-ended bonds while the spending keys are unlocked (best effort).
@@ -366,11 +429,13 @@ impl Core {
             daemon_due: None,
             daemon_poll: Duration::from_secs(10),
             stake_info: None,
-            network: crate::DEFAULT_NETWORK.into(),
+            network: crate::network().into(),
             merging: None,
             stake_job: None,
             merge_poll: Duration::from_secs(15),
             prove_override: None,
+            local: LocalNode::default(),
+            reg_ready: None,
         }
     }
 
@@ -386,7 +451,7 @@ impl Core {
         self
     }
 
-    /// Make new and restored wallets for `network` instead of [`crate::DEFAULT_NETWORK`]
+    /// Make new and restored wallets for `network` instead of [`crate::network`]
     /// (tests and dev networks).
     pub fn with_network(mut self, network: &str) -> Self {
         self.network = network.into();
@@ -426,7 +491,8 @@ impl Core {
         o.wallet.save(&o.path)?;
         let chain = o.wallet.chain_id();
         let mut rpc = self.provider.connect(&self.settings.node)?;
-        let (daemon, start) = StakingDaemon::start(&o.path, key, chain, rpc.as_mut(), DaemonConfig { poll: self.daemon_poll, ..Default::default() })?;
+        let (mut daemon, start) = StakingDaemon::start(&o.path, key, chain, rpc.as_mut(), DaemonConfig { poll: self.daemon_poll, ..Default::default() })?;
+        daemon.set_prover(self.stake_prover());
         self.daemon_status = DaemonStatus { running: true, text: format!("Auto attest on. {}.", start.note), problem: false };
         self.daemon = Some(daemon);
         self.daemon_due = Some(now);
@@ -464,12 +530,35 @@ impl Core {
         out.extend(self.stake_event());
     }
 
+    /// The stake prover from the settings (the bundled `sa2-prover` unless overridden).
+    fn stake_prover(&self) -> Option<stake_prover::StakeProver> {
+        self.settings.stake_prover.clone().map(stake_prover::StakeProver::sa2)
+    }
+
+    /// Whether the wallet reaches the chain through the public nodes now, where staking is off.
+    fn on_public_nodes(&self) -> bool {
+        match self.settings.node.mode() {
+            NodeMode::Public => true,
+            NodeMode::Builtin => !self.local.ready,
+            NodeMode::Own => false,
+        }
+    }
+
+    fn refuse_public_staking(&self) -> Result<(), WalletError> {
+        match self.settings.node.mode() {
+            _ if !self.on_public_nodes() => Ok(()),
+            NodeMode::Builtin => Err(WalletError::Format("staking starts when your node has synced".into())),
+            _ => Err(WalletError::Format("staking needs your own node".into())),
+        }
+    }
+
     /// Queue `amount` as bonds (or resume the queue) and run the queue on the stake thread.
     fn start_stake(&mut self, amount: Option<u64>, pass: Secret, out: &mut Vec<Event>) -> Result<(), WalletError> {
         if self.is_proving() {
             return Err(WalletError::Format("a payment or a stake is already in progress".into()));
         }
         let o = self.open.as_ref().ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
+        self.refuse_public_staking()?;
         let info = stake::staking_info(self.provider.connect(&self.settings.node)?.as_mut())?;
         if !info.enabled || !info.open_bonds {
             return Err(WalletError::Node("this node does not accept open stakes".into()));
@@ -491,6 +580,7 @@ impl Core {
         let mut open = self.open.take().expect("checked");
         let (lock, prove_one) = (self.lock.clone(), self.prove_fn());
         let pa2 = self.settings.prover.pa2.as_ref().map(|c| c.exe.clone());
+        let sp = self.stake_prover();
         let timing = stake::StakeTiming { poll_secs: self.merge_poll.as_secs().max(1), ..stake::StakeTiming::immediate() };
         let (tx, notices) = mpsc::channel();
         let cancel = Arc::new(AtomicBool::new(false));
@@ -514,7 +604,7 @@ impl Core {
                         0,
                         stake::DEFAULT_STAKE_FEE,
                         0,
-                        None,
+                        sp.as_ref(),
                         &timing,
                         &mut |prepared| {
                             if c.load(Ordering::Relaxed) {
@@ -589,12 +679,13 @@ impl Core {
         let mut rpc = self.provider.connect(&self.settings.node)?;
         let (wallet, path) = (&mut o.wallet, &o.path);
         bind_owner(wallet, rpc.as_mut(), self.settings.prover.pa2.as_ref().map(|c| c.exe.as_path()));
+        let sp = self.settings.stake_prover.clone().map(stake_prover::StakeProver::sa2);
         let done = self.lock.run(pass, |p| {
             let keys = wallet.unlock(p)?;
             sync(wallet, rpc.as_mut())?;
             top_up_claims(wallet, rpc.as_mut(), |w, e| stake::top_up_open_bonds(w, &keys, path, e));
             let timing = stake::StakeTiming::immediate();
-            stake::request_unstake(wallet, &keys, rpc.as_mut(), stake::UnstakeTarget::Bond(index), None, &timing, &mut |_| {}, &mut |_| {})
+            stake::request_unstake(wallet, &keys, rpc.as_mut(), stake::UnstakeTarget::Bond(index), sp.as_ref(), &timing, &mut |_| {}, &mut |_| {})
         })?;
         o.wallet.save(&o.path)?;
         let exit = done.first().map_or(0, |r| r.exit_epoch);
@@ -606,11 +697,12 @@ impl Core {
         let mut rpc = self.provider.connect(&self.settings.node)?;
         let wallet = &mut o.wallet;
         bind_owner(wallet, rpc.as_mut(), self.settings.prover.pa2.as_ref().map(|c| c.exe.as_path()));
+        let sp = self.settings.stake_prover.clone().map(stake_prover::StakeProver::sa2);
         self.lock.run(pass, |p| {
             let keys = wallet.unlock(p)?;
             sync(wallet, rpc.as_mut())?;
             stake::refresh_bonds(wallet, rpc.as_mut())?;
-            stake::exit_bond(wallet, &keys, rpc.as_mut(), index, stake::DEFAULT_STAKE_FEE)
+            stake::exit_bond_proven(wallet, &keys, rpc.as_mut(), index, stake::DEFAULT_STAKE_FEE, sp.as_ref(), &mut |_| {})
         })?;
         o.wallet.save(&o.path)?;
         Ok(format!("Withdrawing bond #{index}. It returns to your balance once final."))
@@ -660,6 +752,20 @@ impl Core {
         self.job.is_some() || self.merging.is_some() || self.stake_job.is_some()
     }
 
+    /// Whether a sign-in may register the short address with the wallet's funds: the setting is
+    /// on, nothing is being proved and the prover is usable. Inside: the prover whose keys must
+    /// match the node's first.
+    fn register_at_sign_in(&self) -> Option<Option<ProverConfig>> {
+        if !self.settings.auto_register || self.is_proving() {
+            return None;
+        }
+        if self.prove_override.is_some() {
+            return Some(None);
+        }
+        self.settings.prover.check().ok()?;
+        Some(self.settings.prover.pa2.is_some().then(|| self.settings.prover.clone()))
+    }
+
     /// Build the payment (keys unlocked for this only) and start the prover thread.
     fn start_send(&mut self, recipient: &str, amount: &str, fee: &str, pass: Secret, out: &mut Vec<Event>) -> Result<(), WalletError> {
         let (req, opts) = self.send_request(recipient, amount, fee)?;
@@ -668,26 +774,30 @@ impl Core {
 
     /// Register the short address: a zero payment to this wallet that burns the registry fee.
     fn start_registration(&mut self, pass: Secret, out: &mut Vec<Event>) -> Result<(), WalletError> {
-        let own = self.open.as_ref().map(|o| o.wallet.address()).ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
-        let (req, _) = self.send_request(&own, "0", "0")?;
-        self.prepare_and_prove_with(&req, 1, &SendOptions { tag: [0; 4], register: true }, pass, out)
+        let o = self.open.as_ref().ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
+        // One burn only: a registration that is not mined yet must not be followed by another.
+        if o.wallet.scan().registration_pending() {
+            return Err(WalletError::Format("the short address is already being created".into()));
+        }
+        let own = o.wallet.address();
+        let (mut req, _) = self.send_request(&own, "0", "0")?;
+        req.fee = REGISTRATION_FEE;
+        self.prepare_and_prove_with(&req, 1, &SendOptions { tag: [0; 4], register: true, others: vec![] }, pass, out)
     }
 
-    /// This wallet's short address and whether the node's registry holds it.
-    fn refresh_registration(&mut self, rpc: &mut dyn z0_wallet::NodeRpc, out: &mut Vec<Event>) {
+    /// Report this wallet's short address as the node's registry has it (`rpc` `None`: no node
+    /// could be reached). Without a usable answer the state is "status unavailable", never
+    /// "not created", except that an address already seen final stays final.
+    fn refresh_registration(&mut self, rpc: Option<&mut dyn z0_wallet::NodeRpc>, out: &mut Vec<Event>) {
         let Some(o) = self.open.as_ref() else { return };
         let Some(short) = o.wallet.short_address(0) else { return };
-        let capability = hex::encode(o.wallet.capability());
-        let Ok(info) = node_info(rpc) else { return };
-        let Some(burn) = info.registry_burn.filter(|_| info.note_version == 3) else {
-            out.push(Event::Registration(RegistrationView::default()));
-            return;
+        let view = match rpc.map(|rpc| registration_view(&o.wallet, rpc, &short)) {
+            Some(Ok(v)) => v,
+            _ if self.reg_ready.as_deref() == Some(short.as_str()) => return,
+            _ => RegistrationView { supported: true, short, state: RegState::Unavailable, ..RegistrationView::default() },
         };
-        let entry = rpc.call("resolveaddress", serde_json::json!({ "address": short })).unwrap_or(serde_json::Value::Null);
-        let flag = |k: &str| entry.get(k).and_then(serde_json::Value::as_bool) == Some(true);
-        let mine = flag("found") && entry.get("capability").and_then(serde_json::Value::as_str) == Some(capability.as_str());
-        let state = if !mine { 0 } else if flag("final") { 2 } else { 1 };
-        out.push(Event::Registration(RegistrationView { supported: true, short, state, burn: crate::format::amount(burn) }));
+        self.reg_ready = (view.state == RegState::Ready).then(|| view.short.clone());
+        out.push(Event::Registration(view));
     }
 
     /// The payment request to `recipient` (contact label or identity), checked against nothing
@@ -710,7 +820,7 @@ impl Core {
             let mut rpc = self.provider.connect(&self.settings.node)?;
             let o = self.open.as_ref().ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
             let (to, label, tag) = resolve_address(rpc.as_mut(), &o.book, o.wallet.chain_id(), recipient)?;
-            return Ok((SendRequest { recipient: to, label, amount, fee }, SendOptions { tag, register: false }));
+            return Ok((SendRequest { recipient: to, label, amount, fee }, SendOptions { tag, register: false, others: vec![] }));
         }
         let o = self.open.as_ref().ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
         let (to, label) = resolve_recipient(&o.book, o.wallet.chain_id(), recipient)?;
@@ -735,8 +845,10 @@ impl Core {
             sync(wallet, rpc.as_mut())?;
             receive(wallet, &keys, rpc.as_mut())?;
             prepare_send_with(wallet, &keys, rpc.as_mut(), req, max_inputs.max(MAX_INPUTS), opts)
-        })?;
+        });
+        // Saved after a failed attempt too: the set asked of a public node is kept.
         let _ = o.wallet.save(&o.path);
+        let prepared = prepared?;
         out.push(Event::Wallet(Some(WalletView::new(&o.wallet, &o.path))));
         self.start_prove(prepared, out)
     }
@@ -774,23 +886,29 @@ impl Core {
     }
 
     /// Make a note of exactly `amount` atoms by paying this wallet. When more than
-    /// [`EXACT_MAX_INPUTS`] notes would be needed, merge notes first on the merge thread.
+    /// [`EXACT_MAX_INPUTS`] notes (fewer when the prover's memory is smaller) would be needed,
+    /// merge notes first on the merge thread.
     fn make_exact_note(&mut self, amount: u64, pass: Secret, out: &mut Vec<Event>) -> Result<(), WalletError> {
         let own = self.open.as_ref().map(|o| o.wallet.address()).ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
         let (req, _) = self.send_request(&own, &crate::format::amount(amount).replace(',', ""), "0")?;
-        let need = req.amount.saturating_add(req.fee);
+        let info = node_info(self.provider.connect(&self.settings.node)?.as_mut())?;
         let o = self.open.as_ref().expect("checked");
-        let merge_first = plan_for_payment(o.wallet.scan(), need, EXACT_MAX_INPUTS, EXACT_MERGE_INPUTS).is_ok_and(|p| !p.groups.is_empty());
+        let inputs = EXACT_MAX_INPUTS.min(self.settings.prover.max_inputs());
+        // The fee floor of the largest exact payment, so that the merges leave room for it.
+        let floor = z0_wallet::fee_floor(&o.wallet, &info, inputs)?;
+        let need = req.amount.saturating_add(req.fee).saturating_add(floor);
+        let merge_first = plan_for_payment(o.wallet.scan(), need, inputs, inputs.min(EXACT_MERGE_INPUTS)).is_ok_and(|p| !p.groups.is_empty());
         if !merge_first {
-            return self.prepare_and_prove(&req, EXACT_MAX_INPUTS, pass, out);
+            return self.prepare_and_prove(&req, inputs, pass, out);
         }
         let connector = self.provider.connector(&self.settings.node)?;
-        self.start_merges(req, connector, pass, out)
+        self.start_merges(req, need, inputs, connector, pass, out)
     }
 
     /// Hand the open wallet to the merge thread: rounds of merges until the exact note fits in
-    /// [`EXACT_MAX_INPUTS`] notes, then the exact payment's witness.
-    fn start_merges(&mut self, req: SendRequest, connector: Connector, pass: Secret, out: &mut Vec<Event>) -> Result<(), WalletError> {
+    /// `inputs` notes, then the exact payment's witness. `need`: what those notes
+    /// must cover, the payment's fee floor included.
+    fn start_merges(&mut self, req: SendRequest, need: u64, inputs: usize, connector: Connector, pass: Secret, out: &mut Vec<Event>) -> Result<(), WalletError> {
         let mut open = self.open.take().ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
         let (lock, prove_one, poll) = (self.lock.clone(), self.prove_fn(), self.merge_poll.as_secs().max(1));
         let (tx, notices) = mpsc::channel();
@@ -803,14 +921,13 @@ impl Core {
                 let (wallet, path) = (&mut open.wallet, open.path.clone());
                 lock.run(pass, |p| {
                     let keys = wallet.unlock(p)?;
-                    let need = req.amount.saturating_add(req.fee);
                     consolidate_for_payment(
                         wallet,
                         &keys,
                         rpc.as_mut(),
                         need,
-                        EXACT_MAX_INPUTS,
-                        EXACT_MERGE_INPUTS,
+                        inputs,
+                        inputs.min(EXACT_MERGE_INPUTS),
                         0,
                         &ProverSlot::from_env(),
                         &mut |prepared| {
@@ -831,7 +948,7 @@ impl Core {
                     let _ = tx.send("The merged notes are final: building the exact note.".into());
                     sync(wallet, rpc.as_mut())?;
                     receive(wallet, &keys, rpc.as_mut())?;
-                    prepare_send_inputs(wallet, &keys, rpc.as_mut(), &req, EXACT_MAX_INPUTS)
+                    prepare_send_inputs(wallet, &keys, rpc.as_mut(), &req, inputs)
                 })
             })();
             (open, r)
@@ -904,7 +1021,13 @@ impl Core {
             Ok(proof) => {
                 out.push(Event::Send(SendStatus::Submitting));
                 match self.submit_proof(&job.prepared, &proof) {
-                    Ok((id, valid_until)) => SendStatus::Submitted { id, valid_until, prove_secs: proof.elapsed.as_secs() },
+                    Ok(o) => {
+                        let (id, valid_until) = (o.submitted().id.clone(), o.submitted().valid_until_height);
+                        match o.unconfirmed() {
+                            None => SendStatus::Submitted { id, valid_until, prove_secs: proof.elapsed.as_secs() },
+                            Some(_) => SendStatus::Unconfirmed { id, valid_until },
+                        }
+                    }
                     Err(e) => SendStatus::Failed(e.to_string()),
                 }
             }
@@ -913,16 +1036,21 @@ impl Core {
             out.push(Event::Wallet(Some(WalletView::new(&o.wallet, &o.path))));
         }
         out.push(Event::Send(status));
+        // A registration just sent shows as confirming at once.
+        if job.prepared.registration {
+            let mut conn = self.provider.connect(&self.settings.node);
+            self.refresh_registration(conn.as_mut().ok().map(|rpc| rpc.as_mut() as &mut dyn z0_wallet::NodeRpc), out);
+        }
     }
 
-    fn submit_proof(&mut self, prepared: &PreparedSend, proof: &ProofOutput) -> Result<(String, u64), WalletError> {
+    /// Submit and record the payment. A lost answer records it too, so its inputs stay locked.
+    fn submit_proof(&mut self, prepared: &PreparedSend, proof: &ProofOutput) -> Result<SubmitOutcome, WalletError> {
         let o = self.open.as_mut().ok_or_else(|| WalletError::Format("the wallet was closed while proving".into()))?;
         let mut rpc = self.provider.connect(&self.settings.node)?;
-        let s = submit_suite(rpc.as_mut(), prepared, &proof.proof, proof.proof_suite)?;
         let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
-        record_pending(&mut o.wallet, prepared, &s, now);
+        let outcome = submit_and_record(&mut o.wallet, rpc.as_mut(), prepared, &proof.proof, proof.proof_suite, now)?;
         o.wallet.save(&o.path)?;
-        Ok((s.id, s.valid_until_height))
+        Ok(outcome)
     }
 
     fn cancel_job(&mut self) {
@@ -932,6 +1060,18 @@ impl Core {
         if let Some(m) = &self.merging {
             m.cancel.store(true, Ordering::Relaxed);
         }
+    }
+
+    /// Stop proving, the staking daemon and the built-in node.
+    pub fn shutdown(&mut self) {
+        self.cancel_job();
+        self.stop_daemon();
+        self.provider.shutdown();
+    }
+
+    /// The built-in node as last checked.
+    pub fn local_node(&self) -> &LocalNode {
+        &self.local
     }
 
     pub fn settings(&self) -> &Settings {
@@ -960,6 +1100,7 @@ impl Core {
             Event::Node(NodeStatus::Unknown),
             Event::Sync(SyncStatus::Idle),
             Event::Prover(self.prover_status()),
+            Event::Local(self.local.clone()),
         ]
     }
 
@@ -1011,7 +1152,7 @@ impl Core {
         self.query.clear();
         out.push(contacts_event(&book, ""));
         out.push(Event::Sync(SyncStatus::Idle));
-        self.open = Some(Open { path, wallet, book });
+        self.open = Some(Open { path, wallet, book, keys: None });
         self.sched.request_now(now);
         self.last_activity = Some(now);
         Ok(notices)
@@ -1070,25 +1211,14 @@ impl Core {
             Command::SignIn { path, pass } => {
                 let r = (|| {
                     // Decrypts the wallet file (a v1 file is upgraded here) and unseals the
-                    // keys with one Argon2id run. While the keys are open, best effort: sync
-                    // and trial-decrypt new payments (finding payments to us needs the keys).
-                    // The keys are dropped when this returns; the data key stays in `wallet`.
-                    let (provider, node) = (&mut self.provider, &self.settings.node);
-                    let pa2 = self.settings.prover.pa2.as_ref().map(|c| c.exe.clone());
-                    let wallet = self.lock.run(pass, |p| {
-                        let (mut wallet, keys) = Wallet::open_with_keys(&path, p)?;
-                        if let Ok(mut rpc) = provider.connect(node) {
-                            bind_owner(&mut wallet, rpc.as_mut(), pa2.as_deref());
-                            if sync(&mut wallet, rpc.as_mut()).is_ok() {
-                                let _ = receive(&mut wallet, &keys, rpc.as_mut());
-                                top_up_claims(&mut wallet, rpc.as_mut(), |w, e| stake::top_up_open_bonds(w, &keys, &path, e));
-                                let _ = wallet.save(&path);
-                            }
-                        }
-                        Ok::<_, WalletError>(wallet)
-                    })?;
+                    // keys with one Argon2id run. Nothing touches the node here: the first
+                    // sync after sign-in uses the keys to find new payments, then drops them.
+                    let (wallet, keys) = self.lock.run(pass, |p| Wallet::open_with_keys(&path, p))?;
                     let auto = wallet.staking().auto_attest;
                     let notices = self.open_wallet(path, wallet, now, &mut out)?;
+                    if let Some(o) = self.open.as_mut() {
+                        o.keys = Some(keys);
+                    }
                     let mut msg = if notices.is_empty() { "Signed in.".to_string() } else { format!("Signed in. {}.", notices.join(". ")) };
                     // Auto-attest was on: the sign-in is the once-per-session unlock.
                     if auto && self.daemon.is_none() {
@@ -1123,6 +1253,12 @@ impl Core {
                 out.push(Event::Settings(self.settings.clone()));
                 out.push(Event::Node(NodeStatus::Unknown));
                 self.sched.request_now(now);
+                out.push(Event::Done { op: Op::Settings, result: r.map_err(|e| e.to_string()) });
+            }
+            Command::SetAutoRegister(on) => {
+                self.settings.auto_register = on;
+                let r = self.persist().map(|()| "Settings saved.".to_string());
+                out.push(Event::Settings(self.settings.clone()));
                 out.push(Event::Done { op: Op::Settings, result: r.map_err(|e| e.to_string()) });
             }
             Command::AddContact { label, capability } => {
@@ -1206,6 +1342,7 @@ impl Core {
             }
             Command::SetAutoAttest { on: true, pass } => {
                 let r = (|| {
+                    self.refuse_public_staking()?;
                     let pass = pass.ok_or_else(|| WalletError::Keys("turning on auto attest needs the passphrase".into()))?;
                     let o = self.open.as_mut().ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
                     let (wallet, path) = (&mut o.wallet, &o.path);
@@ -1244,6 +1381,21 @@ impl Core {
                 };
                 out.push(Event::PaymentProof(r.map_err(|e| e.to_string())));
             }
+            Command::MainnetAddress { pass } => {
+                let exe = self.settings.prover.pa2.as_ref().map(|c| c.exe.clone());
+                let r = match (&self.open, exe) {
+                    (None, _) => Err(WalletError::Format("no wallet is open".into())),
+                    (Some(_), None) => Err(WalletError::Format("The mainnet address needs the payment prover. Set it up in Settings first".into())),
+                    (Some(o), Some(exe)) => {
+                        let kind = z0_wallet::node::MAIN_PAYMENT_KIND;
+                        self.lock.run(pass, |p| {
+                            let keys = o.wallet.unlock(p)?;
+                            crate::model::mainnet_address(&o.wallet, &keys, &|pk: &[u8]| z0_wallet::prover::owner_binding(&exe, kind, pk))
+                        })
+                    }
+                };
+                out.push(Event::MainnetAddress(r.map_err(|e| e.to_string())));
+            }
             Command::VerifyPayment { proof } => {
                 let r = self.provider.connect(&self.settings.node).and_then(|mut rpc| payproof::verify(rpc.as_mut(), &proof, None));
                 out.push(match r {
@@ -1273,10 +1425,7 @@ impl Core {
                 };
                 out.push(Event::Done { op: Op::ViewKey, result: r.map_err(|e| e.to_string()) });
             }
-            Command::Shutdown => {
-                self.cancel_job();
-                self.stop_daemon();
-            }
+            Command::Shutdown => self.shutdown(),
         }
         out
     }
@@ -1303,20 +1452,11 @@ impl Core {
 
     /// The address format a new wallet on this network needs: the note version, and on a note
     /// version 3 chain whose payment suite proves the d2 owner binding, the payment prover that
-    /// computes it. Main and test networks need their node for this; a dev network without one
-    /// gets version 2 addresses.
+    /// computes it. The node says which; without one, main and test take the form their rules
+    /// fix (crate::network) and a dev network gets version 2 addresses.
     fn new_wallet_form(&mut self) -> Result<NewWalletForm, WalletError> {
-        let strict = matches!(self.network.as_str(), "z0-main" | "z0-test");
-        let mut rpc = match self.provider.connect(&self.settings.node) {
-            Ok(rpc) => rpc,
-            Err(_) if !strict => return Ok((2, None)),
-            Err(e) => return Err(WalletError::Format(format!("Start your node first. A new wallet takes its address format from the network ({e})"))),
-        };
-        let (note_version, kind) = match z0_wallet::node::capability_form(rpc.as_mut()) {
-            Ok(v) => v,
-            Err(_) if !strict => return Ok((2, None)),
-            Err(e) => return Err(e),
-        };
+        let mut rpc = self.provider.connect(&self.settings.node).ok();
+        let (note_version, kind) = z0_wallet::node::new_wallet_form(&self.network, rpc.as_deref_mut().map(|r| r as &mut dyn z0_wallet::NodeRpc))?;
         let d2 = match kind {
             None => None,
             Some(kind) => {
@@ -1399,6 +1539,16 @@ impl Core {
             return out;
         }
         self.sched.started();
+        let local = self.provider.local(&self.settings.node);
+        if local != self.local {
+            self.local = local;
+            out.push(Event::Local(self.local.clone()));
+        }
+        // While the built-in node starts or syncs, a public node that cannot answer is no error.
+        let quiet = self.settings.node.mode() == NodeMode::Builtin && !self.local.ready;
+        let register = if self.open.as_ref().is_some_and(|o| o.keys.is_some()) { self.register_at_sign_in() } else { None };
+        let pa2 = self.settings.prover.pa2.as_ref().map(|c| c.exe.clone());
+        let mut registration = None;
         let ok = match self.open.as_mut() {
             None => {
                 let r = self.provider.connect(&self.settings.node).and_then(|mut rpc| node_info(rpc.as_mut()));
@@ -1406,6 +1556,10 @@ impl Core {
                     Ok(info) => {
                         out.push(Event::Node(NodeStatus::Online { network: info.network, height: info.height }));
                         true
+                    }
+                    Err(_) if quiet => {
+                        out.push(Event::Node(NodeStatus::Unknown));
+                        false
                     }
                     Err(e) => {
                         out.push(Event::Node(NodeStatus::from_error(&e)));
@@ -1415,6 +1569,8 @@ impl Core {
             }
             Some(o) => {
                 out.push(Event::Sync(SyncStatus::Syncing));
+                // One try with the sign-in keys, like the sign-in itself did before.
+                let keys = o.keys.take();
                 let mut conn = self.provider.connect(&self.settings.node);
                 let r = match conn.as_mut() {
                     Ok(rpc) => sync(&mut o.wallet, rpc.as_mut()),
@@ -1422,7 +1578,17 @@ impl Core {
                 };
                 match r {
                     Ok(rep) => {
-                        let changed = rep.scanned_blocks > 0 || rep.rewound_blocks > 0;
+                        let mut changed = rep.scanned_blocks > 0 || rep.rewound_blocks > 0;
+                        if let (Some(keys), Ok(rpc)) = (&keys, conn.as_mut()) {
+                            let (w, path, rpc) = (&mut o.wallet, &o.path, rpc.as_mut());
+                            bind_owner(w, rpc, pa2.as_deref());
+                            let _ = receive(w, keys, rpc);
+                            top_up_claims(w, rpc, |w, e| stake::top_up_open_bonds(w, keys, path, e));
+                            if let Some(prover) = &register {
+                                registration = registration_with_funds(w, keys, rpc, prover.as_ref());
+                            }
+                            changed = true;
+                        }
                         let saved = if changed { o.wallet.save(&o.path) } else { Ok(()) };
                         out.push(Event::Node(NodeStatus::Online { network: o.wallet.network().into(), height: rep.tip_height }));
                         out.push(Event::Wallet(Some(WalletView::new(&o.wallet, &o.path))));
@@ -1432,9 +1598,15 @@ impl Core {
                         }
                         if let Ok(rpc) = conn.as_mut() {
                             self.refresh_staking(rpc.as_mut(), &mut out);
-                            self.refresh_registration(rpc.as_mut(), &mut out);
+                            self.refresh_registration(Some(rpc.as_mut()), &mut out);
                         }
                         true
+                    }
+                    Err(_) if quiet => {
+                        out.push(Event::Node(NodeStatus::Unknown));
+                        out.push(Event::Sync(SyncStatus::Idle));
+                        self.refresh_registration(None, &mut out);
+                        false
                     }
                     Err(e) => {
                         let status = NodeStatus::from_error(&e);
@@ -1445,11 +1617,15 @@ impl Core {
                         };
                         out.push(Event::Node(status));
                         out.push(Event::Sync(SyncStatus::Failed(msg)));
+                        self.refresh_registration(None, &mut out);
                         false
                     }
                 }
             }
         };
+        if let Some(prepared) = registration {
+            let _ = self.start_prove(prepared, &mut out);
+        }
         self.sched.finished(Instant::now().max(now), ok);
         out
     }
@@ -1508,7 +1684,10 @@ pub fn spawn(mut core: Core, mut emit: impl FnMut(Event) + Send + 'static) -> Wo
             }
             loop {
                 match rx.recv_timeout(core.wait(Instant::now())) {
-                    Ok(Command::Shutdown) | Err(RecvTimeoutError::Disconnected) => break,
+                    Ok(Command::Shutdown) | Err(RecvTimeoutError::Disconnected) => {
+                        core.shutdown();
+                        break;
+                    }
                     Ok(cmd) => {
                         for e in core.handle(cmd, Instant::now()) {
                             emit(e);
@@ -1543,6 +1722,41 @@ mod tests {
         fn describe(&self) -> &'static str {
             "offline"
         }
+    }
+
+    /// Counts how often the node was stopped.
+    struct Stops(std::sync::Arc<std::sync::atomic::AtomicUsize>);
+    impl NodeProvider for Stops {
+        fn ensure_running(&mut self, _: &NodeConfig) -> Result<(), WalletError> {
+            Ok(())
+        }
+        fn connect(&mut self, cfg: &NodeConfig) -> Result<Box<dyn NodeRpc>, WalletError> {
+            Offline.connect(cfg)
+        }
+        fn shutdown(&mut self) {
+            self.0.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        }
+        fn describe(&self) -> &'static str {
+            "stops"
+        }
+    }
+
+    #[test]
+    fn hidden_window_keeps_the_node_and_quit_stops_it() {
+        use std::sync::atomic::Ordering;
+        let stops = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let core = core(Box::new(Stops(stops.clone()))).with_idle_lock(None);
+        let events = std::sync::Arc::new(std::sync::Mutex::new(0usize));
+        let e = events.clone();
+        let w = spawn(core, move |_| *e.lock().unwrap() += 1);
+        // Closing the window sends the worker nothing: it keeps ticking and the node runs on.
+        w.send(Command::SyncNow);
+        std::thread::sleep(Duration::from_millis(300));
+        assert_eq!(stops.load(Ordering::SeqCst), 0);
+        assert!(*events.lock().unwrap() > 0, "the worker still reports while hidden");
+        // Quit from the tray.
+        w.shutdown(Duration::from_secs(5));
+        assert_eq!(stops.load(Ordering::SeqCst), 1);
     }
 
     /// An empty dev network: only genesis.
@@ -1692,8 +1906,77 @@ mod tests {
     }
 
     fn core(p: Box<dyn NodeProvider>) -> Core {
-        // The fake nodes serve a dev network.
-        Core::new(Settings::default(), None, p, KdfParams::insecure_for_tests(), Duration::from_secs(30)).with_network("z0-dev")
+        // The fake nodes serve a dev network, as the user's own node.
+        let mut s = Settings::default();
+        s.node.builtin = false;
+        Core::new(s, None, p, KdfParams::insecure_for_tests(), Duration::from_secs(30)).with_network("z0-dev")
+    }
+
+    /// A payment prover whose `binding` prints a fixed d2 binding (the real `pa2-prover` with
+    /// Z0_TEST_PA2_PROVER).
+    fn binding_prover(d: &Path) -> ProverConfig {
+        let exe = match std::env::var_os("Z0_TEST_PA2_PROVER") {
+            Some(p) => PathBuf::from(p),
+            None => {
+                let p = d.join("pa2-prover");
+                let check = z0_wallet::recovery::keys_from_entropy(&[0; 32]).unwrap().authorization_key().public_key();
+                let script = format!(
+                    "#!/bin/sh\nif [ \"$5\" = \"{}\" ]; then echo '{{\"binding\":\"{}\"}}'; else echo '{{\"binding\":\"{}\"}}'; fi\n",
+                    hex::encode(check),
+                    z0_wallet::store::MAIN_CHECK_BINDING,
+                    "5a".repeat(64)
+                );
+                std::fs::write(&p, script).unwrap();
+                #[cfg(unix)]
+                {
+                    use std::os::unix::fs::PermissionsExt;
+                    std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755)).unwrap();
+                }
+                p
+            }
+        };
+        let keys = d.join("keys");
+        ProverConfig::pa2(z0_wallet::Pa2Config { exe, suite: 2, kind: "pa2-d2-pqzk".into(), keys: keys.clone(), manifest_sha3_512: "ab".repeat(64), cache: keys })
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn main_wallet_without_a_node_takes_its_form_from_the_profile() {
+        let d = dir("main-offline");
+        let t0 = Instant::now();
+        let pass = "a good passphrase";
+        let main = |s: Settings| Core::new(s, None, Box::new(Offline), KdfParams::insecure_for_tests(), Duration::from_secs(30)).with_network("z0-main");
+
+        // No prover: the d2 binding cannot be made, and the user is told what is missing.
+        let mut c = main(Settings::default());
+        let e = done(&c.handle(Command::Create { path: d.join("none.json"), pass: Secret::new(pass), backup: None }, t0), Op::Create).unwrap_err();
+        assert!(e.contains("payment prover"), "{e}");
+
+        // With the (bundled) prover: created on z0-main, nothing on the first screens is an error.
+        let mut c = main(Settings { prover: binding_prover(&d), ..Settings::default() });
+        let ev = c.start(t0);
+        assert!(ev.contains(&Event::Node(NodeStatus::Unknown)));
+        let ev = c.handle(Command::Create { path: d.join("w.json"), pass: Secret::new(pass), backup: None }, t0);
+        assert!(done(&ev, Op::Create).is_ok(), "{ev:?}");
+        let view = ev.iter().find_map(|e| if let Event::Wallet(Some(v)) = e { Some(v.clone()) } else { None }).unwrap();
+        assert_eq!(view.network, "z0-main");
+        assert!(view.address.starts_with("z01"), "{}", view.address);
+        assert!(crate::qr::address_qr(&view.address).is_ok(), "Receive shows it as a QR code");
+        let w = Wallet::open(&d.join("w.json"), pass.as_bytes()).unwrap();
+        assert_eq!(w.address(), view.address);
+        let cap = w.capability();
+        assert!(cap.windows(35).any(|x| x == b"z0.relation.recipient-capability.v3"), "a note version 3 capability");
+        if std::env::var_os("Z0_TEST_PA2_PROVER").is_none() {
+            assert!(cap.windows(64).any(|x| x == [0x5a; 64]), "carries the d2 binding the prover made");
+        }
+
+        // The built-in node is still starting and the public nodes are down: quiet, not failed.
+        let ev = c.tick(t0);
+        assert!(ev.contains(&Event::Sync(SyncStatus::Idle)) && ev.contains(&Event::Node(NodeStatus::Unknown)), "{ev:?}");
+        assert!(!ev.iter().any(|e| matches!(e, Event::Sync(SyncStatus::Failed(_)) | Event::Node(NodeStatus::Offline(_) | NodeStatus::Problem(_)))));
+        let e = done(&c.handle(Command::Stake { amount: Some(100 * 100_000_000), pass: Secret::new(pass) }, t0), Op::Stake).unwrap_err();
+        assert!(e.contains("when your node has synced"), "{e}");
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     fn done(ev: &[Event], op: Op) -> Result<String, String> {
@@ -1802,6 +2085,114 @@ mod tests {
         let _ = std::fs::remove_dir_all(&d);
     }
 
+    /// A note version 3 node with an address registry and a fee floor. `resolve`: its
+    /// `resolveaddress` answer (`None`: the call fails).
+    struct Registry {
+        network: &'static str,
+        burn: u64,
+        floor: (u64, u64),
+        resolve: Option<Value>,
+    }
+
+    impl NodeRpc for Registry {
+        fn call(&mut self, method: &str, _: Value) -> Result<Value, WalletError> {
+            match method {
+                "getinfo" => Ok(serde_json::json!({"network": self.network, "chain_id": hex::encode(z0_wallet::chain_id_for_network(self.network)), "protocol_version": 1,
+                    "height": 50, "note_version": 3, "registry": {"burn": self.burn, "activation_height": 0},
+                    "fee_floor": {"base": self.floor.0, "per_item": self.floor.1}})),
+                "resolveaddress" => self.resolve.clone().ok_or_else(|| WalletError::Node("cannot reach node: timed out".into())),
+                _ => Err(WalletError::Node("unknown method".into())),
+            }
+        }
+    }
+
+    fn v3_wallet(network: &str) -> Wallet {
+        Wallet::create_with_phrase_as(network, b"a good passphrase", KdfParams::insecure_for_tests(), z0_wallet::CapabilityForm::main_for_tests()).unwrap().0
+    }
+
+    #[test]
+    fn registration_states_and_cost() {
+        let mut w = v3_wallet("z0-main");
+        let short = w.short_address(0).unwrap();
+        let burn = z0_wallet::REGISTRY_BURN;
+        let node = |resolve: Option<Value>| Registry { network: "z0-main", burn, floor: z0_wallet::FEE_FLOOR, resolve };
+        let not_found = serde_json::json!({"found": false});
+        let mine = |fin: bool| serde_json::json!({"found": true, "final": fin, "capability": w.capability_hex()});
+
+        // Not registered: the cost is the burn plus the fee the registration is sent with and
+        // the fee floor of a payment with one input and two outputs.
+        let v = registration_view(&w, &mut node(Some(not_found.clone())), &short).unwrap();
+        assert_eq!((v.supported, v.state, v.funded), (true, RegState::NotCreated, false));
+        let fee = REGISTRATION_FEE + 400_000;
+        assert_eq!((v.burn.as_str(), v.fee.as_str(), v.total.as_str()), ("0.01000000", crate::format::amount(fee).as_str(), crate::format::amount(burn + fee).as_str()));
+        assert_eq!(registration_view(&w, &mut node(Some(mine(false))), &short).unwrap().state, RegState::Confirming);
+        assert_eq!(registration_view(&w, &mut node(Some(mine(true))), &short).unwrap().state, RegState::Ready);
+
+        // No answer, an answer without the flag, another capability under the handle, another
+        // burn or fee floor than the profile's, another chain: no state, and so nothing to create.
+        assert!(registration_view(&w, &mut node(None), &short).is_err());
+        assert!(registration_view(&w, &mut node(Some(serde_json::json!({}))), &short).is_err());
+        assert!(registration_view(&w, &mut node(Some(serde_json::json!({"found": true, "final": true, "capability": "00"}))), &short).is_err());
+        assert!(registration_view(&w, &mut Registry { network: "z0-main", burn: burn * 100, floor: z0_wallet::FEE_FLOOR, resolve: Some(not_found.clone()) }, &short).is_err());
+        assert!(registration_view(&w, &mut Registry { network: "z0-main", burn, floor: (0, 0), resolve: Some(not_found.clone()) }, &short).is_err());
+        assert!(registration_view(&w, &mut Registry { network: "z0-dev", burn, floor: z0_wallet::FEE_FLOOR, resolve: Some(not_found.clone()) }, &short).is_err());
+
+        // A registration that was sent shows as confirming before the node lists it, and only
+        // a pending send marked as one counts.
+        let pending = |registration| z0_wallet::PendingSpend {
+            id: "aa".into(),
+            inputs: vec![],
+            nullifiers: vec![],
+            outputs: vec![],
+            amount: 0,
+            fee: burn,
+            change: 0,
+            to: "self".into(),
+            reference_height: 1,
+            valid_until_height: 300,
+            created_unix: 0,
+            mined_height: None,
+            registration,
+        };
+        w.scan_mut().pending.push(pending(false));
+        assert_eq!(registration_view(&w, &mut node(Some(not_found.clone())), &short).unwrap().state, RegState::NotCreated);
+        w.scan_mut().pending.push(pending(true));
+        assert_eq!(registration_view(&w, &mut node(Some(not_found)), &short).unwrap().state, RegState::Confirming);
+    }
+
+    #[test]
+    fn registration_status_is_unavailable_without_the_node() {
+        let d = dir("regstate");
+        let mut c = core(Box::new(Offline));
+        let w = v3_wallet("z0-main");
+        let short = w.short_address(0).unwrap();
+        c.open = Some(Open { path: d.join("w.json"), book: AddressBook::load_or_new(&d.join("w.json"), &w).unwrap(), wallet: w, keys: None });
+        let states = |ev: &[Event]| ev.iter().filter_map(|e| if let Event::Registration(v) = e { Some((v.supported, v.state, v.short.clone())) } else { None }).collect::<Vec<_>>();
+
+        // The node cannot be reached: "status unavailable", which offers nothing to create.
+        let mut out = Vec::new();
+        c.refresh_registration(None, &mut out);
+        assert_eq!(states(&out), vec![(true, RegState::Unavailable, short.clone())]);
+        // The same when it answers getinfo and not the registry lookup.
+        let mut out = Vec::new();
+        c.refresh_registration(Some(&mut Registry { network: "z0-main", burn: z0_wallet::REGISTRY_BURN, floor: z0_wallet::FEE_FLOOR, resolve: None }), &mut out);
+        assert_eq!(states(&out), vec![(true, RegState::Unavailable, short.clone())]);
+        // A sync that fails reports it too.
+        c.handle(Command::SyncNow, Instant::now());
+        let ev = c.tick(Instant::now());
+        assert_eq!(states(&ev), vec![(true, RegState::Unavailable, short.clone())], "{ev:?}");
+
+        // Once seen final, the address stays shown while the node is away.
+        let fin = serde_json::json!({"found": true, "final": true, "capability": c.open.as_ref().unwrap().wallet.capability_hex()});
+        let mut out = Vec::new();
+        c.refresh_registration(Some(&mut Registry { network: "z0-main", burn: z0_wallet::REGISTRY_BURN, floor: z0_wallet::FEE_FLOOR, resolve: Some(fin) }), &mut out);
+        assert_eq!(states(&out), vec![(true, RegState::Ready, short)]);
+        let mut out = Vec::new();
+        c.refresh_registration(None, &mut out);
+        assert!(out.is_empty());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
     #[test]
     fn sync_against_a_node_updates_view_and_schedules_next() {
         let d = dir("sync");
@@ -1826,6 +2217,44 @@ mod tests {
         assert!(c.tick(t0 + Duration::from_secs(10)).is_empty());
         c.handle(Command::SyncNow, t0 + Duration::from_secs(11));
         assert!(!c.tick(t0 + Duration::from_secs(11)).is_empty());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// Genesis, counting connections.
+    struct Counted(std::sync::Arc<std::sync::atomic::AtomicUsize>);
+    impl NodeProvider for Counted {
+        fn ensure_running(&mut self, _: &NodeConfig) -> Result<(), WalletError> {
+            Ok(())
+        }
+        fn connect(&mut self, cfg: &NodeConfig) -> Result<Box<dyn NodeRpc>, WalletError> {
+            self.0.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            Genesis.connect(cfg)
+        }
+        fn describe(&self) -> &'static str {
+            "counted"
+        }
+    }
+
+    #[test]
+    fn sign_in_does_not_wait_for_the_node() {
+        use std::sync::atomic::Ordering;
+        let d = dir("signin-fast");
+        let wp = d.join("w.json");
+        let t0 = Instant::now();
+        let mut c = core(Box::new(Offline));
+        c.handle(Command::Create { path: wp.clone(), pass: Secret::new("a good passphrase"), backup: None }, t0);
+        let calls = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let mut c = core(Box::new(Counted(calls.clone())));
+        let ev = c.handle(Command::SignIn { path: wp.clone(), pass: Secret::new("a good passphrase") }, t0);
+        assert!(done(&ev, Op::SignIn).is_ok());
+        assert!(ev.iter().any(|e| matches!(e, Event::Wallet(Some(_)))), "{ev:?}");
+        assert_eq!(calls.load(Ordering::SeqCst), 0, "sign-in reached the node");
+        assert!(c.open.as_ref().unwrap().keys.is_some());
+        // The first sync uses the keys and drops them.
+        let ev = c.tick(t0);
+        assert!(ev.contains(&Event::Sync(SyncStatus::Synced { tip: 0, new_notes: 0, rewound: 0 })), "{ev:?}");
+        assert!(calls.load(Ordering::SeqCst) > 0);
+        assert!(c.open.as_ref().unwrap().keys.is_none());
         let _ = std::fs::remove_dir_all(&d);
     }
 
@@ -1885,6 +2314,25 @@ mod tests {
         // Cancel with nothing running is harmless.
         assert!(c.handle(Command::CancelSend, t0).is_empty());
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// Registration with the first funds is on by default, also for settings files from before
+    /// it, needs a usable prover and stops with the setting.
+    #[test]
+    fn short_address_registration_at_sign_in_follows_the_setting() {
+        assert!(Settings::default().auto_register);
+        assert!(serde_json::from_str::<Settings>("{}").unwrap().auto_register);
+        let t0 = Instant::now();
+        let c = core(Box::new(Genesis));
+        assert!(c.register_at_sign_in().is_none(), "no prover is configured");
+        let never: ProveOverride = Arc::new(|_, _| Err(WalletError::Format("no prover in this test".into())));
+        let mut c = core(Box::new(Genesis)).with_prove_override(never);
+        assert!(matches!(c.register_at_sign_in(), Some(None)));
+        let ev = c.handle(Command::SetAutoRegister(false), t0);
+        assert!(ev.iter().any(|e| matches!(e, Event::Settings(s) if !s.auto_register)), "{ev:?}");
+        assert!(!c.settings().auto_register && c.register_at_sign_in().is_none());
+        c.handle(Command::SetAutoRegister(true), t0);
+        assert!(matches!(c.register_at_sign_in(), Some(None)));
     }
 
     #[test]

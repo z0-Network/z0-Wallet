@@ -142,6 +142,9 @@ export global WalletState {
     in property <bool> reg-supported;
     in property <int> reg-state;
     in property <string> reg-burn;
+    in property <string> reg-fee;
+    in property <string> reg-total;
+    in property <bool> reg-funded;
     in property <string> short-address;
     in property <image> address-qr;
     in property <string> address-qr-info;
@@ -152,6 +155,8 @@ export global WalletState {
     in property <string> total: "0.00000000";
     in property <string> spendable: "0.00000000";
     in property <string> immature: "0.00000000";
+    // How long rewards take to mature on the wallet's chain ("a day", "about a week").
+    in property <string> maturity-span;
     // Spendable share of the total, 0 to 1 (the balance bar).
     in property <float> spendable-share;
     in property <string> miner: "0.00000000";
@@ -161,6 +166,9 @@ export global WalletState {
     in property <string> pending-out: "0.00000000";
     in property <int> pending-count;
     in property <string> largest-note: "0.00000000";
+    // Stake: the most a new stake can take (empty below the smallest bond), in whole Z0 too.
+    in property <string> stake-max;
+    in property <int> stake-max-whole;
 
     // Send: 0 idle, 1 preparing, 2 proving, 3 submitting, 4 submitted, 5 cancelled, 6 failed.
     in property <bool> prover-configured;
@@ -222,9 +230,14 @@ export global WalletState {
     in property <string> token-file;
     // Light wallet: public nodes instead of the own node (staking off).
     in property <bool> node-public;
+    // The built-in node is the chosen mode, and the wallet uses the public nodes right now
+    // (public mode, or the built-in node still syncing).
+    in property <bool> node-builtin;
+    in property <bool> node-light;
     in property <string> public-urls;
     in property <string> node-provider;
     in property <int> theme-mode;
+    in property <bool> auto-register;
     in property <string> settings-path;
 
     // Recovery phrase sheet (Create, Settings): the words while shown, whether the quiz runs,
@@ -258,14 +271,24 @@ export global WalletState {
     callback copy-phrase();
     callback export-backup(/* pass */ string, /* backup */ string, /* key */ string);
     callback save-settings(/* url */ string, /* token file */ string);
+    callback save-builtin();
     callback save-public(/* public node URLs, one per line or comma separated */ string);
     callback set-theme(int);
+    callback set-auto-register(bool);
     pure callback url-warning(string) -> string;
 
     // Receive: show address `index` (0 primary), or derive a new one.
     callback select-address(int);
     callback new-address(/* label */ string, /* pass */ string);
     callback register-address(/* pass */ string);
+    // The test network wallet's mainnet address (empty until shown; never on main).
+    in property <bool> show-mainnet;
+    in property <string> mainnet-address;
+    in property <string> mainnet-short;
+    in property <string> mainnet-hex;
+    in property <string> mainnet-fingerprint;
+    in property <string> mainnet-error;
+    callback mainnet-address-show(/* pass */ string);
 
     // Send
     callback send-payment(/* recipient: contact label, z0 address or hex */ string, /* amount */ string, /* fee */ string, /* pass */ string);

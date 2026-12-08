@@ -5,45 +5,202 @@
 #   packaging/desktop/build.sh windows   # x86_64-pc-windows-gnu zip (on Linux, needs mingw-w64)
 #   packaging/desktop/build.sh macos     # universal .app in a zip (on macOS, needs Xcode tools)
 #
-# Output goes to dist/. The wallet talks to a z0d over RPC (Settings), so the same build works on
-# any chain the node runs: a re-initialised chain only needs the node, not a new wallet.
+# Output goes to dist/. The Linux and Windows archives are complete wallets: besides the GUI they
+# hold the built-in node z0d (features z0-node/pqzk, as packaging/release/build.sh builds it),
+# the payment prover pa2-prover (payment-air pqzk build), the stake prover sa2-prover (stake-air
+# pqzk build) and the network bundle the wallet finds next to its executable:
+#
+#   network/payment-suites/pa2-main/   the PA2-MAIN key package
+#   network/stake-suites/sa2-main/     the SA2-MAIN key package
+#   network/payment-suites/pa2-test/   the PA2-TEST key package (with --pa2-test-keys)
+#   network/stake-suites/sa2-test/     the SA2-TEST key package (with --sa2-test-keys)
+#   network/genesis.json               once the chain is launched
+#   network/test/genesis.json          the test network's
+#
+# Windows keeps everything beside "z0 Wallet.exe"; Linux has bin/ and share/z0-wallet/network/.
+# The wallet runs on the test network when started with --test.
+#
+# Options (or the environment variables in brackets):
+#   --pa2-keys <dir>        PA2-MAIN key package [Z0_PA2_KEYS]
+#   --sa2-keys <dir>        SA2-MAIN key package [Z0_SA2_KEYS]
+#   --pa2-test-keys <dir>   PA2-TEST key package [Z0_PA2_TEST_KEYS] (optional)
+#   --sa2-test-keys <dir>   SA2-TEST key package [Z0_SA2_TEST_KEYS] (optional)
+#   --network <dir>         a network bundle holding genesis.json [Z0_NETWORK] (optional)
+#   --test-network <dir>    the same for the test network [Z0_TEST_NETWORK] (optional)
+#   --target-dir <dir>      cargo target directory for all three workspaces [CARGO_TARGET_DIR]
+#   --one-day               main with the one-day reward maturity (feature one-day) [Z0_ONE_DAY=1]
+# The sibling sources payment-air, stake-air and zk-backend-m5 sit next to project.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../.." && pwd)
+sib=$(cd "$root/.." && pwd)
 cd "$root"
+
+os="${1:-}"
+[ $# -gt 0 ] && shift
+pa2_keys="${Z0_PA2_KEYS:?set Z0_PA2_KEYS to the PA2-MAIN key package directory}"
+sa2_keys="${Z0_SA2_KEYS:?set Z0_SA2_KEYS to the SA2-MAIN key package directory}"
+pa2_test_keys="${Z0_PA2_TEST_KEYS:-}"
+sa2_test_keys="${Z0_SA2_TEST_KEYS:-}"
+network="${Z0_NETWORK:-}"
+test_network="${Z0_TEST_NETWORK:-}"
+tdir="${CARGO_TARGET_DIR:-$root/target}"
+one_day="${Z0_ONE_DAY:-0}"
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --pa2-keys) pa2_keys="$2"; shift 2 ;;
+        --sa2-keys) sa2_keys="$2"; shift 2 ;;
+        --pa2-test-keys) pa2_test_keys="$2"; shift 2 ;;
+        --sa2-test-keys) sa2_test_keys="$2"; shift 2 ;;
+        --network) network="$2"; shift 2 ;;
+        --test-network) test_network="$2"; shift 2 ;;
+        --target-dir) tdir="$2"; shift 2 ;;
+        --one-day) one_day=1; shift ;;
+        *) echo "build.sh: unknown argument $1" >&2; exit 2 ;;
+    esac
+done
+export CARGO_TARGET_DIR="$tdir"
+
+# Build-host paths stay out of the binaries. The last matching prefix wins, widest first.
+remap="$HOME=/build ${RUSTUP_HOME:-$HOME/.rustup}=/rustup ${CARGO_HOME:-$HOME/.cargo}=/cargo $sib=/z0"
+for s in "$sib"/*; do
+    real="$(realpath "$s")"
+    [ "$real" = "$s" ] || remap="$remap $real=/z0/${s#$sib/}"
+done
+remap="$remap $tdir=/target"
+rf= cf=
+for m in $remap; do rf="$rf --remap-path-prefix=$m" cf="$cf -ffile-prefix-map=$m"; done
+export RUSTFLAGS="${RUSTFLAGS:-}$rf" CFLAGS="${CFLAGS:-}$cf" CXXFLAGS="${CXXFLAGS:-}$cf"
+if [ -n "$pa2_test_keys$sa2_test_keys" ] && { [ -z "$pa2_test_keys" ] || [ -z "$sa2_test_keys" ]; }; then
+    echo "build.sh: give both test key packages or neither" >&2; exit 2
+fi
+
 version=$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json,sys; print(next(p["version"] for p in json.load(sys.stdin)["packages"] if p["name"]=="z0-wallet-gui"))')
 dist="$root/dist"
-tdir="${CARGO_TARGET_DIR:-$root/target}"
-notices="$root/ui/fonts"
+notices="$root/crates/z0-wallet-gui/ui/fonts"
 mkdir -p "$dist"
-build() { cargo build --release --locked -p z0-wallet-gui --bin z0-wallet-gui --target "$1"; }
+gfeat=() zfeat=pqzk
+if [ "$one_day" = 1 ]; then
+    version="$version-one-day" gfeat=(--features one-day) zfeat=pqzk,one-day
+fi
+build() { cargo build --release --locked -p z0-wallet-gui "${gfeat[@]}" --bin z0-wallet-gui --target "$1"; }
 
-case "${1:-}" in
+# z0d and the two provers for target $1.
+build_tools() {
+    cargo build --release --locked -p z0-node --features "$zfeat" --bin z0d --target "$1"
+    (cd "$sib/payment-air/pqzk" && cargo build --release --locked -p payment-air --bin pa2-prover --target "$1")
+    (cd "$sib/stake-air/pqzk" && cargo build --release --locked -p stake-air --bin sa2-prover --target "$1")
+}
+
+# The network bundle in $1.
+stage_network() {
+    for k in "$pa2_keys" "$sa2_keys" $pa2_test_keys $sa2_test_keys; do
+        [ -f "$k/manifest.txt" ] || { echo "build.sh: no manifest.txt in key package $k" >&2; exit 2; }
+    done
+    mkdir -p "$1/payment-suites" "$1/stake-suites"
+    cp -rL "$pa2_keys" "$1/payment-suites/pa2-main"
+    cp -rL "$sa2_keys" "$1/stake-suites/sa2-main"
+    if [ -n "$pa2_test_keys" ]; then
+        cp -rL "$pa2_test_keys" "$1/payment-suites/pa2-test"
+        cp -rL "$sa2_test_keys" "$1/stake-suites/sa2-test"
+    fi
+    if [ -n "$network" ]; then
+        [ -s "$network/genesis.json" ] || { echo "build.sh: $network has no genesis.json" >&2; exit 2; }
+        cp "$network/genesis.json" "$1/"
+    fi
+    if [ -n "$test_network" ]; then
+        [ -s "$test_network/genesis.json" ] || { echo "build.sh: $test_network has no genesis.json" >&2; exit 2; }
+        mkdir -p "$1/test"
+        cp "$test_network/genesis.json" "$1/test/"
+    fi
+    for m in "$1"/*-suites/*/manifest.txt; do
+        check_keys "$(dirname "$m")"
+        echo "manifest ${m#$1/} sha3-512 $(openssl dgst -sha3-512 -r "$m" | cut -d' ' -f1)"
+    done
+}
+
+# Every key file the manifest in $1 names is there with its SHA3-512.
+check_keys() {
+    python3 - "$1" <<'EOF'
+import hashlib, os, sys
+d = sys.argv[1]
+n = 0
+for line in open(os.path.join(d, "manifest.txt")):
+    t = line.split()
+    if not t or not t[-1].endswith(".bin"):
+        continue
+    want = next((x for x in t if len(x) == 128), None)
+    p = os.path.join(d, t[-1])
+    if not os.path.isfile(p):
+        sys.exit(f"build.sh: {p} named in manifest.txt is missing")
+    if want and hashlib.sha3_512(open(p, "rb").read()).hexdigest() != want.lower():
+        sys.exit(f"build.sh: {p} does not match manifest.txt")
+    n += 1
+if n == 0:
+    sys.exit(f"build.sh: {d}/manifest.txt names no key file")
+EOF
+}
+
+# The archive $1 holds the key packages under the prefix $2.
+check_archive() {
+    python3 - "$1" "$2" "${pa2_test_keys:+test}" <<'EOF'
+import sys, tarfile, zipfile
+path, prefix, test = sys.argv[1], sys.argv[2], sys.argv[3]
+names = zipfile.ZipFile(path).namelist() if path.endswith(".zip") else tarfile.open(path).getnames()
+packages = ["payment-suites/pa2-main", "stake-suites/sa2-main"]
+if test:
+    packages += ["payment-suites/pa2-test", "stake-suites/sa2-test"]
+for k in packages:
+    files = [n for n in names if n.startswith(f"{prefix}/{k}/") and n.endswith(".bin")]
+    if f"{prefix}/{k}/manifest.txt" not in names or not files:
+        sys.exit(f"build.sh: {path} lacks the key package {prefix}/{k}")
+EOF
+}
+
+sums() { (cd "$1" && find . -type f ! -name SHA256SUMS -printf '%P\n' | sort | xargs -d '\n' sha256sum > SHA256SUMS); }
+
+case "$os" in
 linux)
     t=x86_64-unknown-linux-gnu
     build $t
+    build_tools $t
+    r="$tdir/$t/release"
     d="$dist/z0-wallet-$version-$t"
     rm -rf "$d"; mkdir -p "$d/bin" "$d/share/applications" "$d/share/icons/hicolor/256x256/apps" "$d/share/icons/hicolor/512x512/apps" "$d/share/icons/hicolor/scalable/apps"
-    install -m 755 "$tdir/$t/release/z0-wallet-gui" "$d/bin/"
+    install -m 755 "$r/z0-wallet-gui" "$r/z0d" "$r/pa2-prover" "$r/sa2-prover" "$d/bin/"
+    stage_network "$d/share/z0-wallet/network"
     install -m 644 "$here/z0-wallet.desktop" "$d/share/applications/"
     install -m 644 "$here/z0-wallet-256.png" "$d/share/icons/hicolor/256x256/apps/z0-wallet.png"
     install -m 644 "$here/z0-wallet-512.png" "$d/share/icons/hicolor/512x512/apps/z0-wallet.png"
     install -m 644 "$here/z0-wallet.svg" "$d/share/icons/hicolor/scalable/apps/z0-wallet.svg"
     install -m 644 "$here/THIRD-PARTY.txt" "$notices/OFL.txt" -t "$d/" 2>/dev/null || { cp "$here/THIRD-PARTY.txt" "$d/"; cp "$notices/OFL.txt" "$d/"; }
-    (cd "$d" && find . -type f ! -name SHA256SUMS | sort | xargs sha256sum > SHA256SUMS)
+    sums "$d"
     tar -C "$dist" -czf "$d.tar.gz" "$(basename "$d")"
+    check_archive "$d.tar.gz" "$(basename "$d")/share/z0-wallet/network"
     echo "$d.tar.gz";;
 windows)
     t=x86_64-pc-windows-gnu
     build $t
+    build_tools $t
+    r="$tdir/$t/release"
     d="$dist/z0-wallet-$version-$t"
     rm -rf "$d"; mkdir -p "$d"
-    cp "$tdir/$t/release/z0-wallet-gui.exe" "$d/z0 Wallet.exe"
+    cp "$r/z0-wallet-gui.exe" "$d/z0 Wallet.exe"
+    cp "$r/z0d.exe" "$r/pa2-prover.exe" "$r/sa2-prover.exe" "$d/"
+    # The import libraries name their symbols after the build directory.
+    x86_64-w64-mingw32-strip "$d"/*.exe
+    stage_network "$d/network"
+    if [ -n "$pa2_test_keys" ]; then
+        printf '@start "" "%%~dp0z0 Wallet.exe" --test\r\n' > "$d/z0 Wallet (test network).cmd"
+    fi
     cp "$here/z0-wallet.ico" "$here/THIRD-PARTY.txt" "$notices/OFL.txt" "$d/"
-    (cd "$d" && sha256sum "z0 Wallet.exe" z0-wallet.ico THIRD-PARTY.txt OFL.txt > SHA256SUMS)
+    sums "$d"
     (cd "$dist" && rm -f "$(basename "$d").zip" && python3 -c 'import shutil,sys; shutil.make_archive(sys.argv[1], "zip", ".", sys.argv[1])' "$(basename "$d")")
+    check_archive "$d.zip" "$(basename "$d")/network"
     echo "$d.zip";;
 macos)
+    # The GUI only: z0d and the provers are not built for macOS yet, so this wallet uses the
+    # public nodes and a prover set in Settings.
     for t in aarch64-apple-darwin x86_64-apple-darwin; do build $t; done
     app="$dist/z0 Wallet.app"
     rm -rf "$app"; mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
@@ -57,5 +214,5 @@ macos)
     (cd "$dist" && ditto -c -k --keepParent "z0 Wallet.app" "z0-wallet-$version-macos-universal.zip")
     echo "$dist/z0-wallet-$version-macos-universal.zip";;
 *)
-    echo "usage: $0 linux|windows|macos" >&2; exit 2;;
+    echo "usage: $0 linux|windows|macos [--pa2-keys DIR] [--sa2-keys DIR] [--pa2-test-keys DIR] [--sa2-test-keys DIR] [--network DIR] [--test-network DIR] [--target-dir DIR] [--one-day]" >&2; exit 2;;
 esac

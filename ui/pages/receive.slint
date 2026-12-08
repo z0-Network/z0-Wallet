@@ -4,7 +4,7 @@ import { ScrollView } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { WalletState, AddressRow, RecipientCheck } from "../state.slint";
 import { Card, Icon, Heading, Muted, Caption, FieldLabel, PageHeader, Banner, Pill, ZButton, ButtonKind, CopyButton,
-    LinkButton, TextField, Field, SectionTitle, FingerprintText } from "../components.slint";
+    LinkButton, TextField, Field, SectionTitle, FingerprintText, KeyValue } from "../components.slint";
 
 component QrCard inherits Card {
     // Two screen pixels per module keep the code crisp (the image has one pixel per module).
@@ -190,8 +190,8 @@ component RequestCard inherits Card {
         }
         Field {
             horizontal-stretch: 1;
-            label: "FROM (YOUR NAME OR SHOP)";
-            TextField { text <=> root.label; label: "Requester name"; placeholder: "e.g. Alice's bakery"; }
+            label: "FROM (YOUR NAME)";
+            TextField { text <=> root.label; label: "Requester name"; placeholder: "e.g. Alex"; }
         }
     }
     if root.narrow : Field {
@@ -199,8 +199,8 @@ component RequestCard inherits Card {
         TextField { text <=> root.amount; label: "Requested amount"; placeholder: "0.00"; }
     }
     if root.narrow : Field {
-        label: "FROM (YOUR NAME OR SHOP)";
-        TextField { text <=> root.label; label: "Requester name"; placeholder: "e.g. Alice's bakery"; }
+        label: "FROM (YOUR NAME)";
+        TextField { text <=> root.label; label: "Requester name"; placeholder: "e.g. Alex"; }
     }
     Field {
         label: "MESSAGE (OPTIONAL)";
@@ -236,46 +236,95 @@ component RequestCard inherits Card {
     }
 }
 
-// Register the short address once (note version 3 chains): a payment to this wallet that
-// burns the registry fee. Gone once the registration is final.
+// The short address next to the full one (note version 3 chains), usable once registered: a
+// payment to this wallet that burns the registry fee, made at sign in with the first funds
+// when the setting is on, or with the button. Gone once the registration is final.
 component RegisterCard inherits Card {
     property <string> pass;
+    property <bool> confirm;
+    property <bool> started;
     property <bool> sending: WalletState.send-state >= 1 && WalletState.send-state <= 3;
     HorizontalLayout {
         SectionTitle {
             title: "Short address";
             icon: @image-url("../icons/qr.svg");
-            Pill { text: WalletState.reg-state == 1 ? "Confirming" : "Not registered"; tone: WalletState.reg-state == 1 ? 2 : 4; dot: true; }
-        }
-    }
-    Text {
-        text: WalletState.short-address;
-        font-family: Theme.mono;
-        font-size: Theme.size-small;
-        color: Theme.muted;
-        wrap: word-wrap;
-    }
-    if WalletState.reg-state == 0 : Caption { text: "Register once to be paid at this address. " + WalletState.reg-burn + " Z0 is burned."; }
-    if WalletState.reg-state == 0 : HorizontalLayout {
-        spacing: 10px;
-        TextField {
-            horizontal-stretch: 1;
-            text <=> root.pass;
-            input-type: password;
-            icon: @image-url("../icons/lock.svg");
-            label: "Passphrase";
-            placeholder: "Passphrase";
-        }
-        ZButton {
-            text: root.sending ? WalletState.send-text : "Register";
-            kind: ButtonKind.primary;
-            enabled: root.pass != "" && !root.sending && !WalletState.busy;
-            clicked => {
-                WalletState.register-address(root.pass);
-                root.pass = "";
+            Pill {
+                text: WalletState.reg-state == 1 ? "Confirming" : WalletState.reg-state == 3 ? "Status unavailable" : "Not usable yet";
+                tone: WalletState.reg-state == 1 ? 2 : 4;
+                dot: true;
             }
         }
     }
+    HorizontalLayout {
+        spacing: 12px;
+        Text {
+            text: WalletState.short-address;
+            font-family: Theme.mono;
+            font-size: Theme.size-small;
+            color: Theme.muted;
+            wrap: word-wrap;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+        CopyButton { value: WalletState.short-address; idle-text: "Copy"; small: true; }
+    }
+    if WalletState.reg-state == 1 : Caption { text: "Confirming registration. The short address is ready once it is final, in about 10 minutes."; }
+    if WalletState.reg-state == 3 : Caption { text: "The node did not answer. The status returns when the node is reachable."; }
+    if WalletState.reg-state == 0 && !WalletState.reg-funded && WalletState.auto-register : Caption { text: "Receive your first Z0 at the full address above. The short address is then created for " + WalletState.reg-total + " Z0."; }
+    if WalletState.reg-state == 0 && !WalletState.reg-funded && !WalletState.auto-register : Caption { text: "Creating it costs " + WalletState.reg-total + " Z0. Receive your first Z0 at the full address above."; }
+    if WalletState.reg-state == 0 && WalletState.reg-funded && !root.confirm : HorizontalLayout {
+        spacing: 10px;
+        Caption {
+            horizontal-stretch: 1;
+            vertical-alignment: center;
+            text: "A shorter address for receiving Z0 in this wallet. Your full address keeps working.";
+        }
+        ZButton {
+            text: root.sending ? WalletState.send-text : "Create short address";
+            kind: ButtonKind.primary;
+            enabled: !root.sending && !WalletState.busy;
+            clicked => {
+                root.confirm = true;
+            }
+        }
+    }
+    if WalletState.reg-state == 0 && WalletState.reg-funded && root.confirm : VerticalLayout {
+        spacing: 10px;
+        KeyValue { key: "Registration burn"; value: WalletState.reg-burn + " Z0"; }
+        KeyValue { key: "Network fee"; value: WalletState.reg-fee + " Z0"; }
+        KeyValue { key: "Total"; value: WalletState.reg-total + " Z0"; strong: true; }
+        HorizontalLayout {
+            spacing: 10px;
+            TextField {
+                horizontal-stretch: 1;
+                text <=> root.pass;
+                input-type: password;
+                icon: @image-url("../icons/lock.svg");
+                label: "Passphrase";
+                placeholder: "Passphrase";
+            }
+            ZButton {
+                text: "Cancel";
+                kind: ButtonKind.secondary;
+                clicked => {
+                    root.pass = "";
+                    root.confirm = false;
+                }
+            }
+            ZButton {
+                text: "Create short address";
+                kind: ButtonKind.primary;
+                enabled: root.pass != "" && !root.sending && !WalletState.busy;
+                clicked => {
+                    WalletState.register-address(root.pass);
+                    root.pass = "";
+                    root.confirm = false;
+                    root.started = true;
+                }
+            }
+        }
+    }
+    if root.started && WalletState.reg-state == 0 && WalletState.send-state == 6 : Caption { text: WalletState.send-text; color: Theme.danger; }
 }
 
 component AddressLine inherits Rectangle {
@@ -422,6 +471,60 @@ component AddressesCard inherits Card {
     }
 }
 
+// On the test network: this wallet's address on the main network, for handing over.
+component MainnetCard inherits Card {
+    property <string> pass;
+    SectionTitle {
+        title: "Mainnet address";
+        icon: @image-url("../icons/qr.svg");
+    }
+    if WalletState.mainnet-address == "" : HorizontalLayout {
+        spacing: 10px;
+        TextField {
+            horizontal-stretch: 1;
+            text <=> root.pass;
+            input-type: password;
+            icon: @image-url("../icons/lock.svg");
+            label: "Passphrase";
+            placeholder: "Passphrase";
+            accepted => {
+                if root.pass != "" {
+                    WalletState.mainnet-address-show(root.pass);
+                    root.pass = "";
+                }
+            }
+        }
+        ZButton {
+            text: "Show";
+            kind: ButtonKind.primary;
+            enabled: root.pass != "" && !WalletState.busy;
+            clicked => {
+                WalletState.mainnet-address-show(root.pass);
+                root.pass = "";
+            }
+        }
+    }
+    if WalletState.mainnet-error != "" : Caption { text: WalletState.mainnet-error; color: Theme.danger; }
+    if WalletState.mainnet-address != "" : VerticalLayout {
+        spacing: 10px;
+        FingerprintText { value: WalletState.mainnet-fingerprint; size: 16px; }
+        Text {
+            text: WalletState.mainnet-short;
+            font-family: Theme.mono;
+            font-size: Theme.size-small;
+            color: Theme.muted;
+            wrap: word-wrap;
+        }
+        HorizontalLayout {
+            spacing: 10px;
+            alignment: start;
+            CopyButton { value: WalletState.mainnet-address; idle-text: "Copy address"; kind: ButtonKind.primary; }
+            CopyButton { value: WalletState.mainnet-short; idle-text: "Copy short address"; }
+            CopyButton { value: WalletState.mainnet-hex; idle-text: "Copy raw hex"; }
+        }
+    }
+}
+
 export component ReceivePage inherits Rectangle {
     in-out property <bool> new-open;
     // The payment request being made (kept while switching pages).
@@ -478,6 +581,8 @@ export component ReceivePage inherits Rectangle {
             }
 
             AddressesCard { new-open <=> root.new-open; }
+
+            if WalletState.show-mainnet : MainnetCard { }
 
             if WalletState.prefix-note != "" : Banner {
                 kind: 1;

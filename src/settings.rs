@@ -5,8 +5,10 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 use z0_wallet::store::write_private;
+use z0_wallet::sa2_prover::Sa2Config;
 use z0_wallet::{ProverConfig, WalletError};
 
+use crate::bundle::Bundle;
 use crate::platform;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -50,6 +52,28 @@ pub struct NodeConfig {
     /// Public light-wallet nodes (`z0d --public-rpc`), tried in order.
     #[serde(default)]
     pub public_urls: Vec<String>,
+    /// The built-in node: the wallet runs the z0d it ships with and uses the public nodes until
+    /// that node has synced. Takes precedence over `public`.
+    #[serde(default)]
+    pub builtin: bool,
+}
+
+/// How the wallet reaches the chain.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NodeMode {
+    Builtin,
+    Public,
+    Own,
+}
+
+impl NodeConfig {
+    pub fn mode(&self) -> NodeMode {
+        match (self.builtin, self.public) {
+            (true, _) => NodeMode::Builtin,
+            (false, true) => NodeMode::Public,
+            _ => NodeMode::Own,
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -59,35 +83,71 @@ pub struct Settings {
     /// The wallet opened last (offered on the sign-in screen).
     pub wallet_path: Option<PathBuf>,
     pub theme: ThemeMode,
-    /// The external OpenVM prover (Send is enabled only when it is configured).
+    /// The payment prover (Send is enabled only when it is configured).
     pub prover: ProverConfig,
+    /// The stake prover (`sa2-prover`) for staking on a network with stake suites.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stake_prover: Option<Sa2Config>,
+    /// Register the short address with the first funds the wallet holds the keys for (sign-in,
+    /// or a payment), paying the registry burn and the fee floor.
+    pub auto_register: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
         Self {
             node: NodeConfig {
-                url: crate::DEFAULT_NODE_URL.into(),
+                url: crate::default_node_url(),
                 token_file: platform::default_token_file(),
                 public: false,
-                public_urls: z0_wallet::light::DEFAULT_PUBLIC_NODES.iter().map(|s| (*s).to_string()).collect(),
+                public_urls: crate::public_nodes(),
+                builtin: true,
             },
             wallet_path: None,
             theme: ThemeMode::System,
             prover: ProverConfig::default(),
+            stake_prover: None,
+            auto_register: true,
         }
     }
 }
 
 impl Settings {
+    /// Use the provers shipped with the wallet where the settings name none that exists (a first
+    /// start, or a wallet moved to another folder). Proving keys are cached under `cache`.
+    pub fn with_bundle(mut self, bundle: &Bundle, cache: &Path) -> Self {
+        let kind = crate::network::Kind::of(crate::network());
+        if self.prover.check().is_err() {
+            if let Some(p) = bundle.payment_prover(kind, cache) {
+                self.prover = p;
+            }
+        }
+        if self.stake_prover.as_ref().is_none_or(|s| s.check().is_err()) {
+            self.stake_prover = bundle.stake_prover(kind, cache).or(self.stake_prover);
+        }
+        self
+    }
+
     /// Load from `path`; a missing file gives the defaults, an unreadable one the defaults plus
     /// a message for the user (the bad file is left alone until the next save).
     pub fn load(path: &Path) -> (Self, Option<String>) {
         match std::fs::read(path) {
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => (Self::default(), None),
             Err(e) => (Self::default(), Some(format!("Could not read settings ({e}). Using defaults."))),
-            Ok(bytes) => match serde_json::from_slice(&bytes) {
-                Ok(s) => (s, None),
+            Ok(bytes) => match serde_json::from_slice::<Self>(&bytes) {
+                Ok(mut s) => {
+                    // Files from before the built-in node: the old default local node becomes the
+                    // built-in one, and an empty public list takes the defaults.
+                    let raw: serde_json::Value = serde_json::from_slice(&bytes).unwrap_or_default();
+                    let n = &mut s.node;
+                    if raw["node"].get("builtin").is_none() && !n.public && n.url == crate::DEFAULT_NODE_URL {
+                        n.builtin = true;
+                    }
+                    if n.public_urls.is_empty() {
+                        n.public_urls = crate::public_nodes();
+                    }
+                    (s, None)
+                }
                 Err(e) => (Self::default(), Some(format!("Settings file is damaged ({e}). Using defaults."))),
             },
         }
@@ -196,6 +256,18 @@ mod tests {
         let (s3, _) = Settings::load(&p);
         assert_eq!(s3.theme, ThemeMode::Light);
         assert_eq!(s3.node.url, crate::DEFAULT_NODE_URL);
+        assert_eq!(s3.node.mode(), NodeMode::Builtin, "a new install runs the built-in node");
+        assert_eq!(s3.node.public_urls, ["https://node1.z0.network", "https://node2.z0.network:9443"]);
+        // A settings file from before the built-in node: the old default moves to the built-in
+        // node, any other node stays the user's own.
+        std::fs::write(&p, br#"{"node":{"url":"http://127.0.0.1:9930","token_file":"t","public":false}}"#).unwrap();
+        let old = Settings::load(&p).0.node;
+        assert_eq!(old.mode(), NodeMode::Builtin);
+        assert_eq!(old.public_urls.len(), 2);
+        std::fs::write(&p, br#"{"node":{"url":"http://10.0.0.2:9930","token_file":"t","public":false}}"#).unwrap();
+        assert_eq!(Settings::load(&p).0.node.mode(), NodeMode::Own);
+        std::fs::write(&p, br#"{"node":{"url":"http://127.0.0.1:9930","token_file":"t","builtin":false}}"#).unwrap();
+        assert_eq!(Settings::load(&p).0.node.mode(), NodeMode::Own);
         std::fs::write(&p, b"{not json").unwrap();
         let (s4, warn) = Settings::load(&p);
         assert_eq!(s4, Settings::default());

@@ -96,8 +96,8 @@ mod tests {
 
     #[test]
     fn address_round_trips_through_a_qr_image() {
-        for net in ["z0-dev", "z0"] {
-            let w = Wallet::create(net, b"qr test passphrase", KdfParams::insecure_for_tests()).unwrap();
+        for (net, form) in [("z0-dev", z0_wallet::CapabilityForm::V2), ("z0", z0_wallet::CapabilityForm::main_for_tests())] {
+            let w = Wallet::create_with_phrase_as(net, b"qr test passphrase", KdfParams::insecure_for_tests(), form).unwrap().0;
             let address = w.address();
             let m = address_qr(&address).unwrap();
             assert!(m.version <= 40 && m.size == 17 + 4 * m.version as usize);

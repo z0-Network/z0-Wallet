@@ -88,13 +88,17 @@ export component StakePage inherits Rectangle {
             if WalletState.stake-dev-native : Banner {
                 kind: 2;
                 icon: @image-url("../icons/shield.svg");
-                title: "Staking on this dev network is not private";
+                title: "Staking on this network is not private";
             }
-            if WalletState.node-public : Banner {
+            if WalletState.node-light && WalletState.node-builtin : Banner {
+                kind: 0;
+                title: "Staking starts when your node has synced";
+            }
+            if WalletState.node-light && !WalletState.node-builtin : Banner {
                 kind: 1;
                 title: "Staking needs your own node";
             }
-            if !WalletState.stake-enabled && !WalletState.node-public : Banner {
+            if !WalletState.stake-enabled && !WalletState.node-light : Banner {
                 kind: 1;
                 title: "Your node does not accept stakes";
             }
@@ -147,11 +151,36 @@ export component StakePage inherits Rectangle {
                     label: "AMOUNT";
                     error: root.plan.ok ? "" : root.plan.text;
                     success: root.plan.ok ? root.plan.text : "";
-                    TextField {
-                        text <=> root.amount;
-                        label: "Amount";
-                        placeholder: "0";
-                        enabled: root.can-edit;
+                    HorizontalLayout {
+                        spacing: 8px;
+                        TextField {
+                            horizontal-stretch: 1;
+                            text <=> root.amount;
+                            label: "Amount";
+                            placeholder: "0";
+                            enabled: root.can-edit;
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            ZButton {
+                                text: "Max";
+                                small: true;
+                                kind: ButtonKind.soft;
+                                enabled: root.can-edit && WalletState.stake-max != "";
+                                clicked => { root.amount = WalletState.stake-max; }
+                            }
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    alignment: start;
+                    spacing: 8px;
+                    for q in [1000, 10000, 100000] : ZButton {
+                        text: q == 1000 ? "1,000" : q == 10000 ? "10,000" : "100,000";
+                        small: true;
+                        kind: ButtonKind.soft;
+                        enabled: root.can-edit && q <= WalletState.stake-max-whole;
+                        clicked => { root.amount = q; }
                     }
                 }
                 Field {

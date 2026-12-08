@@ -113,12 +113,12 @@ fn main() -> Result<(), slint::PlatformError> {
         None => ui.set_splash(false),
     }
     ui.set_welcome_mode(arg_value(&args, "wmode").unwrap_or(0));
-    s.set_new_wallet_path("C:\\Users\\me\\AppData\\Roaming\\z0\\wallet.json".into());
-    s.set_last_wallet_path("C:\\Users\\me\\AppData\\Roaming\\z0\\wallet.json".into());
-    s.set_wallet_path("C:\\Users\\me\\AppData\\Roaming\\z0\\wallet.json".into());
-    s.set_settings_path("C:\\Users\\me\\AppData\\Roaming\\z0\\wallet-gui.json".into());
+    s.set_new_wallet_path("D:\\z0\\wallet.json".into());
+    s.set_last_wallet_path("D:\\z0\\wallet.json".into());
+    s.set_wallet_path("D:\\z0\\wallet.json".into());
+    s.set_settings_path("D:\\z0\\wallet-gui.json".into());
     s.set_node_url("http://127.0.0.1:9930".into());
-    s.set_token_file("C:\\Users\\me\\z0-data\\rpc-token".into());
+    s.set_token_file("D:\\z0\\rpc-token".into());
     s.set_node_provider("Attach to a running z0d".into());
     s.set_has_phrase(true);
 
@@ -169,7 +169,11 @@ fn main() -> Result<(), slint::PlatformError> {
     }
 
     // A real (throwaway) wallet, so the address, fingerprint and QR code are genuine.
-    let sample = |pass: &[u8]| Wallet::create(network, pass, KdfParams::insecure_for_tests()).expect("sample wallet");
+    let form = || match z0_wallet::node::mainnet_rules(network) {
+        true => z0_wallet::CapabilityForm::main_for_tests(),
+        false => z0_wallet::CapabilityForm::V2,
+    };
+    let sample = |pass: &[u8]| Wallet::create_with_phrase_as(network, pass, KdfParams::insecure_for_tests(), form()).expect("sample wallet").0;
     let me = sample(b"preview passphrase");
     let shop = sample(b"preview shop passphrase");
     let address = me.address();
@@ -255,8 +259,10 @@ fn main() -> Result<(), slint::PlatformError> {
             RecipientCheck { ok: c.ok, text: c.text.into() }
         });
         let largest = 100_000_000_000;
+        let span = format::maturity_span(z0_wallet::REWARD_MATURITY, 30);
+        s.set_maturity_span(span.as_str().into());
         s.on_check_amount(move |a, f| {
-            let c = z0_wallet_gui::model::check_amount(&a, &f, largest);
+            let c = z0_wallet_gui::model::check_amount(&a, &f, largest, &span);
             RecipientCheck { ok: c.ok, text: c.text.into() }
         });
         s.on_max_amount(move |f| z0_wallet_gui::model::max_amount(&f, largest).into());
@@ -408,12 +414,12 @@ fn main() -> Result<(), slint::PlatformError> {
 
     // Send states.
     if has("link") {
-        let req = z0_wallet::uri::PaymentRequest { address: shop.address(), amount: Some(12_500_000_000), label: Some("Alice's bakery".into()), message: Some("Order 42: two loaves".into()) };
+        let req = z0_wallet::uri::PaymentRequest { address: shop.address(), amount: Some(12_500_000_000), label: Some("Alex".into()), message: Some("Order 42: two loaves".into()) };
         ui.set_send_to(z0_wallet::uri::format(&req).into());
     }
     if has("request") {
         ui.set_request_amount("125".into());
-        ui.set_request_label("Alice's bakery".into());
+        ui.set_request_label("Alex".into());
         ui.set_request_message("Order 42".into());
     }
     if has("compose") || has("review") || has("picker") {

@@ -21,9 +21,11 @@ use z0_wallet::KdfParams;
 use z0_wallet_gui::format;
 use z0_wallet_gui::model::{self, NodeStatus, SendStatus, StakeView, SyncStatus, WalletView};
 use z0_wallet_gui::qr::QrMatrix;
-use z0_wallet_gui::platform::{self, dialogs, node::AttachToRunning, node::NodeProvider};
+use z0_wallet_gui::bundle::Bundle;
+use z0_wallet_gui::platform::{self, dialogs, node::BuiltinNode, node::BuiltinSetup, node::NodeProvider};
 use z0_wallet_gui::secret::Secret;
-use z0_wallet_gui::settings::{normalize_url, node_url_warning, NodeConfig, Settings, ThemeMode};
+use z0_wallet_gui::settings::{normalize_url, node_url_warning, NodeConfig, NodeMode, Settings, ThemeMode};
+use z0_wallet_gui::tray::{self, CloseAction, TrayAction};
 use z0_wallet_gui::worker::{self, Command, Core, Event, Op};
 
 /// The recovery words on the Windows clipboard, kept out of clipboard history, cloud sync and
@@ -63,6 +65,11 @@ struct Local {
     short_final: Option<String>,
     /// The largest spendable note in atoms (Send: Max and the amount check).
     largest: u64,
+    /// How long rewards take to mature on the wallet's chain.
+    maturity_span: String,
+    /// The node status line and the built-in node's progress, shown together.
+    node_label: String,
+    local: z0_wallet_gui::platform::node::LocalNode,
 }
 
 thread_local! {
@@ -97,7 +104,7 @@ fn strings(v: impl IntoIterator<Item = String>) -> ModelRc<SharedString> {
 /// Copy the Stake view into the UI.
 fn show_stake(s: &WalletState, v: &StakeView) {
     s.set_stake_dev_native(v.dev_native);
-    s.set_stake_enabled(v.enabled && !s.get_node_public());
+    s.set_stake_enabled(v.enabled && !s.get_node_light());
     s.set_stake_height(v.height.as_str().into());
     s.set_stake_epoch(v.epoch);
     s.set_stake_window(v.window.as_str().into());
@@ -146,6 +153,15 @@ fn show_network(s: &WalletState, network: &str) {
     s.set_address_prefix(p.prefix.as_str().into());
     s.set_prefix_note(p.prefix_note.as_str().into());
     s.set_proof_notice(p.proof_notice.as_str().into());
+    s.set_show_mainnet(p.kind == z0_wallet_gui::network::Kind::Test);
+}
+
+fn show_mainnet(s: &WalletState, a: &model::MainnetAddress, error: &str) {
+    s.set_mainnet_address(a.address.as_str().into());
+    s.set_mainnet_short(a.short.as_str().into());
+    s.set_mainnet_hex(a.capability_hex.as_str().into());
+    s.set_mainnet_fingerprint(a.fingerprint.as_str().into());
+    s.set_mainnet_error(error.into());
 }
 
 /// The payment prover's status (Settings, Send).
@@ -217,10 +233,13 @@ fn qr_image(m: &QrMatrix) -> slint::Image {
 /// The short address and its registration (Receive).
 fn show_registration(s: &WalletState, v: &model::RegistrationView) {
     s.set_reg_supported(v.supported);
-    s.set_reg_state(i32::from(v.state));
+    s.set_reg_state(v.state.code());
     s.set_reg_burn(v.burn.as_str().into());
+    s.set_reg_fee(v.fee.as_str().into());
+    s.set_reg_total(v.total.as_str().into());
+    s.set_reg_funded(v.funded);
     s.set_short_address(v.short.as_str().into());
-    let short_final = (v.supported && v.state == 2).then(|| v.short.clone());
+    let short_final = (v.supported && v.state == model::RegState::Ready).then(|| v.short.clone());
     let (changed, index) = LOCAL.with(|l| {
         let mut l = l.borrow_mut();
         let changed = l.short_final != short_final;
@@ -236,6 +255,7 @@ fn show_registration(s: &WalletState, v: &model::RegistrationView) {
 fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
     let s = ui.global::<WalletState>();
     let Some(v) = v else {
+        show_mainnet(&s, &model::MainnetAddress::default(), "");
         s.set_signed_in(false);
         s.set_fingerprint(SharedString::new());
         s.set_fingerprint_chunked(SharedString::new());
@@ -287,6 +307,7 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
         l.network = v.network.clone();
         l.addresses = v.addresses.clone();
         l.largest = v.largest_spendable;
+        l.maturity_span = v.maturity_span.clone();
         if new_wallet {
             l.receive_index = 0;
         }
@@ -296,6 +317,10 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
     let index = if added { v.addresses.last().map_or(0, |a| a.index) } else { LOCAL.with(|l| l.borrow().receive_index) };
     show_receive(&s, index);
     s.set_largest_note(format::amount(v.largest_spendable).into());
+    let (stake_max, whole) = model::stake_max(v.spendable_atoms);
+    s.set_stake_max(stake_max.into());
+    s.set_stake_max_whole(i32::try_from(whole).unwrap_or(i32::MAX));
+    s.set_maturity_span(v.maturity_span.as_str().into());
     s.set_spendable_share(f32::from(v.spendable_share) / 1000.0);
     s.set_capability_hex(v.capability_hex.as_str().into());
     s.set_capability_bytes(v.capability_bytes as i32);
@@ -333,6 +358,31 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
     }
 }
 
+/// The status line: the node's state, and the built-in node's progress while it syncs.
+fn show_node_text(s: &WalletState) {
+    let (label, local) = LOCAL.with(|l| {
+        let l = l.borrow();
+        (l.node_label.clone(), l.local.text.clone())
+    });
+    let text = match (local.is_empty(), s.get_node_state()) {
+        (true, _) => label,
+        (false, NodeState::Unknown) => local,
+        (false, _) => format!("{label}. {local}"),
+    };
+    s.set_node_text(text.into());
+}
+
+/// Whether the wallet uses the public nodes now (staking is off there).
+fn show_node_mode(s: &WalletState) {
+    let (mode, ready) = LOCAL.with(|l| {
+        let l = l.borrow();
+        (l.settings.node.mode(), l.local.ready)
+    });
+    s.set_node_builtin(mode == NodeMode::Builtin);
+    s.set_node_public(mode == NodeMode::Public);
+    s.set_node_light(mode == NodeMode::Public || (mode == NodeMode::Builtin && !ready));
+}
+
 fn refresh_age(ui: &AppWindow) {
     let age = LOCAL.with(|l| l.borrow().last_sync.map(|t| format::age(t.elapsed().as_secs())));
     ui.global::<WalletState>().set_last_sync(age.unwrap_or_default().into());
@@ -356,7 +406,13 @@ fn apply(ui: &AppWindow, ev: Event) {
                 NodeStatus::Offline(_) => NodeState::Offline,
                 NodeStatus::Problem(_) => NodeState::Problem,
             });
-            s.set_node_text(n.label().into());
+            LOCAL.with(|l| l.borrow_mut().node_label = n.label());
+            show_node_text(&s);
+        }
+        Event::Local(n) => {
+            LOCAL.with(|l| l.borrow_mut().local = n);
+            show_node_text(&s);
+            show_node_mode(&s);
         }
         Event::Sync(st) => {
             s.set_sync_state(match st {
@@ -374,9 +430,9 @@ fn apply(ui: &AppWindow, ev: Event) {
         Event::Settings(set) => {
             s.set_node_url(set.node.url.as_str().into());
             s.set_token_file(set.node.token_file.display().to_string().into());
-            s.set_node_public(set.node.public);
             s.set_public_urls(set.node.public_urls.join(", ").into());
             s.set_theme_mode(set.theme.index());
+            s.set_auto_register(set.auto_register);
             if let Some(p) = &set.wallet_path {
                 s.set_last_wallet_path(p.display().to_string().into());
             }
@@ -385,6 +441,7 @@ fn apply(ui: &AppWindow, ev: Event) {
             s.set_vmexe(set.prover.vmexe.display().to_string().into());
             s.set_prover_configured(set.prover.check().is_ok());
             LOCAL.with(|l| l.borrow_mut().settings = set);
+            show_node_mode(&s);
         }
         Event::Send(st) => {
             s.set_send_state(st.code());
@@ -431,6 +488,8 @@ fn apply(ui: &AppWindow, ev: Event) {
             toast(ui, "Payment proof copied. It shows this one payment (amount, address, block) and nothing else. Anyone can check it in their wallet.", false);
         }
         Event::PaymentProof(Err(e)) => toast(ui, &format!("No payment proof: {e}"), true),
+        Event::MainnetAddress(Ok(a)) => show_mainnet(&s, &a, ""),
+        Event::MainnetAddress(Err(e)) => show_mainnet(&s, &model::MainnetAddress::default(), &e),
         Event::ProofCheck { ok, text } => {
             s.set_proof_checking(false);
             s.set_proof_check(if ok { 1 } else { 2 });
@@ -467,15 +526,59 @@ fn path(s: &SharedString) -> PathBuf {
     PathBuf::from(s.trim())
 }
 
+/// Lets the wallet that is already running come to the front when this launch asks it to.
+#[cfg(windows)]
+#[allow(unsafe_code)]
+fn allow_foreground() {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{AllowSetForegroundWindow, ASFW_ANY};
+    // Only grants what this process, just started by the user, may already do.
+    unsafe {
+        AllowSetForegroundWindow(ASFW_ANY);
+    }
+}
+
+thread_local! {
+    static WINDOW: RefCell<Option<slint::Weak<AppWindow>>> = const { RefCell::new(None) };
+}
+
+/// Show the window again and bring it to the front (tray click, second launch).
+fn show_window() {
+    let Some(ui) = WINDOW.with(|w| w.borrow().as_ref().and_then(|w| w.upgrade())) else { return };
+    let _ = ui.show();
+    use slint::winit_030::WinitWindowAccessor;
+    ui.window().with_winit_window(|w| {
+        w.set_minimized(false);
+        w.focus_window();
+    });
+}
+
 fn main() -> Result<(), slint::PlatformError> {
+    #[cfg(windows)]
+    allow_foreground();
+    let mut instance = match z0_wallet_gui::instance::claim(&platform::data_dir()) {
+        z0_wallet_gui::instance::Claim::First(i) => i,
+        z0_wallet_gui::instance::Claim::Running { .. } => return Ok(()),
+    };
+
     let ui = AppWindow::new()?;
     let s = ui.global::<WalletState>();
+    WINDOW.with(|w| *w.borrow_mut() = Some(ui.as_weak()));
 
     let settings_path = platform::settings_path();
     let (settings, settings_warning) = Settings::load(&settings_path);
-    let provider = AttachToRunning;
+    let bundle = Bundle::find();
+    let settings = settings.with_bundle(&bundle, &platform::cache_dir());
+    let provider = BuiltinNode::new(BuiltinSetup {
+        exe: bundle.z0d.clone(),
+        bundle: bundle.network.clone(),
+        data: platform::node_dir(),
+        network: z0_wallet_gui::network::Kind::of(z0_wallet_gui::network()).z0d_name(),
+        peers: z0_wallet_gui::seed_nodes().iter().map(|p| (*p).to_string()).collect(),
+        rpc_port: z0_wallet_gui::BUILTIN_RPC_PORT + z0_wallet_gui::port_offset(),
+        p2p_port: z0_wallet_gui::BUILTIN_P2P_PORT + z0_wallet_gui::port_offset(),
+    });
     s.set_app_version(env!("CARGO_PKG_VERSION").into());
-    show_network(&s, z0_wallet_gui::DEFAULT_NETWORK);
+    show_network(&s, z0_wallet_gui::network());
     s.set_settings_path(settings_path.display().to_string().into());
     s.set_node_provider(provider.describe().into());
     s.set_new_wallet_path(platform::default_wallet_path().display().to_string().into());
@@ -507,7 +610,10 @@ fn main() -> Result<(), slint::PlatformError> {
         model::fee_tiers().into_iter().map(|t| FeeTier { label: t.label.into(), amount: t.amount.into(), note: t.note.into() }).collect::<Vec<_>>(),
     )));
     s.on_check_amount(|a, f| {
-        let c = model::check_amount(&a, &f, LOCAL.with(|l| l.borrow().largest));
+        let c = LOCAL.with(|l| {
+            let l = l.borrow();
+            model::check_amount(&a, &f, l.largest, &l.maturity_span)
+        });
         RecipientCheck { ok: c.ok, text: c.text.into() }
     });
     s.on_max_amount(|f| model::max_amount(&f, LOCAL.with(|l| l.borrow().largest)).into());
@@ -515,14 +621,14 @@ fn main() -> Result<(), slint::PlatformError> {
     s.on_saved_contact(|t| {
         LOCAL.with(|l| {
             let l = l.borrow();
-            let network = if l.network.is_empty() { z0_wallet_gui::DEFAULT_NETWORK } else { l.network.as_str() };
+            let network = if l.network.is_empty() { z0_wallet_gui::network() } else { l.network.as_str() };
             model::saved_contact(&t, network, &l.contacts).into()
         })
     });
     s.on_check_recipient(|t| {
         let c = LOCAL.with(|l| {
             let l = l.borrow();
-            let network = if l.network.is_empty() { z0_wallet_gui::DEFAULT_NETWORK } else { l.network.as_str() };
+            let network = if l.network.is_empty() { z0_wallet_gui::network() } else { l.network.as_str() };
             model::check_recipient(&t, network, &l.contacts)
         });
         RecipientCheck { ok: c.ok, text: c.text.into() }
@@ -534,7 +640,7 @@ fn main() -> Result<(), slint::PlatformError> {
     s.on_parse_request(|t| {
         let r = LOCAL.with(|l| {
             let l = l.borrow();
-            let network = if l.network.is_empty() { z0_wallet_gui::DEFAULT_NETWORK } else { l.network.as_str() };
+            let network = if l.network.is_empty() { z0_wallet_gui::network() } else { l.network.as_str() };
             model::parse_request(&t, network)
         });
         PaymentRequestView {
@@ -709,7 +815,7 @@ fn main() -> Result<(), slint::PlatformError> {
                 Ok(url) => {
                     let theme = LOCAL.with(|l| l.borrow().settings.theme);
                     let public_urls = LOCAL.with(|l| l.borrow().settings.node.public_urls.clone());
-                    w.send(Command::SaveSettings { node: NodeConfig { url, token_file: path(&token), public: false, public_urls }, theme });
+                    w.send(Command::SaveSettings { node: NodeConfig { url, token_file: path(&token), public: false, public_urls, builtin: false }, theme });
                 }
             }
         });
@@ -726,9 +832,19 @@ fn main() -> Result<(), slint::PlatformError> {
                         let l = l.borrow();
                         (l.settings.node.clone(), l.settings.theme)
                     });
-                    w.send(Command::SaveSettings { node: NodeConfig { public: true, public_urls: urls, ..node }, theme });
+                    w.send(Command::SaveSettings { node: NodeConfig { public: true, public_urls: urls, builtin: false, ..node }, theme });
                 }
             }
+        });
+    }
+    {
+        let w = worker.clone();
+        s.on_save_builtin(move || {
+            let (node, theme) = LOCAL.with(|l| {
+                let l = l.borrow();
+                (l.settings.node.clone(), l.settings.theme)
+            });
+            w.send(Command::SaveSettings { node: NodeConfig { builtin: true, public: false, ..node }, theme });
         });
     }
     {
@@ -743,6 +859,15 @@ fn main() -> Result<(), slint::PlatformError> {
                 l.settings.node.clone()
             });
             w.send(Command::SaveSettings { node, theme: ThemeMode::from_index(i) });
+        });
+    }
+    {
+        let (weak, w) = (ui.as_weak(), worker.clone());
+        s.on_set_auto_register(move |on| {
+            let Some(ui) = weak.upgrade() else { return };
+            ui.global::<WalletState>().set_auto_register(on);
+            LOCAL.with(|l| l.borrow_mut().settings.auto_register = on);
+            w.send(Command::SetAutoRegister(on));
         });
     }
 
@@ -792,6 +917,10 @@ fn main() -> Result<(), slint::PlatformError> {
     {
         let w = worker.clone();
         s.on_register_address(move |pass| w.send(Command::Register { pass: Secret::new(&pass) }));
+    }
+    {
+        let w = worker.clone();
+        s.on_mainnet_address_show(move |pass| w.send(Command::MainnetAddress { pass: Secret::new(&pass) }));
     }
     {
         let w = worker.clone();
@@ -921,7 +1050,38 @@ fn main() -> Result<(), slint::PlatformError> {
         });
     }
 
-    let r = ui.run();
-    worker.send(Command::Shutdown);
+    // Closing the window hides it while the tray icon can bring it back; Quit in the tray menu
+    // ends the app.
+    let tray = tray::create(|a| {
+        let _ = slint::invoke_from_event_loop(move || match a {
+            TrayAction::Show => show_window(),
+            TrayAction::Quit => {
+                let _ = slint::quit_event_loop();
+            }
+        });
+    });
+    let has_tray = tray.is_some();
+    ui.window().on_close_requested(move || {
+        if tray::on_close(has_tray) == CloseAction::Quit {
+            let _ = slint::quit_event_loop();
+        }
+        slint::CloseRequestResponse::HideWindow
+    });
+    instance.listen(|| {
+        let _ = slint::invoke_from_event_loop(show_window);
+    });
+
+    ui.show()?;
+    let r = slint::run_event_loop_until_quit();
+    let _ = ui.hide();
+    drop(tray);
+    drop(age_timer);
+    // The UI callbacks hold the other handles: once the window is gone the worker can be
+    // stopped and waited for (it stops the built-in node).
+    drop(ui);
+    match Rc::try_unwrap(worker) {
+        Ok(w) => w.shutdown(Duration::from_secs(20)),
+        Err(w) => w.send(Command::Shutdown),
+    }
     r
 }

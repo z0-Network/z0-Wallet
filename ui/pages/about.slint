@@ -1,5 +1,5 @@
 // About: version, licence, the network notice (none on main) and the proof notice of this build.
-import { ScrollView } from "std-widgets.slint";
+import { ScrollView, AboutSlint } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { WalletState } from "../state.slint";
 import { Card, Heading, Muted, Caption, FieldLabel, PageHeader, Banner, Pill, SectionTitle } from "../components.slint";
@@ -52,13 +52,18 @@ export component AboutPage inherits Rectangle {
                 if WalletState.proof-notice != "" : Banner {
                     kind: 0;
                     title: "Proof parameters";
-                    text: "This version: " + WalletState.proof-notice + ".";
+                    text: WalletState.proof-notice;
                 }
 
                 Card {
                     pad: 22px;
                     SectionTitle { title: "Licences"; }
                     Muted { text: "z0 Wallet: MIT licence."; }
+                    Muted { text: "The interface is built with Slint, used under the Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0."; }
+                    HorizontalLayout {
+                        alignment: start;
+                        AboutSlint { width: 152px; }
+                    }
                 }
             }
         }

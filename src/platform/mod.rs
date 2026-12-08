@@ -24,8 +24,20 @@ pub fn home_dir() -> PathBuf {
     env_path(var).unwrap_or_else(|| PathBuf::from("."))
 }
 
+/// The test network keeps its own `test` directory beneath each of the main network's.
+fn per_network(dir: PathBuf) -> PathBuf {
+    match crate::network::Kind::of(crate::network()) {
+        crate::network::Kind::Test => dir.join("test"),
+        _ => dir,
+    }
+}
+
 /// Where the GUI keeps its settings.
 pub fn config_dir() -> PathBuf {
+    per_network(base_config_dir())
+}
+
+fn base_config_dir() -> PathBuf {
     if let Some(h) = env_path(HOME_ENV) {
         return h;
     }
@@ -40,6 +52,10 @@ pub fn config_dir() -> PathBuf {
 
 /// Where new wallets go by default.
 pub fn data_dir() -> PathBuf {
+    per_network(base_data_dir())
+}
+
+fn base_data_dir() -> PathBuf {
     if let Some(h) = env_path(HOME_ENV) {
         return h;
     }
@@ -50,6 +66,21 @@ pub fn data_dir() -> PathBuf {
     } else {
         env_path("XDG_DATA_HOME").unwrap_or_else(|| home_dir().join(".local").join("share")).join("z0")
     }
+}
+
+/// The built-in node's data directory (local, not roaming, on Windows: the chain is large).
+pub fn node_dir() -> PathBuf {
+    if env_path(HOME_ENV).is_none() && cfg!(windows) {
+        if let Some(local) = env_path("LOCALAPPDATA") {
+            return per_network(local.join("z0")).join("node");
+        }
+    }
+    data_dir().join("node")
+}
+
+/// Where proving keys are cached (generated on first use of a shape).
+pub fn cache_dir() -> PathBuf {
+    node_dir().with_file_name("provers")
 }
 
 pub fn settings_path() -> PathBuf {

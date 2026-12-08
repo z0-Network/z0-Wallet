@@ -20,6 +20,32 @@ impl Kind {
     }
 }
 
+impl Kind {
+    /// Main and test run mainnet rules (z0-node `profile::rules`).
+    pub fn mainnet_rules(self) -> bool {
+        matches!(self, Self::Main | Self::Test)
+    }
+
+    /// z0d's `--network` value.
+    pub fn z0d_name(self) -> &'static str {
+        match self {
+            Self::Main => "main",
+            Self::Test => "test",
+            Self::Dev => "dev",
+        }
+    }
+}
+
+/// The address form and suites of mainnet rules, as z0-node's `profile::rules` fixes them: note
+/// version 3 capabilities with the d2 owner binding of payment suite 2, stake suite 2. A new
+/// wallet takes its form from here when no node answers.
+pub const MAIN_NOTE_VERSION: u16 = z0_wallet::node::MAIN_NOTE_VERSION;
+pub const MAIN_PAYMENT_SUITE: (u16, &str) = (2, z0_wallet::node::MAIN_PAYMENT_KIND);
+pub const MAIN_STAKE_SUITE: (u16, &str) = (2, "sa2-pqzk");
+
+/// The About page's proof parameters.
+pub const PROOF_NOTICE: &str = "Zero-knowledge proofs, 128-bit security target in the Johnson regime.\nFormat fork-pq128-zk-m5pre-k2-list4.";
+
 /// The network-dependent text the UI shows.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Profile {
@@ -56,7 +82,7 @@ impl Profile {
             Kind::Main => String::new(),
             _ => format!("{prefix} addresses work only on {network}. A main-network address starts with z01, so a payment can never cross networks by mistake."),
         };
-        Self { kind, name: network.to_string(), badge: badge.into(), title, notice_title: notice_title.into(), notice, prefix, prefix_note, proof_notice: z0_wallet::stake::PROOF_NOTICE.to_string() }
+        Self { kind, name: network.to_string(), badge: badge.into(), title, notice_title: notice_title.into(), notice, prefix, prefix_note, proof_notice: PROOF_NOTICE.into() }
     }
 
     pub fn is_main(&self) -> bool {
@@ -77,7 +103,19 @@ mod tests {
         assert!(p.notice.is_empty() && p.notice_title.is_empty() && p.prefix_note.is_empty());
         assert_eq!(p.prefix, "z01");
         // The proof notice is not a network notice: it is stated on main too.
-        assert!(p.proof_notice.contains("zero-knowledge, PQ128"));
+        assert!(p.proof_notice.starts_with("Zero-knowledge proofs"));
+    }
+
+    #[test]
+    fn main_form_matches_the_node_profile() {
+        use z0_node::profile::rules;
+        assert_eq!(MAIN_NOTE_VERSION, rules::NOTE_VERSION);
+        assert_eq!(MAIN_PAYMENT_SUITE, rules::PAYMENT_SUITE);
+        assert_eq!(MAIN_STAKE_SUITE, rules::STAKE_SUITE);
+        assert!(Kind::of("z0-main").mainnet_rules() && Kind::of("z0-test").mainnet_rules() && !Kind::of("z0-dev").mainnet_rules());
+        for n in ["z0", "z0-main", "z0-mainnet", "z0-test", "z0-test-1day", "z0-dev", "z0-dev-v3"] {
+            assert_eq!(Kind::of(n).mainnet_rules(), z0_wallet::node::mainnet_rules(n), "{n}");
+        }
     }
 
     #[test]
