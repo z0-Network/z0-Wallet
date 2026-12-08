@@ -19,7 +19,7 @@ name = "z0-wallet-gui"
 path = "src/main.rs"
 
 [dependencies]
-z0-wallet = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.2" }
+z0-wallet = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.3" }
 # Desktop backend (winit) with the OpenGL (femtovg) and software renderers. No Qt, no Skia
 # download. Android/iOS later add their backend features here. The winit accessor raises the
 # window when the tray icon or a second launch asks for it.
@@ -68,10 +68,10 @@ i-slint-common = { version = "=1.18.1", features = ["fontconfig-dlopen"] }
 rqrr = { version = "=0.10.1", default-features = false }
 # tests/exact_note.rs: an embedded z0d with the test-double payment verifier (z0-node's
 # tests/wallet_flow helpers).
-z0-node = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.2" }
-z0-mining = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.2" }
-z0-ledger = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.2" }
-z0-relation = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.2" }
+z0-node = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.3" }
+z0-mining = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.3" }
+z0-ledger = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.3" }
+z0-relation = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.3" }
 
 [build-dependencies]
 slint-build = "=1.18.1"
