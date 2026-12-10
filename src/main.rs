@@ -66,6 +66,8 @@ struct Local {
     short_final: Option<String>,
     /// The largest spendable note in atoms (Send: Max and the amount check).
     largest: u64,
+    /// What a payment can spend after merging small notes (Send: Max and the amount check).
+    mergeable: u64,
     /// The largest confirming note and its spendable height (Send queues what it covers).
     queue: (u64, u64),
     /// How long rewards take to mature on the wallet's chain.
@@ -311,6 +313,7 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
         l.network = v.network.clone();
         l.addresses = v.addresses.clone();
         l.largest = v.largest_spendable;
+        l.mergeable = v.mergeable;
         l.queue = (v.queue_largest, v.queue_at);
         l.maturity_span = v.maturity_span.clone();
         if new_wallet {
@@ -637,11 +640,11 @@ fn main() -> Result<(), slint::PlatformError> {
     s.on_check_amount(|a, f| {
         let c = LOCAL.with(|l| {
             let l = l.borrow();
-            model::check_amount_queued(&a, &f, l.largest, l.queue, &l.maturity_span)
+            model::check_send_amount(&a, &f, l.largest, l.queue, l.mergeable, &l.maturity_span)
         });
         RecipientCheck { ok: c.ok, text: c.text.into() }
     });
-    s.on_max_amount(|f| model::max_amount(&f, LOCAL.with(|l| l.borrow().largest)).into());
+    s.on_max_amount(|f| model::max_amount(&f, LOCAL.with(|l| l.borrow().largest.max(l.borrow().mergeable))).into());
     s.on_filter_contacts(|q| contact_model(&LOCAL.with(|l| model::filter_contacts(&l.borrow().contacts, &q))));
     s.on_saved_contact(|t| {
         LOCAL.with(|l| {

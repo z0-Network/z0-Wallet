@@ -202,7 +202,7 @@ fn a_prepared_note_pays_only_this_wallet_and_stakes_at_once() {
         assert!(w.scan().notes.iter().any(|n| &n.commitment == out), "output {out} is not this wallet's");
     }
     // The preparation has no recipient to choose, whatever the wallet holds.
-    let p = stake::prepare_bond_note(&w, &keys, &mut Shared(node.clone()), 7 * COIN, 0, &[], true).unwrap().unwrap();
+    let p = stake::prepare_bond_note(&w, &keys, &mut Shared(node.clone()), 7 * COIN, 0, &[], stake::BOND_NOTE_INPUTS).unwrap().unwrap();
     assert_eq!(p.recipient, w.capability());
     assert_eq!(p.to, STAKE_PREP_LABEL);
     assert!(p.outputs.contains(&p.recipient_commitment));
@@ -245,6 +245,142 @@ fn a_prepared_note_pays_only_this_wallet_and_stakes_at_once() {
     assert_eq!(r.as_deref(), Ok("1 bond submitted. Turn on auto attest to earn rewards."));
     eprintln!("{}", json!({"case": "not prepared", "press_to_submitted_s": t.elapsed().as_secs_f64(), "blocks_waited": blocks, "load": wallet_load()}));
     assert!(blocks >= 20, "the note waited for finality ({blocks} blocks)");
+    drop(c);
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+/// A wallet of small pool payouts (8 notes of 17 Z0, none near a bond): Stake merges them
+/// first, then makes the exact note and the bond, with no step for the user.
+#[test]
+fn stake_merges_small_notes_first() {
+    let d = dir("gui-stake-merge");
+    let mut p = params();
+    p.note_version = Some(3);
+    p.dev_stake_native = true;
+    p.fee_floor = Some(FeeFloorPins { base: z0_wallet::FEE_FLOOR.0, per_item: z0_wallet::FEE_FLOOR.1 });
+    let node = Arc::new(Mutex::new(Node::open_with_verifier(&d.join("node"), p.with_dev_development(), Arc::new(ContextBound)).unwrap().0));
+    std::fs::create_dir_all(&d).unwrap();
+    for name in ["a.json", "m.json"] {
+        let (w, _) = Wallet::create_with_phrase_as("z0-dev", PASS, KdfParams::insecure_for_tests(), CapabilityForm::V3(None)).unwrap();
+        w.save_new(&d.join(name)).unwrap();
+    }
+    let a = Wallet::open(&d.join("a.json"), PASS).unwrap();
+    let mut m = Wallet::open(&d.join("m.json"), PASS).unwrap();
+    for _ in 0..32 {
+        mine(&node, m.capability_hex());
+    }
+    while node.lock().unwrap().height() < 10_120 {
+        mine(&node, "someone-else");
+    }
+    let keys = m.unlock(PASS).unwrap();
+    let own = m.capability().to_vec();
+    for _ in 0..16 {
+        pay(&node, &mut m, &keys, &own, 19 * COIN);
+    }
+    assert_eq!(mine(&node, "someone-else"), 16);
+    for _ in 0..25 {
+        mine(&node, "someone-else");
+    }
+    for _ in 0..8 {
+        pay(&node, &mut m, &keys, a.capability(), 17 * COIN);
+    }
+    assert_eq!(mine(&node, "someone-else"), 8);
+    for _ in 0..25 {
+        mine(&node, "someone-else");
+    }
+    drop((a, m, keys));
+
+    let path = d.join("a.json");
+    let pw = std::str::from_utf8(PASS).unwrap();
+    let mut c = core(&node);
+    c.start(Instant::now());
+    let ev = c.handle(Command::SignIn { path: path.clone(), pass: pass(pw) }, Instant::now());
+    assert!(ev.iter().any(|e| matches!(e, Event::Done { op: Op::SignIn, result: Ok(_) })), "{ev:?}");
+    c.tick(Instant::now());
+    let ev = c.handle(Command::Stake { amount: Some(100 * COIN), pass: pass(pw) }, Instant::now());
+    assert!(!ev.iter().any(|e| matches!(e, Event::Done { op: Op::Stake, result: Err(_) })), "{ev:?}");
+    let (_, _, r) = until_staked(&mut c, &node);
+    assert_eq!(r.as_deref(), Ok("1 bond submitted. Turn on auto attest to earn rewards."));
+    drop(c);
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+/// Pool payouts of every size (0.01 to 10.37 Z0): Stake merges them for a bond, then a Send
+/// above the largest notes merges what is left and pays.
+#[test]
+fn stake_and_send_merge_mixed_amounts() {
+    let d = dir("gui-mixed-merge");
+    let mut p = params();
+    p.note_version = Some(3);
+    p.dev_stake_native = true;
+    p.fee_floor = Some(FeeFloorPins { base: z0_wallet::FEE_FLOOR.0, per_item: z0_wallet::FEE_FLOOR.1 });
+    let node = Arc::new(Mutex::new(Node::open_with_verifier(&d.join("node"), p.with_dev_development(), Arc::new(ContextBound)).unwrap().0));
+    std::fs::create_dir_all(&d).unwrap();
+    for name in ["a.json", "b.json", "m.json"] {
+        let (w, _) = Wallet::create_with_phrase_as("z0-dev", PASS, KdfParams::insecure_for_tests(), CapabilityForm::V3(None)).unwrap();
+        w.save_new(&d.join(name)).unwrap();
+    }
+    let a = Wallet::open(&d.join("a.json"), PASS).unwrap();
+    let to = Wallet::open(&d.join("b.json"), PASS).unwrap().address();
+    let mut m = Wallet::open(&d.join("m.json"), PASS).unwrap();
+    for _ in 0..32 {
+        mine(&node, m.capability_hex());
+    }
+    while node.lock().unwrap().height() < 10_120 {
+        mine(&node, "someone-else");
+    }
+    let keys = m.unlock(PASS).unwrap();
+    let own = m.capability().to_vec();
+    for _ in 0..16 {
+        pay(&node, &mut m, &keys, &own, 19 * COIN);
+    }
+    assert_eq!(mine(&node, "someone-else"), 16);
+    for _ in 0..25 {
+        mine(&node, "someone-else");
+    }
+    let cents = COIN / 100;
+    let mut payouts = vec![1037 * cents; 12];
+    payouts.extend([cents, 5 * cents, 10 * cents, 50 * cents]);
+    for amount in &payouts {
+        pay(&node, &mut m, &keys, a.capability(), *amount);
+    }
+    assert_eq!(mine(&node, "someone-else"), payouts.len());
+    for _ in 0..25 {
+        mine(&node, "someone-else");
+    }
+    drop((a, m, keys));
+
+    let path = d.join("a.json");
+    let pw = std::str::from_utf8(PASS).unwrap();
+    let mut c = core(&node);
+    c.start(Instant::now());
+    let ev = c.handle(Command::SignIn { path: path.clone(), pass: pass(pw) }, Instant::now());
+    assert!(ev.iter().any(|e| matches!(e, Event::Done { op: Op::SignIn, result: Ok(_) })), "{ev:?}");
+    c.tick(Instant::now());
+    c.handle(Command::Stake { amount: Some(100 * COIN), pass: pass(pw) }, Instant::now());
+    let (_, _, r) = until_staked(&mut c, &node);
+    assert_eq!(r.as_deref(), Ok("1 bond submitted. Turn on auto attest to earn rewards."));
+    for _ in 0..30 {
+        mine(&node, "someone-else");
+    }
+    c.handle(Command::SyncNow, Instant::now());
+    c.tick(Instant::now());
+
+    let ev = c.handle(Command::Send { recipient: to, amount: "21.75".into(), fee: "0".into(), pass: pass(pw) }, Instant::now());
+    assert!(ev.iter().any(|e| matches!(e, Event::Send(SendStatus::Consolidating(_)))), "merges first: {ev:?}");
+    let started = Instant::now();
+    loop {
+        assert!(started.elapsed() < Duration::from_secs(300), "no payment");
+        mine(&node, "someone-else");
+        let ev = c.tick(Instant::now());
+        if let Some(m) = ev.iter().find_map(|e| if let Event::Send(SendStatus::Failed(m)) = e { Some(m.clone()) } else { None }) {
+            panic!("failed: {m}");
+        }
+        if ev.iter().any(|e| matches!(e, Event::Send(SendStatus::Submitted { .. }))) {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
     drop(c);
     let _ = std::fs::remove_dir_all(&d);
 }

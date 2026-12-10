@@ -108,6 +108,9 @@ pub struct WalletView {
     pub largest_spendable: u64,
     /// The spendable balance in atoms (Stake: Max and the quick amounts).
     pub spendable_atoms: u64,
+    /// What one payment can spend once small notes are merged first: the spendable notes less a
+    /// fee allowance for each (the Send page's "Max" and its check above `largest_spendable`).
+    pub mergeable: u64,
     /// Spendable share of the total in thousandths (the Balance bar; 0 when the total is 0).
     pub spendable_share: u16,
     /// The primary address and the generated subaddresses, oldest first.
@@ -214,6 +217,7 @@ impl WalletView {
         let notes: Vec<NoteRow> = rows.into_iter().map(|r| r.1).collect();
         let address = wallet.address();
         let largest_spendable = payable(scan);
+        let mergeable = mergeable(scan);
         let mut addresses = vec![AddressRow { index: 0, label: "Primary address".into(), address: address.clone(), fingerprint: wallet.fingerprint() }];
         for a in wallet.addresses() {
             if let Some(addr) = wallet.address_of(a.index) {
@@ -248,6 +252,7 @@ impl WalletView {
             tip: synced.then_some(b.tip),
             notes,
             largest_spendable,
+            mergeable,
             spendable_atoms: b.spendable,
             spendable_share: if b.total == 0 { 0 } else { (u128::from(b.spendable) * 1000 / u128::from(b.total)) as u16 },
             addresses,
@@ -798,6 +803,28 @@ pub fn payable(scan: &z0_wallet::ScanState) -> u64 {
 /// Notes one payment from the Send page may spend: two when no single note covers it.
 pub const SEND_INPUTS: usize = 2;
 
+/// The spendable notes together, less the fee floor of a merge for each (the floor is 0.001 Z0
+/// per payment and per input). A note worth less than its share of the fees is left out.
+pub fn mergeable(scan: &z0_wallet::ScanState) -> u64 {
+    let each = z0_wallet::FEE_FLOOR.0 + 2 * z0_wallet::FEE_FLOOR.1;
+    scan.notes.iter().filter(|n| scan.is_spendable(n) && n.amount > each).map(|n| n.amount - each).sum()
+}
+
+/// [`check_amount_queued`] on the Send page: an amount above what the largest notes pay, within
+/// `mergeable`, is sent after merging small notes.
+pub fn check_send_amount(amount: &str, fee: &str, largest: u64, queue: (u64, u64), mergeable: u64, maturity_span: &str) -> RecipientCheck {
+    let c = check_amount_queued(amount, fee, largest, queue, maturity_span);
+    if c.ok || largest == 0 {
+        return c;
+    }
+    let (Ok(a), f) = (z0_wallet::send::parse_amount(amount), z0_wallet::send::parse_fee(fee).unwrap_or(0)) else { return c };
+    match a.checked_add(f) {
+        Some(total) if a > 0 && total <= mergeable => RecipientCheck { ok: true, text: format!("{} {}. Small notes are merged first, which takes a few blocks", format::amount(total), z0_wallet::TICKER) },
+        _ if mergeable > largest => RecipientCheck { ok: false, text: format!("Above what this wallet can send now ({} {}).", format::amount(mergeable), z0_wallet::TICKER) },
+        _ => c,
+    }
+}
+
 /// The most this wallet can send in one payment with `fee` (a plain decimal for the amount
 /// field), or empty if nothing is spendable.
 pub fn max_amount(fee: &str, largest: u64) -> String {
@@ -1182,6 +1209,12 @@ mod tests {
         assert!(check_amount("1", "0", 0, "a day").text.contains("mature a day after"));
         assert_eq!(max_amount("0.0001", largest), "999.9999");
         assert_eq!(max_amount("0", largest), "1000");
+        let coin = z0_wallet::ATOMS_PER_COIN;
+        let merge = check_send_amount("150", "0", 63 * coin, (0, 0), 200 * coin, "a day");
+        assert!(merge.ok && merge.text.contains("merged first"), "{merge:?}");
+        assert!(check_send_amount("50", "0", 63 * coin, (0, 0), 200 * coin, "a day").text.ends_with("Z0"));
+        let over = check_send_amount("250", "0", 63 * coin, (0, 0), 200 * coin, "a day");
+        assert!(!over.ok && over.text.contains("can send now"), "{over:?}");
         assert_eq!(max_amount("0", 0), "");
     }
 

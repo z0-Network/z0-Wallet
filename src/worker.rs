@@ -51,7 +51,7 @@ use z0_wallet::viewkey::{ViewKey, ViewLevel};
 use z0_wallet::consolidate::{consolidate_for_payment, plan_for_payment};
 use z0_wallet::prover_slot::ProverSlot;
 use z0_wallet::{
-    check_suite, node::node_info, parse_amount, payproof, prepare_send_inputs, prove, receive, sync, AddressBook,
+    check_suite, node::node_info, parse_amount, payproof, prove, receive, sync, AddressBook,
     BackupFile, KdfParams, PreparedSend, ProveProgress, ProverConfig, SendRequest, Wallet, WalletError,
 };
 use zeroize::Zeroizing;
@@ -261,6 +261,9 @@ fn with_form<T>(form: &NewWalletForm, f: impl FnOnce(z0_wallet::CapabilityForm<'
 /// 4 -> 2 and 4 -> 1 are pinned by every payment-air key package (dev and main).
 pub const EXACT_MAX_INPUTS: usize = 4;
 pub const EXACT_MERGE_INPUTS: usize = 4;
+/// Notes per merge on main and test, whose key packages pin the 8 -> 2 shape, when the
+/// prover's memory allows it.
+pub const MAIN_MERGE_INPUTS: usize = 8;
 
 /// Proves a prepared payment instead of the configured external prover (tests, embedders).
 pub type ProveOverride = Arc<dyn Fn(&PreparedSend, &AtomicBool) -> Result<ProofOutput, WalletError> + Send + Sync>;
@@ -675,6 +678,8 @@ impl Core {
         let pa2 = self.settings.prover.pa2.as_ref().map(|c| c.exe.clone());
         let sp = self.stake_prover();
         let timing = stake::StakeTiming { poll_secs: self.merge_poll.as_secs().clamp(1, 3), ..stake::StakeTiming::immediate() };
+        let bond_inputs = EXACT_MAX_INPUTS.min(self.settings.prover.max_inputs()).max(1);
+        let merge_inputs = self.merge_inputs();
         let (tx, notices) = mpsc::channel();
         let cancel = Arc::new(AtomicBool::new(false));
         let c = cancel.clone();
@@ -696,6 +701,8 @@ impl Core {
                         0,
                         stake::DEFAULT_STAKE_FEE,
                         0,
+                        bond_inputs,
+                        merge_inputs,
                         sp.as_ref(),
                         &timing,
                         &mut |prepared| {
@@ -889,12 +896,37 @@ impl Core {
                 opts.register = matches!(z0_wallet::auto_register(&o.wallet, rpc.as_mut(), &req), Ok(Some(_)));
             }
         }
-        let keys = self.confirm(pass)?;
         if self.queue_covers(req.amount.saturating_add(req.fee)) {
+            self.confirm(pass)?;
             return self.queue_send(recipient, amount, fee, out);
         }
         let inputs = crate::model::SEND_INPUTS.min(self.settings.prover.max_inputs()).max(1);
+        if let Some(need) = self.merge_need(&req, inputs)? {
+            let connector = self.provider.connector(&self.settings.node)?;
+            return self.start_merges(req, need, inputs, opts, connector, pass, out);
+        }
+        let keys = self.confirm(pass)?;
         self.prepare_and_prove_with(&req, inputs, &opts, keys, out)
+    }
+
+    /// What `inputs` notes must cover for `req` (its fee floor included) when small notes have to
+    /// be merged first, or `None` when they already cover it.
+    fn merge_need(&mut self, req: &SendRequest, inputs: usize) -> Result<Option<u64>, WalletError> {
+        if inputs < 2 {
+            return Ok(None);
+        }
+        let info = node_info(self.provider.connect(&self.settings.node)?.as_mut())?;
+        let o = self.open.as_ref().ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
+        let floor = z0_wallet::fee_floor(&o.wallet, &info, inputs)?;
+        let need = req.amount.saturating_add(req.fee).saturating_add(floor);
+        let merge = plan_for_payment(o.wallet.scan(), need, inputs, self.merge_inputs()).is_ok_and(|p| !p.groups.is_empty());
+        Ok(merge.then_some(need))
+    }
+
+    /// Notes per merge: 8 on main and test when the prover has the memory, else 4 (dev pins 4).
+    fn merge_inputs(&self) -> usize {
+        let cap = if self.network == "z0-dev" { EXACT_MERGE_INPUTS } else { MAIN_MERGE_INPUTS };
+        cap.min(self.settings.prover.max_inputs()).max(2)
     }
 
     /// Check the passphrase of an action the user started: against the keys held since
@@ -1095,21 +1127,23 @@ impl Core {
         // The fee floor of the largest exact payment, so that the merges leave room for it.
         let floor = z0_wallet::fee_floor(&o.wallet, &info, inputs)?;
         let need = req.amount.saturating_add(req.fee).saturating_add(floor);
-        let merge_first = plan_for_payment(o.wallet.scan(), need, inputs, inputs.min(EXACT_MERGE_INPUTS)).is_ok_and(|p| !p.groups.is_empty());
+        let merge_first = plan_for_payment(o.wallet.scan(), need, inputs, self.merge_inputs()).is_ok_and(|p| !p.groups.is_empty());
         if !merge_first {
             let keys = self.confirm(pass)?;
             return self.prepare_and_prove(&req, inputs, keys, out);
         }
         let connector = self.provider.connector(&self.settings.node)?;
-        self.start_merges(req, need, inputs, connector, pass, out)
+        self.start_merges(req, need, inputs, SendOptions::default(), connector, pass, out)
     }
 
-    /// Hand the open wallet to the merge thread: rounds of merges until the exact note fits in
-    /// `inputs` notes, then the exact payment's witness. `need`: what those notes
-    /// must cover, the payment's fee floor included.
-    fn start_merges(&mut self, req: SendRequest, need: u64, inputs: usize, connector: Connector, pass: Secret, out: &mut Vec<Event>) -> Result<(), WalletError> {
+    /// Hand the open wallet to the merge thread: rounds of merges until the payment fits in
+    /// `inputs` notes, then the payment's witness. `need`: what those notes must cover, the
+    /// payment's fee floor included.
+    #[allow(clippy::too_many_arguments)]
+    fn start_merges(&mut self, req: SendRequest, need: u64, inputs: usize, opts: SendOptions, connector: Connector, pass: Secret, out: &mut Vec<Event>) -> Result<(), WalletError> {
         let mut open = self.open.take().ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
         let (lock, prove_one, poll) = (self.lock.clone(), self.prove_fn(), self.merge_poll.as_secs().max(1));
+        let merge_inputs = self.merge_inputs();
         let held = self.held.clone();
         let (tx, notices) = mpsc::channel();
         let cancel = Arc::new(AtomicBool::new(false));
@@ -1127,7 +1161,7 @@ impl Core {
                         rpc.as_mut(),
                         need,
                         inputs,
-                        inputs.min(EXACT_MERGE_INPUTS),
+                        merge_inputs,
                         0,
                         &ProverSlot::from_env(),
                         &mut |prepared| {
@@ -1145,10 +1179,10 @@ impl Core {
                         poll,
                         3 * 3600,
                     )?;
-                    let _ = tx.send("The merged notes are final: building the exact note.".into());
+                    let _ = tx.send("The merged notes are final: building the payment.".into());
                     sync(wallet, rpc.as_mut())?;
                     receive(wallet, &keys, rpc.as_mut())?;
-                    prepare_send_inputs(wallet, &keys, rpc.as_mut(), &req, inputs)
+                    prepare_send_with(wallet, &keys, rpc.as_mut(), &req, inputs, &opts)
                 })
             })();
             (open, r)
@@ -1287,7 +1321,7 @@ impl Core {
         let missing = reserved.iter().enumerate().find(|(i, n)| stake::exact_supply(scan, **n) < reserved[..=*i].iter().filter(|x| x == n).count());
         let Some((_, &need)) = missing else { return };
         let Ok(mut rpc) = self.provider.connect(&self.settings.node) else { return };
-        if let Ok(Some(p)) = stake::prepare_bond_note(&o.wallet, &held.keys, rpc.as_mut(), need, 0, &reserved, false) {
+        if let Ok(Some(p)) = stake::prepare_bond_note(&o.wallet, &held.keys, rpc.as_mut(), need, 0, &reserved, 0) {
             if self.start_prove(p, &mut Vec::new()).is_ok() {
                 if let Some(j) = self.job.as_mut() {
                     j.automatic = true;

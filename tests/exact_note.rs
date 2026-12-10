@@ -152,3 +152,59 @@ fn many_small_notes_become_one_exact_note() {
     drop(c);
     let _ = std::fs::remove_dir_all(&d);
 }
+
+/// A Send above what the two largest notes pay, to another wallet: the Send page merges the
+/// small notes first, then pays, with no step for the user.
+#[test]
+fn send_above_the_largest_notes_merges_first() {
+    let d = dir("gui-send-merge");
+    let node = Arc::new(Mutex::new(Node::open_with_verifier(&d.join("node"), params(), Arc::new(ContextBound)).unwrap().0));
+    let path = d.join("w.json");
+    let w = wallet(&path);
+    let to = wallet(&d.join("to.json")).address();
+    for _ in 0..8 {
+        mine(&node, w.capability_hex());
+    }
+    while node.lock().unwrap().height() < 10_100 {
+        mine(&node, "someone-else");
+    }
+    let mut amounts: Vec<u64> = {
+        let mut w = Wallet::open(&path, PASS).unwrap();
+        sync(&mut w, &mut Shared(node.clone())).unwrap();
+        w.scan().notes.iter().map(|n| n.amount).collect()
+    };
+    amounts.sort_unstable_by(|a, b| b.cmp(a));
+    let amount = amounts[..4].iter().sum::<u64>();
+    drop(w);
+
+    let prove = Arc::new(|p: &PreparedSend, _: &AtomicBool| Ok(ProofOutput { proof: proof_for(&p.statement, &p.context), elapsed: Duration::ZERO, proof_suite: 1 }));
+    let mut c = Core::new(Settings::default(), None, Box::new(Local(node.clone())), KdfParams::insecure_for_tests(), Duration::from_secs(30))
+        .with_network("z0-dev")
+        .with_idle_lock(None)
+        .with_prove_override(prove)
+        .with_merge_poll(Duration::from_secs(1));
+    let t0 = Instant::now();
+    c.start(t0);
+    let pass = || Secret::new(std::str::from_utf8(PASS).unwrap());
+    let ev = c.handle(Command::SignIn { path: path.clone(), pass: pass() }, t0);
+    assert!(ev.iter().any(|e| matches!(e, Event::Done { op: Op::SignIn, result: Ok(_) })), "{ev:?}");
+    c.tick(t0);
+    let amount = z0_wallet_gui::format::amount(amount).replace(',', "");
+    let ev = c.handle(Command::Send { recipient: to, amount, fee: "0".into(), pass: pass() }, t0);
+    assert!(ev.iter().any(|e| matches!(e, Event::Send(SendStatus::Consolidating(_)))), "merges first: {ev:?}");
+    let started = Instant::now();
+    loop {
+        assert!(started.elapsed() < Duration::from_secs(300), "no payment");
+        mine(&node, "someone-else");
+        let ev = c.tick(Instant::now());
+        if let Some(m) = ev.iter().find_map(|e| if let Event::Send(SendStatus::Failed(m)) = e { Some(m.clone()) } else { None }) {
+            panic!("failed: {m}");
+        }
+        if ev.iter().any(|e| matches!(e, Event::Send(SendStatus::Submitted { .. }))) {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    drop(c);
+    let _ = std::fs::remove_dir_all(&d);
+}
