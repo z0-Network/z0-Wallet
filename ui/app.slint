@@ -4,7 +4,7 @@ import "fonts/Inter-Variable.ttf";
 import { Palette } from "std-widgets.slint";
 import { Theme } from "theme.slint";
 import { WalletState, NodeState, SyncState, NoteRow, ContactRow, AddressRow, FeeTier, Strength, RecipientCheck, BondRow, ClaimRow, PaymentRequestView } from "state.slint";
-import { Icon } from "components.slint";
+import { Icon, ZButton, ButtonKind, Title2 } from "components.slint";
 import { NavBar } from "nav.slint";
 import { WelcomePage } from "pages/welcome.slint";
 import { BalancePage } from "pages/balance.slint";
@@ -169,6 +169,40 @@ export component AppWindow inherits Window {
         width: root.width;
         height: root.height;
         step <=> root.phrase-step;
+    }
+
+    if WalletState.quit-confirm : Rectangle {
+        background: Theme.scrim;
+        TouchArea { }
+        Rectangle {
+            width: min(440px, root.width - 32px);
+            height: quit-layout.preferred-height;
+            border-radius: Theme.radius-large;
+            background: Theme.raised;
+            border-width: 1px;
+            border-color: Theme.border;
+            drop-shadow-blur: 48px;
+            drop-shadow-offset-y: 18px;
+            drop-shadow-color: Theme.shadow-3;
+            accessible-role: groupbox;
+            accessible-label: "Quit z0";
+            quit-layout := VerticalLayout {
+                padding: 24px;
+                spacing: 18px;
+                Title2 { text: "Quit z0?"; }
+                Text {
+                    text: "Your bonds stop attesting while z0 is closed.";
+                    color: Theme.muted;
+                    wrap: word-wrap;
+                }
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: 8px;
+                    ZButton { text: "Keep running"; kind: ButtonKind.ghost; clicked => { WalletState.quit-confirm = false; } }
+                    ZButton { text: "Quit"; kind: ButtonKind.primary; clicked => { WalletState.quit-now(); } }
+                }
+            }
+        }
     }
 
     // Toast: success (check) or error (alert), bottom centre, above everything.

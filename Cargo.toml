@@ -1,7 +1,7 @@
 [package]
 name = "z0-wallet-gui"
 description = "z0 desktop wallet: a Slint GUI shell over the z0-wallet core"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
 rust-version = "1.94.1"
 publish = false
@@ -19,7 +19,7 @@ name = "z0-wallet-gui"
 path = "src/main.rs"
 
 [dependencies]
-z0-wallet = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.3" }
+z0-wallet = { git = "https://github.com/z0-Network/z0", tag = "v1.0.0" }
 # Desktop backend (winit) with the OpenGL (femtovg) and software renderers. No Qt, no Skia
 # download. Android/iOS later add their backend features here. The winit accessor raises the
 # window when the tray icon or a second launch asks for it.
@@ -66,12 +66,12 @@ i-slint-common = { version = "=1.18.1", features = ["fontconfig-dlopen"] }
 [dev-dependencies]
 # Reads the Receive page's QR code back in tests (no image crate).
 rqrr = { version = "=0.10.1", default-features = false }
-# tests/exact_note.rs: an embedded z0d with the test-double payment verifier (z0-node's
+# tests/exact_note.rs, stake_prep.rs: an embedded z0d with the test-double payment verifier (z0-node's
 # tests/wallet_flow helpers).
-z0-node = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.3" }
-z0-mining = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.3" }
-z0-ledger = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.3" }
-z0-relation = { git = "https://github.com/z0-Network/z0", tag = "v0.1.0-premainnet.3" }
+z0-node = { git = "https://github.com/z0-Network/z0", tag = "v1.0.0", features = ["dev-stake-native"] }
+z0-mining = { git = "https://github.com/z0-Network/z0", tag = "v1.0.0" }
+z0-ledger = { git = "https://github.com/z0-Network/z0", tag = "v1.0.0" }
+z0-relation = { git = "https://github.com/z0-Network/z0", tag = "v1.0.0" }
 
 [build-dependencies]
 slint-build = "=1.18.1"

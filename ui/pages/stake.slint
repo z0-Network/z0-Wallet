@@ -76,6 +76,20 @@ export component StakePage inherits Rectangle {
     property <bool> withdrawing;
     property <string> pick-pass;
 
+    // Bond notes are prepared shortly after the amount stops changing.
+    prep-timer := Timer {
+        interval: 800ms;
+        running: false;
+        triggered => {
+            self.running = false;
+            WalletState.prepare-stake(root.amount);
+        }
+    }
+    changed amount => {
+        prep-timer.running = false;
+        prep-timer.running = true;
+    }
+
     ScrollView {
         VerticalLayout {
             padding: root.narrow ? Theme.page-padding-narrow : Theme.page-padding;
@@ -148,9 +162,18 @@ export component StakePage inherits Rectangle {
                 space: 16px;
                 SectionTitle { title: "New stake"; icon: @image-url("../icons/layers.svg"); }
                 Field {
-                    label: "AMOUNT";
                     error: root.plan.ok ? "" : root.plan.text;
                     success: root.plan.ok ? root.plan.text : "";
+                    HorizontalLayout {
+                        FieldLabel { text: "AMOUNT"; vertical-alignment: center; horizontal-stretch: 1; }
+                        Text {
+                            text: "Balance: " + WalletState.spendable + " " + WalletState.ticker;
+                            color: Theme.faint;
+                            font-size: Theme.size-small;
+                            vertical-alignment: center;
+                            overflow: elide;
+                        }
+                    }
                     HorizontalLayout {
                         spacing: 8px;
                         TextField {
@@ -173,14 +196,33 @@ export component StakePage inherits Rectangle {
                     }
                 }
                 HorizontalLayout {
-                    alignment: start;
                     spacing: 8px;
-                    for q in [1000, 10000, 100000] : ZButton {
-                        text: q == 1000 ? "1,000" : q == 10000 ? "10,000" : "100,000";
-                        small: true;
+                    for q[i] in WalletState.stake-sizes : ZButton {
+                        horizontal-stretch: 1;
+                        text: WalletState.stake-size-labels[i];
                         kind: ButtonKind.soft;
                         enabled: root.can-edit && q <= WalletState.stake-max-whole;
-                        clicked => { root.amount = q; }
+                        clicked => {
+                            root.amount = q;
+                            prep-timer.running = false;
+                            WalletState.prepare-stake(root.amount);
+                        }
+                    }
+                }
+                if root.can-edit && WalletState.stake-max != "" : HorizontalLayout {
+                    spacing: 8px;
+                    if WalletState.stake-prep != "" : Pill {
+                        text: WalletState.stake-prep;
+                        tone: WalletState.stake-prep == "Ready" ? 1 : 4;
+                        dot: true;
+                    }
+                    Text {
+                        horizontal-stretch: 1;
+                        text: WalletState.stake-prep-fee;
+                        color: Theme.faint;
+                        font-size: Theme.size-small;
+                        vertical-alignment: center;
+                        overflow: elide;
                     }
                 }
                 Field {

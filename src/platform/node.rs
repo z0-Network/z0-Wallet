@@ -1,5 +1,5 @@
 //! How the GUI reaches the chain. [`BuiltinNode`] runs the z0d shipped with the wallet in the
-//! background, like Bitcoin-Qt with its bitcoind, and lets the wallet use the public nodes until
+//! background and lets the wallet use the public nodes until
 //! that node has caught up. [`AttachToRunning`] only talks to a node the user runs.
 
 use std::path::{Path, PathBuf};

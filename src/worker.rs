@@ -33,9 +33,9 @@
 //!
 //! Staking: with auto-attest on, the worker runs the wallet's staking daemon
 //! ([`z0_wallet::stake_daemon`]) in its tick, holding only the staking keystore key `K_s` (hot
-//! keys: they attest, they cannot spend). The idle auto-lock signs the wallet out but keeps the
-//! daemon running, so attestations continue while the wallet is locked; signing out by hand,
-//! turning auto-attest off or quitting stops it.
+//! keys: they attest, they cannot spend). Signing out (by hand or by the idle auto-lock) keeps
+//! the daemon running, so attestations continue while the wallet is locked or in the tray;
+//! turning auto-attest off, signing in to another wallet or quitting stops it.
 
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -100,6 +100,8 @@ pub enum Command {
     Stake { amount: Option<u64>, pass: Secret },
     /// Stop a running Stake and drop the bonds still queued.
     CancelStake,
+    /// The amount typed on the Stake page: its bond notes are prepared ahead (`None`: stop).
+    PrepareStake { amount: Option<u64> },
     /// Unstake bond `index`: its unbonding period starts.
     Unstake { index: u32, pass: Secret },
     /// Withdraw bond `index` once its unbonding period is over.
@@ -162,6 +164,8 @@ pub enum Event {
     Stake(StakeView),
     /// The last step of a running Stake (`None` once it is over).
     StakeProgress(Option<String>),
+    /// When the bond notes for the Stake page's amount are ready (empty: nothing prepared).
+    StakePrep(String),
     /// The short address and its registration.
     Registration(RegistrationView),
     /// A payment proof for one of this wallet's notes (the text), or why not.
@@ -183,7 +187,59 @@ struct Open {
     wallet: Wallet,
     book: AddressBook,
     /// The spending keys from sign-in, until the first sync has used them.
-    keys: Option<z0_wallet::WalletKeys>,
+    keys: Option<Arc<z0_wallet::WalletKeys>>,
+}
+
+/// The spending keys while a wallet is signed in, wiped at sign-out and at the idle lock, with
+/// a quick check of the passphrase. Without asking they only make stake preparations, which
+/// pay this wallet alone; every action the user starts still needs the passphrase.
+#[derive(Clone)]
+struct Held {
+    keys: Arc<z0_wallet::WalletKeys>,
+    check: [u8; 32],
+}
+
+impl Held {
+    fn new(wallet: &Wallet, keys: z0_wallet::WalletKeys, pass: &[u8]) -> Self {
+        Self { keys: Arc::new(keys), check: pass_check(wallet, pass) }
+    }
+
+    fn opens(&self, wallet: &Wallet, pass: &[u8]) -> bool {
+        let c = pass_check(wallet, pass);
+        c.iter().zip(self.check.iter()).fold(0u8, |acc, (a, b)| acc | (a ^ b)) == 0
+    }
+}
+
+fn pass_check(wallet: &Wallet, pass: &[u8]) -> [u8; 32] {
+    use sha3::{Digest, Sha3_256};
+    let mut h = Sha3_256::new();
+    h.update(b"z0.gui.pass-check.v1");
+    h.update((wallet.capability().len() as u32).to_be_bytes());
+    h.update(wallet.capability());
+    h.update(pass);
+    h.finalize().into()
+}
+
+/// The keys for one action the user confirmed with `pass`: the held ones when it matches,
+/// else unsealed from the wallet file.
+fn unlock_with(held: Option<&Held>, wallet: &Wallet, pass: &[u8]) -> Result<Arc<z0_wallet::WalletKeys>, WalletError> {
+    match held {
+        Some(h) if h.opens(wallet, pass) => Ok(h.keys.clone()),
+        _ => wallet.unlock(pass).map(Arc::new),
+    }
+}
+
+/// Seconds per block on main and test (three families, 60 s each).
+const BLOCK_SECS: u64 = 20;
+
+/// The bonds the Stake page's amount makes, as Stake would queue them.
+fn prep_bonds(amount: u64) -> Option<Vec<u64>> {
+    let (menu, _) = stake::menu_for(true);
+    stake::plan_stake(amount, &menu, stake::MAX_BONDS_PER_STAKE).ok().map(|p| p.split.bonds).filter(|b| !b.is_empty())
+}
+
+fn about_minutes(secs: u64) -> String {
+    format!("Preparing, ready in about {} min", secs.div_ceil(60).max(1))
 }
 
 /// A new wallet's address format: note version, and the payment prover and suite kind that
@@ -260,6 +316,11 @@ struct ProveJob {
     /// Statement, context and bookkeeping (the private input moved to the prover thread).
     prepared: PreparedSend,
     last_report: u64,
+    /// The registration the sign-in started on its own: a payment the user sends meanwhile
+    /// replaces it and carries the registration itself.
+    automatic: bool,
+    /// A stake preparation: shown on the Stake page, and a Stake waits for it.
+    prep: bool,
 }
 
 pub struct Core {
@@ -281,6 +342,8 @@ pub struct Core {
     daemon_status: DaemonStatus,
     daemon_due: Option<Instant>,
     daemon_poll: Duration,
+    /// Whether the daemon runs, for the UI thread (Quit warns then).
+    attesting: Arc<AtomicBool>,
     stake_info: Option<StakingInfo>,
     /// The network new and restored wallets are made for ([`crate::network`]).
     network: String,
@@ -292,6 +355,11 @@ pub struct Core {
     local: LocalNode,
     /// The short address last seen final in the registry: it stays so while the node is away.
     reg_ready: Option<String>,
+    held: Option<Held>,
+    /// The amount on the Stake page whose bond notes are prepared ahead.
+    prep: Option<u64>,
+    /// A Stake pressed while its note was being prepared: it starts once that is sent.
+    stake_after: Option<(Vec<u64>, Arc<z0_wallet::WalletKeys>)>,
 }
 
 /// Write the backup file and recovery key as `z0-wallet backup` does (same formats: backup
@@ -428,6 +496,7 @@ impl Core {
             daemon_status: DaemonStatus::default(),
             daemon_due: None,
             daemon_poll: Duration::from_secs(10),
+            attesting: Arc::new(AtomicBool::new(false)),
             stake_info: None,
             network: crate::network().into(),
             merging: None,
@@ -436,6 +505,9 @@ impl Core {
             prove_override: None,
             local: LocalNode::default(),
             reg_ready: None,
+            held: None,
+            prep: None,
+            stake_after: None,
         }
     }
 
@@ -469,6 +541,11 @@ impl Core {
         self.daemon.is_some()
     }
 
+    /// Set while the staking daemon runs; read on other threads.
+    pub fn attesting(&self) -> Arc<AtomicBool> {
+        self.attesting.clone()
+    }
+
     /// The daemon's last status line.
     pub fn daemon_status(&self) -> &DaemonStatus {
         &self.daemon_status
@@ -496,10 +573,12 @@ impl Core {
         self.daemon_status = DaemonStatus { running: true, text: format!("Auto attest on. {}.", start.note), problem: false };
         self.daemon = Some(daemon);
         self.daemon_due = Some(now);
+        self.attesting.store(true, Ordering::Relaxed);
         Ok(format!("Auto attest is on. {}.", start.note))
     }
 
     fn stop_daemon(&mut self) {
+        self.attesting.store(false, Ordering::Relaxed);
         self.daemon = None;
         self.daemon_due = None;
         self.daemon_status = DaemonStatus::default();
@@ -554,8 +633,10 @@ impl Core {
 
     /// Queue `amount` as bonds (or resume the queue) and run the queue on the stake thread.
     fn start_stake(&mut self, amount: Option<u64>, pass: Secret, out: &mut Vec<Event>) -> Result<(), WalletError> {
-        if self.is_proving() {
-            return Err(WalletError::Format("a payment or a stake is already in progress".into()));
+        self.yield_registration(true, out);
+        let prepping = self.job.as_ref().is_some_and(|j| j.prep) && self.merging.is_none() && self.stake_job.is_none();
+        if self.is_proving() && !prepping {
+            return Err(WalletError::Refused("a payment is still being proved. Stake again once it is sent".into()));
         }
         let o = self.open.as_ref().ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
         self.refuse_public_staking()?;
@@ -576,12 +657,24 @@ impl Core {
             None if o.wallet.staking().stake_queue.is_empty() => return Err(WalletError::Format("nothing is queued to stake".into())),
             None => Vec::new(),
         };
+        let held = self.held.clone();
+        let keys = self.lock.run(pass, |p| unlock_with(held.as_ref(), &o.wallet, p))?;
+        if prepping {
+            self.stake_after = Some((bonds, keys));
+            out.push(Event::StakeProgress(Some("Preparing its note".into())));
+            return Ok(());
+        }
+        self.launch_stake(bonds, keys, out)
+    }
+
+    /// Run the stake queue (with `bonds` added) on its own thread.
+    fn launch_stake(&mut self, bonds: Vec<u64>, keys: Arc<z0_wallet::WalletKeys>, out: &mut Vec<Event>) -> Result<(), WalletError> {
         let connector = self.provider.connector(&self.settings.node)?;
-        let mut open = self.open.take().expect("checked");
-        let (lock, prove_one) = (self.lock.clone(), self.prove_fn());
+        let mut open = self.open.take().ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
+        let prove_one = self.prove_fn();
         let pa2 = self.settings.prover.pa2.as_ref().map(|c| c.exe.clone());
         let sp = self.stake_prover();
-        let timing = stake::StakeTiming { poll_secs: self.merge_poll.as_secs().max(1), ..stake::StakeTiming::immediate() };
+        let timing = stake::StakeTiming { poll_secs: self.merge_poll.as_secs().clamp(1, 3), ..stake::StakeTiming::immediate() };
         let (tx, notices) = mpsc::channel();
         let cancel = Arc::new(AtomicBool::new(false));
         let c = cancel.clone();
@@ -591,8 +684,7 @@ impl Core {
                 let mut rpc = connector()?;
                 let (wallet, path) = (&mut open.wallet, open.path.clone());
                 bind_owner(wallet, rpc.as_mut(), pa2.as_deref());
-                lock.run(pass, |p| {
-                    let keys = wallet.unlock(p)?;
+                {
                     stake::queue_stake(wallet, &bonds);
                     wallet.save(&path)?;
                     top_up_claims(wallet, rpc.as_mut(), |w, e| stake::top_up_open_bonds(w, &keys, &path, e));
@@ -619,7 +711,7 @@ impl Core {
                         },
                         &mut |w| if c.load(Ordering::Relaxed) { Err(cancelled()) } else { w.save(&path) },
                     )
-                })
+                }
             })();
             (open, r)
         });
@@ -661,6 +753,11 @@ impl Core {
         out.push(Event::Wallet(Some(WalletView::new(&open.wallet, &open.path))));
         self.open = Some(open);
         out.extend(self.stake_event());
+        if r.is_ok() {
+            // the typed amount is staked: nothing more to prepare for it
+            self.prep = None;
+            out.push(Event::StakePrep(String::new()));
+        }
         let result = match r {
             Ok(made) => Ok(format!(
                 "{} bond{} submitted.{}",
@@ -680,8 +777,9 @@ impl Core {
         let (wallet, path) = (&mut o.wallet, &o.path);
         bind_owner(wallet, rpc.as_mut(), self.settings.prover.pa2.as_ref().map(|c| c.exe.as_path()));
         let sp = self.settings.stake_prover.clone().map(stake_prover::StakeProver::sa2);
+        let held = self.held.clone();
         let done = self.lock.run(pass, |p| {
-            let keys = wallet.unlock(p)?;
+            let keys = unlock_with(held.as_ref(), wallet, p)?;
             sync(wallet, rpc.as_mut())?;
             top_up_claims(wallet, rpc.as_mut(), |w, e| stake::top_up_open_bonds(w, &keys, path, e));
             let timing = stake::StakeTiming::immediate();
@@ -698,8 +796,9 @@ impl Core {
         let wallet = &mut o.wallet;
         bind_owner(wallet, rpc.as_mut(), self.settings.prover.pa2.as_ref().map(|c| c.exe.as_path()));
         let sp = self.settings.stake_prover.clone().map(stake_prover::StakeProver::sa2);
+        let held = self.held.clone();
         self.lock.run(pass, |p| {
-            let keys = wallet.unlock(p)?;
+            let keys = unlock_with(held.as_ref(), wallet, p)?;
             sync(wallet, rpc.as_mut())?;
             stake::refresh_bonds(wallet, rpc.as_mut())?;
             stake::exit_bond_proven(wallet, &keys, rpc.as_mut(), index, stake::DEFAULT_STAKE_FEE, sp.as_ref(), &mut |_| {})
@@ -726,6 +825,9 @@ impl Core {
             j.discard = true;
         }
         self.open = None;
+        self.held = None;
+        self.prep = None;
+        self.stake_after = None;
         self.query.clear();
         out.push(Event::Wallet(None));
         out.push(Event::Contacts { shown: Vec::new(), all: Vec::new() });
@@ -745,6 +847,18 @@ impl Core {
             op: Op::AutoLock,
             result: Ok(format!("Signed out after {mins} minutes without activity. The wallet's decryption key was wiped from memory. Sign in to continue.")),
         });
+    }
+
+    /// Start the payment prover and load the keys of the payments this wallet likely makes.
+    fn warm_prover(&self) {
+        if self.prove_override.is_some() {
+            return;
+        }
+        let notes = self.open.as_ref().map_or(0, |o| {
+            let scan = o.wallet.scan();
+            scan.notes.iter().filter(|n| n.spent_height.is_none() && !scan.is_pending(n)).count()
+        });
+        z0_wallet::prover::warm_pa2_server(&self.settings.prover, notes);
     }
 
     /// Whether a payment is being proved or a stake is running.
@@ -768,8 +882,92 @@ impl Core {
 
     /// Build the payment (keys unlocked for this only) and start the prover thread.
     fn start_send(&mut self, recipient: &str, amount: &str, fee: &str, pass: Secret, out: &mut Vec<Event>) -> Result<(), WalletError> {
-        let (req, opts) = self.send_request(recipient, amount, fee)?;
-        self.prepare_and_prove_with(&req, 1, &opts, pass, out)
+        self.yield_registration(false, out);
+        let (req, mut opts) = self.send_request(recipient, amount, fee)?;
+        if self.settings.auto_register && !opts.register {
+            if let (Some(o), Ok(mut rpc)) = (self.open.as_ref(), self.provider.connect(&self.settings.node)) {
+                opts.register = matches!(z0_wallet::auto_register(&o.wallet, rpc.as_mut(), &req), Ok(Some(_)));
+            }
+        }
+        let keys = self.confirm(pass)?;
+        if self.queue_covers(req.amount.saturating_add(req.fee)) {
+            return self.queue_send(recipient, amount, fee, out);
+        }
+        let inputs = crate::model::SEND_INPUTS.min(self.settings.prover.max_inputs()).max(1);
+        self.prepare_and_prove_with(&req, inputs, &opts, keys, out)
+    }
+
+    /// Check the passphrase of an action the user started: against the keys held since
+    /// sign-in, else by unsealing the wallet file. Returns the keys.
+    fn confirm(&self, pass: Secret) -> Result<Arc<z0_wallet::WalletKeys>, WalletError> {
+        let o = self.open.as_ref().ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
+        let held = self.held.clone();
+        self.lock.run(pass, |p| unlock_with(held.as_ref(), &o.wallet, p))
+    }
+
+    /// Whether a payment of `total` (amount + fee) has to wait for a confirming note: nothing
+    /// spendable covers it and a confirming note or change will (keys held, so it can run).
+    fn queue_covers(&self, total: u64) -> bool {
+        let (Some(o), Some(_)) = (self.open.as_ref(), self.held.as_ref()) else { return false };
+        let need = total.saturating_add(z0_wallet::FEE_FLOOR.0 + 3 * z0_wallet::FEE_FLOOR.1);
+        let v = WalletView::new(&o.wallet, &o.path);
+        v.largest_spendable < need && v.queue_largest >= need
+    }
+
+    /// Keep a confirmed payment until a note covers it ([`Self::run_queued`]).
+    fn queue_send(&mut self, recipient: &str, amount: &str, fee: &str, out: &mut Vec<Event>) -> Result<(), WalletError> {
+        let o = self.open.as_mut().ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
+        let created_unix = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+        o.wallet.scan_mut().queued_sends.push(z0_wallet::scan::QueuedSend { recipient: recipient.into(), amount: amount.into(), fee: fee.into(), created_unix });
+        o.wallet.save(&o.path)?;
+        let at = WalletView::new(&o.wallet, &o.path).queue_at;
+        out.push(Event::Send(SendStatus::Queued { at }));
+        Ok(())
+    }
+
+    /// Send the first queued payment once the wallet can pay it (the user confirmed it with
+    /// the passphrase when it was queued; the keys are held since sign-in). One that nothing
+    /// will cover any more is dropped.
+    fn run_queued(&mut self, out: &mut Vec<Event>) {
+        if self.is_proving() {
+            return;
+        }
+        let (Some(o), Some(held)) = (self.open.as_ref(), self.held.clone()) else { return };
+        let Some(q) = o.wallet.scan().queued_sends.first().cloned() else { return };
+        let req = self.send_request(&q.recipient, &q.amount, &q.fee);
+        let o = self.open.as_mut().expect("checked");
+        let b = o.wallet.balance();
+        let failed = match &req {
+            Err(e) => Some(e.to_string()),
+            Ok((r, _)) => {
+                let need = r.amount.saturating_add(r.fee);
+                if b.spendable < need && b.spendable.saturating_add(b.confirming) >= need {
+                    return;
+                }
+                (b.spendable < need).then(|| "the confirming notes no longer cover this payment".to_string())
+            }
+        };
+        o.wallet.scan_mut().queued_sends.remove(0);
+        let _ = o.wallet.save(&o.path);
+        if let Some(e) = failed {
+            out.push(Event::Send(SendStatus::Failed(format!("queued payment not sent: {e}"))));
+            return;
+        }
+        let Ok((req, opts)) = req else { return };
+        let inputs = crate::model::SEND_INPUTS.min(self.settings.prover.max_inputs()).max(1);
+        if let Err(e) = self.prepare_and_prove_with(&req, inputs, &opts, held.keys, out) {
+            out.push(Event::Send(SendStatus::Failed(e.to_string())));
+        }
+    }
+
+    /// Make way for what the user asked for (a payment, a stake): the registration the sign-in
+    /// started is stopped (or submitted, if its proof is done). A payment registers the address
+    /// instead; otherwise a later payment does.
+    fn yield_registration(&mut self, keep_prep: bool, out: &mut Vec<Event>) {
+        self.poll_job(out);
+        let Some(job) = self.job.take_if(|j| j.automatic && !(keep_prep && j.prep)) else { return };
+        job.cancel.store(true, Ordering::Relaxed);
+        let _ = job.thread.join();
     }
 
     /// Register the short address: a zero payment to this wallet that burns the registry fee.
@@ -782,7 +980,8 @@ impl Core {
         let own = o.wallet.address();
         let (mut req, _) = self.send_request(&own, "0", "0")?;
         req.fee = REGISTRATION_FEE;
-        self.prepare_and_prove_with(&req, 1, &SendOptions { tag: [0; 4], register: true, others: vec![] }, pass, out)
+        let keys = self.confirm(pass)?;
+        self.prepare_and_prove_with(&req, 1, &SendOptions { tag: [0; 4], register: true, others: vec![] }, keys, out)
     }
 
     /// Report this wallet's short address as the node's registry has it (`rpc` `None`: no node
@@ -829,23 +1028,22 @@ impl Core {
 
     /// Build the payment from up to `max_inputs` notes (keys unlocked for this only) and start
     /// the prover thread.
-    fn prepare_and_prove(&mut self, req: &SendRequest, max_inputs: usize, pass: Secret, out: &mut Vec<Event>) -> Result<(), WalletError> {
-        self.prepare_and_prove_with(req, max_inputs, &SendOptions::default(), pass, out)
+    fn prepare_and_prove(&mut self, req: &SendRequest, max_inputs: usize, keys: Arc<z0_wallet::WalletKeys>, out: &mut Vec<Event>) -> Result<(), WalletError> {
+        self.prepare_and_prove_with(req, max_inputs, &SendOptions::default(), keys, out)
     }
 
     /// [`Self::prepare_and_prove`] with send options (a subaddress tag, a registration).
-    fn prepare_and_prove_with(&mut self, req: &SendRequest, max_inputs: usize, opts: &SendOptions, pass: Secret, out: &mut Vec<Event>) -> Result<(), WalletError> {
+    fn prepare_and_prove_with(&mut self, req: &SendRequest, max_inputs: usize, opts: &SendOptions, keys: Arc<z0_wallet::WalletKeys>, out: &mut Vec<Event>) -> Result<(), WalletError> {
         let o = self.open.as_mut().ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
         out.push(Event::Send(SendStatus::Preparing));
         let mut rpc = self.provider.connect(&self.settings.node)?;
         let wallet = &mut o.wallet;
         bind_owner(wallet, rpc.as_mut(), self.settings.prover.pa2.as_ref().map(|c| c.exe.as_path()));
-        let prepared = self.lock.run(pass, |p| {
-            let keys = wallet.unlock(p)?;
+        let prepared = (|| {
             sync(wallet, rpc.as_mut())?;
             receive(wallet, &keys, rpc.as_mut())?;
             prepare_send_with(wallet, &keys, rpc.as_mut(), req, max_inputs.max(MAX_INPUTS), opts)
-        });
+        })();
         // Saved after a failed attempt too: the set asked of a public node is kept.
         let _ = o.wallet.save(&o.path);
         let prepared = prepared?;
@@ -880,7 +1078,7 @@ impl Core {
                 .spawn(move || prove(&cfg, &input, &mut |p| *pr.lock().unwrap() = Some(p.clone()), &c)),
         }
         .map_err(WalletError::Io)?;
-        self.job = Some(ProveJob { thread, cancel, progress, prepared, last_report: 0 });
+        self.job = Some(ProveJob { thread, cancel, progress, prepared, last_report: 0, automatic: false, prep: false });
         out.push(Event::Send(SendStatus::Proving { elapsed_secs: 0, percent: 0 }));
         Ok(())
     }
@@ -899,7 +1097,8 @@ impl Core {
         let need = req.amount.saturating_add(req.fee).saturating_add(floor);
         let merge_first = plan_for_payment(o.wallet.scan(), need, inputs, inputs.min(EXACT_MERGE_INPUTS)).is_ok_and(|p| !p.groups.is_empty());
         if !merge_first {
-            return self.prepare_and_prove(&req, inputs, pass, out);
+            let keys = self.confirm(pass)?;
+            return self.prepare_and_prove(&req, inputs, keys, out);
         }
         let connector = self.provider.connector(&self.settings.node)?;
         self.start_merges(req, need, inputs, connector, pass, out)
@@ -911,6 +1110,7 @@ impl Core {
     fn start_merges(&mut self, req: SendRequest, need: u64, inputs: usize, connector: Connector, pass: Secret, out: &mut Vec<Event>) -> Result<(), WalletError> {
         let mut open = self.open.take().ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
         let (lock, prove_one, poll) = (self.lock.clone(), self.prove_fn(), self.merge_poll.as_secs().max(1));
+        let held = self.held.clone();
         let (tx, notices) = mpsc::channel();
         let cancel = Arc::new(AtomicBool::new(false));
         let c = cancel.clone();
@@ -920,7 +1120,7 @@ impl Core {
                 let mut rpc = connector()?;
                 let (wallet, path) = (&mut open.wallet, open.path.clone());
                 lock.run(pass, |p| {
-                    let keys = wallet.unlock(p)?;
+                    let keys = unlock_with(held.as_ref(), wallet, p)?;
                     consolidate_for_payment(
                         wallet,
                         &keys,
@@ -1004,6 +1204,9 @@ impl Core {
     fn poll_job(&mut self, out: &mut Vec<Event>) {
         let Some(job) = &mut self.job else { return };
         if !job.thread.is_finished() {
+            if job.prep {
+                return;
+            }
             if let Some(p) = job.progress.lock().unwrap().clone() {
                 if p.elapsed.as_secs() != job.last_report {
                     job.last_report = p.elapsed.as_secs();
@@ -1019,7 +1222,9 @@ impl Core {
             Err(_) if cancelled => SendStatus::Cancelled,
             Err(e) => SendStatus::Failed(e.to_string()),
             Ok(proof) => {
-                out.push(Event::Send(SendStatus::Submitting));
+                if !job.prep {
+                    out.push(Event::Send(SendStatus::Submitting));
+                }
                 match self.submit_proof(&job.prepared, &proof) {
                     Ok(o) => {
                         let (id, valid_until) = (o.submitted().id.clone(), o.submitted().valid_until_height);
@@ -1035,11 +1240,75 @@ impl Core {
         if let Some(o) = &self.open {
             out.push(Event::Wallet(Some(WalletView::new(&o.wallet, &o.path))));
         }
+        if job.prep {
+            self.after_prep(out);
+            return;
+        }
         out.push(Event::Send(status));
         // A registration just sent shows as confirming at once.
         if job.prepared.registration {
             let mut conn = self.provider.connect(&self.settings.node);
             self.refresh_registration(conn.as_mut().ok().map(|rpc| rpc.as_mut() as &mut dyn z0_wallet::NodeRpc), out);
+        }
+    }
+
+    /// A preparation was sent (or failed): a Stake that waited for it starts now (it makes any
+    /// note still missing itself), else the next note is prepared.
+    fn after_prep(&mut self, out: &mut Vec<Event>) {
+        if let Some((bonds, keys)) = self.stake_after.take() {
+            if let Err(e) = self.launch_stake(bonds, keys, out) {
+                out.push(Event::StakeProgress(None));
+                out.push(Event::Done { op: Op::Stake, result: Err(e.to_string()) });
+            }
+            return;
+        }
+        self.try_prepare(out);
+    }
+
+    /// Start the self-payment for the next missing bond note of the Stake page's amount, when
+    /// the wallet can make it now: keys held, nothing else proving, its own node, staking open
+    /// and one spendable note that covers the bond and the fee.
+    fn try_prepare(&mut self, out: &mut Vec<Event>) {
+        out.push(Event::StakePrep(self.prep_text()));
+        let (Some(amount), Some(held)) = (self.prep, self.held.clone()) else { return };
+        if self.open.as_ref().is_some_and(|o| !o.wallet.scan().queued_sends.is_empty()) {
+            return;
+        }
+        if self.is_proving() || self.on_public_nodes() || (self.settings.prover.pa2.is_none() && self.prove_override.is_none()) {
+            return;
+        }
+        if !self.stake_info.as_ref().is_some_and(|i| i.enabled && i.open_bonds) {
+            return;
+        }
+        let (Some(o), Some(bonds)) = (self.open.as_ref(), prep_bonds(amount)) else { return };
+        let fee = stake::DEFAULT_STAKE_FEE;
+        let reserved: Vec<u64> = bonds.iter().filter_map(|b| b.checked_add(fee)).collect();
+        let scan = o.wallet.scan();
+        let missing = reserved.iter().enumerate().find(|(i, n)| stake::exact_supply(scan, **n) < reserved[..=*i].iter().filter(|x| x == n).count());
+        let Some((_, &need)) = missing else { return };
+        let Ok(mut rpc) = self.provider.connect(&self.settings.node) else { return };
+        if let Ok(Some(p)) = stake::prepare_bond_note(&o.wallet, &held.keys, rpc.as_mut(), need, 0, &reserved, false) {
+            if self.start_prove(p, &mut Vec::new()).is_ok() {
+                if let Some(j) = self.job.as_mut() {
+                    j.automatic = true;
+                    j.prep = true;
+                }
+                out.push(Event::StakePrep(self.prep_text()));
+            }
+        }
+    }
+
+    /// The Stake page's line under the amount: when its bond notes are ready.
+    fn prep_text(&self) -> String {
+        let (Some(amount), Some(o), Some(_)) = (self.prep, self.open.as_ref(), self.held.as_ref()) else { return String::new() };
+        let Some(bonds) = prep_bonds(amount) else { return String::new() };
+        let scan = o.wallet.scan();
+        let lag = scan.cursor().map_or(0, |c| c.height).saturating_sub(scan.spendable_height());
+        match stake::bond_notes_ready_in(scan, &bonds, stake::DEFAULT_STAKE_FEE) {
+            Some(0) => "Ready".into(),
+            Some(blocks) => about_minutes(blocks * BLOCK_SECS),
+            None if self.job.as_ref().is_some_and(|j| j.prep) => about_minutes(60 + (lag + 1) * BLOCK_SECS),
+            None => String::new(),
         }
     }
 
@@ -1064,6 +1333,7 @@ impl Core {
 
     /// Stop proving, the staking daemon and the built-in node.
     pub fn shutdown(&mut self) {
+        self.held = None;
         self.cancel_job();
         self.stop_daemon();
         self.provider.shutdown();
@@ -1094,6 +1364,8 @@ impl Core {
     /// First events: settings, and start checking the node.
     pub fn start(&mut self, now: Instant) -> Vec<Event> {
         self.sched.request_now(now);
+        // The prover starts while the user signs in, not when the first payment needs it.
+        self.warm_prover();
         vec![
             Event::Settings(self.settings.clone()),
             Event::Wallet(None),
@@ -1143,6 +1415,12 @@ impl Core {
 
     /// Make `wallet` the open wallet. Returns what was upgraded from the v1 format, if anything.
     fn open_wallet(&mut self, path: PathBuf, wallet: Wallet, now: Instant, out: &mut Vec<Event>) -> Result<Vec<String>, WalletError> {
+        // The daemon attests for one wallet: another one signed in stops it.
+        if self.daemon.as_ref().is_some_and(|d| d.wallet_path() != path.as_path()) {
+            self.stop_daemon();
+        }
+        self.held = None;
+        self.prep = None;
         let book = AddressBook::load_or_new(&path, &wallet)?;
         let notices: Vec<String> = [wallet.migration_notice(), book.migration_notice()].into_iter().flatten().map(str::to_string).collect();
         out.push(Event::Wallet(Some(WalletView::new(&wallet, &path))));
@@ -1213,12 +1491,17 @@ impl Core {
                     // Decrypts the wallet file (a v1 file is upgraded here) and unseals the
                     // keys with one Argon2id run. Nothing touches the node here: the first
                     // sync after sign-in uses the keys to find new payments, then drops them.
-                    let (wallet, keys) = self.lock.run(pass, |p| Wallet::open_with_keys(&path, p))?;
+                    let (wallet, held) = self.lock.run(pass, |p| Wallet::open_with_keys(&path, p).map(|(w, k)| {
+                        let h = Held::new(&w, k, p);
+                        (w, h)
+                    }))?;
                     let auto = wallet.staking().auto_attest;
                     let notices = self.open_wallet(path, wallet, now, &mut out)?;
                     if let Some(o) = self.open.as_mut() {
-                        o.keys = Some(keys);
+                        o.keys = Some(held.keys.clone());
                     }
+                    self.held = Some(held);
+                    self.warm_prover();
                     let mut msg = if notices.is_empty() { "Signed in.".to_string() } else { format!("Signed in. {}.", notices.join(". ")) };
                     // Auto-attest was on: the sign-in is the once-per-session unlock.
                     if auto && self.daemon.is_none() {
@@ -1231,11 +1514,7 @@ impl Core {
                 })();
                 out.push(Event::Done { op: Op::SignIn, result: r.map_err(|e| e.to_string()) });
             }
-            Command::SignOut => {
-                // Signing out by hand also stops auto-attest (the idle auto-lock does not).
-                self.stop_daemon();
-                self.sign_out(&mut out);
-            }
+            Command::SignOut => self.sign_out(&mut out),
             Command::SyncNow => self.sched.request_now(now),
             Command::ExportBackup { pass, backup, recovery_key } => {
                 let r = match &self.open {
@@ -1284,9 +1563,10 @@ impl Core {
                     None => Err(WalletError::Format("no wallet is open".into())),
                     Some(o) => {
                         let (wallet, path) = (&mut o.wallet, &o.path);
+                        let held = self.held.clone();
                         self.lock
                             .run(pass, |p| {
-                                let keys = wallet.unlock(p)?;
+                                let keys = unlock_with(held.as_ref(), wallet, p)?;
                                 wallet.new_address(Some(&keys), &label)
                             })
                             .and_then(|e| wallet.save(path).map(|()| e))
@@ -1308,10 +1588,20 @@ impl Core {
                     out.push(Event::Send(SendStatus::Failed(e.to_string())));
                 }
             }
-            Command::CancelSend => self.cancel_job(),
+            Command::CancelSend => {
+                self.cancel_job();
+                if let Some(o) = self.open.as_mut().filter(|o| !o.wallet.scan().queued_sends.is_empty()) {
+                    o.wallet.scan_mut().queued_sends.clear();
+                    let _ = o.wallet.save(&o.path);
+                    out.push(Event::Send(SendStatus::Cancelled));
+                }
+            }
             Command::SaveProver(cfg) => {
                 self.settings.prover = cfg;
                 let r = self.persist().and_then(|()| self.settings.prover.check()).map(|()| "Prover saved. Send is available.".to_string());
+                if r.is_ok() {
+                    self.warm_prover();
+                }
                 out.push(Event::Settings(self.settings.clone()));
                 out.push(Event::Prover(self.prover_status()));
                 out.push(Event::Done { op: Op::Prover, result: r.map_err(|e| e.to_string()) });
@@ -1326,13 +1616,23 @@ impl Core {
                 if let Some(j) = &self.stake_job {
                     j.cancel.store(true, Ordering::Relaxed);
                 }
+                if self.stake_after.take().is_some() {
+                    out.push(Event::StakeProgress(None));
+                    out.push(Event::Done { op: Op::Stake, result: Ok("Stake stopped.".into()) });
+                }
+            }
+            Command::PrepareStake { amount } => {
+                self.prep = amount;
+                self.try_prepare(&mut out);
             }
             Command::Unstake { index, pass } => {
+                self.yield_registration(false, &mut out);
                 let r = self.unstake_action(index, pass);
                 out.extend(self.stake_event());
                 out.push(Event::Done { op: Op::Stake, result: r.map_err(|e| e.to_string()) });
             }
             Command::Withdraw { index, pass } => {
+                self.yield_registration(false, &mut out);
                 let r = self.withdraw_action(index, pass);
                 out.extend(self.stake_event());
                 if let Some(o) = &self.open {
@@ -1343,13 +1643,14 @@ impl Core {
             Command::SetAutoAttest { on: true, pass } => {
                 let r = (|| {
                     self.refuse_public_staking()?;
-                    let pass = pass.ok_or_else(|| WalletError::Keys("turning on auto attest needs the passphrase".into()))?;
+                    let pass = pass.ok_or_else(|| WalletError::Refused("type your passphrase in the field above, then turn on auto attest".into()))?;
                     let o = self.open.as_mut().ok_or_else(|| WalletError::Format("no wallet is open".into()))?;
                     let (wallet, path) = (&mut o.wallet, &o.path);
                     // The explicit opt-in: check the passphrase, and (re)build the keystore of the
                     // hot staking keys from the spending keys if it is missing.
+                    let held = self.held.clone();
                     self.lock.run(pass, |p| {
-                        let keys = wallet.unlock(p)?;
+                        let keys = unlock_with(held.as_ref(), wallet, p)?;
                         if !stake::keystore_path(path).exists() && !wallet.staking().bonds.is_empty() {
                             stake::rebuild_keystore(wallet, &keys, path)?;
                         }
@@ -1389,7 +1690,7 @@ impl Core {
                     (Some(o), Some(exe)) => {
                         let kind = z0_wallet::node::MAIN_PAYMENT_KIND;
                         self.lock.run(pass, |p| {
-                            let keys = o.wallet.unlock(p)?;
+                            let keys = unlock_with(self.held.as_ref(), &o.wallet, p)?;
                             crate::model::mainnet_address(&o.wallet, &keys, &|pk: &[u8]| z0_wallet::prover::owner_binding(&exe, kind, pk))
                         })
                     }
@@ -1412,7 +1713,7 @@ impl Core {
                         ensure_parent(&path)?;
                         let level = if full { ViewLevel::Full } else { ViewLevel::Incoming };
                         let key = self.lock.run(pass, |p| {
-                            let keys = o.wallet.unlock(p)?;
+                            let keys = unlock_with(self.held.as_ref(), &o.wallet, p)?;
                             ViewKey::from_wallet(&o.wallet, &keys, level)
                         })?;
                         write_private(&path, &key.to_json())?;
@@ -1548,6 +1849,7 @@ impl Core {
         let quiet = self.settings.node.mode() == NodeMode::Builtin && !self.local.ready;
         let register = if self.open.as_ref().is_some_and(|o| o.keys.is_some()) { self.register_at_sign_in() } else { None };
         let pa2 = self.settings.prover.pa2.as_ref().map(|c| c.exe.clone());
+        let held = self.held.as_ref().map(|h| h.keys.clone());
         let mut registration = None;
         let ok = match self.open.as_mut() {
             None => {
@@ -1588,6 +1890,11 @@ impl Core {
                                 registration = registration_with_funds(w, keys, rpc, prover.as_ref());
                             }
                             changed = true;
+                        } else if let (Some(keys), Ok(rpc)) = (&held, conn.as_mut()) {
+                            // Signed in: payments and change show up at each sync.
+                            if receive(&mut o.wallet, keys, rpc.as_mut()).is_ok_and(|r| r.new_notes > 0 || r.spent_found > 0 || r.nullifiers_learned > 0) {
+                                changed = true;
+                            }
                         }
                         let saved = if changed { o.wallet.save(&o.path) } else { Ok(()) };
                         out.push(Event::Node(NodeStatus::Online { network: o.wallet.network().into(), height: rep.tip_height }));
@@ -1624,9 +1931,19 @@ impl Core {
             }
         };
         if let Some(prepared) = registration {
-            let _ = self.start_prove(prepared, &mut out);
+            if self.start_prove(prepared, &mut out).is_ok() {
+                if let Some(job) = self.job.as_mut() {
+                    job.automatic = true;
+                }
+            }
         }
         self.sched.finished(Instant::now().max(now), ok);
+        if ok {
+            self.run_queued(&mut out);
+        }
+        if ok && self.prep.is_some() {
+            self.try_prepare(&mut out);
+        }
         out
     }
 
@@ -1824,7 +2141,7 @@ mod tests {
     }
 
     #[test]
-    fn auto_attest_opt_in_survives_the_idle_lock_and_stops_on_sign_out() {
+    fn auto_attest_survives_sign_out_and_stops_on_quit() {
         let d = dir("stake");
         let t0 = Instant::now();
         let pass = "correct horse battery";
@@ -1858,15 +2175,23 @@ mod tests {
         assert!(c.daemon_status().text.contains("Checked at height 0"), "{:?}", c.daemon_status());
         assert!(c.wait(t1 + Duration::from_secs(6)) <= Duration::from_secs(5), "wakes up for the daemon while locked");
 
-        // Signing out by hand stops it; the opt-in is remembered and resumes at the next sign-in.
+        // Signing out by hand keeps it too (the wallet in the tray, bonds still attesting).
+        let attesting = c.attesting();
+        c.handle(Command::SignIn { path: path.clone(), pass: Secret::new(pass) }, t1);
         c.handle(Command::SignOut, t1);
-        assert!(!c.is_staking());
+        assert!(!c.is_signed_in() && c.is_staking() && attesting.load(Ordering::Relaxed));
+        // Quit stops it; the opt-in is remembered and resumes at the next sign-in.
+        c.shutdown();
+        assert!(!attesting.load(Ordering::Relaxed));
+        let mut c = core(Box::new(StakeGenesis { open: true })).with_daemon_poll(Duration::from_secs(5));
+        c.start(t1);
         let ev = c.handle(Command::SignIn { path: path.clone(), pass: Secret::new(pass) }, t1);
         assert!(done(&ev, Op::SignIn).unwrap().contains("Auto attest resumed"));
         assert!(c.is_staking());
+        let attesting = c.attesting();
         // Turning it off stops it and is remembered.
         c.handle(Command::SetAutoAttest { on: false, pass: None }, t1);
-        assert!(!c.is_staking());
+        assert!(!c.is_staking() && !attesting.load(Ordering::Relaxed));
         c.handle(Command::SignOut, t1);
         let ev = c.handle(Command::SignIn { path, pass: Secret::new(pass) }, t1);
         assert!(!done(&ev, Op::SignIn).unwrap().contains("Auto attest") && !c.is_staking());

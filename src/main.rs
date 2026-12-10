@@ -14,6 +14,7 @@ slint::include_modules!();
 use std::cell::RefCell;
 use std::path::PathBuf;
 use std::rc::Rc;
+use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 
 use slint::{ComponentHandle, ModelRc, SharedString, Timer, TimerMode, VecModel};
@@ -65,6 +66,8 @@ struct Local {
     short_final: Option<String>,
     /// The largest spendable note in atoms (Send: Max and the amount check).
     largest: u64,
+    /// The largest confirming note and its spendable height (Send queues what it covers).
+    queue: (u64, u64),
     /// How long rewards take to mature on the wallet's chain.
     maturity_span: String,
     /// The node status line and the built-in node's progress, shown together.
@@ -274,6 +277,7 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
             l.addresses.clear();
             l.receive_index = 0;
             l.largest = 0;
+            l.queue = (0, 0);
             l.short_final = None;
         });
         show_registration(&s, &model::RegistrationView::default());
@@ -307,6 +311,7 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
         l.network = v.network.clone();
         l.addresses = v.addresses.clone();
         l.largest = v.largest_spendable;
+        l.queue = (v.queue_largest, v.queue_at);
         l.maturity_span = v.maturity_span.clone();
         if new_wallet {
             l.receive_index = 0;
@@ -332,6 +337,8 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
     s.set_staking(v.staking.as_str().into());
     s.set_received(v.received.as_str().into());
     s.set_pending_out(v.pending_out.as_str().into());
+    s.set_confirming(v.confirming.as_str().into());
+    s.set_confirming_text(v.confirming_text.as_str().into());
     s.set_pending_count(v.pending as i32);
     s.set_tip_height(v.tip.map_or_else(|| "".to_string(), format::count).into());
     let notes: Vec<NoteRow> = v
@@ -477,6 +484,7 @@ fn apply(ui: &AppWindow, ev: Event) {
             s.set_phrase_words(ModelRc::new(VecModel::from(words)));
         }
         Event::Stake(v) => show_stake(&s, &v),
+        Event::StakePrep(t) => s.set_stake_prep(t.into()),
         Event::StakeProgress(p) => {
             s.set_stake_running(p.is_some());
             s.set_stake_progress(p.unwrap_or_default().into());
@@ -541,6 +549,18 @@ thread_local! {
     static WINDOW: RefCell<Option<slint::Weak<AppWindow>>> = const { RefCell::new(None) };
 }
 
+/// Quit now, or with auto attest running show the window and ask first.
+fn quit(attesting: bool) {
+    if !attesting {
+        let _ = slint::quit_event_loop();
+        return;
+    }
+    show_window();
+    if let Some(ui) = WINDOW.with(|w| w.borrow().as_ref().and_then(|w| w.upgrade())) {
+        ui.global::<WalletState>().set_quit_confirm(true);
+    }
+}
+
 /// Show the window again and bring it to the front (tray click, second launch).
 fn show_window() {
     let Some(ui) = WINDOW.with(|w| w.borrow().as_ref().and_then(|w| w.upgrade())) else { return };
@@ -587,6 +607,7 @@ fn main() -> Result<(), slint::PlatformError> {
     LOCAL.with(|l| l.borrow_mut().settings = settings.clone());
 
     let core = Core::new(settings, Some(settings_path), Box::new(provider), KdfParams::default(), Duration::from_secs(z0_wallet_gui::AUTO_SYNC_SECS));
+    let attesting = core.attesting();
     let weak = ui.as_weak();
     let worker = Rc::new(worker::spawn(core, move |ev| {
         let weak = weak.clone();
@@ -606,13 +627,17 @@ fn main() -> Result<(), slint::PlatformError> {
     s.on_backup_path_for(|p| platform::default_backup_paths(&path(&p)).0.display().to_string().into());
     s.on_key_path_for(|p| platform::default_backup_paths(&path(&p)).1.display().to_string().into());
     s.on_url_warning(|u| node_url_warning(&u).unwrap_or_default().into());
+    let sizes = model::stake_sizes();
+    s.set_stake_sizes(ModelRc::new(VecModel::from(sizes.iter().map(|s| i32::try_from(s.0).unwrap_or(i32::MAX)).collect::<Vec<_>>())));
+    s.set_stake_size_labels(strings(sizes.into_iter().map(|s| s.1)));
+    s.set_stake_prep_fee(model::stake_prep_fee().into());
     s.set_fee_tiers(ModelRc::new(VecModel::from(
         model::fee_tiers().into_iter().map(|t| FeeTier { label: t.label.into(), amount: t.amount.into(), note: t.note.into() }).collect::<Vec<_>>(),
     )));
     s.on_check_amount(|a, f| {
         let c = LOCAL.with(|l| {
             let l = l.borrow();
-            model::check_amount(&a, &f, l.largest, &l.maturity_span)
+            model::check_amount_queued(&a, &f, l.largest, l.queue, &l.maturity_span)
         });
         RecipientCheck { ok: c.ok, text: c.text.into() }
     });
@@ -941,6 +966,13 @@ fn main() -> Result<(), slint::PlatformError> {
     }
     {
         let w = worker.clone();
+        s.on_prepare_stake(move |amount| {
+            let amount = z0_wallet::send::parse_amount(amount.trim()).ok().filter(|a| *a > 0);
+            w.send(Command::PrepareStake { amount });
+        });
+    }
+    {
+        let w = worker.clone();
         s.on_unstake(move |i, pass| w.send(Command::Unstake { index: i as u32, pass: Secret::new(&pass) }));
     }
     {
@@ -949,7 +981,7 @@ fn main() -> Result<(), slint::PlatformError> {
     }
     {
         let w = worker.clone();
-        s.on_set_auto_attest(move |on, pass| w.send(Command::SetAutoAttest { on, pass: on.then(|| Secret::new(&pass)) }));
+        s.on_set_auto_attest(move |on, pass| w.send(Command::SetAutoAttest { on, pass: (on && !pass.is_empty()).then(|| Secret::new(&pass)) }));
     }
     s.on_check_stake(|a| {
         let c = model::check_stake(&a);
@@ -1051,18 +1083,28 @@ fn main() -> Result<(), slint::PlatformError> {
     }
 
     // Closing the window hides it while the tray icon can bring it back; Quit in the tray menu
-    // ends the app.
-    let tray = tray::create(|a| {
-        let _ = slint::invoke_from_event_loop(move || match a {
-            TrayAction::Show => show_window(),
-            TrayAction::Quit => {
-                let _ = slint::quit_event_loop();
-            }
-        });
+    // ends the app. Signed out or hidden, the node and auto attest keep running; Quit stops
+    // them, so it asks first while bonds attest.
+    ui.global::<WalletState>().on_quit_now(|| {
+        let _ = slint::quit_event_loop();
     });
+    let tray = {
+        let attesting = attesting.clone();
+        tray::create(move |a| {
+            let attesting = attesting.load(Ordering::Relaxed);
+            let _ = slint::invoke_from_event_loop(move || match a {
+                TrayAction::Show => show_window(),
+                TrayAction::Quit => quit(attesting),
+            });
+        })
+    };
     let has_tray = tray.is_some();
     ui.window().on_close_requested(move || {
         if tray::on_close(has_tray) == CloseAction::Quit {
+            if attesting.load(Ordering::Relaxed) {
+                quit(true);
+                return slint::CloseRequestResponse::KeepWindowShown;
+            }
             let _ = slint::quit_event_loop();
         }
         slint::CloseRequestResponse::HideWindow

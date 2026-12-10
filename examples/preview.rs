@@ -8,7 +8,7 @@
 //! * `splash=MS`: the opening splash at MS milliseconds
 //! * `welcome`, `wmode=N` (0 choose, 1 create, 2 sign in, 3 backup, 4 words), `cstep=1`
 //!   (create: backup step), `phrase` (the 24 words), `quiz` (the word check);
-//! * `nostake` (no bonds), `staking` (a stake in progress), `empty` (synced, no activity), `loading`
+//! * `sent` (Balance right after a payment: its change confirming), `nostake` (no bonds), `staking` (a stake in progress), `empty` (synced, no activity), `loading`
 //!   (first sync), `failed`;
 //! * `net=main|test|dev`: the network profile (default main): badge, title, notices;
 //! * Send: `compose` (a filled draft), `link` (a pasted z0: payment link), `picker` (contact
@@ -18,7 +18,7 @@
 //!   `short` (registered short address);
 //! * Settings: `provercpu`, `proverbad`, `noprover` (prover status), `proofok`, `proofbad`;
 //! * Contacts: `editor` (the add-contact form), `nocontacts`;
-//! * `toast`, `toasterr`.
+//! * `toast`, `toasterr`, `quit` (Quit asks while auto attest runs).
 //!
 //! With `--png` nothing is shown: the window is rendered offscreen with Slint's software
 //! renderer at the given size (default 1180x780) and written as a PNG, for screenshots.
@@ -107,6 +107,7 @@ fn main() -> Result<(), slint::PlatformError> {
     s.set_app_version(env!("CARGO_PKG_VERSION").into());
     // `welcome`: show the welcome flow instead (no wallet).
     s.set_signed_in(!has("welcome"));
+    s.set_quit_confirm(has("quit"));
     // `splash=MS`: the opening splash at MS milliseconds; otherwise it is skipped.
     match arg_value(&args, "splash") {
         Some(ms) => ui.set_splash_time(ms.max(0) as i64),
@@ -357,6 +358,31 @@ fn main() -> Result<(), slint::PlatformError> {
             })
             .collect()
     };
+    let mut notes = notes;
+    if has("sent") {
+        s.set_total("984.56189012".into());
+        s.set_spendable("0.00000000".into());
+        s.set_spendable_share(0.0);
+        s.set_confirming("749.99400000".into());
+        s.set_confirming_text("Confirming, spendable at block 24,534 (about 10 min)".into());
+        s.set_pending_out("1,000.00000000".into());
+        s.set_pending_count(1);
+        let row = |role: &str, amount: &str, kind: i32, badge: &str, eta: &str| NoteRow {
+            height: "Pending".into(),
+            role: role.into(),
+            amount: amount.into(),
+            mature: false,
+            status: badge.into(),
+            commitment: "4be1907c\u{2026}c02d5e81".into(),
+            kind,
+            badge: badge.into(),
+            eta: eta.into(),
+            progress: if kind == 6 { 1.0 } else { 0.5 },
+            id: "4be1907c".into(),
+        };
+        notes.insert(0, row("Change", "749.99400000", 7, "Confirming", "Spendable at block 24,534"));
+        notes.insert(0, row("Payment sent", "250.00000000", 6, "Sending", ""));
+    }
     s.set_notes(ModelRc::new(VecModel::from(notes)));
 
     // Stake: a dev node (dev-native verifier), four bonds, auto-attest on.
@@ -374,6 +400,8 @@ fn main() -> Result<(), slint::PlatformError> {
     s.set_stake_estimate(if no_stake { "0.00000000" } else { "246.91358024" }.into());
     s.set_stake_running(has("staking"));
     s.set_stake_progress(if has("staking") { "Bond 2 of 3, preparing its note" } else { "" }.into());
+    s.set_stake_prep(arg_str(&args, "prep").unwrap_or("").replace('_', " ").into());
+    s.set_stake_max("1,000".into());
     s.set_auto_attest(!no_stake);
     s.set_daemon_text(if no_stake { "" } else { "Checked at height 24,513, attested bond #0 for epoch 17 (claim 22.44669002 Z0), bond #1 attests at height 24,977 (random time in the window)" }.into());
     let bond = |index: i32, amount: &str, status: &str, tone: i32, claims: &str, left: &str, unstake: bool, withdraw: bool| BondRow {

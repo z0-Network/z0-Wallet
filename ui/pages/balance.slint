@@ -173,6 +173,7 @@ component Hero inherits Rectangle {
             spacing: 24px;
             alignment: start;
             Legend { dot: #ffffff; label: "Spendable"; value: WalletState.spendable; }
+            if WalletState.confirming-text != "" : Legend { dot: #ffffffaa; label: "Confirming"; value: WalletState.confirming; }
             Legend { dot: #ffffff66; label: "Maturing"; value: WalletState.immature; }
             Rectangle { horizontal-stretch: 1; }
             if WalletState.network-notice-title != "" : Text {
@@ -185,6 +186,7 @@ component Hero inherits Rectangle {
         if root.narrow : VerticalLayout {
             spacing: 6px;
             Legend { dot: #ffffff; label: "Spendable"; value: WalletState.spendable; }
+            if WalletState.confirming-text != "" : Legend { dot: #ffffffaa; label: "Confirming"; value: WalletState.confirming; }
             Legend { dot: #ffffff66; label: "Maturing"; value: WalletState.immature; }
         }
         if root.narrow : HorizontalLayout {
@@ -254,7 +256,7 @@ component ActivityRow inherits Rectangle {
             Tile {
                 tone: root.tone;
                 icon: root.note.kind == 0 ? @image-url("../icons/pickaxe.svg") : root.note.kind == 1 ? @image-url("../icons/code.svg")
-                    : root.note.kind == 2 ? @image-url("../icons/layers.svg") : @image-url("../icons/arrow-in.svg");
+                    : root.note.kind == 2 ? @image-url("../icons/layers.svg") : root.note.kind == 6 ? @image-url("../icons/arrow-out.svg") : @image-url("../icons/arrow-in.svg");
             }
         }
         VerticalLayout {
@@ -262,13 +264,14 @@ component ActivityRow inherits Rectangle {
             spacing: 3px;
             horizontal-stretch: 1;
             Text {
-                text: root.note.kind == 0 ? "Mining reward" : root.note.kind == 1 ? "Development reward" : root.note.kind == 2 ? "Staking claim" : "Payment received";
+                text: root.note.kind == 0 ? "Mining reward" : root.note.kind == 1 ? "Development reward" : root.note.kind == 2 ? "Staking claim"
+                    : root.note.kind == 6 ? "Payment sent" : root.note.kind == 7 ? "Change" : "Payment received";
                 color: Theme.text;
                 font-weight: 600;
                 overflow: elide;
             }
             Text {
-                text: "Block " + root.note.height + (root.narrow ? "" : "    " + root.note.commitment);
+                text: (root.note.height == "Pending" ? "Pending" : "Block " + root.note.height) + (root.narrow ? "" : "    " + root.note.commitment);
                 color: Theme.muted;
                 font-size: Theme.size-small;
                 overflow: elide;
@@ -311,7 +314,7 @@ component ActivityRow inherits Rectangle {
                 alignment: end;
                 spacing: 4px;
                 Text {
-                    text: "+" + root.note.amount;
+                    text: (root.note.kind == 6 ? "-" : "+") + root.note.amount;
                     color: root.note.badge == "Spent" ? Theme.muted : Theme.text;
                     font-weight: 700;
                     font-size: Theme.size-body;
@@ -424,7 +427,7 @@ export component BalancePage inherits Rectangle {
                 tone: Theme.success;
                 label: "SPENDABLE NOW";
                 value: WalletState.spendable;
-                note: "Largest single note " + WalletState.largest-note + " " + WalletState.ticker + ": one note pays one payment.";
+                note: WalletState.confirming-text != "" ? WalletState.confirming-text + "." : "One payment can send up to " + WalletState.largest-note + " " + WalletState.ticker + ".";
             }
             InfoCard {
                 icon: @image-url("../icons/clock.svg");

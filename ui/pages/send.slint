@@ -77,7 +77,7 @@ component ProgressView inherits Card {
         alignment: center;
         Emblem {
             size: 96px;
-            icon: root.st == 4 ? @image-url("../icons/check.svg") : root.st >= 5 ? @image-url("../icons/alert.svg") : @image-url("../icons/zap.svg");
+            icon: root.st == 4 ? @image-url("../icons/check.svg") : root.st == 8 ? @image-url("../icons/clock.svg") : root.st >= 5 ? @image-url("../icons/alert.svg") : @image-url("../icons/zap.svg");
             tone: root.st == 4 ? Theme.success : root.st == 6 ? Theme.danger : root.st == 5 || root.st == 7 ? Theme.muted : Theme.accent-text;
         }
     }
@@ -87,7 +87,8 @@ component ProgressView inherits Card {
             : root.st == 3 ? "Submitting to your node"
             : root.st == 4 ? "Payment submitted"
             : root.st == 5 ? "Payment cancelled"
-            : root.st == 7 ? "Payment sent, not confirmed" : "Payment failed";
+            : root.st == 7 ? "Payment sent, not confirmed"
+            : root.st == 8 ? "Payment queued" : "Payment failed";
         font-size: Theme.size-h2;
         font-weight: 750;
         color: Theme.text;
@@ -131,12 +132,12 @@ component ProgressView inherits Card {
         alignment: center;
         spacing: 10px;
         padding-top: 6px;
-        if root.st == 2 : ZButton {
+        if root.st == 2 || root.st == 8 : ZButton {
             text: "Cancel payment";
             kind: ButtonKind.secondary;
             clicked => { WalletState.cancel-send(); }
         }
-        if root.st == 4 || root.st == 7 : ZButton {
+        if root.st == 4 || root.st == 7 || root.st == 8 : ZButton {
             text: root.st == 4 ? "Send another" : "Close";
             kind: ButtonKind.primary;
             icon: @image-url("../icons/send.svg");
@@ -225,6 +226,8 @@ export component SendPage inherits Rectangle {
     // A link handed over before the page opened (a z0: link opened with the app, the preview).
     init => { root.take-link(); }
 
+    property <string> subtitle: "A private payment to another z0 wallet: the amount and both parties are encrypted on chain.";
+
     ScrollView {
         VerticalLayout {
             padding: root.narrow ? Theme.page-padding-narrow : Theme.page-padding;
@@ -232,12 +235,29 @@ export component SendPage inherits Rectangle {
             spacing: Theme.gap;
             alignment: start;
 
-            PageHeader {
+            // Wide: the subtitle and the steps share one row above the two columns.
+            if root.narrow || WalletState.send-state != 0 : PageHeader {
                 title: "Send";
-                subtitle: "A private payment to another z0 wallet: the amount and both parties are encrypted on chain.";
-                if !root.narrow && WalletState.send-state == 0 : VerticalLayout {
-                    alignment: center;
-                    Stepper { steps: ["Details", "Review", "Prove"]; current: root.step; }
+                subtitle: root.subtitle;
+            }
+            if !root.narrow && WalletState.send-state == 0 : VerticalLayout {
+                spacing: 4px;
+                PageHeader { title: "Send"; }
+                HorizontalLayout {
+                    spacing: Theme.gap;
+                    Text {
+                        horizontal-stretch: 2;
+                        vertical-alignment: center;
+                        text: root.subtitle;
+                        font-size: Theme.size-body;
+                        color: Theme.muted;
+                        wrap: word-wrap;
+                    }
+                    HorizontalLayout {
+                        width: 330px;
+                        alignment: start;
+                        Stepper { steps: ["Details", "Review", "Prove"]; current: root.step; }
+                    }
                 }
             }
 
@@ -525,7 +545,7 @@ export component SendPage inherits Rectangle {
                         HorizontalLayout {
                             FieldLabel { text: "AMOUNT"; vertical-alignment: center; horizontal-stretch: 1; }
                             Text {
-                                text: "Max in one payment: " + WalletState.largest-note + " " + WalletState.ticker;
+                                text: "Balance: " + WalletState.spendable + " " + WalletState.ticker;
                                 color: Theme.faint;
                                 font-size: Theme.size-small;
                                 vertical-alignment: center;
@@ -716,20 +736,22 @@ export component SendPage inherits Rectangle {
                 if !root.narrow : VerticalLayout {
                     width: 330px;
                     spacing: Theme.gap;
-                    alignment: stretch;
+                    alignment: start;
                     Card {
-                        vertical-stretch: 0;
+                        pad: 24px;
+                        space: 14px;
+                        min-height: 220px;
                         FieldLabel { text: "AVAILABLE TO SEND"; }
-                        Amount { value: WalletState.spendable; size: 24px; }
-                        Caption { text: "Largest single note " + WalletState.largest-note + " " + WalletState.ticker + ". One note pays one payment. Its change comes back to you."; }
+                        Amount { value: WalletState.spendable; size: 30px; }
+                        Caption { text: "One payment can send up to " + WalletState.largest-note + " " + WalletState.ticker + ". Its change comes back to you."; }
                         if WalletState.pending-count > 0 : Pill {
                             text: WalletState.pending-count + " pending, " + WalletState.pending-out + " " + WalletState.ticker + " locked";
                             tone: 2;
                             dot: true;
                         }
+                        Rectangle { vertical-stretch: 1; }
                     }
                     Card {
-                        vertical-stretch: 1;
                         SectionTitle2 { }
                         for line in [
                             "Only you and the recipient see the amount.",

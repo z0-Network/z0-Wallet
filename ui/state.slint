@@ -155,6 +155,9 @@ export global WalletState {
     in property <string> total: "0.00000000";
     in property <string> spendable: "0.00000000";
     in property <string> immature: "0.00000000";
+    // Payment notes and change waiting for confirmations, and when they can be spent.
+    in property <string> confirming: "0.00000000";
+    in property <string> confirming-text;
     // How long rewards take to mature on the wallet's chain ("a day", "about a week").
     in property <string> maturity-span;
     // Spendable share of the total, 0 to 1 (the balance bar).
@@ -169,6 +172,12 @@ export global WalletState {
     // Stake: the most a new stake can take (empty below the smallest bond), in whole Z0 too.
     in property <string> stake-max;
     in property <int> stake-max-whole;
+    // Stake: the bond sizes the chain allows, in whole Z0, and as the quick buttons show them.
+    in property <[int]> stake-sizes: [100, 1000, 10000, 100000];
+    in property <[string]> stake-size-labels: ["100", "1,000", "10,000", "100,000"];
+    // When the bond notes for the amount typed are ready, and what preparing them costs.
+    in property <string> stake-prep;
+    in property <string> stake-prep-fee: "Preparing uses a 0.004 Z0 fee";
 
     // Send: 0 idle, 1 preparing, 2 proving, 3 submitting, 4 submitted, 5 cancelled, 6 failed.
     in property <bool> prover-configured;
@@ -262,6 +271,9 @@ export global WalletState {
     callback restore-phrase(/* path */ string, /* words */ string, /* birthday */ string, /* pass */ string, /* confirm */ string);
     callback show-phrase(/* pass */ string);
     callback phrase-done();
+    // Quit while auto attest runs asks first; quit-now ends the app.
+    in-out property <bool> quit-confirm;
+    callback quit-now();
 
     // Signed in
     callback sign-out();
@@ -310,6 +322,7 @@ export global WalletState {
     // Stake: an amount (empty resumes the queue), unstake or withdraw one stake.
     callback stake(/* amount */ string, /* pass */ string);
     callback cancel-stake();
+    callback prepare-stake(/* amount */ string);
     callback unstake(/* bond */ int, /* pass */ string);
     callback withdraw(/* bond */ int, /* pass */ string);
     callback set-auto-attest(/* on */ bool, /* pass */ string);

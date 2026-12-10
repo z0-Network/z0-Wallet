@@ -88,6 +88,13 @@ pub struct WalletView {
     pub launch_reserve: String,
     pub received: String,
     pub pending_out: String,
+    /// Payment notes and change waiting for confirmations, and the line that says when.
+    pub confirming: String,
+    pub confirming_text: String,
+    /// The largest confirming note or change (atoms) and the height it can be spent from: a
+    /// payment it covers is queued until then.
+    pub queue_largest: u64,
+    pub queue_at: u64,
     /// Submitted payments not mined yet (their inputs are locked).
     pub pending: usize,
     /// Synced tip height (`None` before the first sync).
@@ -96,8 +103,8 @@ pub struct WalletView {
     pub notes: Vec<NoteRow>,
     /// Whether the wallet has a 24-word recovery phrase (Settings can show it).
     pub has_phrase: bool,
-    /// The largest single spendable note in atoms: one note pays one payment, so this bounds
-    /// amount + fee (the Send page's "Max").
+    /// The most one payment can spend in atoms: the largest spendable note, or the two largest
+    /// less the fee of the second input (the Send page's "Max" and its check).
     pub largest_spendable: u64,
     /// The spendable balance in atoms (Stake: Max and the quick amounts).
     pub spendable_atoms: u64,
@@ -116,6 +123,51 @@ impl WalletView {
         let mut notes: Vec<_> = wallet.scan().notes.iter().collect();
         notes.sort_by(|a, b| b.height.cmp(&a.height).then(a.index.cmp(&b.index)));
         let scan = wallet.scan();
+        let own = wallet.capability_hex();
+        let block_seconds = wallet.chain_timing().block_seconds;
+        let lag = b.tip.saturating_sub(scan.spendable_height());
+        let spendable_at = |at: u64| format!("spendable at block {} (about {})", format::count(at), blocks_duration(at.saturating_sub(b.tip).max(1), block_seconds).trim_start_matches('~'));
+        let change: Vec<&str> = scan.sent.iter().flat_map(|s| s.change_outputs.iter().map(String::as_str)).collect();
+        let mut rows = Vec::new();
+        for s in scan.sent.iter().filter(|s| s.recipient != own && s.to != z0_wallet::stake::STAKE_PREP_LABEL) {
+            let unmined = scan.pending.iter().any(|p| p.id == s.id && p.mined_height.is_none());
+            let mined = scan.pending.iter().find(|p| p.id == s.id).and_then(|p| p.mined_height);
+            let spent = scan.notes.iter().filter(|n| s.inputs.contains(&n.commitment)).find_map(|n| n.spent_height);
+            let at = mined.or(spent).filter(|_| !unmined);
+            let badge = if unmined { "Sending" } else { "Sent" };
+            rows.push((if unmined { u64::MAX } else { at.unwrap_or(0) }, NoteRow {
+                height: if unmined { "Pending".into() } else { at.map_or_else(String::new, format::count) },
+                role: "Payment sent".into(),
+                amount: format::amount(s.amount),
+                mature: !unmined,
+                status: badge.into(),
+                commitment: format::short_hex(&s.commitment, 8),
+                kind: 6,
+                badge: badge.into(),
+                eta: String::new(),
+                progress: 1000,
+                id: s.commitment.clone(),
+            }));
+        }
+        let unfound = scan.unfound_outputs(own);
+        for (amount, at) in &unfound {
+            rows.push((u64::MAX, NoteRow {
+                height: "Pending".into(),
+                role: "Change".into(),
+                amount: format::amount(*amount),
+                mature: false,
+                status: "Confirming".into(),
+                commitment: String::new(),
+                kind: 7,
+                badge: "Confirming".into(),
+                eta: format!("Spendable at block {}", format::count(*at)),
+                progress: 500,
+                id: String::new(),
+            }));
+        }
+        let waiting = scan.notes.iter().filter(|n| n.spent_height.is_none() && !n.is_reward() && !scan.is_pending(n) && !scan.is_spendable(n)).map(|n| (n.amount, n.height + lag));
+        let (queue_largest, queue_at) = unfound.iter().copied().chain(waiting).max_by_key(|(a, at)| (*a, std::cmp::Reverse(*at))).unwrap_or((0, 0));
+        let heights: Vec<u64> = notes.iter().map(|n| n.height).collect();
         let notes = notes
             .into_iter()
             .map(|n| {
@@ -127,7 +179,7 @@ impl WalletView {
                     if n.height <= scan.spendable_height() {
                         (true, "Spendable".to_string(), "Spendable", String::new(), 1000)
                     } else {
-                        (false, "Confirming".to_string(), "Confirming", "Waiting for confirmations".to_string(), 500)
+                        (false, "Confirming".to_string(), "Confirming", format!("Spendable at block {}", format::count(n.height + lag)), 500)
                     }
                 } else {
                     let timing = wallet.chain_timing();
@@ -146,6 +198,7 @@ impl WalletView {
                         z0_wallet::NoteRole::Miner => 0,
                         z0_wallet::NoteRole::Development => 1,
                         z0_wallet::NoteRole::Staking => 2,
+                        z0_wallet::NoteRole::Payment if change.contains(&n.commitment.as_str()) => 7,
                         z0_wallet::NoteRole::Payment => 3,
                         z0_wallet::NoteRole::Founder => 4,
                         z0_wallet::NoteRole::LaunchReserve => 5,
@@ -155,10 +208,12 @@ impl WalletView {
                     progress,
                     id: n.commitment.clone(),
                 }
-            })
-            .collect();
+            });
+        rows.extend(heights.into_iter().zip(notes));
+        rows.sort_by(|a, b| b.0.cmp(&a.0));
+        let notes: Vec<NoteRow> = rows.into_iter().map(|r| r.1).collect();
         let address = wallet.address();
-        let largest_spendable = scan.notes.iter().filter(|n| scan.is_spendable(n)).map(|n| n.amount).max().unwrap_or(0);
+        let largest_spendable = payable(scan);
         let mut addresses = vec![AddressRow { index: 0, label: "Primary address".into(), address: address.clone(), fingerprint: wallet.fingerprint() }];
         for a in wallet.addresses() {
             if let Some(addr) = wallet.address_of(a.index) {
@@ -184,6 +239,10 @@ impl WalletView {
             launch_reserve: format::amount(b.launch_reserve),
             received: format::amount(b.received),
             pending_out: format::amount(b.pending_out),
+            confirming: format::amount(b.confirming),
+            confirming_text: if b.confirming == 0 { String::new() } else { format!("Confirming, {}", spendable_at(b.confirming_at)) },
+            queue_largest,
+            queue_at,
             has_phrase: wallet.has_phrase(),
             pending: scan.pending.iter().filter(|p| p.mined_height.is_none()).count(),
             tip: synced.then_some(b.tip),
@@ -526,13 +585,15 @@ pub enum SendStatus {
     /// Sent, and the node's answer was lost: the payment stays pending until it is mined or
     /// its window passes.
     Unconfirmed { id: String, valid_until: u64 },
+    /// Confirmed by the user while only confirming notes cover it: it is sent from block `at`.
+    Queued { at: u64 },
     Cancelled,
     Failed(String),
 }
 
 impl SendStatus {
     /// 0 idle, 1 preparing, 2 proving, 3 submitting, 4 submitted, 5 cancelled, 6 failed,
-    /// 7 sent without the node's confirmation.
+    /// 7 sent without the node's confirmation, 8 queued.
     pub fn code(&self) -> i32 {
         match self {
             Self::Idle => 0,
@@ -543,6 +604,7 @@ impl SendStatus {
             Self::Cancelled => 5,
             Self::Failed(_) => 6,
             Self::Unconfirmed { .. } => 7,
+            Self::Queued { .. } => 8,
         }
     }
 
@@ -567,6 +629,10 @@ impl SendStatus {
                 prove_secs / 60,
                 prove_secs % 60,
                 format::count(*valid_until)
+            ),
+            Self::Queued { at } => format!(
+                "Queued, sends at block {}. Your change is confirming; the wallet builds, proves and submits the payment then, also after a restart once you sign in.",
+                format::count(*at)
             ),
             Self::Unconfirmed { id, valid_until } => format!(
                 "Payment {} was sent and the node did not confirm it. It stays pending until it is mined or height {} passes. Do not send it again before then.",
@@ -665,6 +731,19 @@ pub fn saved_contact(text: &str, network: &str, contacts: &[ContactRow]) -> Stri
     }
 }
 
+/// The bond sizes of an open stake ([`stake::menu_for`], the list the amount check uses), in
+/// whole Z0 and as the quick buttons show them.
+pub fn stake_sizes() -> Vec<(u64, String)> {
+    let one = z0_wallet::ATOMS_PER_COIN;
+    stake::menu_for(true).0.iter().map(|d| (d / one, format::count(d / one))).collect()
+}
+
+/// The fee floor of one stake preparation (a payment to this wallet: one input, two outputs).
+pub fn stake_prep_fee() -> String {
+    let (base, item) = z0_wallet::FEE_FLOOR;
+    format!("Preparing uses a {} {} fee", format::amount(base + 3 * item), z0_wallet::TICKER)
+}
+
 /// The standard fee steps ([`z0_wallet::send::FEE_TIERS`]) for the Send page's fee chips.
 pub fn fee_tiers() -> Vec<FeeTier> {
     z0_wallet::send::FEE_TIERS
@@ -683,6 +762,12 @@ pub fn fee_tiers() -> Vec<FeeTier> {
 /// payment cannot be made. `largest` is the largest single spendable note in atoms (one note
 /// pays one payment). Empty input gives ok = false and an empty text.
 pub fn check_amount(amount: &str, fee: &str, largest: u64, maturity_span: &str) -> RecipientCheck {
+    check_amount_queued(amount, fee, largest, (0, 0), maturity_span)
+}
+
+/// [`check_amount`] when `queue` (the largest confirming note or change and the height it is
+/// spendable from) can pay it later: the payment is queued until then.
+pub fn check_amount_queued(amount: &str, fee: &str, largest: u64, queue: (u64, u64), maturity_span: &str) -> RecipientCheck {
     if amount.trim().is_empty() {
         return RecipientCheck { ok: false, text: String::new() };
     }
@@ -694,10 +779,24 @@ pub fn check_amount(amount: &str, fee: &str, largest: u64, maturity_span: &str) 
     let f = z0_wallet::send::parse_fee(fee).unwrap_or(0);
     match a.checked_add(f) {
         Some(total) if total <= largest => RecipientCheck { ok: true, text: format!("{} {}", format::amount(total), z0_wallet::TICKER) },
+        Some(total) if total < queue.0 => RecipientCheck { ok: true, text: format!("{} {}. Queued, sends at block {}", format::amount(total), z0_wallet::TICKER, format::count(queue.1)) },
         _ if largest == 0 => RecipientCheck { ok: false, text: format!("Nothing is spendable yet: rewards mature {maturity_span} after their block.") },
-        _ => RecipientCheck { ok: false, text: format!("Above the largest spendable note ({} {}). One note pays one payment.", format::amount(largest), z0_wallet::TICKER) },
+        _ => RecipientCheck { ok: false, text: format!("Above what one payment can spend now ({} {}).", format::amount(largest), z0_wallet::TICKER) },
     }
 }
+
+/// The most one payment of up to [`SEND_INPUTS`] notes can spend: the largest note alone, or
+/// the largest notes together less the fee of each further input.
+pub fn payable(scan: &z0_wallet::ScanState) -> u64 {
+    let mut notes: Vec<u64> = scan.notes.iter().filter(|n| scan.is_spendable(n)).map(|n| n.amount).collect();
+    notes.sort_unstable_by(|a, b| b.cmp(a));
+    let one = notes.first().copied().unwrap_or(0);
+    let more = notes.iter().take(SEND_INPUTS).sum::<u64>().saturating_sub((notes.len().min(SEND_INPUTS) as u64).saturating_sub(1) * z0_wallet::FEE_FLOOR.1);
+    one.max(more)
+}
+
+/// Notes one payment from the Send page may spend: two when no single note covers it.
+pub const SEND_INPUTS: usize = 2;
 
 /// The most this wallet can send in one payment with `fee` (a plain decimal for the amount
 /// field), or empty if nothing is spendable.
@@ -1149,9 +1248,12 @@ mod tests {
         assert!(check_stake(&max).ok, "{max}");
         let fees = stake::DEFAULT_STAKE_FEE * stake::MAX_BONDS_PER_STAKE as u64;
         assert!((z0(12_345) + 5 - fees..=z0(12_345) + 5).contains(&z0_wallet::send::parse_amount(&max).unwrap()), "{max}");
-        // The quick amounts that fit: 1,000 and 10,000, not 100,000.
-        assert!([1_000, 10_000].iter().all(|q| *q <= whole) && 100_000 > whole);
-        assert!(check_stake("1000").ok && check_stake("10000").ok && check_stake("100000").ok);
+        // The quick amounts that fit: 100, 1,000 and 10,000, not 100,000.
+        let sizes = stake_sizes();
+        assert_eq!(sizes.iter().map(|s| s.1.as_str()).collect::<Vec<_>>(), ["100", "1,000", "10,000", "100,000"]);
+        assert_eq!(sizes.iter().filter(|s| s.0 <= whole).count(), 3);
+        assert!(sizes.iter().all(|s| check_stake(&s.0.to_string()).ok));
+        assert!(!check_stake("99").ok);
     }
 
     #[test]
