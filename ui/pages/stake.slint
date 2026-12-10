@@ -4,7 +4,7 @@
 import { ScrollView } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { WalletState, BondRow, RecipientCheck } from "../state.slint";
-import { Card, Caption, FieldLabel, PageHeader, Banner, Amount, Pill, ZButton, ButtonKind, TextField, Field, Toggle,
+import { Card, Caption, Chip, FieldLabel, PageHeader, Banner, Amount, Pill, ZButton, ButtonKind, TextField, Field, Toggle,
     SectionTitle, EmptyState, Divider } from "../components.slint";
 
 component Stat inherits VerticalLayout {
@@ -197,10 +197,10 @@ export component StakePage inherits Rectangle {
                 }
                 HorizontalLayout {
                     spacing: 8px;
-                    for q[i] in WalletState.stake-sizes : ZButton {
-                        horizontal-stretch: 1;
-                        text: WalletState.stake-size-labels[i];
-                        kind: ButtonKind.soft;
+                    for q[i] in WalletState.stake-sizes : Chip {
+                        min-width: 64px;
+                        title: WalletState.stake-size-labels[i];
+                        selected: root.amount != "" && root.amount.to-float() == q;
                         enabled: root.can-edit && q <= WalletState.stake-max-whole;
                         clicked => {
                             root.amount = q;
