@@ -3772,7 +3772,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7d8fae84b431384b68627d0f9b3b1245fcf9f46f6c0e3dc902e9dce64edd1967"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]
@@ -6086,7 +6086,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]
@@ -6653,8 +6653,8 @@ dependencies = [
 
 [[package]]
 name = "z0-address"
-version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.3#e22db7aa84f938ece2c2322bcdb29392585c9372"
+version = "1.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
 dependencies = [
  "blake2b_simd",
  "z0-relation",
@@ -6662,13 +6662,13 @@ dependencies = [
 
 [[package]]
 name = "z0-core"
-version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.3#e22db7aa84f938ece2c2322bcdb29392585c9372"
+version = "1.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
 
 [[package]]
 name = "z0-crypto"
-version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.3#e22db7aa84f938ece2c2322bcdb29392585c9372"
+version = "1.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
 dependencies = [
  "aes-gcm",
  "getrandom 0.4.3",
@@ -6681,8 +6681,8 @@ dependencies = [
 
 [[package]]
 name = "z0-ledger"
-version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.3#e22db7aa84f938ece2c2322bcdb29392585c9372"
+version = "1.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
 dependencies = [
  "getrandom 0.4.3",
  "ml-dsa",
@@ -6696,8 +6696,8 @@ dependencies = [
 
 [[package]]
 name = "z0-mining"
-version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.3#e22db7aa84f938ece2c2322bcdb29392585c9372"
+version = "1.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
 dependencies = [
  "scrypt",
  "sha2",
@@ -6709,8 +6709,8 @@ dependencies = [
 
 [[package]]
 name = "z0-node"
-version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.3#e22db7aa84f938ece2c2322bcdb29392585c9372"
+version = "1.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
 dependencies = [
  "aes-gcm",
  "getrandom 0.4.3",
@@ -6735,8 +6735,8 @@ dependencies = [
 
 [[package]]
 name = "z0-qpow"
-version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.3#e22db7aa84f938ece2c2322bcdb29392585c9372"
+version = "1.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
 dependencies = [
  "primitive-types",
  "qp-poseidon-core",
@@ -6744,8 +6744,8 @@ dependencies = [
 
 [[package]]
 name = "z0-relation"
-version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.3#e22db7aa84f938ece2c2322bcdb29392585c9372"
+version = "1.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
 dependencies = [
  "getrandom 0.4.3",
  "sha3",
@@ -6756,8 +6756,8 @@ dependencies = [
 
 [[package]]
 name = "z0-stake"
-version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.3#e22db7aa84f938ece2c2322bcdb29392585c9372"
+version = "1.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
 dependencies = [
  "getrandom 0.4.3",
  "sha3",
@@ -6769,8 +6769,8 @@ dependencies = [
 
 [[package]]
 name = "z0-wallet"
-version = "0.1.0"
-source = "git+https://github.com/z0-Network/z0?tag=v0.1.0-premainnet.3#e22db7aa84f938ece2c2322bcdb29392585c9372"
+version = "1.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
 dependencies = [
  "aes-gcm",
  "argon2",
@@ -6798,7 +6798,7 @@ dependencies = [
 
 [[package]]
 name = "z0-wallet-gui"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "arboard",
  "hex",
@@ -6812,6 +6812,7 @@ dependencies = [
  "sha3",
  "slint",
  "slint-build",
+ "sys-locale",
  "tray-icon",
  "vtable",
  "vtable-macro",
