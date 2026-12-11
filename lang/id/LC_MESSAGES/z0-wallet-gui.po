@@ -1,0 +1,2634 @@
+# z0 Wallet display text: Indonesian.
+msgid ""
+msgstr ""
+"Project-Id-Version: z0 Wallet\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/format.rs
+msgid "less than an hour"
+msgstr "kurang dari satu jam"
+
+#: src/format.rs
+msgid "about an hour"
+msgstr "sekitar satu jam"
+
+#: src/format.rs
+#, c-format
+msgid "about {} hours"
+msgstr "sekitar {} jam"
+
+#: src/format.rs
+msgid "a day"
+msgstr "satu hari"
+
+#: src/format.rs
+#, c-format
+msgid "about {} days"
+msgstr "sekitar {} hari"
+
+#: src/format.rs
+msgid "about a week"
+msgstr "sekitar seminggu"
+
+#: src/format.rs
+msgid "just now"
+msgstr "baru saja"
+
+#: src/format.rs
+msgid "a few seconds"
+msgstr "beberapa detik"
+
+#: src/format.rs
+msgid "about 1 minute"
+msgstr "sekitar 1 menit"
+
+#: src/format.rs
+msgid "about 20 minutes and 4 GB of memory"
+msgstr "sekitar 20 menit dan memori 4 GB"
+
+#: src/format.rs
+#, c-format
+msgid "spendable at block {} (about {})"
+msgstr "dapat dipakai di blok {} ({})"
+
+#: src/format.rs
+msgid "no active bond this epoch"
+msgstr "tidak ada bond aktif di epoch ini"
+
+#: src/format.rs
+#, c-format
+msgid "restore barrier: epoch {} is skipped"
+msgstr "batas pemulihan: epoch {} dilewati"
+
+#: src/format.rs:123
+msgid "Miner"
+msgstr "Penambang"
+
+#: src/format.rs:126
+msgid "Payment"
+msgstr "Pembayaran"
+
+#: src/format.rs:127
+msgid "Founder"
+msgstr "Pendiri"
+
+#: src/format.rs:128
+msgid "Launch reserve"
+msgstr "Cadangan peluncuran"
+
+#: src/format.rs:152
+msgid "Immature, 1 block left"
+msgstr "Belum matang, sisa 1 blok"
+
+#: src/format.rs:154
+#, c-format
+msgid "Immature, {} blocks left"
+msgstr "Belum matang, sisa {} blok"
+
+#: src/format.rs:163
+#, c-format
+msgid "{} s ago"
+msgstr "{} dtk lalu"
+
+#: src/format.rs:164
+#, c-format
+msgid "{} min ago"
+msgstr "{} mnt lalu"
+
+#: src/format.rs:165
+#, c-format
+msgid "{} h ago"
+msgstr "{} jam lalu"
+
+#: src/format.rs:166
+#, c-format
+msgid "{} d ago"
+msgstr "{} hr lalu"
+
+#: src/format.rs:185
+msgid "Too short (at least 8 characters)"
+msgstr "Terlalu pendek (minimal 8 karakter)"
+
+#: src/format.rs:215
+msgid "Weak: use a longer passphrase"
+msgstr "Lemah: pakai frasa sandi lebih panjang"
+
+#: src/format.rs:216
+msgid "Fair"
+msgstr "Cukup"
+
+#: src/format.rs:217
+msgid "Good"
+msgstr "Baik"
+
+#: src/format.rs:218
+msgid "Strong"
+msgstr "Kuat"
+
+#: src/format.rs:227
+#, c-format
+msgid "The passphrase must be at least {} bytes."
+msgstr "Frasa sandi minimal {} byte."
+
+#: src/format.rs:230
+msgid "The two passphrases do not match."
+msgstr "Kedua frasa sandi tidak cocok."
+
+#: src/main.rs:1069
+msgid "Exporting the view key"
+msgstr "Mengekspor kunci lihat"
+
+#: src/main.rs:488
+msgid "Payment sent."
+msgstr "Pembayaran terkirim."
+
+#: src/main.rs:524
+msgid "Payment proof copied. It shows this one payment (amount, address, block) and nothing else. Anyone can check it in their wallet."
+msgstr "Bukti pembayaran disalin. Ini menunjukkan satu pembayaran ini (jumlah, alamat, blok) dan tidak lebih. Siapa pun dapat memeriksanya di dompetnya."
+
+#: src/main.rs:526
+#, c-format
+msgid "No payment proof: {}"
+msgstr "Tidak ada bukti pembayaran: {}"
+
+#: src/main.rs:733
+msgid "Choose where to save the wallet file."
+msgstr "Pilih tempat menyimpan berkas dompet."
+
+#: src/main.rs:737
+msgid "Creating the wallet and sealing its keys (Argon2id)"
+msgstr "Membuat dompet dan menyegel kuncinya (Argon2id)"
+
+#: src/main.rs:745 src/main.rs:795
+msgid "Checking the passphrase"
+msgstr "Memeriksa frasa sandi"
+
+#: src/main.rs:757
+msgid "Restoring the wallet and sealing its keys (Argon2id)"
+msgstr "Memulihkan dompet dan menyegel kuncinya (Argon2id)"
+
+#: src/main.rs:775
+msgid "The start height must be a whole number (or empty)."
+msgstr "Tinggi awal harus bilangan bulat (atau kosong)."
+
+#: src/main.rs:780
+msgid "Deriving the keys from the 24 words and sealing them (Argon2id)"
+msgstr "Menurunkan kunci dari 24 kata dan menyegelnya (Argon2id)"
+
+#: src/main.rs:823
+msgid "Could not copy the words. Write them down instead."
+msgstr "Tidak dapat menyalin kata. Tuliskan saja."
+
+#: src/main.rs:826 src/main.rs:832
+msgid "Words copied. The clipboard is cleared in one minute."
+msgstr "Kata tersalin. Clipboard dikosongkan dalam satu menit."
+
+#: src/main.rs:847
+msgid "Copied to the clipboard."
+msgstr "Disalin ke clipboard."
+
+#: src/main.rs:856
+msgid "Exporting the backup"
+msgstr "Mengekspor cadangan"
+
+#: src/main.rs:880
+msgid "Add at least one public node."
+msgstr "Tambahkan setidaknya satu node publik."
+
+#: src/main.rs:975
+msgid "Deriving a new address"
+msgstr "Menurunkan alamat baru"
+
+#: src/model.rs
+msgid "final"
+msgstr "final"
+
+#: src/model.rs
+msgid "not final yet"
+msgstr "belum final"
+
+#: src/model.rs
+#, c-format
+msgid "attested bond #{} for epoch {} (claim {} {})"
+msgstr "bond #{} diattestasi untuk epoch {} (klaim {} {})"
+
+#: src/model.rs
+#, c-format
+msgid "bond #{} attests at height {} (random time in the window)"
+msgstr "bond #{} mengattestasi di tinggi {} (waktu acak dalam jendela)"
+
+#: src/model.rs
+msgid "Low"
+msgstr "Rendah"
+
+#: src/model.rs
+msgid "Normal"
+msgstr "Normal"
+
+#: src/model.rs
+msgid "High"
+msgstr "Tinggi"
+
+#: src/model.rs:1002
+msgid "Public nodes not reachable"
+msgstr "Node publik tidak terjangkau"
+
+#: src/model.rs:1003
+msgid "Node offline: z0d is not reachable"
+msgstr "Node offline: z0d tidak terjangkau"
+
+#: src/model.rs:1004
+msgid "Node refused the RPC token"
+msgstr "Node menolak token RPC"
+
+#: src/model.rs:1005
+msgid "No RPC token: check the token file in Settings"
+msgstr "Tidak ada token RPC: periksa berkas token di Pengaturan"
+
+#: src/model.rs:1006
+msgid "Node syncing, balance kept"
+msgstr "Node menyinkronkan, saldo dipertahankan"
+
+#: src/model.rs:1007
+#, c-format
+msgid "Wrong network: node serves {}"
+msgstr "Jaringan salah: node melayani {}"
+
+#: src/model.rs:1008
+#, c-format
+msgid "Node error: {}"
+msgstr "Kesalahan node: {}"
+
+#: src/model.rs:1016
+#, c-format
+msgid "Online, {}, height {}"
+msgstr "Online, {}, tinggi {}"
+
+#: src/model.rs:1040
+#, c-format
+msgid "Up to date at height {}"
+msgstr "Terbaru di tinggi {}"
+
+#: src/model.rs:1042
+#, c-format
+msgid "Synced to height {}"
+msgstr "Tersinkron hingga tinggi {}"
+
+#: src/model.rs:1051
+#, c-format
+msgid "Sync failed: {}"
+msgstr "Sinkronisasi gagal: {}"
+
+#: src/model.rs:140
+msgid "Sent"
+msgstr "Terkirim"
+
+#: src/model.rs:166 src/model.rs:185
+#, c-format
+msgid "Spendable at block {}"
+msgstr "Dapat dibelanjakan di blok {}"
+
+#: src/model.rs:190
+#, c-format
+msgid "{} blocks, {}"
+msgstr "{} blok, {}"
+
+#: src/model.rs:221
+msgid "Primary address"
+msgstr "Alamat utama"
+
+#: src/model.rs:224
+#, c-format
+msgid "Address #{}"
+msgstr "Alamat #{}"
+
+#: src/model.rs:247
+#, c-format
+msgid "Confirming, {}"
+msgstr "Mengonfirmasi, {}"
+
+#: src/model.rs:306
+#, c-format
+msgid "Auto attest: {}"
+msgstr "Atestasi otomatis: {}"
+
+#: src/model.rs:308
+#, c-format
+msgid "Checked at height {}"
+msgstr "Diperiksa di tinggi {}"
+
+#: src/model.rs:405
+#, c-format
+msgid "~{} min"
+msgstr "~{} mnt"
+
+#: src/model.rs:407
+#, c-format
+msgid "~{} h {} min"
+msgstr "~{} jam {} mnt"
+
+#: src/model.rs:409
+#, c-format
+msgid "~{} days"
+msgstr "~{} hari"
+
+#: src/model.rs:428
+#, c-format
+msgid "Attestation window open, closes at height {} (in {} blocks, {})"
+msgstr "Jendela atestasi terbuka, tutup di tinggi {} (dalam {} blok, {})"
+
+#: src/model.rs:431
+#, c-format
+msgid "Next attestation window opens at height {} (in {} blocks, {})"
+msgstr "Jendela atestasi berikutnya terbuka di tinggi {} (dalam {} blok, {})"
+
+#: src/model.rs:433
+msgid "No attestation window (epoch 0)"
+msgstr "Tidak ada jendela atestasi (epoch 0)"
+
+#: src/model.rs:459
+#, c-format
+msgid "{} left"
+msgstr "sisa {}"
+
+#: src/model.rs:463 src/worker.rs:730
+msgid "Starting"
+msgstr "Memulai"
+
+#: src/model.rs:464
+msgid "Active"
+msgstr "Aktif"
+
+#: src/model.rs:465
+msgid "Unbonding"
+msgstr "Unbonding"
+
+#: src/model.rs:466
+msgid "Withdrawable"
+msgstr "Dapat ditarik"
+
+#: src/model.rs:467
+msgid "Withdrawing"
+msgstr "Menarik"
+
+#: src/model.rs:468
+msgid "Withdrawn"
+msgstr "Ditarik"
+
+#: src/model.rs:469
+msgid "Slashed"
+msgstr "Slashed"
+
+#: src/model.rs:470
+msgid "Removed from staking"
+msgstr "Dikeluarkan dari staking"
+
+#: src/model.rs:478
+#, c-format
+msgid "Earns from epoch {}"
+msgstr "Menghasilkan mulai epoch {}"
+
+#: src/model.rs:483
+#, c-format
+msgid "{} claims, {} {}"
+msgstr "{} klaim, {} {}"
+
+#: src/model.rs:501
+#, c-format
+msgid "Bond #{}"
+msgstr "Bond #{}"
+
+#: src/model.rs:548
+msgid "Enter a number such as 250"
+msgstr "Masukkan angka seperti 250"
+
+#: src/model.rs:556
+#, c-format
+msgid "{} {} in 1 bond"
+msgstr "{} {} dalam 1 bond"
+
+#: src/model.rs:557
+#, c-format
+msgid "{} {} in 1 bond, {} {} stays liquid"
+msgstr "{} {} dalam 1 bond, {} {} tetap likuid"
+
+#: src/model.rs:558
+#, c-format
+msgid "{} {} in {} bonds"
+msgstr "{} {} dalam {} bond"
+
+#: src/model.rs:559
+#, c-format
+msgid "{} {} in {} bonds, {} {} stays liquid"
+msgstr "{} {} dalam {} bond, {} {} tetap likuid"
+
+#: src/model.rs:563
+#, c-format
+msgid "Minimum {} {}"
+msgstr "Minimum {} {}"
+
+#: src/model.rs:581
+#, c-format
+msgid "Epoch {}, bond #{}, {}{}"
+msgstr "Epoch {}, bond #{}, {}{}"
+
+#: src/model.rs:630
+msgid "Building the payment and checking it with your node"
+msgstr "Menyusun pembayaran dan memeriksanya dengan node Anda"
+
+#: src/model.rs:631
+#, c-format
+msgid "Merging notes for the exact note. {}"
+msgstr "Menggabungkan catatan untuk catatan yang tepat. {}"
+
+#: src/model.rs:633
+#, c-format
+msgid "Proving the payment: {}m{}s elapsed (about {}%). You can keep using the wallet."
+msgstr "Membuktikan pembayaran: {}m{}d berlalu (sekitar {}%). Anda dapat terus memakai dompet."
+
+#: src/model.rs:637
+msgid "Submitting the proven payment to your node"
+msgstr "Mengirim pembayaran yang terbukti ke node Anda"
+
+#: src/model.rs:639
+#, c-format
+msgid "Payment {} submitted after {}m{}s of proving. It can be mined until height {}. The sent note is locked until then."
+msgstr "Pembayaran {} diajukan setelah {}m{}d pembuktian. Dapat ditambang hingga tinggi {}. Catatan yang dikirim terkunci sampai saat itu."
+
+#: src/model.rs:646
+#, c-format
+msgid "Queued, sends at block {}. Your change is confirming; the wallet builds, proves and submits the payment then, also after a restart once you sign in."
+msgstr "Antre, dikirim di blok {}. Kembalian Anda sedang dikonfirmasi; dompet lalu menyusun, membuktikan, dan mengajukan pembayaran, juga setelah restart begitu Anda masuk."
+
+#: src/model.rs:650
+#, c-format
+msgid "Payment {} was sent and the node did not confirm it. It stays pending until it is mined or height {} passes. Do not send it again before then."
+msgstr "Pembayaran {} sudah dikirim dan node tidak mengonfirmasinya. Tetap tertunda sampai ditambang atau tinggi {} terlewati. Jangan kirim lagi sebelum itu."
+
+#: src/model.rs:654
+msgid "Payment cancelled. Nothing was submitted."
+msgstr "Pembayaran dibatalkan. Tidak ada yang diajukan."
+
+#: src/model.rs:655
+#, c-format
+msgid "Payment failed: {}"
+msgstr "Pembayaran gagal: {}"
+
+#: src/model.rs:693
+#, c-format
+msgid "Contact {}, {}"
+msgstr "Kontak {}, {}"
+
+#: src/model.rs:698
+#, c-format
+msgid "Short address {}, your node resolves it"
+msgstr "Alamat pendek {}, node Anda meresolusinya"
+
+#: src/model.rs:699
+#, c-format
+msgid "Short address: {}"
+msgstr "Alamat pendek: {}"
+
+#: src/model.rs:756
+#, c-format
+msgid "Preparing uses a {} {} fee"
+msgstr "Persiapan memakai biaya {} {}"
+
+#: src/model.rs:765
+msgid "No fee"
+msgstr "Tanpa biaya"
+
+#: src/model.rs:768
+msgid "Free"
+msgstr "Gratis"
+
+#: src/model.rs:787
+msgid "Enter an amount above zero."
+msgstr "Masukkan jumlah di atas nol."
+
+#: src/model.rs:789
+msgid "Enter a number such as 12.5 (up to 8 decimals)."
+msgstr "Masukkan angka seperti 12.5 (hingga 8 desimal)."
+
+#: src/model.rs:794
+#, c-format
+msgid "{} {}. Queued, sends at block {}"
+msgstr "{} {}. Antre, dikirim di blok {}"
+
+#: src/model.rs:795
+#, c-format
+msgid "Nothing is spendable yet: rewards mature {} after their block."
+msgstr "Belum ada yang dapat dibelanjakan: hadiah matang {} setelah bloknya."
+
+#: src/model.rs:796
+#, c-format
+msgid "Above what one payment can spend now ({} {})."
+msgstr "Di atas yang dapat dibelanjakan satu pembayaran sekarang ({} {})."
+
+#: src/model.rs:829
+#, c-format
+msgid "{} {}. Small notes are merged first, which takes a few blocks"
+msgstr "{} {}. Catatan kecil digabung dahulu, butuh beberapa blok"
+
+#: src/model.rs:830
+#, c-format
+msgid "Above what this wallet can send now ({} {})."
+msgstr "Di atas yang dapat dikirim dompet ini sekarang ({} {})."
+
+#: src/model.rs:865
+msgid "Sending needs a payment prover on this computer. Release builds include one. A development build points at it here."
+msgstr "Mengirim membutuhkan prover pembayaran di komputer ini. Build rilis menyertakannya. Build pengembangan menunjuk ke sini."
+
+#: src/model.rs:874 src/worker.rs:1425
+msgid "OpenVM prover"
+msgstr "Prover OpenVM"
+
+#: src/model.rs:875
+msgid "Files found. The node accepts only proofs of the pinned program."
+msgstr "Berkas ditemukan. Node hanya menerima bukti dari program yang disematkan."
+
+#: src/model.rs:882 src/worker.rs:1441
+msgid "Fast prover, graphics card"
+msgstr "Prover cepat, kartu grafis"
+
+#: src/model.rs:882 src/worker.rs:1441
+msgid "Fast prover, processor"
+msgstr "Prover cepat, prosesor"
+
+#: src/model.rs:884
+msgid "Ready. Its keys match the ones your node pins."
+msgstr "Siap. Kuncinya cocok dengan yang disematkan node Anda."
+
+#: src/model.rs:886
+#, c-format
+msgid "Ready. Its keys are compared with your node before each payment (not reachable now: {})."
+msgstr "Siap. Kuncinya dibandingkan dengan node Anda sebelum tiap pembayaran (tidak terjangkau sekarang: {})."
+
+#: src/model.rs:899
+#, c-format
+msgid "Valid: {} {} to {} in block {} ({}, {})."
+msgstr "Valid: {} {} ke {} di blok {} ({}, {})."
+
+#: src/model.rs:904
+#, c-format
+msgid "{} confirmations"
+msgstr "{} konfirmasi"
+
+#: src/model.rs:955
+msgid "The amount must be above zero, or empty to let the payer choose."
+msgstr "Jumlah harus di atas nol, atau kosong agar pembayar memilih."
+
+#: src/model.rs:957
+msgid "Enter the amount as a number such as 12.5 (up to 8 decimals)."
+msgstr "Masukkan jumlah sebagai angka seperti 12.5 (hingga 8 desimal)."
+
+#: src/network.rs:47
+msgid "Zero-knowledge proofs, 128-bit security target in the Johnson regime.\nFormat fork-pq128-zk-m5pre-k2-list4."
+msgstr "Bukti zero-knowledge, target keamanan 128-bit dalam rezim Johnson.\nFormat fork-pq128-zk-m5pre-k2-list4."
+
+#: src/network.rs:78
+msgid "Test network"
+msgstr "Jaringan uji"
+
+#: src/network.rs:78
+msgid "Coins on the test network have no value. Use them to try things out."
+msgstr "Koin di jaringan uji tidak bernilai. Gunakan untuk mencoba-coba."
+
+#: src/network.rs:79
+msgid "Developer network"
+msgstr "Jaringan pengembang"
+
+#: src/network.rs:79
+#, c-format
+msgid "Network {}, for development only. Coins have no value."
+msgstr "Jaringan {}, hanya untuk pengembangan. Koin tidak bernilai."
+
+#: src/network.rs:83
+#, c-format
+msgid "{} addresses work only on {}. A main-network address starts with z01, so a payment can never cross networks by mistake."
+msgstr "Alamat {} hanya berfungsi di {}. Alamat jaringan utama diawali z01, sehingga pembayaran tidak mungkin salah lintas jaringan."
+
+#: src/platform/node.rs:133
+msgid "Attach to a running z0d"
+msgstr "Sambungkan ke z0d yang berjalan"
+
+#: src/platform/node.rs:442
+msgid "Node starting"
+msgstr "Node dimulai"
+
+#: src/platform/node.rs:450
+msgid "Node syncing"
+msgstr "Node menyinkronkan"
+
+#: src/platform/node.rs:458
+#, c-format
+msgid "Node syncing {}%"
+msgstr "Node menyinkronkan {}%"
+
+#: src/settings.rs:140
+#, c-format
+msgid "Could not read settings ({}). Using defaults."
+msgstr "Tidak dapat membaca pengaturan ({}). Memakai bawaan."
+
+#: src/settings.rs:155
+#, c-format
+msgid "Settings file is damaged ({}). Using defaults."
+msgstr "Berkas pengaturan rusak ({}). Memakai bawaan."
+
+#: src/settings.rs:172
+msgid "Enter the node's RPC URL, for example http://127.0.0.1:9930."
+msgstr "Masukkan URL RPC node, misalnya http://127.0.0.1:9930."
+
+#: src/settings.rs:175
+msgid "The node URL must not contain spaces."
+msgstr "URL node tidak boleh berisi spasi."
+
+#: src/settings.rs:179
+msgid "The node URL must start with http:// or https://."
+msgstr "URL node harus diawali http:// atau https://."
+
+#: src/settings.rs:208
+msgid "This node is not on this computer and the connection is not encrypted: the RPC token travels in clear. Prefer a local z0d."
+msgstr "Node ini tidak ada di komputer ini dan koneksinya tidak terenkripsi: token RPC dikirim apa adanya. Pilih z0d lokal."
+
+#: src/settings.rs:210
+msgid "This node is not on this computer. The wallet trusts its node for block validity. Use a node you run."
+msgstr "Node ini tidak ada di komputer ini. Dompet memercayai node-nya untuk validitas blok. Pakai node yang Anda jalankan."
+
+#: src/tray.rs:6
+msgid "Open z0 Wallet"
+msgstr "Buka Dompet z0"
+
+#: src/worker.rs:1184
+msgid "The merged notes are final: building the payment."
+msgstr "Catatan gabungan sudah final: menyusun pembayaran."
+
+#: src/worker.rs:1195
+msgid "Merging small notes first: several payment proofs, then the exact note."
+msgstr "Menggabungkan catatan kecil dahulu: beberapa bukti pembayaran, lalu catatan yang tepat."
+
+#: src/worker.rs:1429 src/worker.rs:1433
+msgid "Fast prover"
+msgstr "Prover cepat"
+
+#: src/worker.rs:1510
+#, c-format
+msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
+msgstr "Dompet dipulihkan dari frasa pemulihannya.{} Masuk lagi akan menemukan pembayarannya."
+
+#: src/worker.rs:1541
+msgid "Signed in."
+msgstr "Berhasil masuk."
+
+#: src/worker.rs:1541
+#, c-format
+msgid "Signed in. {}."
+msgstr "Berhasil masuk. {}."
+
+#: src/worker.rs:1559
+#, c-format
+msgid "Backup written to {} and recovery key to {}. Store them offline, in different places."
+msgstr "Cadangan ditulis ke {} dan kunci pemulihan ke {}. Simpan secara offline, di tempat berbeda."
+
+#: src/worker.rs:1567 src/worker.rs:1582
+msgid "Settings saved."
+msgstr "Pengaturan disimpan."
+
+#: src/worker.rs:1587
+msgid "Contact added."
+msgstr "Kontak ditambahkan."
+
+#: src/worker.rs:1591
+msgid "Contact saved."
+msgstr "Kontak disimpan."
+
+#: src/worker.rs:1595
+#, c-format
+msgid "Deleted {}."
+msgstr "{} dihapus."
+
+#: src/worker.rs:1616
+#, c-format
+msgid "New address #{} ready. Payments to it arrive in this wallet."
+msgstr "Alamat baru #{} siap. Pembayaran ke sana masuk ke dompet ini."
+
+#: src/worker.rs:1644
+msgid "Prover saved. Send is available."
+msgstr "Prover disimpan. Kirim tersedia."
+
+#: src/worker.rs:1714
+msgid "Auto attest is off."
+msgstr "Atestasi otomatis nonaktif."
+
+#: src/worker.rs:1732
+msgid "The mainnet address needs the payment prover. Set it up in Settings first"
+msgstr "Alamat mainnet membutuhkan prover pembayaran. Siapkan di Pengaturan dahulu"
+
+#: src/worker.rs:1747
+#, c-format
+msgid "Not a valid payment: {}"
+msgstr "Bukan pembayaran valid: {}"
+
+#: src/worker.rs:1764
+#, c-format
+msgid "{} view key saved to {}. It shows your payment history to whoever holds it. It can never spend."
+msgstr "Kunci lihat {} disimpan ke {}. Ini menunjukkan riwayat pembayaran Anda kepada pemegangnya. Tidak pernah dapat membelanjakan."
+
+#: src/worker.rs:1765
+msgid "Full"
+msgstr "Penuh"
+
+#: src/worker.rs:1765
+msgid "Incoming"
+msgstr "Masuk"
+
+#: src/worker.rs:1808
+msgid "This network needs the payment prover to make a wallet. Set it up in Settings first"
+msgstr "Jaringan ini membutuhkan prover pembayaran untuk membuat dompet. Siapkan di Pengaturan dahulu"
+
+#: src/worker.rs:1836
+msgid "Wallet created. Export a backup from Settings and store it offline."
+msgstr "Dompet dibuat. Ekspor cadangan dari Pengaturan dan simpan secara offline."
+
+#: src/worker.rs:1837
+#, c-format
+msgid "Wallet created. Backup written to {} and recovery key to {}. Store them offline, in different places."
+msgstr "Dompet dibuat. Cadangan ditulis ke {} dan kunci pemulihan ke {}. Simpan secara offline, di tempat berbeda."
+
+#: src/worker.rs:1838
+#, c-format
+msgid "Wallet created, but the backup was not written ({}). Export one from Settings."
+msgstr "Dompet dibuat, tetapi cadangan tidak ditulis ({}). Ekspor dari Pengaturan."
+
+#: src/worker.rs:1869
+msgid "Wallet restored with 1 bond. Syncing to find its notes and claims"
+msgstr "Dompet dipulihkan dengan 1 bond. Menyinkronkan untuk menemukan catatan dan klaimnya"
+
+#: src/worker.rs:1871
+#, c-format
+msgid "Wallet restored with {} bonds. Syncing to find its notes and claims"
+msgstr "Dompet dipulihkan dengan {} bond. Menyinkronkan untuk menemukan catatan dan klaimnya"
+
+#: src/worker.rs:1874
+msgid "Wallet restored. Syncing to find its notes"
+msgstr "Dompet dipulihkan. Menyinkronkan untuk menemukan catatannya"
+
+#: src/worker.rs:244
+#, c-format
+msgid "Preparing, ready in about {} min"
+msgstr "Menyiapkan, siap sekitar {} mnt"
+
+#: src/worker.rs:470
+#, c-format
+msgid "Bond {}, preparing its note"
+msgstr "Bond {}, menyiapkan catatannya"
+
+#: src/worker.rs:472
+#, c-format
+msgid "Bond {}, creating it"
+msgstr "Bond {}, membuatnya"
+
+#: src/worker.rs:568
+msgid "Auto attest is already on."
+msgstr "Atestasi otomatis sudah aktif."
+
+#: src/worker.rs:578
+#, c-format
+msgid "Auto attest on. {}."
+msgstr "Atestasi otomatis aktif. {}."
+
+#: src/worker.rs:582
+#, c-format
+msgid "Auto attest is on. {}."
+msgstr "Atestasi otomatis aktif. {}."
+
+#: src/worker.rs:669
+msgid "Preparing its note"
+msgstr "Menyiapkan catatannya"
+
+#: src/worker.rs:774
+#, c-format
+msgid "{} bonds submitted."
+msgstr "{} bond diajukan."
+
+#: src/worker.rs:775
+#, c-format
+msgid "{} bonds submitted. Turn on auto attest to earn rewards."
+msgstr "{} bond diajukan. Aktifkan atestasi otomatis untuk mendapat hadiah."
+
+#: src/worker.rs:777 src/worker.rs:1664
+msgid "Stake stopped."
+msgstr "Stake dihentikan."
+
+#: src/worker.rs:799
+#, c-format
+msgid "Unstaking bond #{}. Withdraw from epoch {}."
+msgstr "Unstake bond #{}. Tarik mulai epoch {}."
+
+#: src/worker.rs:816
+#, c-format
+msgid "Withdrawing bond #{}. It returns to your balance once final."
+msgstr "Menarik bond #{}. Kembali ke saldo Anda setelah final."
+
+#: src/worker.rs:857
+#, c-format
+msgid "Signed out after {} minutes without activity. The wallet's decryption key was wiped from memory. Sign in to continue."
+msgstr "Keluar akun setelah {} menit tanpa aktivitas. Kunci dekripsi dompet dihapus dari memori. Masuk untuk melanjutkan."
+
+#: ui/app.slint:137 ui/nav.slint:279 ui/pages/balance.slint:153
+msgid "Receive"
+msgstr "Terima"
+
+#: ui/app.slint:137 ui/nav.slint:282 ui/pages/settings.slint:57
+msgid "Settings"
+msgstr "Pengaturan"
+
+#: ui/app.slint:137 ui/nav.slint:278 ui/pages/balance.slint:152
+msgid "Send"
+msgstr "Kirim"
+
+#: ui/app.slint:188
+msgid "Quit z0"
+msgstr "Keluar dari z0"
+
+#: ui/app.slint:192
+msgid "Quit z0?"
+msgstr "Keluar dari z0?"
+
+#: ui/app.slint:194
+msgid "Your bonds stop attesting while z0 is closed."
+msgstr "Bond Anda berhenti melakukan atestasi saat z0 ditutup."
+
+#: ui/app.slint:201
+msgid "Keep running"
+msgstr "Tetap berjalan"
+
+#: ui/app.slint:202 src/tray.rs:7
+msgid "Quit"
+msgstr "Keluar"
+
+#: ui/components.slint:1087
+#, c-format
+msgid "Strength: {}"
+msgstr "Kekuatan: {}"
+
+#: ui/components.slint:1287 ui/pages/contacts.slint:126
+#, c-format
+msgid "Fingerprint {}"
+msgstr "Sidik jari {}"
+
+#: ui/components.slint:1318
+msgid "On the roadmap"
+msgstr "Dalam peta jalan"
+
+#: ui/components.slint:517 ui/components.slint:629 ui/components.slint:739
+msgid "Copy"
+msgstr "Salin"
+
+#: ui/components.slint:519 ui/pages/contacts.slint:49
+msgid "Copied"
+msgstr "Tersalin"
+
+#: ui/components.slint:624 ui/components.slint:738
+msgid "Cut"
+msgstr "Potong"
+
+#: ui/components.slint:634 ui/components.slint:740 ui/pages/send.slint:349
+msgid "Paste"
+msgstr "Tempel"
+
+#: ui/components.slint:639 ui/components.slint:741
+msgid "Select all"
+msgstr "Pilih semua"
+
+#: ui/components.slint:681
+msgid "Hide passphrase"
+msgstr "Sembunyikan frasa sandi"
+
+#: ui/components.slint:681
+msgid "Show passphrase"
+msgstr "Tampilkan frasa sandi"
+
+#: ui/components.slint:830
+msgid "Browse"
+msgstr "Telusuri"
+
+#: ui/nav.slint:190
+msgid "Wallet"
+msgstr "Dompet"
+
+#: ui/nav.slint:209
+msgid "APPEARANCE"
+msgstr "TAMPILAN"
+
+#: ui/nav.slint:212 ui/pages/settings.slint:404 ui/pages/settings.slint:410
+msgid "Theme"
+msgstr "Tema"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "System"
+msgstr "Sistem"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "Light"
+msgstr "Terang"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "Dark"
+msgstr "Gelap"
+
+#: ui/nav.slint:222 ui/pages/contacts.slint:90 ui/pages/receive.slint:549
+msgid "Contacts"
+msgstr "Kontak"
+
+#: ui/nav.slint:223
+msgid "About z0 Wallet"
+msgstr "Tentang Dompet z0"
+
+#: ui/nav.slint:224 ui/pages/settings.slint:477
+msgid "Sign out"
+msgstr "Keluar akun"
+
+#: ui/nav.slint:250
+msgid "Main navigation"
+msgstr "Navigasi utama"
+
+#: ui/nav.slint:274 ui/state.slint:115 ui/pages/about.slint:35
+msgid "z0 Wallet"
+msgstr "Dompet z0"
+
+#: ui/nav.slint:277 ui/pages/balance.slint:394
+msgid "Balance"
+msgstr "Saldo"
+
+#: ui/nav.slint:280 ui/pages/stake.slint:100 ui/pages/stake.slint:255
+msgid "Stake"
+msgstr "Stake"
+
+#: ui/nav.slint:281 ui/pages/placeholders.slint:14
+msgid "Vault"
+msgstr "Brankas"
+
+#: ui/nav.slint:300
+msgid "Payment in progress, open Send"
+msgstr "Pembayaran berlangsung, buka Kirim"
+
+#: ui/nav.slint:302
+#, c-format
+msgid "Sending {}%"
+msgstr "Mengirim {}%"
+
+#: ui/nav.slint:302 ui/nav.slint:302 ui/pages/balance.slint:244
+msgid "Sending"
+msgstr "Mengirim"
+
+#: ui/nav.slint:351
+msgid "More: contacts, theme, about, sign out"
+msgstr "Lainnya: kontak, tema, tentang, keluar akun"
+
+#: ui/nav.slint:40
+msgid "coming soon"
+msgstr "segera hadir"
+
+#: ui/pages/about.slint:19 ui/pages/settings.slint:475
+msgid "About"
+msgstr "Tentang"
+
+#: ui/pages/about.slint:30
+msgid "z0 logo"
+msgstr "logo z0"
+
+#: ui/pages/about.slint:36
+msgid "Private post-quantum cash, desktop"
+msgstr "Uang tunai pasca-kuantum privat, desktop"
+
+#: ui/pages/about.slint:40
+#, c-format
+msgid "v{}"
+msgstr "v{}"
+
+#: ui/pages/about.slint:49
+#, c-format
+msgid "{}: not for value"
+msgstr "{}: tanpa nilai"
+
+#: ui/pages/about.slint:54
+msgid "Proof parameters"
+msgstr "Parameter bukti"
+
+#: ui/pages/about.slint:60
+msgid "Licences"
+msgstr "Lisensi"
+
+#: ui/pages/about.slint:61
+msgid "z0 Wallet: MIT licence."
+msgstr "Dompet z0: lisensi MIT."
+
+#: ui/pages/about.slint:62
+msgid "The interface is built with Slint, used under the Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0."
+msgstr "Antarmuka dibuat dengan Slint, digunakan berdasarkan Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0."
+
+#: ui/pages/balance.slint:104
+msgid "TOTAL BALANCE"
+msgstr "TOTAL SALDO"
+
+#: ui/pages/balance.slint:136
+#, c-format
+msgid "Total balance {0} {1}"
+msgstr "Total saldo {0} {1}"
+
+#: ui/pages/balance.slint:175 ui/pages/balance.slint:188 ui/pages/balance.slint:244
+msgid "Spendable"
+msgstr "Dapat dibelanjakan"
+
+#: ui/pages/balance.slint:176 ui/pages/balance.slint:189 ui/pages/receive.slint:252
+msgid "Confirming"
+msgstr "Mengonfirmasi"
+
+#: ui/pages/balance.slint:177 ui/pages/balance.slint:190 ui/pages/stake.slint:412
+msgid "Maturing"
+msgstr "Mematangkan"
+
+#: ui/pages/balance.slint:180
+#, c-format
+msgid "{}, coins have no value"
+msgstr "{}, koin tidak bernilai"
+
+#: ui/pages/balance.slint:244 ui/pages/balance.slint:318 src/model.rs:178
+msgid "Spent"
+msgstr "Terpakai"
+
+#: ui/pages/balance.slint:248
+#, c-format
+msgid "{0} {1} {2}, block {3}, {4}"
+msgstr "{0} {1} {2}, blok {3}, {4}"
+
+#: ui/pages/balance.slint:267
+msgid "Mining reward"
+msgstr "Hadiah penambangan"
+
+#: ui/pages/balance.slint:267
+msgid "Development reward"
+msgstr "Hadiah pengembangan"
+
+#: ui/pages/balance.slint:267
+msgid "Staking claim"
+msgstr "Klaim staking"
+
+#: ui/pages/balance.slint:268 src/model.rs:143
+msgid "Payment sent"
+msgstr "Pembayaran terkirim"
+
+#: ui/pages/balance.slint:268 src/model.rs:159
+msgid "Change"
+msgstr "Kembalian"
+
+#: ui/pages/balance.slint:268
+msgid "Payment received"
+msgstr "Pembayaran diterima"
+
+#: ui/pages/balance.slint:274 src/model.rs:142 src/model.rs:158
+msgid "Pending"
+msgstr "Tertunda"
+
+#: ui/pages/balance.slint:274
+#, c-format
+msgid "Block {}"
+msgstr "Blok {}"
+
+#: ui/pages/balance.slint:341
+msgid "Copy a payment proof for this payment"
+msgstr "Salin bukti pembayaran untuk pembayaran ini"
+
+#: ui/pages/balance.slint:395
+msgid "Rewards and payments found on this computer."
+msgstr "Hadiah dan pembayaran yang ditemukan di komputer ini."
+
+#: ui/pages/balance.slint:401
+#, c-format
+msgid "Synced {}"
+msgstr "Tersinkron {}"
+
+#: ui/pages/balance.slint:407 src/model.rs:1039
+msgid "Syncing"
+msgstr "Menyinkronkan"
+
+#: ui/pages/balance.slint:407
+msgid "Sync now"
+msgstr "Sinkronkan sekarang"
+
+#: ui/pages/balance.slint:428
+msgid "SPENDABLE NOW"
+msgstr "DAPAT DIBELANJAKAN SEKARANG"
+
+#: ui/pages/balance.slint:430
+#, c-format
+msgid "One payment can send up to {0} {1}."
+msgstr "Satu pembayaran dapat mengirim hingga {0} {1}."
+
+#: ui/pages/balance.slint:435
+msgid "MATURING"
+msgstr "MEMATANGKAN"
+
+#: ui/pages/balance.slint:437
+#, c-format
+msgid "Rewards unlock {} after their block, so a reorganisation cannot take them back."
+msgstr "Hadiah terbuka {} setelah bloknya, sehingga reorganisasi tidak dapat membatalkannya."
+
+#: ui/pages/balance.slint:442
+msgid "YOUR NODE"
+msgstr "NODE ANDA"
+
+#: ui/pages/balance.slint:466
+#, c-format
+msgid "Maturing rewards unlock {} after their block."
+msgstr "Hadiah yang mematangkan terbuka {} setelah bloknya."
+
+#: ui/pages/balance.slint:479
+msgid "Activity"
+msgstr "Aktivitas"
+
+#: ui/pages/balance.slint:484
+msgid "Mining"
+msgstr "Penambangan"
+
+#: ui/pages/balance.slint:484 src/format.rs:124
+msgid "Development"
+msgstr "Pengembangan"
+
+#: ui/pages/balance.slint:484 src/format.rs:125 src/worker.rs:475
+msgid "Staking"
+msgstr "Staking"
+
+#: ui/pages/balance.slint:484
+msgid "Received"
+msgstr "Diterima"
+
+#: ui/pages/balance.slint:511
+msgid "Could not reach the network"
+msgstr "Tidak dapat menjangkau jaringan"
+
+#: ui/pages/balance.slint:512
+#, c-format
+msgid "{}. Check the node in Settings."
+msgstr "{}. Periksa node di Pengaturan."
+
+#: ui/pages/balance.slint:513
+msgid "Try again"
+msgstr "Coba lagi"
+
+#: ui/pages/balance.slint:518
+msgid "No activity yet"
+msgstr "Belum ada aktivitas"
+
+#: ui/pages/balance.slint:519
+msgid "Share your z0 address to receive a payment, or give its raw hex to a miner or pool as the payout. Rewards and payments appear here after the next sync."
+msgstr "Bagikan alamat z0 Anda untuk menerima pembayaran, atau berikan hex mentahnya ke penambang atau pool sebagai tujuan pembayaran. Hadiah dan pembayaran muncul di sini setelah sinkronisasi berikutnya."
+
+#: ui/pages/balance.slint:520
+msgid "Show my address"
+msgstr "Tampilkan alamat saya"
+
+#: ui/pages/contacts.slint:100
+msgid "Add"
+msgstr "Tambah"
+
+#: ui/pages/contacts.slint:100
+msgid "Add contact"
+msgstr "Tambah kontak"
+
+#: ui/pages/contacts.slint:112
+msgid "New contact"
+msgstr "Kontak baru"
+
+#: ui/pages/contacts.slint:112
+msgid "Edit contact"
+msgstr "Ubah kontak"
+
+#: ui/pages/contacts.slint:116
+msgid "NAME"
+msgstr "NAMA"
+
+#: ui/pages/contacts.slint:119 ui/pages/send.slint:509
+msgid "Contact name"
+msgstr "Nama kontak"
+
+#: ui/pages/contacts.slint:120
+msgid "e.g. Alice or Mining pool"
+msgstr "mis. Alice atau Pool penambangan"
+
+#: ui/pages/contacts.slint:124
+msgid "Z0 ADDRESS"
+msgstr "ALAMAT Z0"
+
+#: ui/pages/contacts.slint:127
+msgid "Paste it from the other wallet's Receive page. Older hex identities are converted. Compare the fingerprint with its owner."
+msgstr "Tempel dari halaman Terima dompet lain. Identitas hex lama dikonversi. Bandingkan sidik jari dengan pemiliknya."
+
+#: ui/pages/contacts.slint:130
+msgid "Z0 address"
+msgstr "Alamat Z0"
+
+#: ui/pages/contacts.slint:143 ui/pages/receive.slint:307 ui/pages/receive.slint:443
+msgid "Cancel"
+msgstr "Batal"
+
+#: ui/pages/contacts.slint:148
+msgid "Save contact"
+msgstr "Simpan kontak"
+
+#: ui/pages/contacts.slint:166
+msgid "Search contacts"
+msgstr "Cari kontak"
+
+#: ui/pages/contacts.slint:168
+msgid "Search by name, fingerprint or address"
+msgstr "Cari menurut nama, sidik jari, atau alamat"
+
+#: ui/pages/contacts.slint:176
+msgid "No contacts yet"
+msgstr "Belum ada kontak"
+
+#: ui/pages/contacts.slint:177
+msgid "Save the z0 addresses of people and pools you pay. Send lets you pick them by name, and shows their fingerprint so you can check it."
+msgstr "Simpan alamat z0 orang dan pool yang Anda bayar. Kirim memungkinkan Anda memilihnya menurut nama dan menampilkan sidik jarinya untuk diperiksa."
+
+#: ui/pages/contacts.slint:178
+msgid "Add your first contact"
+msgstr "Tambah kontak pertama"
+
+#: ui/pages/contacts.slint:183
+msgid "No match"
+msgstr "Tidak cocok"
+
+#: ui/pages/contacts.slint:184
+#, c-format
+msgid "No contact's name, fingerprint or address contains \"{}\"."
+msgstr "Tidak ada nama, sidik jari, atau alamat kontak yang memuat \"{}\"."
+
+#: ui/pages/contacts.slint:42
+#, c-format
+msgid "Delete {}?"
+msgstr "Hapus {}?"
+
+#: ui/pages/contacts.slint:43
+msgid "Delete"
+msgstr "Hapus"
+
+#: ui/pages/contacts.slint:44
+msgid "Keep"
+msgstr "Simpan"
+
+#: ui/pages/contacts.slint:50
+#, c-format
+msgid "Copy {}'s address"
+msgstr "Salin alamat {}"
+
+#: ui/pages/contacts.slint:51
+#, c-format
+msgid "Edit {}"
+msgstr "Ubah {}"
+
+#: ui/pages/contacts.slint:52
+#, c-format
+msgid "Delete {}"
+msgstr "Hapus {}"
+
+#: ui/pages/contacts.slint:91
+msgid "People and pools you pay, by name. Saved encrypted next to your wallet file."
+msgstr "Orang dan pool yang Anda bayar, menurut nama. Disimpan terenkripsi di samping berkas dompet Anda."
+
+#: ui/pages/phrase.slint:108
+msgid "These words are this wallet. With them you can restore it on any computer, even without this file or its passphrase, and so can anyone who sees them. Write them on paper, in order, and keep the paper offline."
+msgstr "Kata-kata ini adalah dompet ini. Dengannya Anda dapat memulihkannya di komputer mana pun, bahkan tanpa berkas ini atau frasa sandinya, begitu pula siapa pun yang melihatnya. Tulis di kertas, berurutan, dan simpan kertasnya secara offline."
+
+#: ui/pages/phrase.slint:113
+msgid "Keep them safe"
+msgstr "Simpan dengan aman"
+
+#: ui/pages/phrase.slint:114
+msgid "Anyone with these words owns this wallet. Paper is safest. If you copy them, paste them only somewhere you trust."
+msgstr "Siapa pun yang memegang kata-kata ini memiliki dompet ini. Kertas paling aman. Jika Anda menyalinnya, tempel hanya di tempat yang Anda percaya."
+
+#: ui/pages/phrase.slint:120
+msgid "Copy words"
+msgstr "Salin kata"
+
+#: ui/pages/phrase.slint:126
+msgid "I wrote them down"
+msgstr "Sudah saya tulis"
+
+#: ui/pages/phrase.slint:126 ui/pages/send.slint:100
+msgid "Done"
+msgstr "Selesai"
+
+#: ui/pages/phrase.slint:14
+#, c-format
+msgid "Recovery phrase, {} words"
+msgstr "Frasa pemulihan, {} kata"
+
+#: ui/pages/phrase.slint:141
+msgid "Type these words from your paper to confirm it is complete and in order."
+msgstr "Ketik kata-kata ini dari kertas Anda untuk memastikan lengkap dan berurutan."
+
+#: ui/pages/phrase.slint:145 ui/pages/phrase.slint:149 ui/pages/phrase.slint:153
+#, c-format
+msgid "WORD #{}"
+msgstr "KATA #{}"
+
+#: ui/pages/phrase.slint:146 ui/pages/phrase.slint:150 ui/pages/phrase.slint:154
+#, c-format
+msgid "Word {}"
+msgstr "Kata {}"
+
+#: ui/pages/phrase.slint:159
+msgid "That does not match"
+msgstr "Tidak cocok"
+
+#: ui/pages/phrase.slint:160
+msgid "Check your paper, or go back and copy the words again."
+msgstr "Periksa kertas Anda, atau kembali dan salin kata-katanya lagi."
+
+#: ui/pages/phrase.slint:166
+msgid "Show the words again"
+msgstr "Tampilkan kata lagi"
+
+#: ui/pages/phrase.slint:171
+msgid "Confirm"
+msgstr "Konfirmasi"
+
+#: ui/pages/phrase.slint:87 ui/pages/settings.slint:159 ui/pages/welcome.slint:519
+msgid "Recovery phrase"
+msgstr "Frasa pemulihan"
+
+#: ui/pages/phrase.slint:92 ui/pages/receive.slint:303 ui/pages/receive.slint:304
+msgid "Passphrase"
+msgstr "Frasa sandi"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "Backup"
+msgstr "Cadangan"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "24 words"
+msgstr "24 kata"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "Check"
+msgstr "Periksa"
+
+#: ui/pages/phrase.slint:97
+msgid "Write down your 24 words"
+msgstr "Tuliskan 24 kata Anda"
+
+#: ui/pages/phrase.slint:97
+msgid "Your recovery phrase"
+msgstr "Frasa pemulihan Anda"
+
+#: ui/pages/phrase.slint:97
+msgid "Check three words"
+msgstr "Periksa tiga kata"
+
+#: ui/pages/placeholders.slint:15
+msgid "Protected funds that take time or more than one approval to move."
+msgstr "Dana terlindungi yang butuh waktu atau lebih dari satu persetujuan untuk dipindahkan."
+
+#: ui/pages/placeholders.slint:19
+msgid "Vault is coming after private payments"
+msgstr "Brankas hadir setelah pembayaran privat"
+
+#: ui/pages/placeholders.slint:20
+msgid "Time-locked and multi-party protected coins: a waiting period, or a second device's approval, before they can move."
+msgstr "Koin terkunci waktu dan dilindungi multipihak: masa tunggu, atau persetujuan perangkat kedua, sebelum dapat dipindahkan."
+
+#: ui/pages/receive.slint:104
+msgid "Raw hex"
+msgstr "Hex mentah"
+
+#: ui/pages/receive.slint:104 ui/pages/receive.slint:523
+msgid "Copy raw hex"
+msgstr "Salin hex mentah"
+
+#: ui/pages/receive.slint:127
+msgid "Hide full address"
+msgstr "Sembunyikan alamat lengkap"
+
+#: ui/pages/receive.slint:127
+msgid "Advanced"
+msgstr "Lanjutan"
+
+#: ui/pages/receive.slint:134
+msgid "FULL ADDRESS"
+msgstr "ALAMAT LENGKAP"
+
+#: ui/pages/receive.slint:135
+#, c-format
+msgid "{} characters"
+msgstr "{} karakter"
+
+#: ui/pages/receive.slint:157
+msgid "Full z0 address"
+msgstr "Alamat z0 lengkap"
+
+#: ui/pages/receive.slint:162
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
+msgstr "Panjang secara desain: memuat kunci publik pasca-kuantum (ML-KEM-1024) Anda, dan tidak ada yang menghubungkan pembayaran ke Anda dipublikasikan di rantai. Dikelompokkan per lima agar mudah dibaca. Salin memberikannya tanpa spasi."
+
+#: ui/pages/receive.slint:180
+msgid "Request a payment"
+msgstr "Minta pembayaran"
+
+#: ui/pages/receive.slint:183
+msgid "Make a link that fills in this address and, if you like, the amount. The name and message are shown to the payer only. They never go on chain."
+msgstr "Buat tautan yang mengisi alamat ini dan, jika Anda mau, jumlahnya. Nama dan pesan hanya ditampilkan ke pembayar. Tidak pernah masuk ke rantai."
+
+#: ui/pages/receive.slint:188 ui/pages/receive.slint:198
+msgid "AMOUNT (OPTIONAL)"
+msgstr "JUMLAH (OPSIONAL)"
+
+#: ui/pages/receive.slint:189 ui/pages/receive.slint:199
+msgid "Requested amount"
+msgstr "Jumlah yang diminta"
+
+#: ui/pages/receive.slint:193 ui/pages/receive.slint:202
+msgid "FROM (YOUR NAME)"
+msgstr "DARI (NAMA ANDA)"
+
+#: ui/pages/receive.slint:194 ui/pages/receive.slint:203
+msgid "Requester name"
+msgstr "Nama peminta"
+
+#: ui/pages/receive.slint:194 ui/pages/receive.slint:203
+msgid "e.g. Alex"
+msgstr "mis. Alex"
+
+#: ui/pages/receive.slint:206
+msgid "MESSAGE (OPTIONAL)"
+msgstr "PESAN (OPSIONAL)"
+
+#: ui/pages/receive.slint:207
+msgid "Message"
+msgstr "Pesan"
+
+#: ui/pages/receive.slint:207
+msgid "e.g. Order 42"
+msgstr "mis. Pesanan 42"
+
+#: ui/pages/receive.slint:228
+msgid "Payment link"
+msgstr "Tautan pembayaran"
+
+#: ui/pages/receive.slint:230
+msgid "Copy link"
+msgstr "Salin tautan"
+
+#: ui/pages/receive.slint:234
+msgid "Send the link as text (chat, e-mail, invoice). The QR code above holds the address only: with an amount and a message the link is too long for one QR code."
+msgstr "Kirim tautan sebagai teks (obrolan, e-mail, faktur). Kode QR di atas hanya memuat alamat: dengan jumlah dan pesan, tautan terlalu panjang untuk satu kode QR."
+
+#: ui/pages/receive.slint:249 ui/pages/settings.slint:391
+msgid "Short address"
+msgstr "Alamat pendek"
+
+#: ui/pages/receive.slint:252
+msgid "Status unavailable"
+msgstr "Status tidak tersedia"
+
+#: ui/pages/receive.slint:252
+msgid "Not usable yet"
+msgstr "Belum dapat dipakai"
+
+#: ui/pages/receive.slint:271
+msgid "Confirming registration. The short address is ready once it is final, in about 10 minutes."
+msgstr "Mengonfirmasi pendaftaran. Alamat pendek siap setelah final, sekitar 10 menit."
+
+#: ui/pages/receive.slint:272
+msgid "The node did not answer. The status returns when the node is reachable."
+msgstr "Node tidak menjawab. Status kembali saat node dapat dijangkau."
+
+#: ui/pages/receive.slint:273
+#, c-format
+msgid "Receive your first Z0 at the full address above. The short address is then created for {} Z0."
+msgstr "Terima Z0 pertama Anda di alamat lengkap di atas. Alamat pendek lalu dibuat seharga {} Z0."
+
+#: ui/pages/receive.slint:274
+#, c-format
+msgid "Creating it costs {} Z0. Receive your first Z0 at the full address above."
+msgstr "Membuatnya berbiaya {} Z0. Terima Z0 pertama Anda di alamat lengkap di atas."
+
+#: ui/pages/receive.slint:280
+msgid "A shorter address for receiving Z0 in this wallet. Your full address keeps working."
+msgstr "Alamat yang lebih pendek untuk menerima Z0 di dompet ini. Alamat lengkap Anda tetap berfungsi."
+
+#: ui/pages/receive.slint:283 ui/pages/receive.slint:315
+msgid "Create short address"
+msgstr "Buat alamat pendek"
+
+#: ui/pages/receive.slint:29
+#, c-format
+msgid "QR code of {}"
+msgstr "Kode QR {}"
+
+#: ui/pages/receive.slint:293
+msgid "Registration burn"
+msgstr "Pembakaran pendaftaran"
+
+#: ui/pages/receive.slint:293 ui/pages/receive.slint:294 ui/pages/receive.slint:295
+#, c-format
+msgid "{} Z0"
+msgstr "{} Z0"
+
+#: ui/pages/receive.slint:294 ui/pages/send.slint:680
+msgid "Network fee"
+msgstr "Biaya jaringan"
+
+#: ui/pages/receive.slint:295 ui/pages/send.slint:682
+msgid "Total"
+msgstr "Total"
+
+#: ui/pages/receive.slint:398
+msgid "Your addresses"
+msgstr "Alamat Anda"
+
+#: ui/pages/receive.slint:402
+msgid "New address"
+msgstr "Alamat baru"
+
+#: ui/pages/receive.slint:41
+msgid "Scan with a z0 wallet"
+msgstr "Pindai dengan dompet z0"
+
+#: ui/pages/receive.slint:410
+msgid "Give each payer their own address to tell their payments apart. All of them pay into this wallet. Someone who holds two of your addresses can tell they belong together."
+msgstr "Beri tiap pembayar alamat sendiri untuk membedakan pembayarannya. Semuanya membayar ke dompet ini. Orang yang memegang dua alamat Anda dapat tahu keduanya saling terkait."
+
+#: ui/pages/receive.slint:418
+msgid "LABEL (ONLY YOU SEE IT)"
+msgstr "LABEL (HANYA ANDA YANG LIHAT)"
+
+#: ui/pages/receive.slint:419
+msgid "e.g. Shop, Alice, Pool payouts"
+msgstr "mis. Toko, Alice, Pembayaran pool"
+
+#: ui/pages/receive.slint:419
+msgid "Address label"
+msgstr "Label alamat"
+
+#: ui/pages/receive.slint:422 ui/pages/send.slint:692 ui/pages/stake.slint:229
+msgid "PASSPHRASE"
+msgstr "FRASA SANDI"
+
+#: ui/pages/receive.slint:423
+msgid "Deriving an address needs the keys for a moment."
+msgstr "Menurunkan alamat membutuhkan kunci sesaat."
+
+#: ui/pages/receive.slint:451
+msgid "Create address"
+msgstr "Buat alamat"
+
+#: ui/pages/receive.slint:478
+msgid "Mainnet address"
+msgstr "Alamat mainnet"
+
+#: ui/pages/receive.slint:498
+msgid "Show"
+msgstr "Tampilkan"
+
+#: ui/pages/receive.slint:522
+msgid "Copy short address"
+msgstr "Salin alamat pendek"
+
+#: ui/pages/receive.slint:545
+msgid "Share an address with a payer, a miner or a pool. Payments arrive privately."
+msgstr "Bagikan alamat ke pembayar, penambang, atau pool. Pembayaran tiba secara privat."
+
+#: ui/pages/receive.slint:589
+#, c-format
+msgid "{} address"
+msgstr "Alamat {}"
+
+#: ui/pages/receive.slint:68
+msgid "YOUR SHORT ADDRESS"
+msgstr "ALAMAT PENDEK ANDA"
+
+#: ui/pages/receive.slint:68
+msgid "YOUR Z0 ADDRESS"
+msgstr "ALAMAT Z0 ANDA"
+
+#: ui/pages/receive.slint:68
+#, c-format
+msgid "RECEIVE ADDRESS #{}"
+msgstr "ALAMAT TERIMA #{}"
+
+#: ui/pages/receive.slint:85
+msgid "FINGERPRINT"
+msgstr "SIDIK JARI"
+
+#: ui/pages/receive.slint:90
+msgid "The start and end of the address. The payer must see exactly these groups before paying: compare side by side or read them aloud."
+msgstr "Awal dan akhir alamat. Pembayar harus melihat kelompok ini persis sebelum membayar: bandingkan berdampingan atau bacakan."
+
+#: ui/pages/receive.slint:98 ui/pages/receive.slint:521
+msgid "Copy address"
+msgstr "Salin alamat"
+
+#: ui/pages/send.slint:100
+msgid "Build"
+msgstr "Susun"
+
+#: ui/pages/send.slint:100 ui/pages/send.slint:259
+msgid "Prove"
+msgstr "Buktikan"
+
+#: ui/pages/send.slint:100
+msgid "Submit"
+msgstr "Ajukan"
+
+#: ui/pages/send.slint:110
+msgid "Runs in the background. You can leave this page and keep using the wallet. Cancel stops it and nothing is sent."
+msgstr "Berjalan di latar belakang. Anda dapat meninggalkan halaman ini dan terus memakai dompet. Batal menghentikannya dan tidak ada yang dikirim."
+
+#: ui/pages/send.slint:136
+msgid "Cancel payment"
+msgstr "Batalkan pembayaran"
+
+#: ui/pages/send.slint:141
+msgid "Send another"
+msgstr "Kirim lagi"
+
+#: ui/pages/send.slint:141
+msgid "Close"
+msgstr "Tutup"
+
+#: ui/pages/send.slint:147
+msgid "Back to the payment"
+msgstr "Kembali ke pembayaran"
+
+#: ui/pages/send.slint:18
+msgid "Private by design"
+msgstr "Privat secara desain"
+
+#: ui/pages/send.slint:229
+msgid "A private payment to another z0 wallet: the amount and both parties are encrypted on chain."
+msgstr "Pembayaran privat ke dompet z0 lain: jumlah dan kedua pihak terenkripsi di rantai."
+
+#: ui/pages/send.slint:259
+msgid "Details"
+msgstr "Rincian"
+
+#: ui/pages/send.slint:259
+msgid "Review"
+msgstr "Tinjau"
+
+#: ui/pages/send.slint:266
+msgid "Set up the payment prover first"
+msgstr "Siapkan prover pembayaran dahulu"
+
+#: ui/pages/send.slint:267
+msgid "Each payment is proved on this computer before it is sent, so no one else ever holds your keys. Settings shows the prover and what it needs."
+msgstr "Setiap pembayaran dibuktikan di komputer ini sebelum dikirim, sehingga tidak ada orang lain yang memegang kunci Anda. Pengaturan menampilkan prover dan kebutuhannya."
+
+#: ui/pages/send.slint:270
+msgid "Open Settings"
+msgstr "Buka Pengaturan"
+
+#: ui/pages/send.slint:28
+#, c-format
+msgid "Pay {0}, {1}"
+msgstr "Bayar {0}, {1}"
+
+#: ui/pages/send.slint:296
+msgid "TO"
+msgstr "KEPADA"
+
+#: ui/pages/send.slint:298
+msgid "Manage contacts"
+msgstr "Kelola kontak"
+
+#: ui/pages/send.slint:328
+msgid "Choose another recipient"
+msgstr "Pilih penerima lain"
+
+#: ui/pages/send.slint:336
+msgid "Recipient"
+msgstr "Penerima"
+
+#: ui/pages/send.slint:338
+msgid "Paste an address or a z0: link, or search your contacts"
+msgstr "Tempel alamat atau tautan z0:, atau cari di kontak Anda"
+
+#: ui/pages/send.slint:338
+#, c-format
+msgid "Paste a z0 address ({}) or a z0: payment link"
+msgstr "Tempel alamat z0 ({}) atau tautan pembayaran z0:"
+
+#: ui/pages/send.slint:358
+msgid "Pick from contacts"
+msgstr "Pilih dari kontak"
+
+#: ui/pages/send.slint:380
+#, c-format
+msgid "No contact matches \"{}\""
+msgstr "Tidak ada kontak yang cocok dengan \"{}\""
+
+#: ui/pages/send.slint:380
+msgid "YOUR CONTACTS"
+msgstr "KONTAK ANDA"
+
+#: ui/pages/send.slint:380
+msgid "MATCHING CONTACTS"
+msgstr "KONTAK YANG COCOK"
+
+#: ui/pages/send.slint:402
+#, c-format
+msgid "Valid address, {}"
+msgstr "Alamat valid, {}"
+
+#: ui/pages/send.slint:411
+msgid "Save to contacts"
+msgstr "Simpan ke kontak"
+
+#: ui/pages/send.slint:431
+#, c-format
+msgid "This payment link cannot be used: {}"
+msgstr "Tautan pembayaran ini tidak dapat dipakai: {}"
+
+#: ui/pages/send.slint:445
+#, c-format
+msgid "Payment request {0} {1}"
+msgstr "Permintaan pembayaran {0} {1}"
+
+#: ui/pages/send.slint:468
+#, c-format
+msgid "Payment request from {}"
+msgstr "Permintaan pembayaran dari {}"
+
+#: ui/pages/send.slint:468
+msgid "Payment request"
+msgstr "Permintaan pembayaran"
+
+#: ui/pages/send.slint:479
+msgid "Clear the payment link"
+msgstr "Hapus tautan pembayaran"
+
+#: ui/pages/send.slint:491
+#, c-format
+msgid "It asks for {0} {1}. "
+msgstr "Meminta {0} {1}. "
+
+#: ui/pages/send.slint:491
+msgid "It names no amount: enter one below. "
+msgstr "Tidak menyebut jumlah: masukkan di bawah. "
+
+#: ui/pages/send.slint:492
+msgid "Check the fingerprint with the payee."
+msgstr "Periksa sidik jari dengan penerima."
+
+#: ui/pages/send.slint:492
+msgid "The name and message come from the link, not from the chain: check the fingerprint with the payee."
+msgstr "Nama dan pesan berasal dari tautan, bukan dari rantai: periksa sidik jari dengan penerima."
+
+#: ui/pages/send.slint:504
+msgid "SAVE AS CONTACT"
+msgstr "SIMPAN SEBAGAI KONTAK"
+
+#: ui/pages/send.slint:510
+msgid "Name, e.g. Alice or Mining pool"
+msgstr "Nama, mis. Alice atau Pool penambangan"
+
+#: ui/pages/send.slint:518
+msgid "Save"
+msgstr "Simpan"
+
+#: ui/pages/send.slint:546 ui/pages/stake.slint:168 ui/pages/stake.slint:393
+msgid "AMOUNT"
+msgstr "JUMLAH"
+
+#: ui/pages/send.slint:548 ui/pages/stake.slint:170
+#, c-format
+msgid "Balance: {0} {1}"
+msgstr "Saldo: {0} {1}"
+
+#: ui/pages/send.slint:559
+#, c-format
+msgid "Amount in {}"
+msgstr "Jumlah dalam {}"
+
+#: ui/pages/send.slint:573 ui/pages/stake.slint:189
+msgid "Max"
+msgstr "Maks"
+
+#: ui/pages/send.slint:582
+msgid "Total with fee: "
+msgstr "Total dengan biaya: "
+
+#: ui/pages/send.slint:592
+msgid "NETWORK FEE"
+msgstr "BIAYA JARINGAN"
+
+#: ui/pages/send.slint:605
+msgid "The fee goes to the miner who includes your payment. Everyone picks from the same four steps, so your fee does not single out your payment."
+msgstr "Biaya masuk ke penambang yang memuat pembayaran Anda. Semua orang memilih dari empat tingkat yang sama, sehingga biaya tidak membedakan pembayaran Anda."
+
+#: ui/pages/send.slint:614
+msgid "Review payment"
+msgstr "Tinjau pembayaran"
+
+#: ui/pages/send.slint:633
+msgid "YOU ARE SENDING"
+msgstr "ANDA MENGIRIM"
+
+#: ui/pages/send.slint:658
+#, c-format
+msgid "To {}"
+msgstr "Kepada {}"
+
+#: ui/pages/send.slint:658
+msgid "To the address in the payment link"
+msgstr "Ke alamat di tautan pembayaran"
+
+#: ui/pages/send.slint:658
+msgid "To a pasted address"
+msgstr "Ke alamat yang ditempel"
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request from {0}: \"{1}\""
+msgstr "Permintaan dari {0}: \"{1}\""
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request from {}"
+msgstr "Permintaan dari {}"
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request: \"{}\""
+msgstr "Permintaan: \"{}\""
+
+#: ui/pages/send.slint:669
+msgid "Request"
+msgstr "Permintaan"
+
+#: ui/pages/send.slint:679 ui/pages/stake.slint:182
+msgid "Amount"
+msgstr "Jumlah"
+
+#: ui/pages/send.slint:683
+msgid "Proof"
+msgstr "Bukti"
+
+#: ui/pages/send.slint:683
+#, c-format
+msgid "Made on this computer, {}"
+msgstr "Dibuat di komputer ini, {}"
+
+#: ui/pages/send.slint:688
+msgid "Compare the fingerprint with the recipient"
+msgstr "Bandingkan sidik jari dengan penerima"
+
+#: ui/pages/send.slint:689
+msgid "They see the same start and end of their address on their Receive page. Payments cannot be reversed."
+msgstr "Mereka melihat awal dan akhir alamat yang sama di halaman Terima. Pembayaran tidak dapat dibatalkan."
+
+#: ui/pages/send.slint:693
+msgid "Unlocks the spending key for this payment only."
+msgstr "Membuka kunci pembelanjaan hanya untuk pembayaran ini."
+
+#: ui/pages/send.slint:699
+msgid "Your wallet passphrase"
+msgstr "Frasa sandi dompet Anda"
+
+#: ui/pages/send.slint:713 ui/pages/welcome.slint:128
+msgid "Back"
+msgstr "Kembali"
+
+#: ui/pages/send.slint:722
+msgid "Prove and send"
+msgstr "Buktikan dan kirim"
+
+#: ui/pages/send.slint:744
+msgid "AVAILABLE TO SEND"
+msgstr "TERSEDIA UNTUK DIKIRIM"
+
+#: ui/pages/send.slint:746
+#, c-format
+msgid "One payment can send up to {0} {1}. Its change comes back to you."
+msgstr "Satu pembayaran dapat mengirim hingga {0} {1}. Kembaliannya kembali kepada Anda."
+
+#: ui/pages/send.slint:748
+#, c-format
+msgid "{0} pending, {1} {2} locked"
+msgstr "{0} tertunda, {1} {2} terkunci"
+
+#: ui/pages/send.slint:757
+msgid "Only you and the recipient see the amount."
+msgstr "Hanya Anda dan penerima yang melihat jumlahnya."
+
+#: ui/pages/send.slint:758
+msgid "No address appears on chain: only a commitment and an encrypted note."
+msgstr "Tidak ada alamat yang muncul di rantai: hanya komitmen dan catatan terenkripsi."
+
+#: ui/pages/send.slint:759
+msgid "Your computer proves the payment. No one else holds your keys."
+msgstr "Komputer Anda membuktikan pembayaran. Tidak ada orang lain yang memegang kunci Anda."
+
+#: ui/pages/send.slint:85
+msgid "Preparing your payment"
+msgstr "Menyiapkan pembayaran Anda"
+
+#: ui/pages/send.slint:86
+msgid "Proving your payment"
+msgstr "Membuktikan pembayaran Anda"
+
+#: ui/pages/send.slint:87
+msgid "Submitting to your node"
+msgstr "Mengirim ke node Anda"
+
+#: ui/pages/send.slint:88
+msgid "Payment submitted"
+msgstr "Pembayaran diajukan"
+
+#: ui/pages/send.slint:89
+msgid "Payment cancelled"
+msgstr "Pembayaran dibatalkan"
+
+#: ui/pages/send.slint:90
+msgid "Payment sent, not confirmed"
+msgstr "Pembayaran terkirim, belum terkonfirmasi"
+
+#: ui/pages/send.slint:91
+msgid "Payment queued"
+msgstr "Pembayaran antre"
+
+#: ui/pages/send.slint:91
+msgid "Payment failed"
+msgstr "Pembayaran gagal"
+
+#: ui/pages/settings.slint:106
+msgid "Send and receive without a node on this computer. Your keys and the search for your payments stay here. Staking needs your own node."
+msgstr "Kirim dan terima tanpa node di komputer ini. Kunci dan pencarian pembayaran Anda tetap di sini. Staking membutuhkan node Anda sendiri."
+
+#: ui/pages/settings.slint:108
+msgid "PUBLIC NODES"
+msgstr "NODE PUBLIK"
+
+#: ui/pages/settings.slint:109
+msgid "One or more, separated by commas. The next one is used when one is down."
+msgstr "Satu atau lebih, dipisahkan koma. Berikutnya dipakai saat satu mati."
+
+#: ui/pages/settings.slint:110
+msgid "Public nodes"
+msgstr "Node publik"
+
+#: ui/pages/settings.slint:115
+msgid "Save and connect"
+msgstr "Simpan dan hubungkan"
+
+#: ui/pages/settings.slint:123
+msgid "The wallet reads the chain from a z0d you run, over its RPC. z0d writes rpc-token into its data directory."
+msgstr "Dompet membaca rantai dari z0d yang Anda jalankan, lewat RPC-nya. z0d menulis rpc-token di direktori datanya."
+
+#: ui/pages/settings.slint:125 ui/pages/settings.slint:126
+msgid "RPC URL"
+msgstr "URL RPC"
+
+#: ui/pages/settings.slint:130
+msgid "RPC TOKEN FILE"
+msgstr "BERKAS TOKEN RPC"
+
+#: ui/pages/settings.slint:131
+msgid "RPC token file"
+msgstr "Berkas token RPC"
+
+#: ui/pages/settings.slint:131
+msgid "<z0d data dir>/rpc-token"
+msgstr "<direktori data z0d>/rpc-token"
+
+#: ui/pages/settings.slint:136
+msgid "Save and reconnect"
+msgstr "Simpan dan hubungkan ulang"
+
+#: ui/pages/settings.slint:149
+msgid "Security"
+msgstr "Keamanan"
+
+#: ui/pages/settings.slint:151
+msgid "Auto-lock"
+msgstr "Kunci otomatis"
+
+#: ui/pages/settings.slint:152
+msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
+msgstr "Dompet keluar sendiri setelah 15 menit tanpa dipakai (tidak pernah saat pembayaran sedang dibuktikan). Frasa sandi diminta untuk setiap pembayaran, stake, dan cadangan."
+
+#: ui/pages/settings.slint:153
+msgid "15 min"
+msgstr "15 mnt"
+
+#: ui/pages/settings.slint:161
+msgid "Show this wallet's 24 words again. They restore it anywhere: never type them into a website or share them."
+msgstr "Tampilkan lagi 24 kata dompet ini. Kata-kata itu memulihkannya di mana saja: jangan pernah mengetiknya di situs web atau membagikannya."
+
+#: ui/pages/settings.slint:162
+msgid "This wallet was made without a recovery phrase: its keys are random and cannot be shown as words. Keep its backup files instead."
+msgstr "Dompet ini dibuat tanpa frasa pemulihan: kuncinya acak dan tidak dapat ditampilkan sebagai kata. Simpan berkas cadangannya sebagai gantinya."
+
+#: ui/pages/settings.slint:169
+msgid "Passphrase to show the recovery phrase"
+msgstr "Frasa sandi untuk menampilkan frasa pemulihan"
+
+#: ui/pages/settings.slint:181
+msgid "Show words"
+msgstr "Tampilkan kata"
+
+#: ui/pages/settings.slint:195
+msgid "Backup files"
+msgstr "Berkas cadangan"
+
+#: ui/pages/settings.slint:196
+msgid "The sealed key backup and its recovery key, as two files. Either alone is useless. Together they restore the wallet with a new passphrase."
+msgstr "Cadangan kunci tersegel dan kunci pemulihannya, sebagai dua berkas. Salah satu saja tidak berguna. Bersama-sama keduanya memulihkan dompet dengan frasa sandi baru."
+
+#: ui/pages/settings.slint:199 ui/pages/welcome.slint:406 ui/pages/welcome.slint:591
+msgid "BACKUP FILE"
+msgstr "BERKAS CADANGAN"
+
+#: ui/pages/settings.slint:200 ui/pages/welcome.slint:407 ui/pages/welcome.slint:592
+msgid "Backup file"
+msgstr "Berkas cadangan"
+
+#: ui/pages/settings.slint:203 ui/pages/welcome.slint:410 ui/pages/welcome.slint:595
+msgid "RECOVERY KEY FILE"
+msgstr "BERKAS KUNCI PEMULIHAN"
+
+#: ui/pages/settings.slint:204 ui/pages/welcome.slint:411 ui/pages/welcome.slint:596
+msgid "Recovery key file"
+msgstr "Berkas kunci pemulihan"
+
+#: ui/pages/settings.slint:206
+msgid "Store both files offline (USB stick, paper) and in different places. Anyone holding both can take this wallet."
+msgstr "Simpan kedua berkas secara offline (USB, kertas) dan di tempat berbeda. Siapa pun yang memegang keduanya dapat mengambil dompet ini."
+
+#: ui/pages/settings.slint:212
+msgid "Passphrase to export the backup"
+msgstr "Frasa sandi untuk mengekspor cadangan"
+
+#: ui/pages/settings.slint:218
+msgid "Export"
+msgstr "Ekspor"
+
+#: ui/pages/settings.slint:237
+msgid "Payment prover"
+msgstr "Prover pembayaran"
+
+#: ui/pages/settings.slint:242 ui/pages/stake.slint:216 src/worker.rs:1344
+msgid "Ready"
+msgstr "Siap"
+
+#: ui/pages/settings.slint:242
+msgid "Problem"
+msgstr "Masalah"
+
+#: ui/pages/settings.slint:242 src/model.rs:864
+msgid "Not set up"
+msgstr "Belum disiapkan"
+
+#: ui/pages/settings.slint:242
+msgid "Checking"
+msgstr "Memeriksa"
+
+#: ui/pages/settings.slint:248
+msgid "Every payment is proved on this computer before it is sent. The fast prover uses your graphics card when it can and the processor otherwise. The wallet checks its keys against your node."
+msgstr "Setiap pembayaran dibuktikan di komputer ini sebelum dikirim. Prover cepat memakai kartu grafis jika bisa dan prosesor jika tidak. Dompet mencocokkan kuncinya dengan node Anda."
+
+#: ui/pages/settings.slint:267
+#, c-format
+msgid ", one payment takes {}"
+msgstr ", satu pembayaran memakan {}"
+
+#: ui/pages/settings.slint:272
+msgid "Check again"
+msgstr "Periksa lagi"
+
+#: ui/pages/settings.slint:276
+msgid "DEVELOPER SETUP: OPENVM PROVER"
+msgstr "PENYIAPAN PENGEMBANG: PROVER OPENVM"
+
+#: ui/pages/settings.slint:278
+msgid "PROVER (z0-openvm-prover)"
+msgstr "PROVER (z0-openvm-prover)"
+
+#: ui/pages/settings.slint:279
+msgid "Prover"
+msgstr "Prover"
+
+#: ui/pages/settings.slint:282
+msgid "GUEST CONFIG (openvm.toml)"
+msgstr "KONFIGURASI GUEST (openvm.toml)"
+
+#: ui/pages/settings.slint:283
+msgid "Guest config"
+msgstr "Konfigurasi guest"
+
+#: ui/pages/settings.slint:286
+msgid "GUEST PROGRAM (.vmexe)"
+msgstr "PROGRAM GUEST (.vmexe)"
+
+#: ui/pages/settings.slint:287
+msgid "Guest program"
+msgstr "Program guest"
+
+#: ui/pages/settings.slint:292
+msgid "Save prover"
+msgstr "Simpan prover"
+
+#: ui/pages/settings.slint:304
+msgid "Proofs and view keys"
+msgstr "Bukti dan kunci lihat"
+
+#: ui/pages/settings.slint:308
+msgid "Check a payment proof"
+msgstr "Periksa bukti pembayaran"
+
+#: ui/pages/settings.slint:309
+msgid "Someone says they paid you, or a shop wants to see that your payment arrived? Paste the payment proof (z0pay1) and your node checks it against the chain. Make one for a payment you received with the shield button on Balance."
+msgstr "Ada yang mengaku sudah membayar Anda, atau toko ingin melihat pembayaran Anda sudah sampai? Tempel bukti pembayaran (z0pay1) dan node Anda memeriksanya terhadap rantai. Buat bukti untuk pembayaran yang Anda terima dengan tombol perisai di Saldo."
+
+#: ui/pages/settings.slint:313
+msgid "Payment proof"
+msgstr "Bukti pembayaran"
+
+#: ui/pages/settings.slint:327
+msgid "Check proof"
+msgstr "Periksa bukti"
+
+#: ui/pages/settings.slint:339
+msgid "View key"
+msgstr "Kunci lihat"
+
+#: ui/pages/settings.slint:340
+msgid "Lets an accountant, an auditor or a watch-only wallet see your payments without being able to spend. Incoming shows what arrives. Full also shows what you spend (the exact balance)."
+msgstr "Memungkinkan akuntan, auditor, atau dompet hanya-lihat melihat pembayaran Anda tanpa dapat membelanjakan. Incoming menampilkan yang masuk. Full juga menampilkan yang Anda belanjakan (saldo persis)."
+
+#: ui/pages/settings.slint:343
+msgid "View key level"
+msgstr "Tingkat kunci lihat"
+
+#: ui/pages/settings.slint:344
+msgid "Incoming only"
+msgstr "Hanya masuk"
+
+#: ui/pages/settings.slint:344
+msgid "Full (incoming and spent)"
+msgstr "Penuh (masuk dan keluar)"
+
+#: ui/pages/settings.slint:349
+msgid "SAVE AS"
+msgstr "SIMPAN SEBAGAI"
+
+#: ui/pages/settings.slint:350
+msgid "View key file"
+msgstr "Berkas kunci lihat"
+
+#: ui/pages/settings.slint:352
+msgid "A view key reveals your whole payment history to whoever holds it. It can never spend, and it cannot be taken back: share it only with someone you trust."
+msgstr "Kunci lihat membuka seluruh riwayat pembayaran Anda bagi pemegangnya. Tidak pernah dapat membelanjakan, dan tidak dapat ditarik kembali: bagikan hanya kepada orang yang Anda percaya."
+
+#: ui/pages/settings.slint:358
+msgid "Passphrase to export the view key"
+msgstr "Frasa sandi untuk mengekspor kunci lihat"
+
+#: ui/pages/settings.slint:364
+msgid "Export view key"
+msgstr "Ekspor kunci lihat"
+
+#: ui/pages/settings.slint:380
+msgid "Preferences"
+msgstr "Preferensi"
+
+#: ui/pages/settings.slint:383
+msgid "No contacts saved yet."
+msgstr "Belum ada kontak tersimpan."
+
+#: ui/pages/settings.slint:383
+#, c-format
+msgid "{n} contact saved, encrypted next to the wallet file."
+msgid_plural "{n} contacts saved, encrypted next to the wallet file."
+msgstr[0] "{n} kontak tersimpan, terenkripsi di samping berkas dompet."
+
+#: ui/pages/settings.slint:386
+msgid "Manage"
+msgstr "Kelola"
+
+#: ui/pages/settings.slint:392
+msgid "Create it with your first Z0. This burns a small registration fee once."
+msgstr "Buat dengan Z0 pertama Anda. Ini membakar biaya pendaftaran kecil satu kali."
+
+#: ui/pages/settings.slint:396
+msgid "Create the short address automatically"
+msgstr "Buat alamat pendek secara otomatis"
+
+#: ui/pages/settings.slint:405
+msgid "System follows your operating system's light or dark mode."
+msgstr "Sistem mengikuti mode terang atau gelap sistem operasi Anda."
+
+#: ui/pages/settings.slint:419 ui/pages/settings.slint:433
+msgid "Language"
+msgstr "Bahasa"
+
+#: ui/pages/settings.slint:420 ui/pages/settings.slint:433
+msgid "The recovery words stay in English."
+msgstr "Kata pemulihan tetap dalam bahasa Inggris."
+
+#: ui/pages/settings.slint:442
+msgid "System follows your operating system."
+msgstr "Sistem mengikuti sistem operasi Anda."
+
+#: ui/pages/settings.slint:456 ui/pages/welcome.slint:378 ui/pages/welcome.slint:457
+msgid "Wallet file"
+msgstr "Berkas dompet"
+
+#: ui/pages/settings.slint:471
+msgid "Only the passphrase-sealed keys are stored in it. Signing out closes the wallet. Open it again from Sign in."
+msgstr "Hanya kunci yang disegel frasa sandi yang disimpan di dalamnya. Keluar akun menutup dompet. Buka lagi dari Masuk."
+
+#: ui/pages/settings.slint:58
+#, c-format
+msgid "Saved in {}"
+msgstr "Disimpan di {}"
+
+#: ui/pages/settings.slint:66
+msgid "Node"
+msgstr "Node"
+
+#: ui/pages/settings.slint:81
+msgid "Network"
+msgstr "Jaringan"
+
+#: ui/pages/settings.slint:82
+msgid "The z0 main network."
+msgstr "Jaringan utama z0."
+
+#: ui/pages/settings.slint:90
+msgid "How the wallet reaches the chain"
+msgstr "Cara dompet menjangkau rantai"
+
+#: ui/pages/settings.slint:91 src/platform/node.rs:466
+msgid "Built-in node"
+msgstr "Node bawaan"
+
+#: ui/pages/settings.slint:91
+msgid "Public nodes only"
+msgstr "Hanya node publik"
+
+#: ui/pages/settings.slint:91
+msgid "Your own node"
+msgstr "Node Anda sendiri"
+
+#: ui/pages/settings.slint:95
+msgid "The wallet runs its own z0 node in the background. Until it has synced, the public nodes serve you."
+msgstr "Dompet menjalankan node z0 sendiri di latar belakang. Sampai tersinkron, node publik melayani Anda."
+
+#: ui/pages/settings.slint:99
+msgid "Use the built-in node"
+msgstr "Pakai node bawaan"
+
+#: ui/pages/stake.slint:105
+msgid "Staking on this network is not private"
+msgstr "Staking di jaringan ini tidak privat"
+
+#: ui/pages/stake.slint:109
+msgid "Staking starts when your node has synced"
+msgstr "Staking dimulai saat node Anda sudah tersinkron"
+
+#: ui/pages/stake.slint:113
+msgid "Staking needs your own node"
+msgstr "Staking membutuhkan node Anda sendiri"
+
+#: ui/pages/stake.slint:117
+msgid "Your node does not accept stakes"
+msgstr "Node Anda tidak menerima stake"
+
+#: ui/pages/stake.slint:124 ui/pages/stake.slint:136
+msgid "STAKED"
+msgstr "DI-STAKE"
+
+#: ui/pages/stake.slint:126 ui/pages/stake.slint:137
+msgid "UNBONDING"
+msgstr "UNBONDING"
+
+#: ui/pages/stake.slint:128 ui/pages/stake.slint:141
+msgid "CLAIMED"
+msgstr "DIKLAIM"
+
+#: ui/pages/stake.slint:130 ui/pages/stake.slint:142
+msgid "PER EPOCH"
+msgstr "PER EPOCH"
+
+#: ui/pages/stake.slint:151 src/model.rs:500
+#, c-format
+msgid "Epoch {}"
+msgstr "Epoch {}"
+
+#: ui/pages/stake.slint:163
+msgid "New stake"
+msgstr "Stake baru"
+
+#: ui/pages/stake.slint:247
+#, c-format
+msgid "Resume {n} bond"
+msgid_plural "Resume {n} bonds"
+msgstr[0] "Lanjutkan {n} bond"
+
+#: ui/pages/stake.slint:270 ui/pages/stake.slint:274
+msgid "Auto attest"
+msgstr "Atestasi otomatis"
+
+#: ui/pages/stake.slint:28
+#, c-format
+msgid "Bond {0}, {1} {2}, {3}"
+msgstr "Bond {0}, {1} {2}, {3}"
+
+#: ui/pages/stake.slint:299
+msgid "Turn on"
+msgstr "Aktifkan"
+
+#: ui/pages/stake.slint:317
+msgid "Your stakes"
+msgstr "Stake Anda"
+
+#: ui/pages/stake.slint:323
+msgid "No stakes yet"
+msgstr "Belum ada stake"
+
+#: ui/pages/stake.slint:344
+msgid "Withdraw bond #"
+msgstr "Tarik bond #"
+
+#: ui/pages/stake.slint:344
+msgid "Unstake bond #"
+msgstr "Unstake bond #"
+
+#: ui/pages/stake.slint:375
+msgid "Claims"
+msgstr "Klaim"
+
+#: ui/pages/stake.slint:382
+msgid "No claims yet"
+msgstr "Belum ada klaim"
+
+#: ui/pages/stake.slint:391
+msgid "EPOCH"
+msgstr "EPOCH"
+
+#: ui/pages/stake.slint:392
+msgid "BOND"
+msgstr "BOND"
+
+#: ui/pages/stake.slint:394
+msgid "STATUS"
+msgstr "STATUS"
+
+#: ui/pages/stake.slint:412 src/format.rs:150
+msgid "Mature"
+msgstr "Matang"
+
+#: ui/pages/stake.slint:57 ui/pages/stake.slint:349
+msgid "Unstake"
+msgstr "Unstake"
+
+#: ui/pages/stake.slint:61 ui/pages/stake.slint:349
+msgid "Withdraw"
+msgstr "Tarik"
+
+#: ui/pages/welcome.slint:160
+msgid "That did not work"
+msgstr "Tidak berhasil"
+
+#: ui/pages/welcome.slint:198
+msgid "Private\npost-quantum cash."
+msgstr "Uang tunai\npasca-kuantum privat."
+
+#: ui/pages/welcome.slint:207 ui/pages/welcome.slint:275
+msgid "Your keys stay on this computer, sealed with your passphrase."
+msgstr "Kunci Anda tetap di komputer ini, disegel dengan frasa sandi Anda."
+
+#: ui/pages/welcome.slint:213
+msgid "Private payments"
+msgstr "Pembayaran privat"
+
+#: ui/pages/welcome.slint:213
+msgid "Payment amounts, senders and recipients are encrypted. The chain sees commitments and fees."
+msgstr "Jumlah, pengirim, dan penerima pembayaran terenkripsi. Rantai hanya melihat komitmen dan biaya."
+
+#: ui/pages/welcome.slint:214
+msgid "Post-quantum keys"
+msgstr "Kunci pasca-kuantum"
+
+#: ui/pages/welcome.slint:214
+msgid "ML-KEM-1024 and ML-DSA-87: built for the era after quantum computers."
+msgstr "ML-KEM-1024 dan ML-DSA-87: dibuat untuk era setelah komputer kuantum."
+
+#: ui/pages/welcome.slint:215
+msgid "Your node, your keys"
+msgstr "Node Anda, kunci Anda"
+
+#: ui/pages/welcome.slint:215
+msgid "The wallet runs its own node. No server sees your balance."
+msgstr "Dompet menjalankan node sendiri. Tidak ada server yang melihat saldo Anda."
+
+#: ui/pages/welcome.slint:222
+msgid "Get started"
+msgstr "Mulai"
+
+#: ui/pages/welcome.slint:226 ui/pages/welcome.slint:282 ui/pages/welcome.slint:325
+msgid "Create a new wallet"
+msgstr "Buat dompet baru"
+
+#: ui/pages/welcome.slint:227 ui/pages/welcome.slint:283
+msgid "Fresh post-quantum keys and a 24-word recovery phrase."
+msgstr "Kunci pasca-kuantum baru dan frasa pemulihan 24 kata."
+
+#: ui/pages/welcome.slint:232 ui/pages/welcome.slint:288 ui/pages/welcome.slint:484
+msgid "Sign in"
+msgstr "Masuk"
+
+#: ui/pages/welcome.slint:233
+msgid "Open a wallet file on this computer with its passphrase."
+msgstr "Buka berkas dompet di komputer ini dengan frasa sandinya."
+
+#: ui/pages/welcome.slint:238 ui/pages/welcome.slint:294 ui/pages/welcome.slint:507
+msgid "Restore from 24 words"
+msgstr "Pulihkan dari 24 kata"
+
+#: ui/pages/welcome.slint:239 ui/pages/welcome.slint:295
+msgid "Your written recovery phrase."
+msgstr "Frasa pemulihan yang Anda tulis."
+
+#: ui/pages/welcome.slint:244 ui/pages/welcome.slint:300 ui/pages/welcome.slint:583
+msgid "Restore from backup files"
+msgstr "Pulihkan dari berkas cadangan"
+
+#: ui/pages/welcome.slint:245
+msgid "A backup file plus its recovery key file."
+msgstr "Berkas cadangan beserta berkas kunci pemulihannya."
+
+#: ui/pages/welcome.slint:265
+msgid "Private post-quantum cash."
+msgstr "Uang tunai pasca-kuantum privat."
+
+#: ui/pages/welcome.slint:289
+msgid "Open a wallet file with its passphrase."
+msgstr "Buka berkas dompet dengan frasa sandinya."
+
+#: ui/pages/welcome.slint:301
+msgid "Backup file plus recovery key file."
+msgstr "Berkas cadangan beserta berkas kunci pemulihan."
+
+#: ui/pages/welcome.slint:326
+msgid "Two minutes. You will write down 24 words at the end."
+msgstr "Dua menit. Di akhir Anda akan menulis 24 kata."
+
+#: ui/pages/welcome.slint:347
+msgid "It seals the keys on this computer. At least 8 characters. A long phrase of several words is best."
+msgstr "Ini menyegel kunci di komputer ini. Minimal 8 karakter. Frasa panjang beberapa kata paling baik."
+
+#: ui/pages/welcome.slint:361 ui/pages/welcome.slint:543 ui/pages/welcome.slint:611
+msgid "CONFIRM PASSPHRASE"
+msgstr "KONFIRMASI FRASA SANDI"
+
+#: ui/pages/welcome.slint:362 ui/pages/welcome.slint:544 ui/pages/welcome.slint:612
+msgid "The passphrases do not match."
+msgstr "Frasa sandi tidak cocok."
+
+#: ui/pages/welcome.slint:363
+msgid "Passphrases match."
+msgstr "Frasa sandi cocok."
+
+#: ui/pages/welcome.slint:367 ui/pages/welcome.slint:545 ui/pages/welcome.slint:613
+msgid "Confirm passphrase"
+msgstr "Konfirmasi frasa sandi"
+
+#: ui/pages/welcome.slint:375 ui/pages/welcome.slint:456
+msgid "WALLET FILE"
+msgstr "BERKAS DOMPET"
+
+#: ui/pages/welcome.slint:383
+msgid "A forgotten passphrase cannot be recovered. The 24 words and the backup files restore the wallet with a new one."
+msgstr "Frasa sandi yang terlupa tidak dapat dipulihkan. 24 kata dan berkas cadangan memulihkan dompet dengan yang baru."
+
+#: ui/pages/welcome.slint:388
+msgid "Continue"
+msgstr "Lanjut"
+
+#: ui/pages/welcome.slint:399
+msgid "Also write the backup and recovery key files now (recommended)"
+msgstr "Tulis juga berkas cadangan dan kunci pemulihan sekarang (disarankan)"
+
+#: ui/pages/welcome.slint:415
+msgid "Move both files offline (USB stick, paper) and keep them in different places. Anyone with both can take the wallet."
+msgstr "Pindahkan kedua berkas ke offline (USB, kertas) dan simpan di tempat berbeda. Siapa pun yang memegang keduanya dapat mengambil dompet."
+
+#: ui/pages/welcome.slint:418
+msgid "You can export the backup files later from Settings. The 24 words alone also restore the wallet."
+msgstr "Anda dapat mengekspor berkas cadangan nanti dari Pengaturan. 24 kata saja juga memulihkan dompet."
+
+#: ui/pages/welcome.slint:425
+msgid "Create wallet"
+msgstr "Buat dompet"
+
+#: ui/pages/welcome.slint:448
+msgid "Welcome back"
+msgstr "Selamat datang kembali"
+
+#: ui/pages/welcome.slint:449
+msgid "Open your wallet file with its passphrase."
+msgstr "Buka berkas dompet Anda dengan frasa sandinya."
+
+#: ui/pages/welcome.slint:461
+msgid "Checked and then forgotten: balances and sync need no keys."
+msgstr "Diperiksa lalu dilupakan: saldo dan sinkronisasi tidak butuh kunci."
+
+#: ui/pages/welcome.slint:481
+msgid "Forgot it? Restore from 24 words"
+msgstr "Lupa? Pulihkan dari 24 kata"
+
+#: ui/pages/welcome.slint:508
+msgid "Type the recovery phrase you wrote down, then choose a new passphrase."
+msgstr "Ketik frasa pemulihan yang Anda tulis, lalu pilih frasa sandi baru."
+
+#: ui/pages/welcome.slint:515
+msgid "RECOVERY PHRASE"
+msgstr "FRASA PEMULIHAN"
+
+#: ui/pages/welcome.slint:516
+msgid "The 24 words in order, separated by spaces. Anyone who sees them can spend the wallet: type them only here."
+msgstr "24 kata berurutan, dipisah spasi. Siapa pun yang melihatnya dapat membelanjakan dompet: ketik hanya di sini."
+
+#: ui/pages/welcome.slint:520
+msgid "word1 word2 word3"
+msgstr "kata1 kata2 kata3"
+
+#: ui/pages/welcome.slint:526
+msgid "START SCANNING AT HEIGHT (OPTIONAL)"
+msgstr "MULAI PEMINDAIAN DARI TINGGI (OPSIONAL)"
+
+#: ui/pages/welcome.slint:527
+msgid "Empty or 0 scans the whole chain. A later height is faster if you know when the wallet was made."
+msgstr "Kosong atau 0 memindai seluruh rantai. Tinggi yang lebih akhir lebih cepat jika Anda tahu kapan dompet dibuat."
+
+#: ui/pages/welcome.slint:528
+msgid "Start height"
+msgstr "Tinggi awal"
+
+#: ui/pages/welcome.slint:535 ui/pages/welcome.slint:603
+msgid "NEW PASSPHRASE"
+msgstr "FRASA SANDI BARU"
+
+#: ui/pages/welcome.slint:536 ui/pages/welcome.slint:604
+msgid "New passphrase"
+msgstr "Frasa sandi baru"
+
+#: ui/pages/welcome.slint:548 ui/pages/welcome.slint:616
+msgid "NEW WALLET FILE"
+msgstr "BERKAS DOMPET BARU"
+
+#: ui/pages/welcome.slint:549 ui/pages/welcome.slint:617 src/platform/dialogs.rs:42
+msgid "New wallet file"
+msgstr "Berkas dompet baru"
+
+#: ui/pages/welcome.slint:557 ui/pages/welcome.slint:625
+msgid "Restore wallet"
+msgstr "Pulihkan dompet"
+
+#: ui/pages/welcome.slint:584
+msgid "The backup file and its recovery key file, then a new passphrase."
+msgstr "Berkas cadangan dan berkas kunci pemulihannya, lalu frasa sandi baru."
+
+#: ui/state.slint:156
+msgid "Z0"
+msgstr "Z0"
+
+#: ui/state.slint:182
+msgid "Preparing uses a 0.004 Z0 fee"
+msgstr "Persiapan memakai biaya 0.004 Z0"
+
+#: ui/state.slint:192
+msgid "about 20 minutes"
+msgstr "sekitar 20 menit"
+
+#: ui/state.slint:206 src/model.rs:1015
+msgid "Connecting"
+msgstr "Menghubungkan"
+
+#: ui/state.slint:208 src/model.rs:1038
+msgid "Not synced yet"
+msgstr "Belum tersinkron"
+
+#: ui/state.slint:216
+msgid "Waiting for the node"
+msgstr "Menunggu node"

@@ -134,7 +134,7 @@ export component AppWindow inherits Window {
         if root.page == 4 : ContactsPage {
             width: parent.width;
             height: parent.height;
-            back-label: root.contacts-origin == 2 ? "Receive" : root.contacts-origin == 6 ? "Settings" : "Send";
+            back-label: root.contacts-origin == 2 ? @tr("Receive") : root.contacts-origin == 6 ? @tr("Settings") : @tr("Send");
             go-back => { root.page = root.contacts-origin; }
         }
         if root.page == 5 : StakePage {
@@ -185,21 +185,21 @@ export component AppWindow inherits Window {
             drop-shadow-offset-y: 18px;
             drop-shadow-color: Theme.shadow-3;
             accessible-role: groupbox;
-            accessible-label: "Quit z0";
+            accessible-label: @tr("Quit z0");
             quit-layout := VerticalLayout {
                 padding: 24px;
                 spacing: 18px;
-                Title2 { text: "Quit z0?"; }
+                Title2 { text: @tr("Quit z0?"); }
                 Text {
-                    text: "Your bonds stop attesting while z0 is closed.";
+                    text: @tr("Your bonds stop attesting while z0 is closed.");
                     color: Theme.muted;
                     wrap: word-wrap;
                 }
                 HorizontalLayout {
                     alignment: end;
                     spacing: 8px;
-                    ZButton { text: "Keep running"; kind: ButtonKind.ghost; clicked => { WalletState.quit-confirm = false; } }
-                    ZButton { text: "Quit"; kind: ButtonKind.primary; clicked => { WalletState.quit-now(); } }
+                    ZButton { text: @tr("Keep running"); kind: ButtonKind.ghost; clicked => { WalletState.quit-confirm = false; } }
+                    ZButton { text: @tr("Quit"); kind: ButtonKind.primary; clicked => { WalletState.quit-now(); } }
                 }
             }
         }

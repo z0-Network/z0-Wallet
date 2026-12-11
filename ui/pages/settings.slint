@@ -1,6 +1,6 @@
 // Settings: node, security (recovery phrase, backup, auto-lock), payment prover, contacts,
 // appearance, the wallet file and About.
-import { ScrollView } from "std-widgets.slint";
+import { ScrollView, ComboBox } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { WalletState, NodeState } from "../state.slint";
 import { Card, Icon, Heading, Muted, Caption, FieldLabel, PageHeader, Banner, PathField, NodeIndicator, ZButton, ButtonKind,
@@ -54,8 +54,8 @@ export component SettingsPage inherits Rectangle {
                 alignment: start;
 
                 PageHeader {
-                    title: "Settings";
-                    subtitle: "Saved in " + WalletState.settings-path;
+                    title: @tr("Settings");
+                    subtitle: @tr("Saved in {}", WalletState.settings-path);
                 }
 
                 // Node
@@ -63,7 +63,7 @@ export component SettingsPage inherits Rectangle {
                     pad: 22px;
                     space: 14px;
                     SectionTitle {
-                        title: "Node";
+                        title: @tr("Node");
                         icon: @image-url("../icons/server.svg");
                         if !root.narrow : Text { text: WalletState.node-provider; color: Theme.faint; font-size: Theme.size-small; vertical-alignment: center; }
                     }
@@ -78,8 +78,8 @@ export component SettingsPage inherits Rectangle {
                         }
                     }
                     SettingRow {
-                        title: "Network";
-                        text: WalletState.network-main ? "The z0 main network." : WalletState.network-notice;
+                        title: @tr("Network");
+                        text: WalletState.network-main ? @tr("The z0 main network.") : WalletState.network-notice;
                         VerticalLayout {
                             alignment: center;
                             Pill { text: WalletState.network + (WalletState.network-badge != "" ? ", " + WalletState.network-badge : ""); tone: WalletState.network-main ? 1 : 2; dot: true; }
@@ -87,32 +87,32 @@ export component SettingsPage inherits Rectangle {
                     }
                     Divider { }
                     Segmented {
-                        label: "How the wallet reaches the chain";
-                        options: ["Built-in node", "Public nodes only", "Your own node"];
+                        label: @tr("How the wallet reaches the chain");
+                        options: [@tr("Built-in node"), @tr("Public nodes only"), @tr("Your own node")];
                         selected: root.node-mode;
                         select(i) => { root.node-mode = i; }
                     }
-                    if root.node-mode == 0 : Caption { text: "The wallet runs its own z0 node in the background. Until it has synced, the public nodes serve you."; }
+                    if root.node-mode == 0 : Caption { text: @tr("The wallet runs its own z0 node in the background. Until it has synced, the public nodes serve you."); }
                     if root.node-mode == 0 && !WalletState.node-builtin : HorizontalLayout {
                         alignment: end;
                         ZButton {
-                            text: "Use the built-in node";
+                            text: @tr("Use the built-in node");
                             kind: ButtonKind.primary;
                             icon: @image-url("../icons/sync.svg");
                             wide: root.narrow;
                             clicked => { WalletState.save-builtin(); }
                         }
                     }
-                    if root.node-mode == 1 : Caption { text: "Send and receive without a node on this computer. Your keys and the search for your payments stay here. Staking needs your own node."; }
+                    if root.node-mode == 1 : Caption { text: @tr("Send and receive without a node on this computer. Your keys and the search for your payments stay here. Staking needs your own node."); }
                     if root.node-mode == 1 : Field {
-                        label: "PUBLIC NODES";
-                        hint: "One or more, separated by commas. The next one is used when one is down.";
-                        TextField { text <=> root.public-urls; label: "Public nodes"; placeholder: "https://node1.z0.network"; mono: true; }
+                        label: @tr("PUBLIC NODES");
+                        hint: @tr("One or more, separated by commas. The next one is used when one is down.");
+                        TextField { text <=> root.public-urls; label: @tr("Public nodes"); placeholder: "https://node1.z0.network"; mono: true; }
                     }
                     if root.node-mode == 1 : HorizontalLayout {
                         alignment: end;
                         ZButton {
-                            text: "Save and connect";
+                            text: @tr("Save and connect");
                             kind: ButtonKind.primary;
                             icon: @image-url("../icons/sync.svg");
                             wide: root.narrow;
@@ -120,20 +120,20 @@ export component SettingsPage inherits Rectangle {
                             clicked => { WalletState.save-public(root.public-urls); }
                         }
                     }
-                    if root.node-mode == 2 : Caption { text: "The wallet reads the chain from a z0d you run, over its RPC. z0d writes rpc-token into its data directory."; }
+                    if root.node-mode == 2 : Caption { text: @tr("The wallet reads the chain from a z0d you run, over its RPC. z0d writes rpc-token into its data directory."); }
                     if root.node-mode == 2 : Field {
-                        label: "RPC URL";
-                        TextField { text <=> root.url; label: "RPC URL"; placeholder: "http://127.0.0.1:9930"; mono: true; }
+                        label: @tr("RPC URL");
+                        TextField { text <=> root.url; label: @tr("RPC URL"); placeholder: "http://127.0.0.1:9930"; mono: true; }
                     }
                     if root.node-mode == 2 && WalletState.url-warning(root.url) != "" : Banner { kind: 1; text: WalletState.url-warning(root.url); }
                     if root.node-mode == 2 : Field {
-                        label: "RPC TOKEN FILE";
-                        PathField { purpose: "token-file"; text <=> root.token; label: "RPC token file"; placeholder: "<z0d data dir>/rpc-token"; }
+                        label: @tr("RPC TOKEN FILE");
+                        PathField { purpose: "token-file"; text <=> root.token; label: @tr("RPC token file"); placeholder: @tr("<z0d data dir>/rpc-token"); }
                     }
                     if root.node-mode == 2 : HorizontalLayout {
                         alignment: end;
                         ZButton {
-                            text: "Save and reconnect";
+                            text: @tr("Save and reconnect");
                             kind: ButtonKind.primary;
                             icon: @image-url("../icons/sync.svg");
                             wide: root.narrow;
@@ -146,29 +146,29 @@ export component SettingsPage inherits Rectangle {
                 Card {
                     pad: 22px;
                     space: 14px;
-                    SectionTitle { title: "Security"; icon: @image-url("../icons/shield.svg"); }
+                    SectionTitle { title: @tr("Security"); icon: @image-url("../icons/shield.svg"); }
                     SettingRow {
-                        title: "Auto-lock";
-                        text: "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup.";
-                        VerticalLayout { alignment: center; Pill { text: "15 min"; tone: 1; dot: true; } }
+                        title: @tr("Auto-lock");
+                        text: @tr("The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup.");
+                        VerticalLayout { alignment: center; Pill { text: @tr("15 min"); tone: 1; dot: true; } }
                     }
                     Divider { }
                     VerticalLayout {
                         spacing: 10px;
                         SettingRow {
-                            title: "Recovery phrase";
+                            title: @tr("Recovery phrase");
                             text: WalletState.has-phrase
-                                ? "Show this wallet's 24 words again. They restore it anywhere: never type them into a website or share them."
-                                : "This wallet was made without a recovery phrase: its keys are random and cannot be shown as words. Keep its backup files instead.";
+                                ? @tr("Show this wallet's 24 words again. They restore it anywhere: never type them into a website or share them.")
+                                : @tr("This wallet was made without a recovery phrase: its keys are random and cannot be shown as words. Keep its backup files instead.");
                         }
                         if WalletState.has-phrase : HorizontalLayout {
                             spacing: 8px;
                             TextField {
                                 text <=> root.phrase-pass;
                                 input-type: password;
-                                label: "Passphrase to show the recovery phrase";
+                                label: @tr("Passphrase to show the recovery phrase");
                                 icon: @image-url("../icons/lock.svg");
-                                placeholder: "Passphrase";
+                                placeholder: @tr("Passphrase");
                                 enabled: !WalletState.busy;
                                 accepted => {
                                     if root.phrase-pass != "" {
@@ -178,7 +178,7 @@ export component SettingsPage inherits Rectangle {
                                 }
                             }
                             ZButton {
-                                text: "Show words";
+                                text: @tr("Show words");
                                 icon: @image-url("../icons/eye.svg");
                                 enabled: !WalletState.busy && root.phrase-pass != "";
                                 clicked => {
@@ -192,30 +192,30 @@ export component SettingsPage inherits Rectangle {
                     VerticalLayout {
                         spacing: 12px;
                         SettingRow {
-                            title: "Backup files";
-                            text: "The sealed key backup and its recovery key, as two files. Either alone is useless. Together they restore the wallet with a new passphrase.";
+                            title: @tr("Backup files");
+                            text: @tr("The sealed key backup and its recovery key, as two files. Either alone is useless. Together they restore the wallet with a new passphrase.");
                         }
                         Field {
-                            label: "BACKUP FILE";
-                            PathField { purpose: "save-backup"; text <=> root.backup; label: "Backup file"; enabled: !WalletState.busy; }
+                            label: @tr("BACKUP FILE");
+                            PathField { purpose: "save-backup"; text <=> root.backup; label: @tr("Backup file"); enabled: !WalletState.busy; }
                         }
                         Field {
-                            label: "RECOVERY KEY FILE";
-                            PathField { purpose: "save-recovery-key"; text <=> root.key; label: "Recovery key file"; enabled: !WalletState.busy; }
+                            label: @tr("RECOVERY KEY FILE");
+                            PathField { purpose: "save-recovery-key"; text <=> root.key; label: @tr("Recovery key file"); enabled: !WalletState.busy; }
                         }
-                        Banner { kind: 1; text: "Store both files offline (USB stick, paper) and in different places. Anyone holding both can take this wallet."; }
+                        Banner { kind: 1; text: @tr("Store both files offline (USB stick, paper) and in different places. Anyone holding both can take this wallet."); }
                         HorizontalLayout {
                             spacing: 8px;
                             TextField {
                                 text <=> root.backup-pass;
                                 input-type: password;
-                                label: "Passphrase to export the backup";
+                                label: @tr("Passphrase to export the backup");
                                 icon: @image-url("../icons/lock.svg");
-                                placeholder: "Passphrase";
+                                placeholder: @tr("Passphrase");
                                 enabled: !WalletState.busy;
                             }
                             ZButton {
-                                text: "Export";
+                                text: @tr("Export");
                                 kind: ButtonKind.primary;
                                 loading: WalletState.busy;
                                 enabled: !WalletState.busy && root.backup-pass != "" && root.backup != "" && root.key != "";
@@ -234,18 +234,18 @@ export component SettingsPage inherits Rectangle {
                     pad: 22px;
                     space: 14px;
                     SectionTitle {
-                        title: "Payment prover";
+                        title: @tr("Payment prover");
                         icon: @image-url("../icons/zap.svg");
                         VerticalLayout {
                             alignment: center;
                             Pill {
-                                text: WalletState.prover-state == 1 ? "Ready" : WalletState.prover-state == 2 ? "Problem" : WalletState.prover-state == 3 ? "Not set up" : "Checking";
+                                text: WalletState.prover-state == 1 ? @tr("Ready") : WalletState.prover-state == 2 ? @tr("Problem") : WalletState.prover-state == 3 ? @tr("Not set up") : @tr("Checking");
                                 tone: WalletState.prover-state == 1 ? 1 : WalletState.prover-state == 2 ? 3 : 2;
                                 dot: true;
                             }
                         }
                     }
-                    Caption { text: "Every payment is proved on this computer before it is sent. The fast prover uses your graphics card when it can and the processor otherwise. The wallet checks its keys against your node."; }
+                    Caption { text: @tr("Every payment is proved on this computer before it is sent. The fast prover uses your graphics card when it can and the processor otherwise. The wallet checks its keys against your node."); }
                     Rectangle {
                         border-radius: Theme.radius-small;
                         background: WalletState.prover-state == 1 ? Theme.success-soft : WalletState.prover-state == 2 ? Theme.danger-soft : Theme.surface-alt;
@@ -264,32 +264,32 @@ export component SettingsPage inherits Rectangle {
                                 horizontal-stretch: 1;
                                 spacing: 2px;
                                 alignment: center;
-                                Text { text: WalletState.prover-kind + (WalletState.prove-estimate != "" && WalletState.prover-state == 1 ? ", one payment takes " + WalletState.prove-estimate : ""); color: Theme.text; font-weight: 600; font-size: Theme.size-small; wrap: word-wrap; }
+                                Text { text: WalletState.prover-kind + (WalletState.prove-estimate != "" && WalletState.prover-state == 1 ? @tr(", one payment takes {}", WalletState.prove-estimate) : ""); color: Theme.text; font-weight: 600; font-size: Theme.size-small; wrap: word-wrap; }
                                 Text { text: WalletState.prover-text; color: Theme.muted; font-size: Theme.size-small; wrap: word-wrap; }
                             }
                             VerticalLayout {
                                 alignment: center;
-                                ZButton { text: "Check again"; small: true; kind: ButtonKind.ghost; icon: @image-url("../icons/sync.svg"); clicked => { WalletState.check-prover(); } }
+                                ZButton { text: @tr("Check again"); small: true; kind: ButtonKind.ghost; icon: @image-url("../icons/sync.svg"); clicked => { WalletState.check-prover(); } }
                             }
                         }
                     }
-                    if !WalletState.prover-fast : FieldLabel { text: "DEVELOPER SETUP: OPENVM PROVER"; }
+                    if !WalletState.prover-fast : FieldLabel { text: @tr("DEVELOPER SETUP: OPENVM PROVER"); }
                     if !WalletState.prover-fast : Field {
-                        label: "PROVER (z0-openvm-prover)";
-                        PathField { purpose: "open-file"; text <=> root.prover; label: "Prover"; placeholder: "pipeline/prover/target/release/z0-openvm-prover"; }
+                        label: @tr("PROVER (z0-openvm-prover)");
+                        PathField { purpose: "open-file"; text <=> root.prover; label: @tr("Prover"); placeholder: "pipeline/prover/target/release/z0-openvm-prover"; }
                     }
                     if !WalletState.prover-fast : Field {
-                        label: "GUEST CONFIG (openvm.toml)";
-                        PathField { purpose: "open-file"; text <=> root.toml; label: "Guest config"; placeholder: "pipeline/guest/openvm.toml"; }
+                        label: @tr("GUEST CONFIG (openvm.toml)");
+                        PathField { purpose: "open-file"; text <=> root.toml; label: @tr("Guest config"); placeholder: "pipeline/guest/openvm.toml"; }
                     }
                     if !WalletState.prover-fast : Field {
-                        label: "GUEST PROGRAM (.vmexe)";
-                        PathField { purpose: "open-file"; text <=> root.vmexe; label: "Guest program"; placeholder: "pipeline/guest/openvm/release/z0-openvm-payment-guest.vmexe"; }
+                        label: @tr("GUEST PROGRAM (.vmexe)");
+                        PathField { purpose: "open-file"; text <=> root.vmexe; label: @tr("Guest program"); placeholder: "pipeline/guest/openvm/release/z0-openvm-payment-guest.vmexe"; }
                     }
                     if !WalletState.prover-fast : HorizontalLayout {
                         alignment: end;
                         ZButton {
-                            text: "Save prover";
+                            text: @tr("Save prover");
                             kind: ButtonKind.primary;
                             wide: root.narrow;
                             clicked => { WalletState.save-prover(root.prover, root.toml, root.vmexe); }
@@ -301,16 +301,16 @@ export component SettingsPage inherits Rectangle {
                 Card {
                     pad: 22px;
                     space: 14px;
-                    SectionTitle { title: "Proofs and view keys"; icon: @image-url("../icons/eye.svg"); }
+                    SectionTitle { title: @tr("Proofs and view keys"); icon: @image-url("../icons/eye.svg"); }
                     VerticalLayout {
                         spacing: 10px;
                         SettingRow {
-                            title: "Check a payment proof";
-                            text: "Someone says they paid you, or a shop wants to see that your payment arrived? Paste the payment proof (z0pay1) and your node checks it against the chain. Make one for a payment you received with the shield button on Balance.";
+                            title: @tr("Check a payment proof");
+                            text: @tr("Someone says they paid you, or a shop wants to see that your payment arrived? Paste the payment proof (z0pay1) and your node checks it against the chain. Make one for a payment you received with the shield button on Balance.");
                         }
                         TextArea {
                             text <=> root.proof-text;
-                            label: "Payment proof";
+                            label: @tr("Payment proof");
                             placeholder: "z0pay1";
                             mono: true;
                             min-area: 64px;
@@ -324,7 +324,7 @@ export component SettingsPage inherits Rectangle {
                         HorizontalLayout {
                             alignment: end;
                             ZButton {
-                                text: "Check proof";
+                                text: @tr("Check proof");
                                 icon: @image-url("../icons/check-circle.svg");
                                 loading: WalletState.proof-checking;
                                 enabled: root.proof-text != "" && !WalletState.proof-checking;
@@ -336,32 +336,32 @@ export component SettingsPage inherits Rectangle {
                     VerticalLayout {
                         spacing: 12px;
                         SettingRow {
-                            title: "View key";
-                            text: "Lets an accountant, an auditor or a watch-only wallet see your payments without being able to spend. Incoming shows what arrives. Full also shows what you spend (the exact balance).";
+                            title: @tr("View key");
+                            text: @tr("Lets an accountant, an auditor or a watch-only wallet see your payments without being able to spend. Incoming shows what arrives. Full also shows what you spend (the exact balance).");
                         }
                         Segmented {
-                            label: "View key level";
-                            options: ["Incoming only", "Full (incoming and spent)"];
+                            label: @tr("View key level");
+                            options: [@tr("Incoming only"), @tr("Full (incoming and spent)")];
                             selected: root.view-full ? 1 : 0;
                             select(i) => { root.view-full = i == 1; }
                         }
                         Field {
-                            label: "SAVE AS";
-                            PathField { purpose: "save-view-key"; text <=> root.view-path; label: "View key file"; enabled: !WalletState.busy; }
+                            label: @tr("SAVE AS");
+                            PathField { purpose: "save-view-key"; text <=> root.view-path; label: @tr("View key file"); enabled: !WalletState.busy; }
                         }
-                        Banner { kind: 1; text: "A view key reveals your whole payment history to whoever holds it. It can never spend, and it cannot be taken back: share it only with someone you trust."; }
+                        Banner { kind: 1; text: @tr("A view key reveals your whole payment history to whoever holds it. It can never spend, and it cannot be taken back: share it only with someone you trust."); }
                         HorizontalLayout {
                             spacing: 8px;
                             TextField {
                                 text <=> root.view-pass;
                                 input-type: password;
-                                label: "Passphrase to export the view key";
+                                label: @tr("Passphrase to export the view key");
                                 icon: @image-url("../icons/lock.svg");
-                                placeholder: "Passphrase";
+                                placeholder: @tr("Passphrase");
                                 enabled: !WalletState.busy;
                             }
                             ZButton {
-                                text: "Export view key";
+                                text: @tr("Export view key");
                                 kind: ButtonKind.secondary;
                                 enabled: !WalletState.busy && root.view-pass != "" && root.view-path != "";
                                 clicked => {
@@ -377,23 +377,23 @@ export component SettingsPage inherits Rectangle {
                 Card {
                     pad: 22px;
                     space: 14px;
-                    SectionTitle { title: "Preferences"; icon: @image-url("../icons/settings.svg"); }
+                    SectionTitle { title: @tr("Preferences"); icon: @image-url("../icons/settings.svg"); }
                     SettingRow {
-                        title: "Contacts";
-                        text: WalletState.all-contacts.length == 0 ? "No contacts saved yet." : WalletState.all-contacts.length + (WalletState.all-contacts.length == 1 ? " contact" : " contacts") + " saved, encrypted next to the wallet file.";
+                        title: @tr("Contacts");
+                        text: WalletState.all-contacts.length == 0 ? @tr("No contacts saved yet.") : @tr("{n} contact saved, encrypted next to the wallet file." | "{n} contacts saved, encrypted next to the wallet file." % WalletState.all-contacts.length);
                         VerticalLayout {
                             alignment: center;
-                            ZButton { text: "Manage"; small: true; icon: @image-url("../icons/book.svg"); clicked => { root.open-contacts(); } }
+                            ZButton { text: @tr("Manage"); small: true; icon: @image-url("../icons/book.svg"); clicked => { root.open-contacts(); } }
                         }
                     }
                     Divider { }
                     SettingRow {
-                        title: "Short address";
-                        text: "Create it with your first Z0. This burns a small registration fee once.";
+                        title: @tr("Short address");
+                        text: @tr("Create it with your first Z0. This burns a small registration fee once.");
                         VerticalLayout {
                             alignment: center;
                             Toggle {
-                                label: "Create the short address automatically";
+                                label: @tr("Create the short address automatically");
                                 checked: WalletState.auto-register;
                                 toggled => { WalletState.set-auto-register(!WalletState.auto-register); }
                             }
@@ -401,25 +401,48 @@ export component SettingsPage inherits Rectangle {
                     }
                     Divider { }
                     if !root.narrow : SettingRow {
-                        title: "Theme";
-                        text: "System follows your operating system's light or dark mode.";
+                        title: @tr("Theme");
+                        text: @tr("System follows your operating system's light or dark mode.");
                         VerticalLayout {
                             alignment: center;
                             Segmented {
                                 width: 260px;
-                                label: "Theme";
-                                options: ["System", "Light", "Dark"];
+                                label: @tr("Theme");
+                                options: [@tr("System"), @tr("Light"), @tr("Dark")];
                                 selected: WalletState.theme-mode;
                                 select(i) => { WalletState.set-theme(i); }
                             }
                         }
                     }
+                    Divider { }
+                    if !root.narrow : SettingRow {
+                        title: @tr("Language");
+                        text: @tr("The recovery words stay in English.");
+                        VerticalLayout {
+                            alignment: center;
+                            ComboBox {
+                                width: 260px;
+                                model: WalletState.language-names;
+                                current-index: WalletState.language-index;
+                                selected => { WalletState.set-language(self.current-index); }
+                            }
+                        }
+                    }
                     if root.narrow : VerticalLayout {
                         spacing: 10px;
-                        SettingRow { title: "Theme"; text: "System follows your operating system."; }
+                        SettingRow { title: @tr("Language"); text: @tr("The recovery words stay in English."); }
+                        ComboBox {
+                            model: WalletState.language-names;
+                            current-index: WalletState.language-index;
+                            selected => { WalletState.set-language(self.current-index); }
+                        }
+                    }
+                    if root.narrow : VerticalLayout {
+                        spacing: 10px;
+                        SettingRow { title: @tr("Theme"); text: @tr("System follows your operating system."); }
                         Segmented {
-                            label: "Theme";
-                            options: ["System", "Light", "Dark"];
+                            label: @tr("Theme");
+                            options: [@tr("System"), @tr("Light"), @tr("Dark")];
                             selected: WalletState.theme-mode;
                             select(i) => { WalletState.set-theme(i); }
                         }
@@ -430,7 +453,7 @@ export component SettingsPage inherits Rectangle {
                 Card {
                     pad: 22px;
                     space: 14px;
-                    SectionTitle { title: "Wallet file"; icon: @image-url("../icons/key.svg"); }
+                    SectionTitle { title: @tr("Wallet file"); icon: @image-url("../icons/key.svg"); }
                     Rectangle {
                         border-radius: Theme.radius-small;
                         background: Theme.surface-alt;
@@ -445,13 +468,13 @@ export component SettingsPage inherits Rectangle {
                             }
                         }
                     }
-                    Caption { text: "Only the passphrase-sealed keys are stored in it. Signing out closes the wallet. Open it again from Sign in."; }
+                    Caption { text: @tr("Only the passphrase-sealed keys are stored in it. Signing out closes the wallet. Open it again from Sign in."); }
                     HorizontalLayout {
                         spacing: 10px;
                         alignment: end;
-                        ZButton { text: "About"; kind: ButtonKind.ghost; icon: @image-url("../icons/info.svg"); clicked => { root.open-about(); } }
+                        ZButton { text: @tr("About"); kind: ButtonKind.ghost; icon: @image-url("../icons/info.svg"); clicked => { root.open-about(); } }
                         ZButton {
-                            text: "Sign out";
+                            text: @tr("Sign out");
                             icon: @image-url("../icons/logout.svg");
                             clicked => { WalletState.sign-out(); }
                         }

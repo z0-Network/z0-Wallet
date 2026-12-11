@@ -6,6 +6,7 @@
 //! * [`bundle`]: z0d, the provers and the network bundle shipped next to the wallet;
 //! * [`instance`]: one wallet per user, a second launch raises the first;
 //! * [`format`]: how amounts, notes, heights and ages are shown;
+//! * [`i18n`]: display languages for the text made in Rust;
 //! * [`secret`]: the passphrase buffer (zeroizing) and the per-action key scope;
 //! * [`schedule`]: when to auto-sync (every 30 s, with backoff while the node is down);
 //! * [`settings`]: the GUI settings file (node URL, token file, wallet path, theme);
@@ -21,6 +22,7 @@
 
 pub mod bundle;
 pub mod format;
+pub mod i18n;
 pub mod instance;
 pub mod model;
 pub mod network;

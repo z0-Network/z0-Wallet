@@ -320,7 +320,8 @@ impl DaemonStatus {
                 }
                 let problem = !s.messages.is_empty();
                 parts.extend(s.messages.iter().cloned());
-                Self { running: true, text: parts.join(", "), problem }
+                let text = parts.iter().map(|p| crate::i18n::t(p)).collect::<Vec<_>>().join(", ");
+                Self { running: true, text, problem }
             }
         }
     }
@@ -477,7 +478,11 @@ impl StakeView {
                     claims: if p == Phase::Starting {
                         format!("Earns from epoch {}", v.activation_epoch)
                     } else {
-                        format!("{} claim{}, {} {}", v.claims, if v.claims == 1 { "" } else { "s" }, format::amount(v.claimed), z0_wallet::TICKER)
+                        if v.claims == 1 {
+                            format!("1 claim, {} {}", format::amount(v.claimed), z0_wallet::TICKER)
+                        } else {
+                            format!("{} claims, {} {}", v.claims, format::amount(v.claimed), z0_wallet::TICKER)
+                        }
                     },
                     left,
                     can_unstake: matches!(p, Phase::Active | Phase::Ejected) && v.open,
@@ -547,10 +552,13 @@ pub fn check_stake(amount: &str) -> RecipientCheck {
     match stake::plan_stake(a, &menu, stake::MAX_BONDS_PER_STAKE) {
         Ok(plan) => {
             let n = plan.split.bonds.len();
-            let mut text = format!("{} {} in {n} bond{}", format::amount(plan.split.staked), z0_wallet::TICKER, if n == 1 { "" } else { "s" });
-            if plan.split.liquid > 0 {
-                text.push_str(&format!(", {} {} stays liquid", format::amount(plan.split.liquid), z0_wallet::TICKER));
-            }
+            let (staked, liquid, t) = (format::amount(plan.split.staked), format::amount(plan.split.liquid), z0_wallet::TICKER);
+            let text = match (n, plan.split.liquid > 0) {
+                (1, false) => format!("{staked} {t} in 1 bond"),
+                (1, true) => format!("{staked} {t} in 1 bond, {liquid} {t} stays liquid"),
+                (_, false) => format!("{staked} {t} in {n} bonds"),
+                (_, true) => format!("{staked} {t} in {n} bonds, {liquid} {t} stays liquid"),
+            };
             RecipientCheck { ok: true, text }
         }
         Err(_) => RecipientCheck { ok: false, text: format!("Minimum {} {}", format::amount(menu.iter().copied().min().unwrap_or(0)), z0_wallet::TICKER) },
@@ -756,6 +764,9 @@ pub fn fee_tiers() -> Vec<FeeTier> {
         .map(|(name, atoms)| {
             let label = match *name {
                 "zero" => "No fee".to_string(),
+                "low" => "Low".to_string(),
+                "normal" => "Normal".to_string(),
+                "high" => "High".to_string(),
                 n => format::capitalized(n),
             };
             FeeTier { label, amount: format::plain_amount(*atoms), note: if *atoms == 0 { "Free".into() } else { format::plain_amount(*atoms) } }
@@ -889,13 +900,12 @@ impl ProverStatus {
 /// One line about a verified payment proof (Settings, "Check a payment proof").
 pub fn verified_text(v: &z0_wallet::payproof::Verified) -> String {
     format!(
-        "Valid: {} {} to {} in block {} ({} confirmation{}, {}).",
+        "Valid: {} {} to {} in block {} ({}, {}).",
         format::amount(v.amount),
         z0_wallet::TICKER,
         z0_wallet::address::short_form(&v.address),
         format::count(v.height),
-        format::count(v.confirmations),
-        if v.confirmations == 1 { "" } else { "s" },
+        if v.confirmations == 1 { "1 confirmation".to_string() } else { format!("{} confirmations", format::count(v.confirmations)) },
         if v.is_final { "final" } else { "not final yet" }
     )
 }

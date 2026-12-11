@@ -514,9 +514,9 @@ export component LinkButton inherits Rectangle {
 // Copies `value` and confirms with a check for two seconds.
 export component CopyButton inherits ZButton {
     in property <string> value;
-    in property <string> idle-text: "Copy";
+    in property <string> idle-text: @tr("Copy");
     property <bool> copied;
-    text: root.copied ? "Copied" : root.idle-text;
+    text: root.copied ? @tr("Copied") : root.idle-text;
     icon: root.copied ? @image-url("icons/check.svg") : @image-url("icons/copy.svg");
     clicked => {
         WalletState.copy-text(root.value);
@@ -621,22 +621,22 @@ export component TextField inherits Rectangle {
                 enabled: root.enabled;
                 Menu {
                     MenuItem {
-                        title: "Cut";
+                        title: @tr("Cut");
                         enabled: !root.read-only && root.input-type != InputType.password;
                         activated => { input.cut(); }
                     }
                     MenuItem {
-                        title: "Copy";
+                        title: @tr("Copy");
                         enabled: root.text != "" && root.input-type != InputType.password;
                         activated => { input.copy(); }
                     }
                     MenuItem {
-                        title: "Paste";
+                        title: @tr("Paste");
                         enabled: !root.read-only;
                         activated => { input.paste(); }
                     }
                     MenuItem {
-                        title: "Select all";
+                        title: @tr("Select all");
                         activated => { input.select-all(); }
                     }
                 }
@@ -678,7 +678,7 @@ export component TextField inherits Rectangle {
             IconButton {
                 size: 30px;
                 icon: root.reveal ? @image-url("icons/eye-off.svg") : @image-url("icons/eye.svg");
-                label: root.reveal ? "Hide passphrase" : "Show passphrase";
+                label: root.reveal ? @tr("Hide passphrase") : @tr("Show passphrase");
                 clicked => { root.reveal = !root.reveal; }
             }
         }
@@ -735,10 +735,10 @@ export component TextArea inherits Rectangle {
     }
     ContextMenuArea {
         Menu {
-            MenuItem { title: "Cut"; activated => { input.cut(); } }
-            MenuItem { title: "Copy"; activated => { input.copy(); } }
-            MenuItem { title: "Paste"; activated => { input.paste(); } }
-            MenuItem { title: "Select all"; activated => { input.select-all(); } }
+            MenuItem { title: @tr("Cut"); activated => { input.cut(); } }
+            MenuItem { title: @tr("Copy"); activated => { input.copy(); } }
+            MenuItem { title: @tr("Paste"); activated => { input.paste(); } }
+            MenuItem { title: @tr("Select all"); activated => { input.select-all(); } }
         }
         input := TextInput {
             x: 14px;
@@ -827,7 +827,7 @@ export component PathField inherits HorizontalLayout {
         font-size: Theme.size-small;
     }
     ZButton {
-        text: "Browse";
+        text: @tr("Browse");
         enabled: root.enabled;
         clicked => {
             root.text = WalletState.browse(root.purpose, root.text);
@@ -1084,7 +1084,7 @@ export component StrengthMeter inherits VerticalLayout {
         }
     }
     if root.label != "" : Text {
-        text: "Strength: " + root.label;
+        text: @tr("Strength: {}", root.label);
         font-size: Theme.size-small;
         color: root.score <= 1 ? Theme.danger : Theme.muted;
     }
@@ -1284,7 +1284,7 @@ export component FingerprintText inherits HorizontalLayout {
         vertical-alignment: center;
         overflow: elide;
         horizontal-stretch: 1;
-        accessible-label: "Fingerprint " + root.value;
+        accessible-label: @tr("Fingerprint {}", root.value);
     }
 }
 
@@ -1315,6 +1315,6 @@ export component ComingSoon inherits Card {
     }
     HorizontalLayout {
         alignment: center;
-        Pill { text: "On the roadmap"; tone: 0; dot: true; }
+        Pill { text: @tr("On the roadmap"); tone: 0; dot: true; }
     }
 }

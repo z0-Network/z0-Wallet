@@ -15,7 +15,7 @@ component SectionTitle2 inherits HorizontalLayout {
         alignment: center;
         Icon { source: @image-url("../icons/shield.svg"); size: 18px; colorize: Theme.accent-text; }
     }
-    Heading { text: "Private by design"; vertical-alignment: center; }
+    Heading { text: @tr("Private by design"); vertical-alignment: center; }
 }
 
 component PickerRow inherits Rectangle {
@@ -25,7 +25,7 @@ component PickerRow inherits Rectangle {
     border-radius: Theme.radius-small;
     background: touch.pressed ? Theme.pressed : touch.has-hover || fs.has-focus ? Theme.hover : transparent;
     accessible-role: list-item;
-    accessible-label: "Pay " + root.contact.label + ", " + root.contact.fingerprint;
+    accessible-label: @tr("Pay {0}, {1}", root.contact.label, root.contact.fingerprint);
     accessible-action-default => { root.picked(); }
     fs := FocusScope {
         focus-on-click: false;
@@ -82,13 +82,13 @@ component ProgressView inherits Card {
         }
     }
     Text {
-        text: root.st == 1 ? "Preparing your payment"
-            : root.st == 2 ? "Proving your payment"
-            : root.st == 3 ? "Submitting to your node"
-            : root.st == 4 ? "Payment submitted"
-            : root.st == 5 ? "Payment cancelled"
-            : root.st == 7 ? "Payment sent, not confirmed"
-            : root.st == 8 ? "Payment queued" : "Payment failed";
+        text: root.st == 1 ? @tr("Preparing your payment")
+            : root.st == 2 ? @tr("Proving your payment")
+            : root.st == 3 ? @tr("Submitting to your node")
+            : root.st == 4 ? @tr("Payment submitted")
+            : root.st == 5 ? @tr("Payment cancelled")
+            : root.st == 7 ? @tr("Payment sent, not confirmed")
+            : root.st == 8 ? @tr("Payment queued") : @tr("Payment failed");
         font-size: Theme.size-h2;
         font-weight: 750;
         color: Theme.text;
@@ -97,7 +97,7 @@ component ProgressView inherits Card {
     if root.st <= 4 : HorizontalLayout {
         alignment: center;
         Stepper {
-            steps: ["Build", "Prove", "Submit", "Done"];
+            steps: [@tr("Build"), @tr("Prove"), @tr("Submit"), @tr("Done")];
             current: root.stage;
             compact: root.narrow;
         }
@@ -107,7 +107,7 @@ component ProgressView inherits Card {
         padding-top: 4px;
         ProgressBar { progress: WalletState.send-progress; }
         HorizontalLayout {
-            Caption { text: "Runs in the background. You can leave this page and keep using the wallet. Cancel stops it and nothing is sent."; horizontal-stretch: 1; }
+            Caption { text: @tr("Runs in the background. You can leave this page and keep using the wallet. Cancel stops it and nothing is sent."); horizontal-stretch: 1; }
             Text {
                 text: round(WalletState.send-progress * 100) + "%";
                 color: Theme.text;
@@ -133,18 +133,18 @@ component ProgressView inherits Card {
         spacing: 10px;
         padding-top: 6px;
         if root.st == 2 || root.st == 8 : ZButton {
-            text: "Cancel payment";
+            text: @tr("Cancel payment");
             kind: ButtonKind.secondary;
             clicked => { WalletState.cancel-send(); }
         }
         if root.st == 4 || root.st == 7 || root.st == 8 : ZButton {
-            text: root.st == 4 ? "Send another" : "Close";
+            text: root.st == 4 ? @tr("Send another") : @tr("Close");
             kind: ButtonKind.primary;
             icon: @image-url("../icons/send.svg");
             clicked => { WalletState.send-reset(); }
         }
         if root.st == 5 || root.st == 6 : ZButton {
-            text: "Back to the payment";
+            text: @tr("Back to the payment");
             kind: ButtonKind.primary;
             clicked => { root.retry(); }
         }
@@ -176,7 +176,7 @@ export component SendPage inherits Rectangle {
     // Re-checked when the contacts change ("saved as ...").
     property <RecipientCheck> to-check: WalletState.all-contacts.length >= 0 ? WalletState.check-recipient(root.to-text) : { ok: false, text: "" };
     property <bool> to-ok: root.picked >= 0 || root.to-check.ok;
-    property <bool> saved: root.picked >= 0 || root.to-check.text.is-empty || root.to-check.text.starts-with("Contact ") || WalletState.saved-contact(root.to-text) != "";
+    property <bool> saved: root.picked >= 0 || root.to-check.text.is-empty || root.to-check.contact || WalletState.saved-contact(root.to-text) != "";
     property <string> recipient: root.picked >= 0 ? root.picked-address : root.to-text;
     property <bool> saving;
     property <string> save-label;
@@ -226,7 +226,7 @@ export component SendPage inherits Rectangle {
     // A link handed over before the page opened (a z0: link opened with the app, the preview).
     init => { root.take-link(); }
 
-    property <string> subtitle: "A private payment to another z0 wallet: the amount and both parties are encrypted on chain.";
+    property <string> subtitle: @tr("A private payment to another z0 wallet: the amount and both parties are encrypted on chain.");
 
     ScrollView {
         VerticalLayout {
@@ -237,12 +237,12 @@ export component SendPage inherits Rectangle {
 
             // Wide: the subtitle and the steps share one row above the two columns.
             if root.narrow || WalletState.send-state != 0 : PageHeader {
-                title: "Send";
+                title: @tr("Send");
                 subtitle: root.subtitle;
             }
             if !root.narrow && WalletState.send-state == 0 : VerticalLayout {
                 spacing: 4px;
-                PageHeader { title: "Send"; }
+                PageHeader { title: @tr("Send"); }
                 HorizontalLayout {
                     spacing: Theme.gap;
                     Text {
@@ -256,18 +256,18 @@ export component SendPage inherits Rectangle {
                     HorizontalLayout {
                         width: 330px;
                         alignment: start;
-                        Stepper { steps: ["Details", "Review", "Prove"]; current: root.step; }
+                        Stepper { steps: [@tr("Details"), @tr("Review"), @tr("Prove")]; current: root.step; }
                     }
                 }
             }
 
             if !WalletState.prover-configured && WalletState.send-state == 0 : Banner {
                 kind: 1;
-                title: "Set up the payment prover first";
-                text: "Each payment is proved on this computer before it is sent, so no one else ever holds your keys. Settings shows the prover and what it needs.";
+                title: @tr("Set up the payment prover first");
+                text: @tr("Each payment is proved on this computer before it is sent, so no one else ever holds your keys. Settings shows the prover and what it needs.");
                 VerticalLayout {
                     alignment: center;
-                    ZButton { text: "Open Settings"; small: true; clicked => { root.open-settings(); } }
+                    ZButton { text: @tr("Open Settings"); small: true; clicked => { root.open-settings(); } }
                 }
             }
 
@@ -293,9 +293,9 @@ export component SendPage inherits Rectangle {
                     VerticalLayout {
                         spacing: 8px;
                         HorizontalLayout {
-                            FieldLabel { text: "TO"; vertical-alignment: center; horizontal-stretch: 1; }
+                            FieldLabel { text: @tr("TO"); vertical-alignment: center; horizontal-stretch: 1; }
                             LinkButton {
-                                text: "Manage contacts";
+                                text: @tr("Manage contacts");
                                 icon: @image-url("../icons/book.svg");
                                 clicked => { root.open-contacts(); }
                             }
@@ -325,7 +325,7 @@ export component SendPage inherits Rectangle {
                                     alignment: center;
                                     IconButton {
                                         icon: @image-url("../icons/close.svg");
-                                        label: "Choose another recipient";
+                                        label: @tr("Choose another recipient");
                                         clicked => { root.clear-pick(); }
                                     }
                                 }
@@ -333,9 +333,9 @@ export component SendPage inherits Rectangle {
                         }
                         if root.picked < 0 : to-field := TextField {
                             text <=> root.to-text;
-                            label: "Recipient";
+                            label: @tr("Recipient");
                             icon: @image-url("../icons/user.svg");
-                            placeholder: WalletState.all-contacts.length > 0 ? "Paste an address or a z0: link, or search your contacts" : "Paste a z0 address (" + WalletState.address-prefix + ") or a z0: payment link";
+                            placeholder: WalletState.all-contacts.length > 0 ? @tr("Paste an address or a z0: link, or search your contacts") : @tr("Paste a z0 address ({}) or a z0: payment link", WalletState.address-prefix);
                             enabled: root.ready;
                             mono: root.to-check.ok;
                             invalid: !root.to-check.ok && root.to-check.text != "" && (root.matches.length == 0 || root.link.is-link);
@@ -346,7 +346,7 @@ export component SendPage inherits Rectangle {
                             VerticalLayout {
                                 alignment: center;
                                 LinkButton {
-                                    text: "Paste";
+                                    text: @tr("Paste");
                                     icon: @image-url("../icons/paste.svg");
                                     enabled: root.ready;
                                     clicked => { to-field.paste-clipboard(); }
@@ -355,7 +355,7 @@ export component SendPage inherits Rectangle {
                             if WalletState.all-contacts.length > 0 : VerticalLayout { alignment: center; IconButton {
                                 size: 32px;
                                 icon: @image-url("../icons/book.svg");
-                                label: "Pick from contacts";
+                                label: @tr("Pick from contacts");
                                 tone: root.picker-open ? Theme.accent-text : Theme.muted;
                                 clicked => { root.picker-open = !root.picker-open; }
                             } }
@@ -377,7 +377,7 @@ export component SendPage inherits Rectangle {
                                     padding-top: 4px;
                                     padding-bottom: 4px;
                                     Text {
-                                        text: root.matches.length == 0 ? "No contact matches \"" + root.to-text + "\"" : root.to-text == "" ? "YOUR CONTACTS" : "MATCHING CONTACTS";
+                                        text: root.matches.length == 0 ? @tr("No contact matches \"{}\"", root.to-text) : root.to-text == "" ? @tr("YOUR CONTACTS") : @tr("MATCHING CONTACTS");
                                         color: Theme.faint;
                                         font-size: Theme.size-overline;
                                         font-weight: 700;
@@ -399,7 +399,7 @@ export component SendPage inherits Rectangle {
                                 Icon { source: @image-url("../icons/check-circle.svg"); size: 15px; colorize: Theme.success; }
                             }
                             Text {
-                                text: "Valid address, " + root.to-check.text;
+                                text: @tr("Valid address, {}", root.to-check.text);
                                 color: Theme.success;
                                 font-size: Theme.size-small;
                                 font-family: Theme.mono;
@@ -408,7 +408,7 @@ export component SendPage inherits Rectangle {
                                 horizontal-stretch: 1;
                             }
                             if !root.saved && !root.saving : LinkButton {
-                                text: "Save to contacts";
+                                text: @tr("Save to contacts");
                                 icon: @image-url("../icons/user-plus.svg");
                                 clicked => {
                                     root.save-label = "";
@@ -428,7 +428,7 @@ export component SendPage inherits Rectangle {
                                 horizontal-stretch: 1;
                                 alignment: center;
                                 Text {
-                                    text: root.link.is-link ? "This payment link cannot be used: " + root.link.error : root.to-check.text;
+                                    text: root.link.is-link ? @tr("This payment link cannot be used: {}", root.link.error) : root.to-check.text;
                                     color: Theme.danger;
                                     font-size: Theme.size-small;
                                     wrap: word-wrap;
@@ -442,7 +442,7 @@ export component SendPage inherits Rectangle {
                             border-width: 1px;
                             border-color: Theme.border;
                             accessible-role: AccessibleRole.text;
-                            accessible-label: "Payment request " + root.req-label + " " + root.req-message;
+                            accessible-label: @tr("Payment request {0} {1}", root.req-label, root.req-message);
                             // Wrapped text inside nested layouts can be measured short on narrow windows.
                             min-height: root.width < 560px ? 124px : 0px;
                             VerticalLayout {
@@ -465,7 +465,7 @@ export component SendPage inherits Rectangle {
                                         spacing: 3px;
                                         alignment: center;
                                         Text {
-                                            text: root.req-label != "" ? "Payment request from " + root.req-label : "Payment request";
+                                            text: root.req-label != "" ? @tr("Payment request from {}", root.req-label) : @tr("Payment request");
                                             color: Theme.text;
                                             font-weight: 650;
                                             wrap: word-wrap;
@@ -476,7 +476,7 @@ export component SendPage inherits Rectangle {
                                         alignment: start;
                                         IconButton {
                                             icon: @image-url("../icons/close.svg");
-                                            label: "Clear the payment link";
+                                            label: @tr("Clear the payment link");
                                             clicked => {
                                                 root.req-active = false;
                                                 root.to-text = "";
@@ -488,8 +488,8 @@ export component SendPage inherits Rectangle {
                                     }
                                 }
                                 Caption {
-                                    text: (root.req-amount != "" ? "It asks for " + root.req-amount + " " + WalletState.ticker + ". " : "It names no amount: enter one below. ")
-                                        + (root.narrow ? "Check the fingerprint with the payee." : "The name and message come from the link, not from the chain: check the fingerprint with the payee.");
+                                    text: (root.req-amount != "" ? @tr("It asks for {0} {1}. ", root.req-amount, WalletState.ticker) : @tr("It names no amount: enter one below. "))
+                                        + (root.narrow ? @tr("Check the fingerprint with the payee.") : @tr("The name and message come from the link, not from the chain: check the fingerprint with the payee."));
                                     color: Theme.faint;
                                 }
                             }
@@ -501,13 +501,13 @@ export component SendPage inherits Rectangle {
                             VerticalLayout {
                                 padding: 12px;
                                 spacing: 8px;
-                                FieldLabel { text: "SAVE AS CONTACT"; }
+                                FieldLabel { text: @tr("SAVE AS CONTACT"); }
                                 HorizontalLayout {
                                     spacing: 8px;
                                     TextField {
                                         text <=> root.save-label;
-                                        label: "Contact name";
-                                        placeholder: "Name, e.g. Alice or Mining pool";
+                                        label: @tr("Contact name");
+                                        placeholder: @tr("Name, e.g. Alice or Mining pool");
                                         accepted => {
                                             if root.save-label != "" {
                                                 WalletState.save-contact(-1, root.save-label, root.to-text);
@@ -515,13 +515,13 @@ export component SendPage inherits Rectangle {
                                         }
                                     }
                                     ZButton {
-                                        text: "Save";
+                                        text: @tr("Save");
                                         kind: ButtonKind.primary;
                                         enabled: root.save-label != "";
                                         clicked => { WalletState.save-contact(-1, root.save-label, root.to-text); }
                                     }
                                     ZButton {
-                                        text: "Cancel";
+                                        text: @tr("Cancel");
                                         kind: ButtonKind.ghost;
                                         clicked => {
                                             root.saving = false;
@@ -543,9 +543,9 @@ export component SendPage inherits Rectangle {
                     VerticalLayout {
                         spacing: 8px;
                         HorizontalLayout {
-                            FieldLabel { text: "AMOUNT"; vertical-alignment: center; horizontal-stretch: 1; }
+                            FieldLabel { text: @tr("AMOUNT"); vertical-alignment: center; horizontal-stretch: 1; }
                             Text {
-                                text: "Balance: " + WalletState.spendable + " " + WalletState.ticker;
+                                text: @tr("Balance: {0} {1}", WalletState.spendable, WalletState.ticker);
                                 color: Theme.faint;
                                 font-size: Theme.size-small;
                                 vertical-alignment: center;
@@ -556,7 +556,7 @@ export component SendPage inherits Rectangle {
                             height: 56px;
                             font-size: 22px;
                             text <=> root.amount-text;
-                            label: "Amount in " + WalletState.ticker;
+                            label: @tr("Amount in {}", WalletState.ticker);
                             placeholder: "0.00";
                             enabled: root.ready;
                             invalid: !root.amount-check.ok && root.amount-check.text != "";
@@ -570,7 +570,7 @@ export component SendPage inherits Rectangle {
                             VerticalLayout {
                                 alignment: center;
                                 ZButton {
-                                    text: "Max";
+                                    text: @tr("Max");
                                     small: true;
                                     kind: ButtonKind.soft;
                                     enabled: root.ready && WalletState.max-amount(root.fee) != "";
@@ -579,7 +579,7 @@ export component SendPage inherits Rectangle {
                             }
                         }
                         if root.amount-check.text != "" : Text {
-                            text: (root.amount-check.ok ? "Total with fee: " : "") + root.amount-check.text;
+                            text: (root.amount-check.ok ? @tr("Total with fee: ") : "") + root.amount-check.text;
                             color: root.amount-check.ok ? Theme.muted : Theme.danger;
                             font-size: Theme.size-small;
                             wrap: word-wrap;
@@ -589,7 +589,7 @@ export component SendPage inherits Rectangle {
                     // Fee
                     VerticalLayout {
                         spacing: 8px;
-                        FieldLabel { text: "NETWORK FEE"; }
+                        FieldLabel { text: @tr("NETWORK FEE"); }
                         HorizontalLayout {
                             spacing: 8px;
                             for t[i] in WalletState.fee-tiers : Chip {
@@ -602,7 +602,7 @@ export component SendPage inherits Rectangle {
                             }
                         }
                         Caption {
-                            text: "The fee goes to the miner who includes your payment. Everyone picks from the same four steps, so your fee does not single out your payment.";
+                            text: @tr("The fee goes to the miner who includes your payment. Everyone picks from the same four steps, so your fee does not single out your payment.");
                             color: Theme.faint;
                         }
                     }
@@ -611,7 +611,7 @@ export component SendPage inherits Rectangle {
                         alignment: end;
                         spacing: 10px;
                         ZButton {
-                            text: "Review payment";
+                            text: @tr("Review payment");
                             kind: ButtonKind.primary;
                             wide: root.narrow;
                             enabled: root.ready && root.to-ok && root.amount-check.ok;
@@ -630,7 +630,7 @@ export component SendPage inherits Rectangle {
                     space: 16px;
                     VerticalLayout {
                         spacing: 6px;
-                        FieldLabel { text: "YOU ARE SENDING"; }
+                        FieldLabel { text: @tr("YOU ARE SENDING"); }
                         Amount { value: root.amount-text; size: 34px; weight: 750; }
                     }
                     Rectangle {
@@ -655,7 +655,7 @@ export component SendPage inherits Rectangle {
                                 spacing: 4px;
                                 horizontal-stretch: 1;
                                 Text {
-                                    text: root.picked >= 0 ? "To " + root.picked-label : root.req-active ? "To the address in the payment link" : "To a pasted address";
+                                    text: root.picked >= 0 ? @tr("To {}", root.picked-label) : root.req-active ? @tr("To the address in the payment link") : @tr("To a pasted address");
                                     color: Theme.text;
                                     font-weight: 650;
                                     overflow: elide;
@@ -666,7 +666,7 @@ export component SendPage inherits Rectangle {
                                     tone: Theme.muted;
                                 }
                                 if root.picked < 0 && root.req-active && (root.req-label != "" || root.req-message != "") : Text {
-                                    text: "Request" + (root.req-label != "" ? " from " + root.req-label : "") + (root.req-message != "" ? ": \"" + root.req-message + "\"" : "");
+                                    text: root.req-label != "" && root.req-message != "" ? @tr("Request from {0}: \"{1}\"", root.req-label, root.req-message) : root.req-label != "" ? @tr("Request from {}", root.req-label) : root.req-message != "" ? @tr("Request: \"{}\"", root.req-message) : @tr("Request");
                                     color: Theme.muted;
                                     font-size: Theme.size-small;
                                     wrap: word-wrap;
@@ -676,27 +676,27 @@ export component SendPage inherits Rectangle {
                     }
                     VerticalLayout {
                         spacing: 0px;
-                        KeyValue { key: "Amount"; value: root.amount-text + " " + WalletState.ticker; }
-                        KeyValue { key: "Network fee"; value: (WalletState.fee-tiers.length > root.fee-index ? WalletState.fee-tiers[root.fee-index].label + ", " : "") + root.fee + " " + WalletState.ticker; }
+                        KeyValue { key: @tr("Amount"); value: root.amount-text + " " + WalletState.ticker; }
+                        KeyValue { key: @tr("Network fee"); value: (WalletState.fee-tiers.length > root.fee-index ? WalletState.fee-tiers[root.fee-index].label + ", " : "") + root.fee + " " + WalletState.ticker; }
                         Divider { }
-                        KeyValue { key: "Total"; value: root.amount-check.text; strong: true; }
-                        KeyValue { key: "Proof"; value: "Made on this computer, " + WalletState.prove-estimate; tone: Theme.muted; }
+                        KeyValue { key: @tr("Total"); value: root.amount-check.text; strong: true; }
+                        KeyValue { key: @tr("Proof"); value: @tr("Made on this computer, {}", WalletState.prove-estimate); tone: Theme.muted; }
                     }
                     Banner {
                         kind: 0;
                         icon: @image-url("../icons/fingerprint.svg");
-                        title: "Compare the fingerprint with the recipient";
-                        text: "They see the same start and end of their address on their Receive page. Payments cannot be reversed.";
+                        title: @tr("Compare the fingerprint with the recipient");
+                        text: @tr("They see the same start and end of their address on their Receive page. Payments cannot be reversed.");
                     }
                     Field {
-                        label: "PASSPHRASE";
-                        hint: "Unlocks the spending key for this payment only.";
+                        label: @tr("PASSPHRASE");
+                        hint: @tr("Unlocks the spending key for this payment only.");
                         TextField {
                             text <=> root.pass-text;
-                            label: "Passphrase";
+                            label: @tr("Passphrase");
                             input-type: password;
                             icon: @image-url("../icons/lock.svg");
-                            placeholder: "Your wallet passphrase";
+                            placeholder: @tr("Your wallet passphrase");
                             accepted => {
                                 if root.pass-text != "" {
                                     WalletState.send-payment(root.recipient, root.amount-text, root.fee, root.pass-text);
@@ -710,7 +710,7 @@ export component SendPage inherits Rectangle {
                         spacing: 10px;
                         alignment: end;
                         ZButton {
-                            text: "Back";
+                            text: @tr("Back");
                             icon: @image-url("../icons/arrow-left.svg");
                             kind: ButtonKind.ghost;
                             clicked => {
@@ -719,7 +719,7 @@ export component SendPage inherits Rectangle {
                             }
                         }
                         ZButton {
-                            text: "Prove and send";
+                            text: @tr("Prove and send");
                             icon: @image-url("../icons/zap.svg");
                             kind: ButtonKind.primary;
                             enabled: root.ready && root.pass-text != "" && root.to-ok && root.amount-check.ok;
@@ -741,11 +741,11 @@ export component SendPage inherits Rectangle {
                         pad: 24px;
                         space: 14px;
                         min-height: 220px;
-                        FieldLabel { text: "AVAILABLE TO SEND"; }
+                        FieldLabel { text: @tr("AVAILABLE TO SEND"); }
                         Amount { value: WalletState.spendable; size: 30px; }
-                        Caption { text: "One payment can send up to " + WalletState.largest-note + " " + WalletState.ticker + ". Its change comes back to you."; }
+                        Caption { text: @tr("One payment can send up to {0} {1}. Its change comes back to you.", WalletState.largest-note, WalletState.ticker); }
                         if WalletState.pending-count > 0 : Pill {
-                            text: WalletState.pending-count + " pending, " + WalletState.pending-out + " " + WalletState.ticker + " locked";
+                            text: @tr("{0} pending, {1} {2} locked", WalletState.pending-count, WalletState.pending-out, WalletState.ticker);
                             tone: 2;
                             dot: true;
                         }
@@ -754,9 +754,9 @@ export component SendPage inherits Rectangle {
                     Card {
                         SectionTitle2 { }
                         for line in [
-                            "Only you and the recipient see the amount.",
-                            "No address appears on chain: only a commitment and an encrypted note.",
-                            "Your computer proves the payment. No one else holds your keys."
+                            @tr("Only you and the recipient see the amount."),
+                            @tr("No address appears on chain: only a commitment and an encrypted note."),
+                            @tr("Your computer proves the payment. No one else holds your keys.")
                         ] : Rectangle {
                             height: cap.preferred-height + 6px;
                             Icon { x: 0; y: 2px; source: @image-url("../icons/check.svg"); size: 15px; colorize: Theme.success; }

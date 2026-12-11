@@ -101,7 +101,7 @@ component Hero inherits Rectangle {
                 spacing: 6px;
                 horizontal-stretch: 1;
                 Text {
-                    text: "TOTAL BALANCE";
+                    text: @tr("TOTAL BALANCE");
                     color: Theme.on-brand-muted;
                     font-size: Theme.size-overline;
                     font-weight: 750;
@@ -133,7 +133,7 @@ component Hero inherits Rectangle {
                         font-weight: 400;
                         letter-spacing: -1px;
                         vertical-alignment: bottom;
-                        accessible-label: "Total balance " + WalletState.total + " " + WalletState.ticker;
+                        accessible-label: @tr("Total balance {0} {1}", WalletState.total, WalletState.ticker);
                     }
                     Text {
                         text: WalletState.ticker;
@@ -149,8 +149,8 @@ component Hero inherits Rectangle {
                 alignment: start;
                 HorizontalLayout {
                     spacing: 8px;
-                    HeroAction { text: "Send"; icon: @image-url("../icons/arrow-out.svg"); clicked => { root.open-send(); } }
-                    HeroAction { text: "Receive"; icon: @image-url("../icons/arrow-in.svg"); clicked => { root.open-receive(); } }
+                    HeroAction { text: @tr("Send"); icon: @image-url("../icons/arrow-out.svg"); clicked => { root.open-send(); } }
+                    HeroAction { text: @tr("Receive"); icon: @image-url("../icons/arrow-in.svg"); clicked => { root.open-receive(); } }
                 }
             }
         }
@@ -172,12 +172,12 @@ component Hero inherits Rectangle {
         if !root.narrow : HorizontalLayout {
             spacing: 24px;
             alignment: start;
-            Legend { dot: #ffffff; label: "Spendable"; value: WalletState.spendable; }
-            if WalletState.confirming-text != "" : Legend { dot: #ffffffaa; label: "Confirming"; value: WalletState.confirming; }
-            Legend { dot: #ffffff66; label: "Maturing"; value: WalletState.immature; }
+            Legend { dot: #ffffff; label: @tr("Spendable"); value: WalletState.spendable; }
+            if WalletState.confirming-text != "" : Legend { dot: #ffffffaa; label: @tr("Confirming"); value: WalletState.confirming; }
+            Legend { dot: #ffffff66; label: @tr("Maturing"); value: WalletState.immature; }
             Rectangle { horizontal-stretch: 1; }
             if WalletState.network-notice-title != "" : Text {
-                text: WalletState.network-notice-title + ", coins have no value";
+                text: @tr("{}, coins have no value", WalletState.network-notice-title);
                 color: Theme.on-brand-muted;
                 font-size: Theme.size-small;
                 vertical-alignment: center;
@@ -185,14 +185,14 @@ component Hero inherits Rectangle {
         }
         if root.narrow : VerticalLayout {
             spacing: 6px;
-            Legend { dot: #ffffff; label: "Spendable"; value: WalletState.spendable; }
-            if WalletState.confirming-text != "" : Legend { dot: #ffffffaa; label: "Confirming"; value: WalletState.confirming; }
-            Legend { dot: #ffffff66; label: "Maturing"; value: WalletState.immature; }
+            Legend { dot: #ffffff; label: @tr("Spendable"); value: WalletState.spendable; }
+            if WalletState.confirming-text != "" : Legend { dot: #ffffffaa; label: @tr("Confirming"); value: WalletState.confirming; }
+            Legend { dot: #ffffff66; label: @tr("Maturing"); value: WalletState.immature; }
         }
         if root.narrow : HorizontalLayout {
             spacing: 8px;
-            HeroAction { text: "Send"; icon: @image-url("../icons/arrow-out.svg"); clicked => { root.open-send(); } }
-            HeroAction { text: "Receive"; icon: @image-url("../icons/arrow-in.svg"); clicked => { root.open-receive(); } }
+            HeroAction { text: @tr("Send"); icon: @image-url("../icons/arrow-out.svg"); clicked => { root.open-send(); } }
+            HeroAction { text: @tr("Receive"); icon: @image-url("../icons/arrow-in.svg"); clicked => { root.open-receive(); } }
         }
     }
 }
@@ -241,11 +241,11 @@ component ActivityRow inherits Rectangle {
     in property <bool> narrow;
     in property <bool> last;
     property <color> tone: note.kind == 0 ? Theme.data-miner : note.kind == 1 ? Theme.data-dev : note.kind == 2 ? Theme.data-stake : Theme.data-received;
-    property <int> badge-tone: note.badge == "Spendable" ? 1 : note.badge == "Spent" ? 4 : note.badge == "Sending" ? 0 : 2;
+    property <int> badge-tone: note.badge == @tr("Spendable") ? 1 : note.badge == @tr("Spent") ? 4 : note.badge == @tr("Sending") ? 0 : 2;
     height: root.narrow ? 76px : 68px;
     background: touch.has-hover ? Theme.hover.with-alpha(0.6) : transparent;
     accessible-role: list-item;
-    accessible-label: root.note.role + " " + root.note.amount + " " + WalletState.ticker + ", block " + root.note.height + ", " + root.note.status;
+    accessible-label: @tr("{0} {1} {2}, block {3}, {4}", root.note.role, root.note.amount, WalletState.ticker, root.note.height, root.note.status);
     touch := TouchArea { }
     HorizontalLayout {
         padding-left: 18px;
@@ -264,14 +264,14 @@ component ActivityRow inherits Rectangle {
             spacing: 3px;
             horizontal-stretch: 1;
             Text {
-                text: root.note.kind == 0 ? "Mining reward" : root.note.kind == 1 ? "Development reward" : root.note.kind == 2 ? "Staking claim"
-                    : root.note.kind == 6 ? "Payment sent" : root.note.kind == 7 ? "Change" : "Payment received";
+                text: root.note.kind == 0 ? @tr("Mining reward") : root.note.kind == 1 ? @tr("Development reward") : root.note.kind == 2 ? @tr("Staking claim")
+                    : root.note.kind == 6 ? @tr("Payment sent") : root.note.kind == 7 ? @tr("Change") : @tr("Payment received");
                 color: Theme.text;
                 font-weight: 600;
                 overflow: elide;
             }
             Text {
-                text: (root.note.height == "Pending" ? "Pending" : "Block " + root.note.height) + (root.narrow ? "" : "    " + root.note.commitment);
+                text: (root.note.height == "Pending" ? @tr("Pending") : @tr("Block {}", root.note.height)) + (root.narrow ? "" : "    " + root.note.commitment);
                 color: Theme.muted;
                 font-size: Theme.size-small;
                 overflow: elide;
@@ -315,7 +315,7 @@ component ActivityRow inherits Rectangle {
                 spacing: 4px;
                 Text {
                     text: (root.note.kind == 6 ? "-" : "+") + root.note.amount;
-                    color: root.note.badge == "Spent" ? Theme.muted : Theme.text;
+                    color: root.note.badge == @tr("Spent") ? Theme.muted : Theme.text;
                     font-weight: 700;
                     font-size: Theme.size-body;
                     horizontal-alignment: right;
@@ -338,7 +338,7 @@ component ActivityRow inherits Rectangle {
             alignment: center;
             IconButton {
                 icon: @image-url("../icons/shield.svg");
-                label: "Copy a payment proof for this payment";
+                label: @tr("Copy a payment proof for this payment");
                 clicked => { WalletState.prove-payment(root.note.id); }
             }
         }
@@ -391,20 +391,20 @@ export component BalancePage inherits Rectangle {
         spacing: Theme.gap;
 
         PageHeader {
-            title: "Balance";
-            subtitle: root.narrow ? "" : "Rewards and payments found on this computer.";
+            title: @tr("Balance");
+            subtitle: root.narrow ? "" : @tr("Rewards and payments found on this computer.");
             VerticalLayout {
                 alignment: center;
                 HorizontalLayout {
                     spacing: 10px;
                     if !root.narrow && WalletState.last-sync != "" : Text {
-                        text: "Synced " + WalletState.last-sync;
+                        text: @tr("Synced {}", WalletState.last-sync);
                         color: Theme.faint;
                         font-size: Theme.size-small;
                         vertical-alignment: center;
                     }
                     ZButton {
-                        text: root.syncing ? "Syncing" : "Sync now";
+                        text: root.syncing ? @tr("Syncing") : @tr("Sync now");
                         icon: @image-url("../icons/sync.svg");
                         small: true;
                         loading: root.syncing;
@@ -425,21 +425,21 @@ export component BalancePage inherits Rectangle {
             InfoCard {
                 icon: @image-url("../icons/check-circle.svg");
                 tone: Theme.success;
-                label: "SPENDABLE NOW";
+                label: @tr("SPENDABLE NOW");
                 value: WalletState.spendable;
-                note: WalletState.confirming-text != "" ? WalletState.confirming-text + "." : "One payment can send up to " + WalletState.largest-note + " " + WalletState.ticker + ".";
+                note: WalletState.confirming-text != "" ? WalletState.confirming-text + "." : @tr("One payment can send up to {0} {1}.", WalletState.largest-note, WalletState.ticker);
             }
             InfoCard {
                 icon: @image-url("../icons/clock.svg");
                 tone: Theme.warning;
-                label: "MATURING";
+                label: @tr("MATURING");
                 value: WalletState.immature;
-                note: "Rewards unlock " + WalletState.maturity-span + " after their block, so a reorganisation cannot take them back.";
+                note: @tr("Rewards unlock {} after their block, so a reorganisation cannot take them back.", WalletState.maturity-span);
             }
             InfoCard {
                 icon: @image-url("../icons/server.svg");
                 tone: WalletState.sync-state == SyncState.failed ? Theme.danger : Theme.accent-text;
-                label: "YOUR NODE";
+                label: @tr("YOUR NODE");
                 amount: false;
                 value: WalletState.sync-text;
                 note: WalletState.node-text;
@@ -463,7 +463,7 @@ export component BalancePage inherits Rectangle {
                                             }
                 }
             }
-            Caption { text: "Maturing rewards unlock " + WalletState.maturity-span + " after their block."; }
+            Caption { text: @tr("Maturing rewards unlock {} after their block.", WalletState.maturity-span); }
         }
 
         // Activity
@@ -476,12 +476,12 @@ export component BalancePage inherits Rectangle {
                 padding: 18px;
                 padding-bottom: 12px;
                 SectionTitle {
-                    title: "Activity";
+                    title: @tr("Activity");
                     note: WalletState.notes.length > 0 ? "" + WalletState.notes.length : "";
                     if !root.narrow : HorizontalLayout {
                         spacing: 14px;
                         horizontal-stretch: 0;
-                        for k[i] in ["Mining", "Development", "Staking", "Received"] : HorizontalLayout {
+                        for k[i] in [@tr("Mining"), @tr("Development"), @tr("Staking"), @tr("Received")] : HorizontalLayout {
                             spacing: 6px;
                             VerticalLayout {
                                 alignment: center;
@@ -508,16 +508,16 @@ export component BalancePage inherits Rectangle {
             if WalletState.notes.length == 0 && WalletState.sync-state == SyncState.failed : EmptyState {
                 vertical-stretch: 1;
                 icon: @image-url("../icons/alert.svg");
-                title: "Could not reach the network";
-                text: WalletState.sync-text + ". Check the node in Settings.";
-                ZButton { text: "Try again"; icon: @image-url("../icons/sync.svg"); clicked => { WalletState.sync-now(); } }
+                title: @tr("Could not reach the network");
+                text: @tr("{}. Check the node in Settings.", WalletState.sync-text);
+                ZButton { text: @tr("Try again"); icon: @image-url("../icons/sync.svg"); clicked => { WalletState.sync-now(); } }
             }
             if WalletState.notes.length == 0 && !root.first-sync && WalletState.sync-state != SyncState.failed : EmptyState {
                 vertical-stretch: 1;
                 icon: @image-url("../icons/inbox.svg");
-                title: "No activity yet";
-                text: "Share your z0 address to receive a payment, or give its raw hex to a miner or pool as the payout. Rewards and payments appear here after the next sync.";
-                ZButton { text: "Show my address"; kind: ButtonKind.primary; icon: @image-url("../icons/qr.svg"); clicked => { root.open-receive(); } }
+                title: @tr("No activity yet");
+                text: @tr("Share your z0 address to receive a payment, or give its raw hex to a miner or pool as the payout. Rewards and payments appear here after the next sync.");
+                ZButton { text: @tr("Show my address"); kind: ButtonKind.primary; icon: @image-url("../icons/qr.svg"); clicked => { root.open-receive(); } }
             }
             if WalletState.notes.length > 0 : ListView {
                 vertical-stretch: 1;

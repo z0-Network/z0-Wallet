@@ -26,7 +26,7 @@ component QrCard inherits Card {
                 height: WalletState.address-qr.height * root.scale * 1px;
                 image-rendering: pixelated;
                 accessible-role: image;
-                accessible-label: "QR code of " + WalletState.receive-label;
+                accessible-label: @tr("QR code of {}", WalletState.receive-label);
             }
         }
     }
@@ -38,7 +38,7 @@ component QrCard inherits Card {
             Icon { source: @image-url("../icons/qr.svg"); size: 15px; colorize: Theme.accent-text; }
         }
         Text {
-            text: "Scan with a z0 wallet";
+            text: @tr("Scan with a z0 wallet");
             color: Theme.text;
             font-weight: 650;
             vertical-alignment: center;
@@ -65,7 +65,7 @@ component AddressCard inherits Card {
             alignment: center;
             horizontal-stretch: 1;
             spacing: 3px;
-            FieldLabel { text: WalletState.receive-index == 0 ? (WalletState.receive-short ? "YOUR SHORT ADDRESS" : "YOUR Z0 ADDRESS") : "RECEIVE ADDRESS #" + WalletState.receive-index; }
+            FieldLabel { text: WalletState.receive-index == 0 ? (WalletState.receive-short ? @tr("YOUR SHORT ADDRESS") : @tr("YOUR Z0 ADDRESS")) : @tr("RECEIVE ADDRESS #{}", WalletState.receive-index); }
             Text { text: WalletState.receive-label; color: Theme.muted; font-size: Theme.size-small; overflow: elide; }
         }
         VerticalLayout {
@@ -82,12 +82,12 @@ component AddressCard inherits Card {
         VerticalLayout {
             padding: 16px;
             spacing: 8px;
-            FieldLabel { text: "FINGERPRINT"; color: Theme.accent-text; }
+            FieldLabel { text: @tr("FINGERPRINT"); color: Theme.accent-text; }
             FingerprintText {
                 value: WalletState.receive-fingerprint;
                 size: root.narrow ? 16px : 20px;
             }
-            Caption { text: "The start and end of the address. The payer must see exactly these groups before paying: compare side by side or read them aloud."; }
+            Caption { text: @tr("The start and end of the address. The payer must see exactly these groups before paying: compare side by side or read them aloud."); }
         }
     }
     HorizontalLayout {
@@ -95,13 +95,13 @@ component AddressCard inherits Card {
         alignment: start;
         CopyButton {
             value: WalletState.receive-address;
-            idle-text: "Copy address";
+            idle-text: @tr("Copy address");
             kind: ButtonKind.primary;
             wide: root.narrow;
         }
         if WalletState.receive-index == 0 : CopyButton {
             value: WalletState.capability-hex;
-            idle-text: root.narrow ? "Raw hex" : "Copy raw hex";
+            idle-text: root.narrow ? @tr("Raw hex") : @tr("Copy raw hex");
             wide: root.narrow;
         }
     }
@@ -124,15 +124,15 @@ component AddressCard inherits Card {
     if WalletState.receive-short : HorizontalLayout {
         alignment: start;
         LinkButton {
-            text: root.advanced ? "Hide full address" : "Advanced";
+            text: root.advanced ? @tr("Hide full address") : @tr("Advanced");
             clicked => { root.advanced = !root.advanced; }
         }
     }
     if root.show-long : VerticalLayout {
         spacing: 8px;
         HorizontalLayout {
-            FieldLabel { text: "FULL ADDRESS"; vertical-alignment: center; horizontal-stretch: 1; }
-            Text { text: WalletState.address-chars + " characters"; color: Theme.faint; font-size: Theme.size-small; }
+            FieldLabel { text: @tr("FULL ADDRESS"); vertical-alignment: center; horizontal-stretch: 1; }
+            Text { text: @tr("{} characters", WalletState.address-chars); color: Theme.faint; font-size: Theme.size-small; }
         }
         Rectangle {
             height: 128px;
@@ -154,12 +154,12 @@ component AddressCard inherits Card {
                     color: Theme.muted;
                     selection-background-color: Theme.accent-line;
                     selection-foreground-color: Theme.text;
-                    accessible-label: "Full z0 address";
+                    accessible-label: @tr("Full z0 address");
                 }
             }
         }
         Caption {
-            text: "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces.";
+            text: @tr("Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces.");
             color: Theme.faint;
         }
     }
@@ -177,34 +177,34 @@ component RequestCard inherits Card {
     pad: root.narrow ? 18px : 24px;
     space: 14px;
     SectionTitle {
-        title: "Request a payment";
+        title: @tr("Request a payment");
         icon: @image-url("../icons/external.svg");
     }
-    Caption { text: "Make a link that fills in this address and, if you like, the amount. The name and message are shown to the payer only. They never go on chain."; }
+    Caption { text: @tr("Make a link that fills in this address and, if you like, the amount. The name and message are shown to the payer only. They never go on chain."); }
     if !root.narrow : HorizontalLayout {
         spacing: 12px;
         Field {
             width: 200px;
-            label: "AMOUNT (OPTIONAL)";
-            TextField { text <=> root.amount; label: "Requested amount"; placeholder: "0.00"; }
+            label: @tr("AMOUNT (OPTIONAL)");
+            TextField { text <=> root.amount; label: @tr("Requested amount"); placeholder: "0.00"; }
         }
         Field {
             horizontal-stretch: 1;
-            label: "FROM (YOUR NAME)";
-            TextField { text <=> root.label; label: "Requester name"; placeholder: "e.g. Alex"; }
+            label: @tr("FROM (YOUR NAME)");
+            TextField { text <=> root.label; label: @tr("Requester name"); placeholder: @tr("e.g. Alex"); }
         }
     }
     if root.narrow : Field {
-        label: "AMOUNT (OPTIONAL)";
-        TextField { text <=> root.amount; label: "Requested amount"; placeholder: "0.00"; }
+        label: @tr("AMOUNT (OPTIONAL)");
+        TextField { text <=> root.amount; label: @tr("Requested amount"); placeholder: "0.00"; }
     }
     if root.narrow : Field {
-        label: "FROM (YOUR NAME)";
-        TextField { text <=> root.label; label: "Requester name"; placeholder: "e.g. Alex"; }
+        label: @tr("FROM (YOUR NAME)");
+        TextField { text <=> root.label; label: @tr("Requester name"); placeholder: @tr("e.g. Alex"); }
     }
     Field {
-        label: "MESSAGE (OPTIONAL)";
-        TextField { text <=> root.message; label: "Message"; placeholder: "e.g. Order 42"; }
+        label: @tr("MESSAGE (OPTIONAL)");
+        TextField { text <=> root.message; label: @tr("Message"); placeholder: @tr("e.g. Order 42"); }
     }
     if !root.link.ok : HorizontalLayout {
         spacing: 8px;
@@ -225,13 +225,13 @@ component RequestCard inherits Card {
                 overflow: elide;
                 vertical-alignment: center;
                 horizontal-stretch: 1;
-                accessible-label: "Payment link";
+                accessible-label: @tr("Payment link");
             }
-            CopyButton { value: root.link.text; idle-text: "Copy link"; kind: ButtonKind.primary; small: true; }
+            CopyButton { value: root.link.text; idle-text: @tr("Copy link"); kind: ButtonKind.primary; small: true; }
         }
     }
     Caption {
-        text: "Send the link as text (chat, e-mail, invoice). The QR code above holds the address only: with an amount and a message the link is too long for one QR code.";
+        text: @tr("Send the link as text (chat, e-mail, invoice). The QR code above holds the address only: with an amount and a message the link is too long for one QR code.");
         color: Theme.faint;
     }
 }
@@ -246,10 +246,10 @@ component RegisterCard inherits Card {
     property <bool> sending: WalletState.send-state >= 1 && WalletState.send-state <= 3;
     HorizontalLayout {
         SectionTitle {
-            title: "Short address";
+            title: @tr("Short address");
             icon: @image-url("../icons/qr.svg");
             Pill {
-                text: WalletState.reg-state == 1 ? "Confirming" : WalletState.reg-state == 3 ? "Status unavailable" : "Not usable yet";
+                text: WalletState.reg-state == 1 ? @tr("Confirming") : WalletState.reg-state == 3 ? @tr("Status unavailable") : @tr("Not usable yet");
                 tone: WalletState.reg-state == 1 ? 2 : 4;
                 dot: true;
             }
@@ -266,21 +266,21 @@ component RegisterCard inherits Card {
             vertical-alignment: center;
             horizontal-stretch: 1;
         }
-        CopyButton { value: WalletState.short-address; idle-text: "Copy"; small: true; }
+        CopyButton { value: WalletState.short-address; idle-text: @tr("Copy"); small: true; }
     }
-    if WalletState.reg-state == 1 : Caption { text: "Confirming registration. The short address is ready once it is final, in about 10 minutes."; }
-    if WalletState.reg-state == 3 : Caption { text: "The node did not answer. The status returns when the node is reachable."; }
-    if WalletState.reg-state == 0 && !WalletState.reg-funded && WalletState.auto-register : Caption { text: "Receive your first Z0 at the full address above. The short address is then created for " + WalletState.reg-total + " Z0."; }
-    if WalletState.reg-state == 0 && !WalletState.reg-funded && !WalletState.auto-register : Caption { text: "Creating it costs " + WalletState.reg-total + " Z0. Receive your first Z0 at the full address above."; }
+    if WalletState.reg-state == 1 : Caption { text: @tr("Confirming registration. The short address is ready once it is final, in about 10 minutes."); }
+    if WalletState.reg-state == 3 : Caption { text: @tr("The node did not answer. The status returns when the node is reachable."); }
+    if WalletState.reg-state == 0 && !WalletState.reg-funded && WalletState.auto-register : Caption { text: @tr("Receive your first Z0 at the full address above. The short address is then created for {} Z0.", WalletState.reg-total); }
+    if WalletState.reg-state == 0 && !WalletState.reg-funded && !WalletState.auto-register : Caption { text: @tr("Creating it costs {} Z0. Receive your first Z0 at the full address above.", WalletState.reg-total); }
     if WalletState.reg-state == 0 && WalletState.reg-funded && !root.confirm : HorizontalLayout {
         spacing: 10px;
         Caption {
             horizontal-stretch: 1;
             vertical-alignment: center;
-            text: "A shorter address for receiving Z0 in this wallet. Your full address keeps working.";
+            text: @tr("A shorter address for receiving Z0 in this wallet. Your full address keeps working.");
         }
         ZButton {
-            text: root.sending ? WalletState.send-text : "Create short address";
+            text: root.sending ? WalletState.send-text : @tr("Create short address");
             kind: ButtonKind.primary;
             enabled: !root.sending && !WalletState.busy;
             clicked => {
@@ -290,9 +290,9 @@ component RegisterCard inherits Card {
     }
     if WalletState.reg-state == 0 && WalletState.reg-funded && root.confirm : VerticalLayout {
         spacing: 10px;
-        KeyValue { key: "Registration burn"; value: WalletState.reg-burn + " Z0"; }
-        KeyValue { key: "Network fee"; value: WalletState.reg-fee + " Z0"; }
-        KeyValue { key: "Total"; value: WalletState.reg-total + " Z0"; strong: true; }
+        KeyValue { key: @tr("Registration burn"); value: @tr("{} Z0", WalletState.reg-burn); }
+        KeyValue { key: @tr("Network fee"); value: @tr("{} Z0", WalletState.reg-fee); }
+        KeyValue { key: @tr("Total"); value: @tr("{} Z0", WalletState.reg-total); strong: true; }
         HorizontalLayout {
             spacing: 10px;
             TextField {
@@ -300,11 +300,11 @@ component RegisterCard inherits Card {
                 text <=> root.pass;
                 input-type: password;
                 icon: @image-url("../icons/lock.svg");
-                label: "Passphrase";
-                placeholder: "Passphrase";
+                label: @tr("Passphrase");
+                placeholder: @tr("Passphrase");
             }
             ZButton {
-                text: "Cancel";
+                text: @tr("Cancel");
                 kind: ButtonKind.secondary;
                 clicked => {
                     root.pass = "";
@@ -312,7 +312,7 @@ component RegisterCard inherits Card {
                 }
             }
             ZButton {
-                text: "Create short address";
+                text: @tr("Create short address");
                 kind: ButtonKind.primary;
                 enabled: root.pass != "" && !root.sending && !WalletState.busy;
                 clicked => {
@@ -395,11 +395,11 @@ component AddressesCard inherits Card {
     property <string> pass;
     HorizontalLayout {
         SectionTitle {
-            title: "Your addresses";
+            title: @tr("Your addresses");
             note: WalletState.addresses.length;
             icon: @image-url("../icons/qr.svg");
             if !root.new-open : ZButton {
-                text: "New address";
+                text: @tr("New address");
                 icon: @image-url("../icons/plus.svg");
                 small: true;
                 kind: ButtonKind.soft;
@@ -407,7 +407,7 @@ component AddressesCard inherits Card {
             }
         }
     }
-    Caption { text: "Give each payer their own address to tell their payments apart. All of them pay into this wallet. Someone who holds two of your addresses can tell they belong together."; }
+    Caption { text: @tr("Give each payer their own address to tell their payments apart. All of them pay into this wallet. Someone who holds two of your addresses can tell they belong together."); }
     if root.new-open : Rectangle {
         border-radius: Theme.radius-small;
         background: Theme.surface-alt;
@@ -415,17 +415,17 @@ component AddressesCard inherits Card {
             padding: 14px;
             spacing: 12px;
             Field {
-                label: "LABEL (ONLY YOU SEE IT)";
-                TextField { text <=> root.label; placeholder: "e.g. Shop, Alice, Pool payouts"; label: "Address label"; }
+                label: @tr("LABEL (ONLY YOU SEE IT)");
+                TextField { text <=> root.label; placeholder: @tr("e.g. Shop, Alice, Pool payouts"); label: @tr("Address label"); }
             }
             Field {
-                label: "PASSPHRASE";
-                hint: "Deriving an address needs the keys for a moment.";
+                label: @tr("PASSPHRASE");
+                hint: @tr("Deriving an address needs the keys for a moment.");
                 TextField {
                     text <=> root.pass;
                     input-type: password;
                     icon: @image-url("../icons/lock.svg");
-                    label: "Passphrase";
+                    label: @tr("Passphrase");
                     accepted => {
                         if root.pass != "" {
                             WalletState.new-address(root.label, root.pass);
@@ -440,7 +440,7 @@ component AddressesCard inherits Card {
                 alignment: end;
                 spacing: 8px;
                 ZButton {
-                    text: "Cancel";
+                    text: @tr("Cancel");
                     kind: ButtonKind.ghost;
                     clicked => {
                         root.pass = "";
@@ -448,7 +448,7 @@ component AddressesCard inherits Card {
                     }
                 }
                 ZButton {
-                    text: "Create address";
+                    text: @tr("Create address");
                     kind: ButtonKind.primary;
                     enabled: root.pass != "" && !WalletState.busy;
                     clicked => {
@@ -475,7 +475,7 @@ component AddressesCard inherits Card {
 component MainnetCard inherits Card {
     property <string> pass;
     SectionTitle {
-        title: "Mainnet address";
+        title: @tr("Mainnet address");
         icon: @image-url("../icons/qr.svg");
     }
     if WalletState.mainnet-address == "" : HorizontalLayout {
@@ -485,8 +485,8 @@ component MainnetCard inherits Card {
             text <=> root.pass;
             input-type: password;
             icon: @image-url("../icons/lock.svg");
-            label: "Passphrase";
-            placeholder: "Passphrase";
+            label: @tr("Passphrase");
+            placeholder: @tr("Passphrase");
             accepted => {
                 if root.pass != "" {
                     WalletState.mainnet-address-show(root.pass);
@@ -495,7 +495,7 @@ component MainnetCard inherits Card {
             }
         }
         ZButton {
-            text: "Show";
+            text: @tr("Show");
             kind: ButtonKind.primary;
             enabled: root.pass != "" && !WalletState.busy;
             clicked => {
@@ -518,9 +518,9 @@ component MainnetCard inherits Card {
         HorizontalLayout {
             spacing: 10px;
             alignment: start;
-            CopyButton { value: WalletState.mainnet-address; idle-text: "Copy address"; kind: ButtonKind.primary; }
-            CopyButton { value: WalletState.mainnet-short; idle-text: "Copy short address"; }
-            CopyButton { value: WalletState.mainnet-hex; idle-text: "Copy raw hex"; }
+            CopyButton { value: WalletState.mainnet-address; idle-text: @tr("Copy address"); kind: ButtonKind.primary; }
+            CopyButton { value: WalletState.mainnet-short; idle-text: @tr("Copy short address"); }
+            CopyButton { value: WalletState.mainnet-hex; idle-text: @tr("Copy raw hex"); }
         }
     }
 }
@@ -541,12 +541,12 @@ export component ReceivePage inherits Rectangle {
             alignment: start;
 
             PageHeader {
-                title: "Receive";
-                subtitle: "Share an address with a payer, a miner or a pool. Payments arrive privately.";
+                title: @tr("Receive");
+                subtitle: @tr("Share an address with a payer, a miner or a pool. Payments arrive privately.");
                 if !root.narrow : VerticalLayout {
                     alignment: center;
                     ZButton {
-                        text: "Contacts";
+                        text: @tr("Contacts");
                         icon: @image-url("../icons/book.svg");
                         small: true;
                         kind: ButtonKind.ghost;
@@ -586,7 +586,7 @@ export component ReceivePage inherits Rectangle {
 
             if WalletState.prefix-note != "" : Banner {
                 kind: 1;
-                title: WalletState.network-notice-title + " address";
+                title: @tr("{} address", WalletState.network-notice-title);
                 text: WalletState.prefix-note;
             }
         }

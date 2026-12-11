@@ -1,0 +1,2634 @@
+# z0 Wallet display text: Japanese.
+msgid ""
+msgstr ""
+"Project-Id-Version: z0 Wallet\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/format.rs
+msgid "less than an hour"
+msgstr "1時間未満"
+
+#: src/format.rs
+msgid "about an hour"
+msgstr "約1時間"
+
+#: src/format.rs
+#, c-format
+msgid "about {} hours"
+msgstr "約{}時間"
+
+#: src/format.rs
+msgid "a day"
+msgstr "1日"
+
+#: src/format.rs
+#, c-format
+msgid "about {} days"
+msgstr "約{}日"
+
+#: src/format.rs
+msgid "about a week"
+msgstr "約1週間"
+
+#: src/format.rs
+msgid "just now"
+msgstr "たった今"
+
+#: src/format.rs
+msgid "a few seconds"
+msgstr "数秒"
+
+#: src/format.rs
+msgid "about 1 minute"
+msgstr "約1分"
+
+#: src/format.rs
+msgid "about 20 minutes and 4 GB of memory"
+msgstr "約20分と4 GBのメモリ"
+
+#: src/format.rs
+#, c-format
+msgid "spendable at block {} (about {})"
+msgstr "ブロック {} で使用可能（{}）"
+
+#: src/format.rs
+msgid "no active bond this epoch"
+msgstr "このエポックに有効なボンドなし"
+
+#: src/format.rs
+#, c-format
+msgid "restore barrier: epoch {} is skipped"
+msgstr "復元バリア：エポック {} はスキップ"
+
+#: src/format.rs:123
+msgid "Miner"
+msgstr "マイナー"
+
+#: src/format.rs:126
+msgid "Payment"
+msgstr "支払い"
+
+#: src/format.rs:127
+msgid "Founder"
+msgstr "創設者"
+
+#: src/format.rs:128
+msgid "Launch reserve"
+msgstr "ローンチ準備金"
+
+#: src/format.rs:152
+msgid "Immature, 1 block left"
+msgstr "未成熟、残り1ブロック"
+
+#: src/format.rs:154
+#, c-format
+msgid "Immature, {} blocks left"
+msgstr "未成熟、残り {} ブロック"
+
+#: src/format.rs:163
+#, c-format
+msgid "{} s ago"
+msgstr "{}秒前"
+
+#: src/format.rs:164
+#, c-format
+msgid "{} min ago"
+msgstr "{}分前"
+
+#: src/format.rs:165
+#, c-format
+msgid "{} h ago"
+msgstr "{}時間前"
+
+#: src/format.rs:166
+#, c-format
+msgid "{} d ago"
+msgstr "{}日前"
+
+#: src/format.rs:185
+msgid "Too short (at least 8 characters)"
+msgstr "短すぎます(8文字以上)"
+
+#: src/format.rs:215
+msgid "Weak: use a longer passphrase"
+msgstr "弱い:長いパスフレーズを使ってください"
+
+#: src/format.rs:216
+msgid "Fair"
+msgstr "普通"
+
+#: src/format.rs:217
+msgid "Good"
+msgstr "良い"
+
+#: src/format.rs:218
+msgid "Strong"
+msgstr "強い"
+
+#: src/format.rs:227
+#, c-format
+msgid "The passphrase must be at least {} bytes."
+msgstr "パスフレーズは {} バイト以上必要です。"
+
+#: src/format.rs:230
+msgid "The two passphrases do not match."
+msgstr "2つのパスフレーズが一致しません。"
+
+#: src/main.rs:1069
+msgid "Exporting the view key"
+msgstr "ビューキーを書き出し中"
+
+#: src/main.rs:488
+msgid "Payment sent."
+msgstr "送金しました。"
+
+#: src/main.rs:524
+msgid "Payment proof copied. It shows this one payment (amount, address, block) and nothing else. Anyone can check it in their wallet."
+msgstr "支払い証明をコピーしました。この1件の支払い(金額、アドレス、ブロック)のみを示します。誰でもウォレットで確認できます。"
+
+#: src/main.rs:526
+#, c-format
+msgid "No payment proof: {}"
+msgstr "支払い証明なし:{}"
+
+#: src/main.rs:733
+msgid "Choose where to save the wallet file."
+msgstr "ウォレットファイルの保存先を選んでください。"
+
+#: src/main.rs:737
+msgid "Creating the wallet and sealing its keys (Argon2id)"
+msgstr "ウォレットを作成し鍵を封印中 (Argon2id)"
+
+#: src/main.rs:745 src/main.rs:795
+msgid "Checking the passphrase"
+msgstr "パスフレーズを確認中"
+
+#: src/main.rs:757
+msgid "Restoring the wallet and sealing its keys (Argon2id)"
+msgstr "ウォレットを復元し鍵を封印中 (Argon2id)"
+
+#: src/main.rs:775
+msgid "The start height must be a whole number (or empty)."
+msgstr "開始高さは整数(または空欄)にしてください。"
+
+#: src/main.rs:780
+msgid "Deriving the keys from the 24 words and sealing them (Argon2id)"
+msgstr "24語から鍵を導出して封印中 (Argon2id)"
+
+#: src/main.rs:823
+msgid "Could not copy the words. Write them down instead."
+msgstr "語をコピーできませんでした。代わりに書き留めてください。"
+
+#: src/main.rs:826 src/main.rs:832
+msgid "Words copied. The clipboard is cleared in one minute."
+msgstr "語をコピーしました。クリップボードは1分後に消去されます。"
+
+#: src/main.rs:847
+msgid "Copied to the clipboard."
+msgstr "クリップボードにコピーしました。"
+
+#: src/main.rs:856
+msgid "Exporting the backup"
+msgstr "バックアップを書き出し中"
+
+#: src/main.rs:880
+msgid "Add at least one public node."
+msgstr "公開ノードを1つ以上追加してください。"
+
+#: src/main.rs:975
+msgid "Deriving a new address"
+msgstr "新しいアドレスを導出中"
+
+#: src/model.rs
+msgid "final"
+msgstr "確定"
+
+#: src/model.rs
+msgid "not final yet"
+msgstr "未確定"
+
+#: src/model.rs
+#, c-format
+msgid "attested bond #{} for epoch {} (claim {} {})"
+msgstr "ボンド #{} をエポック {} で証明（請求 {} {}）"
+
+#: src/model.rs
+#, c-format
+msgid "bond #{} attests at height {} (random time in the window)"
+msgstr "ボンド #{} は高さ {} で証明（ウィンドウ内のランダムな時刻）"
+
+#: src/model.rs
+msgid "Low"
+msgstr "低"
+
+#: src/model.rs
+msgid "Normal"
+msgstr "標準"
+
+#: src/model.rs
+msgid "High"
+msgstr "高"
+
+#: src/model.rs:1002
+msgid "Public nodes not reachable"
+msgstr "公開ノードに接続できません"
+
+#: src/model.rs:1003
+msgid "Node offline: z0d is not reachable"
+msgstr "ノードオフライン:z0d に接続できません"
+
+#: src/model.rs:1004
+msgid "Node refused the RPC token"
+msgstr "ノードが RPC トークンを拒否しました"
+
+#: src/model.rs:1005
+msgid "No RPC token: check the token file in Settings"
+msgstr "RPC トークンなし:設定のトークンファイルを確認してください"
+
+#: src/model.rs:1006
+msgid "Node syncing, balance kept"
+msgstr "ノード同期中、残高は保持"
+
+#: src/model.rs:1007
+#, c-format
+msgid "Wrong network: node serves {}"
+msgstr "ネットワーク違い:ノードは {} を提供"
+
+#: src/model.rs:1008
+#, c-format
+msgid "Node error: {}"
+msgstr "ノードエラー:{}"
+
+#: src/model.rs:1016
+#, c-format
+msgid "Online, {}, height {}"
+msgstr "オンライン、{}、高さ {}"
+
+#: src/model.rs:1040
+#, c-format
+msgid "Up to date at height {}"
+msgstr "最新、高さ {}"
+
+#: src/model.rs:1042
+#, c-format
+msgid "Synced to height {}"
+msgstr "高さ {} まで同期済み"
+
+#: src/model.rs:1051
+#, c-format
+msgid "Sync failed: {}"
+msgstr "同期に失敗:{}"
+
+#: src/model.rs:140
+msgid "Sent"
+msgstr "送金済み"
+
+#: src/model.rs:166 src/model.rs:185
+#, c-format
+msgid "Spendable at block {}"
+msgstr "ブロック {} から使用可能"
+
+#: src/model.rs:190
+#, c-format
+msgid "{} blocks, {}"
+msgstr "{} ブロック、{}"
+
+#: src/model.rs:221
+msgid "Primary address"
+msgstr "メインアドレス"
+
+#: src/model.rs:224
+#, c-format
+msgid "Address #{}"
+msgstr "アドレス #{}"
+
+#: src/model.rs:247
+#, c-format
+msgid "Confirming, {}"
+msgstr "承認待ち、{}"
+
+#: src/model.rs:306
+#, c-format
+msgid "Auto attest: {}"
+msgstr "自動証明:{}"
+
+#: src/model.rs:308
+#, c-format
+msgid "Checked at height {}"
+msgstr "高さ {} で確認"
+
+#: src/model.rs:405
+#, c-format
+msgid "~{} min"
+msgstr "約{}分"
+
+#: src/model.rs:407
+#, c-format
+msgid "~{} h {} min"
+msgstr "約{}時間{}分"
+
+#: src/model.rs:409
+#, c-format
+msgid "~{} days"
+msgstr "約{}日"
+
+#: src/model.rs:428
+#, c-format
+msgid "Attestation window open, closes at height {} (in {} blocks, {})"
+msgstr "証明ウィンドウ開放中、高さ {} で終了({} ブロック後、{})"
+
+#: src/model.rs:431
+#, c-format
+msgid "Next attestation window opens at height {} (in {} blocks, {})"
+msgstr "次の証明ウィンドウは高さ {} で開始({} ブロック後、{})"
+
+#: src/model.rs:433
+msgid "No attestation window (epoch 0)"
+msgstr "証明ウィンドウなし(エポック 0)"
+
+#: src/model.rs:459
+#, c-format
+msgid "{} left"
+msgstr "残り {}"
+
+#: src/model.rs:463 src/worker.rs:730
+msgid "Starting"
+msgstr "開始中"
+
+#: src/model.rs:464
+msgid "Active"
+msgstr "有効"
+
+#: src/model.rs:465
+msgid "Unbonding"
+msgstr "アンボンド中"
+
+#: src/model.rs:466
+msgid "Withdrawable"
+msgstr "引き出し可能"
+
+#: src/model.rs:467
+msgid "Withdrawing"
+msgstr "引き出し中"
+
+#: src/model.rs:468
+msgid "Withdrawn"
+msgstr "引き出し済み"
+
+#: src/model.rs:469
+msgid "Slashed"
+msgstr "スラッシュ済み"
+
+#: src/model.rs:470
+msgid "Removed from staking"
+msgstr "ステーキングから除外"
+
+#: src/model.rs:478
+#, c-format
+msgid "Earns from epoch {}"
+msgstr "エポック {} から報酬"
+
+#: src/model.rs:483
+#, c-format
+msgid "{} claims, {} {}"
+msgstr "請求 {} 件、{} {}"
+
+#: src/model.rs:501
+#, c-format
+msgid "Bond #{}"
+msgstr "ボンド #{}"
+
+#: src/model.rs:548
+msgid "Enter a number such as 250"
+msgstr "250 などの数値を入力してください"
+
+#: src/model.rs:556
+#, c-format
+msgid "{} {} in 1 bond"
+msgstr "1 ボンドに {} {}"
+
+#: src/model.rs:557
+#, c-format
+msgid "{} {} in 1 bond, {} {} stays liquid"
+msgstr "1 ボンドに {} {}、{} {} は流動"
+
+#: src/model.rs:558
+#, c-format
+msgid "{} {} in {} bonds"
+msgstr "{} ボンドに {} {}"
+
+#: src/model.rs:559
+#, c-format
+msgid "{} {} in {} bonds, {} {} stays liquid"
+msgstr "{} ボンドに {} {}、{} {} は流動"
+
+#: src/model.rs:563
+#, c-format
+msgid "Minimum {} {}"
+msgstr "最低 {} {}"
+
+#: src/model.rs:581
+#, c-format
+msgid "Epoch {}, bond #{}, {}{}"
+msgstr "エポック {}、ボンド #{}、{}{}"
+
+#: src/model.rs:630
+msgid "Building the payment and checking it with your node"
+msgstr "支払いを作成し、ノードで確認中"
+
+#: src/model.rs:631
+#, c-format
+msgid "Merging notes for the exact note. {}"
+msgstr "正確なノードのため統合中。{}"
+
+#: src/model.rs:633
+#, c-format
+msgid "Proving the payment: {}m{}s elapsed (about {}%). You can keep using the wallet."
+msgstr "支払いを証明中:{}分{}秒経過(約 {}%)。ウォレットは引き続き使えます。"
+
+#: src/model.rs:637
+msgid "Submitting the proven payment to your node"
+msgstr "証明済みの支払いをノードに送信中"
+
+#: src/model.rs:639
+#, c-format
+msgid "Payment {} submitted after {}m{}s of proving. It can be mined until height {}. The sent note is locked until then."
+msgstr "支払い {} を {}分{}秒の証明後に送信しました。高さ {} までマイニングされ得ます。それまで送信ノートはロックされます。"
+
+#: src/model.rs:646
+#, c-format
+msgid "Queued, sends at block {}. Your change is confirming; the wallet builds, proves and submits the payment then, also after a restart once you sign in."
+msgstr "待機中、ブロック {} で送信。おつりを確認中です。その時点でウォレットが作成・証明・送信し、再起動してサインインした場合も実行されます。"
+
+#: src/model.rs:650
+#, c-format
+msgid "Payment {} was sent and the node did not confirm it. It stays pending until it is mined or height {} passes. Do not send it again before then."
+msgstr "支払い {} は送信されましたがノードが確認しませんでした。マイニングされるか高さ {} を過ぎるまで保留です。それまで再送しないでください。"
+
+#: src/model.rs:654
+msgid "Payment cancelled. Nothing was submitted."
+msgstr "支払いをキャンセルしました。何も送信されていません。"
+
+#: src/model.rs:655
+#, c-format
+msgid "Payment failed: {}"
+msgstr "支払いに失敗:{}"
+
+#: src/model.rs:693
+#, c-format
+msgid "Contact {}, {}"
+msgstr "連絡先 {}、{}"
+
+#: src/model.rs:698
+#, c-format
+msgid "Short address {}, your node resolves it"
+msgstr "短縮アドレス {}、ノードが解決します"
+
+#: src/model.rs:699
+#, c-format
+msgid "Short address: {}"
+msgstr "短縮アドレス:{}"
+
+#: src/model.rs:756
+#, c-format
+msgid "Preparing uses a {} {} fee"
+msgstr "準備に {} {} の手数料がかかります"
+
+#: src/model.rs:765
+msgid "No fee"
+msgstr "手数料なし"
+
+#: src/model.rs:768
+msgid "Free"
+msgstr "無料"
+
+#: src/model.rs:787
+msgid "Enter an amount above zero."
+msgstr "0 より大きい金額を入力してください。"
+
+#: src/model.rs:789
+msgid "Enter a number such as 12.5 (up to 8 decimals)."
+msgstr "12.5 などの数値を入力してください(小数8桁まで)。"
+
+#: src/model.rs:794
+#, c-format
+msgid "{} {}. Queued, sends at block {}"
+msgstr "{} {}。待機中、ブロック {} で送信"
+
+#: src/model.rs:795
+#, c-format
+msgid "Nothing is spendable yet: rewards mature {} after their block."
+msgstr "使用可能なものはまだありません:報酬はブロックの {} 後に成熟します。"
+
+#: src/model.rs:796
+#, c-format
+msgid "Above what one payment can spend now ({} {})."
+msgstr "1回の支払いで現在使える額({} {})を超えています。"
+
+#: src/model.rs:829
+#, c-format
+msgid "{} {}. Small notes are merged first, which takes a few blocks"
+msgstr "{} {}。先に小額ノートを統合します(数ブロックかかります)"
+
+#: src/model.rs:830
+#, c-format
+msgid "Above what this wallet can send now ({} {})."
+msgstr "このウォレットで現在送れる額({} {})を超えています。"
+
+#: src/model.rs:865
+msgid "Sending needs a payment prover on this computer. Release builds include one. A development build points at it here."
+msgstr "送金にはこのコンピューターに支払いプルーバーが必要です。リリース版には含まれます。開発版はここで指定します。"
+
+#: src/model.rs:874 src/worker.rs:1425
+msgid "OpenVM prover"
+msgstr "OpenVM プルーバー"
+
+#: src/model.rs:875
+msgid "Files found. The node accepts only proofs of the pinned program."
+msgstr "ファイルが見つかりました。ノードは固定されたプログラムの証明のみ受け付けます。"
+
+#: src/model.rs:882 src/worker.rs:1441
+msgid "Fast prover, graphics card"
+msgstr "高速プルーバー、グラフィックカード"
+
+#: src/model.rs:882 src/worker.rs:1441
+msgid "Fast prover, processor"
+msgstr "高速プルーバー、プロセッサー"
+
+#: src/model.rs:884
+msgid "Ready. Its keys match the ones your node pins."
+msgstr "準備完了。鍵はノードが固定したものと一致します。"
+
+#: src/model.rs:886
+#, c-format
+msgid "Ready. Its keys are compared with your node before each payment (not reachable now: {})."
+msgstr "準備完了。各支払いの前に鍵をノードと照合します(現在接続不可:{})。"
+
+#: src/model.rs:899
+#, c-format
+msgid "Valid: {} {} to {} in block {} ({}, {})."
+msgstr "有効:{} {} を {} へ、ブロック {}({}、{})。"
+
+#: src/model.rs:904
+#, c-format
+msgid "{} confirmations"
+msgstr "{} 承認"
+
+#: src/model.rs:955
+msgid "The amount must be above zero, or empty to let the payer choose."
+msgstr "金額は 0 より大きくするか、空欄で支払人に任せてください。"
+
+#: src/model.rs:957
+msgid "Enter the amount as a number such as 12.5 (up to 8 decimals)."
+msgstr "12.5 などの数値で金額を入力してください(小数8桁まで)。"
+
+#: src/network.rs:47
+msgid "Zero-knowledge proofs, 128-bit security target in the Johnson regime.\nFormat fork-pq128-zk-m5pre-k2-list4."
+msgstr "ゼロ知識証明、ジョンソン領域で128ビットのセキュリティ目標。\n形式 fork-pq128-zk-m5pre-k2-list4。"
+
+#: src/network.rs:78
+msgid "Test network"
+msgstr "テストネットワーク"
+
+#: src/network.rs:78
+msgid "Coins on the test network have no value. Use them to try things out."
+msgstr "テストネットワークのコインに価値はありません。試用にお使いください。"
+
+#: src/network.rs:79
+msgid "Developer network"
+msgstr "開発ネットワーク"
+
+#: src/network.rs:79
+#, c-format
+msgid "Network {}, for development only. Coins have no value."
+msgstr "ネットワーク {}、開発専用。コインに価値はありません。"
+
+#: src/network.rs:83
+#, c-format
+msgid "{} addresses work only on {}. A main-network address starts with z01, so a payment can never cross networks by mistake."
+msgstr "{} アドレスは {} でのみ使えます。メインネットアドレスは z01 で始まるため、誤ってネットワークをまたぐ支払いは起きません。"
+
+#: src/platform/node.rs:133
+msgid "Attach to a running z0d"
+msgstr "起動中の z0d に接続"
+
+#: src/platform/node.rs:442
+msgid "Node starting"
+msgstr "ノード起動中"
+
+#: src/platform/node.rs:450
+msgid "Node syncing"
+msgstr "ノード同期中"
+
+#: src/platform/node.rs:458
+#, c-format
+msgid "Node syncing {}%"
+msgstr "ノード同期中 {}%"
+
+#: src/settings.rs:140
+#, c-format
+msgid "Could not read settings ({}). Using defaults."
+msgstr "設定を読み込めません({})。既定値を使用します。"
+
+#: src/settings.rs:155
+#, c-format
+msgid "Settings file is damaged ({}). Using defaults."
+msgstr "設定ファイルが破損しています({})。既定値を使用します。"
+
+#: src/settings.rs:172
+msgid "Enter the node's RPC URL, for example http://127.0.0.1:9930."
+msgstr "ノードの RPC URL を入力してください。例:http://127.0.0.1:9930。"
+
+#: src/settings.rs:175
+msgid "The node URL must not contain spaces."
+msgstr "ノードの URL に空白は使えません。"
+
+#: src/settings.rs:179
+msgid "The node URL must start with http:// or https://."
+msgstr "ノードの URL は http:// または https:// で始めてください。"
+
+#: src/settings.rs:208
+msgid "This node is not on this computer and the connection is not encrypted: the RPC token travels in clear. Prefer a local z0d."
+msgstr "このノードはこのコンピューター上になく、接続も暗号化されていません:RPC トークンが平文で送られます。ローカルの z0d をお勧めします。"
+
+#: src/settings.rs:210
+msgid "This node is not on this computer. The wallet trusts its node for block validity. Use a node you run."
+msgstr "このノードはこのコンピューター上にありません。ウォレットはノードのブロック検証を信頼します。自分で運用するノードを使ってください。"
+
+#: src/tray.rs:6
+msgid "Open z0 Wallet"
+msgstr "z0 ウォレットを開く"
+
+#: src/worker.rs:1184
+msgid "The merged notes are final: building the payment."
+msgstr "統合したノートが確定しました:支払いを作成中。"
+
+#: src/worker.rs:1195
+msgid "Merging small notes first: several payment proofs, then the exact note."
+msgstr "先に小額ノートを統合中:複数の支払い証明、そして正確なノート。"
+
+#: src/worker.rs:1429 src/worker.rs:1433
+msgid "Fast prover"
+msgstr "高速プルーバー"
+
+#: src/worker.rs:1510
+#, c-format
+msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
+msgstr "リカバリーフレーズからウォレットを復元しました。{}再度サインインすると支払いが見つかります。"
+
+#: src/worker.rs:1541
+msgid "Signed in."
+msgstr "サインインしました。"
+
+#: src/worker.rs:1541
+#, c-format
+msgid "Signed in. {}."
+msgstr "サインインしました。{}。"
+
+#: src/worker.rs:1559
+#, c-format
+msgid "Backup written to {} and recovery key to {}. Store them offline, in different places."
+msgstr "バックアップを {}、リカバリーキーを {} に書き込みました。オフラインの別々の場所に保管してください。"
+
+#: src/worker.rs:1567 src/worker.rs:1582
+msgid "Settings saved."
+msgstr "設定を保存しました。"
+
+#: src/worker.rs:1587
+msgid "Contact added."
+msgstr "連絡先を追加しました。"
+
+#: src/worker.rs:1591
+msgid "Contact saved."
+msgstr "連絡先を保存しました。"
+
+#: src/worker.rs:1595
+#, c-format
+msgid "Deleted {}."
+msgstr "{}を削除しました。"
+
+#: src/worker.rs:1616
+#, c-format
+msgid "New address #{} ready. Payments to it arrive in this wallet."
+msgstr "新しいアドレス #{} の準備ができました。入金はこのウォレットに届きます。"
+
+#: src/worker.rs:1644
+msgid "Prover saved. Send is available."
+msgstr "プルーバーを保存しました。送金できます。"
+
+#: src/worker.rs:1714
+msgid "Auto attest is off."
+msgstr "自動証明はオフです。"
+
+#: src/worker.rs:1732
+msgid "The mainnet address needs the payment prover. Set it up in Settings first"
+msgstr "メインネットアドレスには支払いプルーバーが必要です。先に設定で設定してください"
+
+#: src/worker.rs:1747
+#, c-format
+msgid "Not a valid payment: {}"
+msgstr "有効な支払いではありません:{}"
+
+#: src/worker.rs:1764
+#, c-format
+msgid "{} view key saved to {}. It shows your payment history to whoever holds it. It can never spend."
+msgstr "{} ビューキーを {} に保存しました。持つ人に支払い履歴が見えます。使用はできません。"
+
+#: src/worker.rs:1765
+msgid "Full"
+msgstr "すべて"
+
+#: src/worker.rs:1765
+msgid "Incoming"
+msgstr "受取"
+
+#: src/worker.rs:1808
+msgid "This network needs the payment prover to make a wallet. Set it up in Settings first"
+msgstr "このネットワークでウォレットを作るには支払いプルーバーが必要です。先に設定で設定してください"
+
+#: src/worker.rs:1836
+msgid "Wallet created. Export a backup from Settings and store it offline."
+msgstr "ウォレットを作成しました。設定でバックアップを書き出し、オフラインで保管してください。"
+
+#: src/worker.rs:1837
+#, c-format
+msgid "Wallet created. Backup written to {} and recovery key to {}. Store them offline, in different places."
+msgstr "ウォレットを作成しました。バックアップを {}、リカバリーキーを {} に書き込みました。オフラインの別々の場所に保管してください。"
+
+#: src/worker.rs:1838
+#, c-format
+msgid "Wallet created, but the backup was not written ({}). Export one from Settings."
+msgstr "ウォレットを作成しましたが、バックアップを書き込めませんでした({})。設定から書き出してください。"
+
+#: src/worker.rs:1869
+msgid "Wallet restored with 1 bond. Syncing to find its notes and claims"
+msgstr "1 ボンドでウォレットを復元しました。ノートと請求を探すため同期中"
+
+#: src/worker.rs:1871
+#, c-format
+msgid "Wallet restored with {} bonds. Syncing to find its notes and claims"
+msgstr "{} ボンドでウォレットを復元しました。ノートと請求を探すため同期中"
+
+#: src/worker.rs:1874
+msgid "Wallet restored. Syncing to find its notes"
+msgstr "ウォレットを復元しました。ノートを探すため同期中"
+
+#: src/worker.rs:244
+#, c-format
+msgid "Preparing, ready in about {} min"
+msgstr "準備中、約 {} 分で完了"
+
+#: src/worker.rs:470
+#, c-format
+msgid "Bond {}, preparing its note"
+msgstr "ボンド {}、ノートを準備中"
+
+#: src/worker.rs:472
+#, c-format
+msgid "Bond {}, creating it"
+msgstr "ボンド {}、作成中"
+
+#: src/worker.rs:568
+msgid "Auto attest is already on."
+msgstr "自動証明はすでにオンです。"
+
+#: src/worker.rs:578
+#, c-format
+msgid "Auto attest on. {}."
+msgstr "自動証明をオンにしました。{}。"
+
+#: src/worker.rs:582
+#, c-format
+msgid "Auto attest is on. {}."
+msgstr "自動証明はオンです。{}。"
+
+#: src/worker.rs:669
+msgid "Preparing its note"
+msgstr "ノートを準備中"
+
+#: src/worker.rs:774
+#, c-format
+msgid "{} bonds submitted."
+msgstr "{} ボンドを送信しました。"
+
+#: src/worker.rs:775
+#, c-format
+msgid "{} bonds submitted. Turn on auto attest to earn rewards."
+msgstr "{} ボンドを送信しました。報酬を得るには自動証明をオンにしてください。"
+
+#: src/worker.rs:777 src/worker.rs:1664
+msgid "Stake stopped."
+msgstr "ステークを停止しました。"
+
+#: src/worker.rs:799
+#, c-format
+msgid "Unstaking bond #{}. Withdraw from epoch {}."
+msgstr "ボンド #{} をアンステーク中。エポック {} から引き出せます。"
+
+#: src/worker.rs:816
+#, c-format
+msgid "Withdrawing bond #{}. It returns to your balance once final."
+msgstr "ボンド #{} を引き出し中。確定すると残高に戻ります。"
+
+#: src/worker.rs:857
+#, c-format
+msgid "Signed out after {} minutes without activity. The wallet's decryption key was wiped from memory. Sign in to continue."
+msgstr "{} 分間操作がなかったためサインアウトしました。ウォレットの復号鍵はメモリから消去されました。続けるにはサインインしてください。"
+
+#: ui/app.slint:137 ui/nav.slint:279 ui/pages/balance.slint:153
+msgid "Receive"
+msgstr "受取"
+
+#: ui/app.slint:137 ui/nav.slint:282 ui/pages/settings.slint:57
+msgid "Settings"
+msgstr "設定"
+
+#: ui/app.slint:137 ui/nav.slint:278 ui/pages/balance.slint:152
+msgid "Send"
+msgstr "送金"
+
+#: ui/app.slint:188
+msgid "Quit z0"
+msgstr "z0を終了"
+
+#: ui/app.slint:192
+msgid "Quit z0?"
+msgstr "z0を終了しますか?"
+
+#: ui/app.slint:194
+msgid "Your bonds stop attesting while z0 is closed."
+msgstr "z0を閉じている間、ボンドの証明は停止します。"
+
+#: ui/app.slint:201
+msgid "Keep running"
+msgstr "実行を続ける"
+
+#: ui/app.slint:202 src/tray.rs:7
+msgid "Quit"
+msgstr "終了"
+
+#: ui/components.slint:1087
+#, c-format
+msgid "Strength: {}"
+msgstr "強度:{}"
+
+#: ui/components.slint:1287 ui/pages/contacts.slint:126
+#, c-format
+msgid "Fingerprint {}"
+msgstr "フィンガープリント {}"
+
+#: ui/components.slint:1318
+msgid "On the roadmap"
+msgstr "開発予定"
+
+#: ui/components.slint:517 ui/components.slint:629 ui/components.slint:739
+msgid "Copy"
+msgstr "コピー"
+
+#: ui/components.slint:519 ui/pages/contacts.slint:49
+msgid "Copied"
+msgstr "コピー済み"
+
+#: ui/components.slint:624 ui/components.slint:738
+msgid "Cut"
+msgstr "切り取り"
+
+#: ui/components.slint:634 ui/components.slint:740 ui/pages/send.slint:349
+msgid "Paste"
+msgstr "貼り付け"
+
+#: ui/components.slint:639 ui/components.slint:741
+msgid "Select all"
+msgstr "すべて選択"
+
+#: ui/components.slint:681
+msgid "Hide passphrase"
+msgstr "パスフレーズを隠す"
+
+#: ui/components.slint:681
+msgid "Show passphrase"
+msgstr "パスフレーズを表示"
+
+#: ui/components.slint:830
+msgid "Browse"
+msgstr "参照"
+
+#: ui/nav.slint:190
+msgid "Wallet"
+msgstr "ウォレット"
+
+#: ui/nav.slint:209
+msgid "APPEARANCE"
+msgstr "外観"
+
+#: ui/nav.slint:212 ui/pages/settings.slint:404 ui/pages/settings.slint:410
+msgid "Theme"
+msgstr "テーマ"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "System"
+msgstr "システム"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "Light"
+msgstr "ライト"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "Dark"
+msgstr "ダーク"
+
+#: ui/nav.slint:222 ui/pages/contacts.slint:90 ui/pages/receive.slint:549
+msgid "Contacts"
+msgstr "連絡先"
+
+#: ui/nav.slint:223
+msgid "About z0 Wallet"
+msgstr "z0 ウォレットについて"
+
+#: ui/nav.slint:224 ui/pages/settings.slint:477
+msgid "Sign out"
+msgstr "サインアウト"
+
+#: ui/nav.slint:250
+msgid "Main navigation"
+msgstr "メインナビゲーション"
+
+#: ui/nav.slint:274 ui/state.slint:115 ui/pages/about.slint:35
+msgid "z0 Wallet"
+msgstr "z0 ウォレット"
+
+#: ui/nav.slint:277 ui/pages/balance.slint:394
+msgid "Balance"
+msgstr "残高"
+
+#: ui/nav.slint:280 ui/pages/stake.slint:100 ui/pages/stake.slint:255
+msgid "Stake"
+msgstr "ステーク"
+
+#: ui/nav.slint:281 ui/pages/placeholders.slint:14
+msgid "Vault"
+msgstr "ボールト"
+
+#: ui/nav.slint:300
+msgid "Payment in progress, open Send"
+msgstr "支払い処理中。送金を開く"
+
+#: ui/nav.slint:302
+#, c-format
+msgid "Sending {}%"
+msgstr "送信中 {}%"
+
+#: ui/nav.slint:302 ui/nav.slint:302 ui/pages/balance.slint:244
+msgid "Sending"
+msgstr "送信中"
+
+#: ui/nav.slint:351
+msgid "More: contacts, theme, about, sign out"
+msgstr "その他:連絡先、テーマ、情報、サインアウト"
+
+#: ui/nav.slint:40
+msgid "coming soon"
+msgstr "近日公開"
+
+#: ui/pages/about.slint:19 ui/pages/settings.slint:475
+msgid "About"
+msgstr "情報"
+
+#: ui/pages/about.slint:30
+msgid "z0 logo"
+msgstr "z0 ロゴ"
+
+#: ui/pages/about.slint:36
+msgid "Private post-quantum cash, desktop"
+msgstr "プライベートな耐量子キャッシュ(デスクトップ版)"
+
+#: ui/pages/about.slint:40
+#, c-format
+msgid "v{}"
+msgstr "v{}"
+
+#: ui/pages/about.slint:49
+#, c-format
+msgid "{}: not for value"
+msgstr "{}:価値なし"
+
+#: ui/pages/about.slint:54
+msgid "Proof parameters"
+msgstr "証明パラメータ"
+
+#: ui/pages/about.slint:60
+msgid "Licences"
+msgstr "ライセンス"
+
+#: ui/pages/about.slint:61
+msgid "z0 Wallet: MIT licence."
+msgstr "z0 ウォレット:MIT ライセンス。"
+
+#: ui/pages/about.slint:62
+msgid "The interface is built with Slint, used under the Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0."
+msgstr "UIは Slint で構築され、Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0 の下で使用されています。"
+
+#: ui/pages/balance.slint:104
+msgid "TOTAL BALANCE"
+msgstr "合計残高"
+
+#: ui/pages/balance.slint:136
+#, c-format
+msgid "Total balance {0} {1}"
+msgstr "合計残高 {0} {1}"
+
+#: ui/pages/balance.slint:175 ui/pages/balance.slint:188 ui/pages/balance.slint:244
+msgid "Spendable"
+msgstr "使用可能"
+
+#: ui/pages/balance.slint:176 ui/pages/balance.slint:189 ui/pages/receive.slint:252
+msgid "Confirming"
+msgstr "承認待ち"
+
+#: ui/pages/balance.slint:177 ui/pages/balance.slint:190 ui/pages/stake.slint:412
+msgid "Maturing"
+msgstr "成熟中"
+
+#: ui/pages/balance.slint:180
+#, c-format
+msgid "{}, coins have no value"
+msgstr "{}、コインに価値はありません"
+
+#: ui/pages/balance.slint:244 ui/pages/balance.slint:318 src/model.rs:178
+msgid "Spent"
+msgstr "使用済み"
+
+#: ui/pages/balance.slint:248
+#, c-format
+msgid "{0} {1} {2}, block {3}, {4}"
+msgstr "{0} {1} {2}、ブロック {3}、{4}"
+
+#: ui/pages/balance.slint:267
+msgid "Mining reward"
+msgstr "マイニング報酬"
+
+#: ui/pages/balance.slint:267
+msgid "Development reward"
+msgstr "開発報酬"
+
+#: ui/pages/balance.slint:267
+msgid "Staking claim"
+msgstr "ステーク請求"
+
+#: ui/pages/balance.slint:268 src/model.rs:143
+msgid "Payment sent"
+msgstr "送金済み"
+
+#: ui/pages/balance.slint:268 src/model.rs:159
+msgid "Change"
+msgstr "おつり"
+
+#: ui/pages/balance.slint:268
+msgid "Payment received"
+msgstr "受取済み"
+
+#: ui/pages/balance.slint:274 src/model.rs:142 src/model.rs:158
+msgid "Pending"
+msgstr "保留中"
+
+#: ui/pages/balance.slint:274
+#, c-format
+msgid "Block {}"
+msgstr "ブロック {}"
+
+#: ui/pages/balance.slint:341
+msgid "Copy a payment proof for this payment"
+msgstr "この支払いの支払い証明をコピー"
+
+#: ui/pages/balance.slint:395
+msgid "Rewards and payments found on this computer."
+msgstr "このコンピューターで見つかった報酬と支払い。"
+
+#: ui/pages/balance.slint:401
+#, c-format
+msgid "Synced {}"
+msgstr "同期済み {}"
+
+#: ui/pages/balance.slint:407 src/model.rs:1039
+msgid "Syncing"
+msgstr "同期中"
+
+#: ui/pages/balance.slint:407
+msgid "Sync now"
+msgstr "今すぐ同期"
+
+#: ui/pages/balance.slint:428
+msgid "SPENDABLE NOW"
+msgstr "今すぐ使用可能"
+
+#: ui/pages/balance.slint:430
+#, c-format
+msgid "One payment can send up to {0} {1}."
+msgstr "1回の支払いで最大 {0} {1} まで送れます。"
+
+#: ui/pages/balance.slint:435
+msgid "MATURING"
+msgstr "成熟中"
+
+#: ui/pages/balance.slint:437
+#, c-format
+msgid "Rewards unlock {} after their block, so a reorganisation cannot take them back."
+msgstr "報酬はブロックの {} 後にロック解除されるため、再編成で取り消されません。"
+
+#: ui/pages/balance.slint:442
+msgid "YOUR NODE"
+msgstr "ノード"
+
+#: ui/pages/balance.slint:466
+#, c-format
+msgid "Maturing rewards unlock {} after their block."
+msgstr "成熟中の報酬はブロックの {} 後にロック解除されます。"
+
+#: ui/pages/balance.slint:479
+msgid "Activity"
+msgstr "アクティビティ"
+
+#: ui/pages/balance.slint:484
+msgid "Mining"
+msgstr "マイニング"
+
+#: ui/pages/balance.slint:484 src/format.rs:124
+msgid "Development"
+msgstr "開発"
+
+#: ui/pages/balance.slint:484 src/format.rs:125 src/worker.rs:475
+msgid "Staking"
+msgstr "ステーキング"
+
+#: ui/pages/balance.slint:484
+msgid "Received"
+msgstr "受取"
+
+#: ui/pages/balance.slint:511
+msgid "Could not reach the network"
+msgstr "ネットワークに接続できません"
+
+#: ui/pages/balance.slint:512
+#, c-format
+msgid "{}. Check the node in Settings."
+msgstr "{}。設定でノードを確認してください。"
+
+#: ui/pages/balance.slint:513
+msgid "Try again"
+msgstr "再試行"
+
+#: ui/pages/balance.slint:518
+msgid "No activity yet"
+msgstr "アクティビティはまだありません"
+
+#: ui/pages/balance.slint:519
+msgid "Share your z0 address to receive a payment, or give its raw hex to a miner or pool as the payout. Rewards and payments appear here after the next sync."
+msgstr "z0 アドレスを共有して受け取るか、その生の hex をマイナーやプールに支払先として渡します。報酬と支払いは次回の同期後にここへ表示されます。"
+
+#: ui/pages/balance.slint:520
+msgid "Show my address"
+msgstr "アドレスを表示"
+
+#: ui/pages/contacts.slint:100
+msgid "Add"
+msgstr "追加"
+
+#: ui/pages/contacts.slint:100
+msgid "Add contact"
+msgstr "連絡先を追加"
+
+#: ui/pages/contacts.slint:112
+msgid "New contact"
+msgstr "新規連絡先"
+
+#: ui/pages/contacts.slint:112
+msgid "Edit contact"
+msgstr "連絡先を編集"
+
+#: ui/pages/contacts.slint:116
+msgid "NAME"
+msgstr "名前"
+
+#: ui/pages/contacts.slint:119 ui/pages/send.slint:509
+msgid "Contact name"
+msgstr "連絡先名"
+
+#: ui/pages/contacts.slint:120
+msgid "e.g. Alice or Mining pool"
+msgstr "例:Alice、マイニングプール"
+
+#: ui/pages/contacts.slint:124
+msgid "Z0 ADDRESS"
+msgstr "Z0 アドレス"
+
+#: ui/pages/contacts.slint:127
+msgid "Paste it from the other wallet's Receive page. Older hex identities are converted. Compare the fingerprint with its owner."
+msgstr "相手のウォレットの受取ページから貼り付けます。古い hex ID は変換されます。フィンガープリントを所有者と照合してください。"
+
+#: ui/pages/contacts.slint:130
+msgid "Z0 address"
+msgstr "Z0 アドレス"
+
+#: ui/pages/contacts.slint:143 ui/pages/receive.slint:307 ui/pages/receive.slint:443
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: ui/pages/contacts.slint:148
+msgid "Save contact"
+msgstr "連絡先を保存"
+
+#: ui/pages/contacts.slint:166
+msgid "Search contacts"
+msgstr "連絡先を検索"
+
+#: ui/pages/contacts.slint:168
+msgid "Search by name, fingerprint or address"
+msgstr "名前、フィンガープリント、アドレスで検索"
+
+#: ui/pages/contacts.slint:176
+msgid "No contacts yet"
+msgstr "連絡先はまだありません"
+
+#: ui/pages/contacts.slint:177
+msgid "Save the z0 addresses of people and pools you pay. Send lets you pick them by name, and shows their fingerprint so you can check it."
+msgstr "支払う相手やプールの z0 アドレスを保存します。送金時に名前で選べ、フィンガープリントも表示されます。"
+
+#: ui/pages/contacts.slint:178
+msgid "Add your first contact"
+msgstr "最初の連絡先を追加"
+
+#: ui/pages/contacts.slint:183
+msgid "No match"
+msgstr "一致なし"
+
+#: ui/pages/contacts.slint:184
+#, c-format
+msgid "No contact's name, fingerprint or address contains \"{}\"."
+msgstr "名前、フィンガープリント、アドレスに「{}」を含む連絡先はありません。"
+
+#: ui/pages/contacts.slint:42
+#, c-format
+msgid "Delete {}?"
+msgstr "{}を削除しますか?"
+
+#: ui/pages/contacts.slint:43
+msgid "Delete"
+msgstr "削除"
+
+#: ui/pages/contacts.slint:44
+msgid "Keep"
+msgstr "残す"
+
+#: ui/pages/contacts.slint:50
+#, c-format
+msgid "Copy {}'s address"
+msgstr "{}のアドレスをコピー"
+
+#: ui/pages/contacts.slint:51
+#, c-format
+msgid "Edit {}"
+msgstr "{}を編集"
+
+#: ui/pages/contacts.slint:52
+#, c-format
+msgid "Delete {}"
+msgstr "{}を削除"
+
+#: ui/pages/contacts.slint:91
+msgid "People and pools you pay, by name. Saved encrypted next to your wallet file."
+msgstr "名前で支払う相手とプール。ウォレットファイルの横に暗号化して保存されます。"
+
+#: ui/pages/phrase.slint:108
+msgid "These words are this wallet. With them you can restore it on any computer, even without this file or its passphrase, and so can anyone who sees them. Write them on paper, in order, and keep the paper offline."
+msgstr "これらの語がこのウォレットです。このファイルやパスフレーズがなくても、どのコンピューターでも復元でき、見た人も同様です。紙に順番どおり書き、オフラインで保管してください。"
+
+#: ui/pages/phrase.slint:113
+msgid "Keep them safe"
+msgstr "安全に保管"
+
+#: ui/pages/phrase.slint:114
+msgid "Anyone with these words owns this wallet. Paper is safest. If you copy them, paste them only somewhere you trust."
+msgstr "この語を持つ人がウォレットを所有します。紙が最も安全です。コピーした場合は、信頼できる場所にのみ貼り付けてください。"
+
+#: ui/pages/phrase.slint:120
+msgid "Copy words"
+msgstr "語をコピー"
+
+#: ui/pages/phrase.slint:126
+msgid "I wrote them down"
+msgstr "書き留めました"
+
+#: ui/pages/phrase.slint:126 ui/pages/send.slint:100
+msgid "Done"
+msgstr "完了"
+
+#: ui/pages/phrase.slint:14
+#, c-format
+msgid "Recovery phrase, {} words"
+msgstr "リカバリーフレーズ、{}語"
+
+#: ui/pages/phrase.slint:141
+msgid "Type these words from your paper to confirm it is complete and in order."
+msgstr "紙の語を入力して、漏れなく順番どおりか確認します。"
+
+#: ui/pages/phrase.slint:145 ui/pages/phrase.slint:149 ui/pages/phrase.slint:153
+#, c-format
+msgid "WORD #{}"
+msgstr "語 #{}"
+
+#: ui/pages/phrase.slint:146 ui/pages/phrase.slint:150 ui/pages/phrase.slint:154
+#, c-format
+msgid "Word {}"
+msgstr "語 {}"
+
+#: ui/pages/phrase.slint:159
+msgid "That does not match"
+msgstr "一致しません"
+
+#: ui/pages/phrase.slint:160
+msgid "Check your paper, or go back and copy the words again."
+msgstr "紙を確認するか、戻って語をもう一度コピーしてください。"
+
+#: ui/pages/phrase.slint:166
+msgid "Show the words again"
+msgstr "語をもう一度表示"
+
+#: ui/pages/phrase.slint:171
+msgid "Confirm"
+msgstr "確認"
+
+#: ui/pages/phrase.slint:87 ui/pages/settings.slint:159 ui/pages/welcome.slint:519
+msgid "Recovery phrase"
+msgstr "リカバリーフレーズ"
+
+#: ui/pages/phrase.slint:92 ui/pages/receive.slint:303 ui/pages/receive.slint:304
+msgid "Passphrase"
+msgstr "パスフレーズ"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "Backup"
+msgstr "バックアップ"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "24 words"
+msgstr "24語"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "Check"
+msgstr "確認"
+
+#: ui/pages/phrase.slint:97
+msgid "Write down your 24 words"
+msgstr "24語を書き留める"
+
+#: ui/pages/phrase.slint:97
+msgid "Your recovery phrase"
+msgstr "リカバリーフレーズ"
+
+#: ui/pages/phrase.slint:97
+msgid "Check three words"
+msgstr "3語を確認"
+
+#: ui/pages/placeholders.slint:15
+msgid "Protected funds that take time or more than one approval to move."
+msgstr "移動に時間や複数の承認が必要な保護された資金。"
+
+#: ui/pages/placeholders.slint:19
+msgid "Vault is coming after private payments"
+msgstr "ボールトはプライベート支払いの後に提供されます"
+
+#: ui/pages/placeholders.slint:20
+msgid "Time-locked and multi-party protected coins: a waiting period, or a second device's approval, before they can move."
+msgstr "タイムロックとマルチパーティで保護されたコイン:移動前に待機期間、または別デバイスの承認が必要です。"
+
+#: ui/pages/receive.slint:104
+msgid "Raw hex"
+msgstr "生の hex"
+
+#: ui/pages/receive.slint:104 ui/pages/receive.slint:523
+msgid "Copy raw hex"
+msgstr "生の hex をコピー"
+
+#: ui/pages/receive.slint:127
+msgid "Hide full address"
+msgstr "完全なアドレスを隠す"
+
+#: ui/pages/receive.slint:127
+msgid "Advanced"
+msgstr "詳細"
+
+#: ui/pages/receive.slint:134
+msgid "FULL ADDRESS"
+msgstr "完全なアドレス"
+
+#: ui/pages/receive.slint:135
+#, c-format
+msgid "{} characters"
+msgstr "{} 文字"
+
+#: ui/pages/receive.slint:157
+msgid "Full z0 address"
+msgstr "完全な z0 アドレス"
+
+#: ui/pages/receive.slint:162
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
+msgstr "設計上長くなります:耐量子 (ML-KEM-1024) 公開鍵を含み、支払いをあなたに結び付ける情報はチェーン上に公開されません。読みやすく5文字ごとに区切っています。コピーすると空白なしになります。"
+
+#: ui/pages/receive.slint:180
+msgid "Request a payment"
+msgstr "支払いを請求"
+
+#: ui/pages/receive.slint:183
+msgid "Make a link that fills in this address and, if you like, the amount. The name and message are shown to the payer only. They never go on chain."
+msgstr "このアドレスと、任意で金額を入力済みにしたリンクを作成します。名前とメッセージは支払人にのみ表示され、チェーン上には載りません。"
+
+#: ui/pages/receive.slint:188 ui/pages/receive.slint:198
+msgid "AMOUNT (OPTIONAL)"
+msgstr "金額(任意)"
+
+#: ui/pages/receive.slint:189 ui/pages/receive.slint:199
+msgid "Requested amount"
+msgstr "請求金額"
+
+#: ui/pages/receive.slint:193 ui/pages/receive.slint:202
+msgid "FROM (YOUR NAME)"
+msgstr "差出人(あなたの名前)"
+
+#: ui/pages/receive.slint:194 ui/pages/receive.slint:203
+msgid "Requester name"
+msgstr "請求者名"
+
+#: ui/pages/receive.slint:194 ui/pages/receive.slint:203
+msgid "e.g. Alex"
+msgstr "例:Alex"
+
+#: ui/pages/receive.slint:206
+msgid "MESSAGE (OPTIONAL)"
+msgstr "メッセージ(任意)"
+
+#: ui/pages/receive.slint:207
+msgid "Message"
+msgstr "メッセージ"
+
+#: ui/pages/receive.slint:207
+msgid "e.g. Order 42"
+msgstr "例:注文 42"
+
+#: ui/pages/receive.slint:228
+msgid "Payment link"
+msgstr "支払いリンク"
+
+#: ui/pages/receive.slint:230
+msgid "Copy link"
+msgstr "リンクをコピー"
+
+#: ui/pages/receive.slint:234
+msgid "Send the link as text (chat, e-mail, invoice). The QR code above holds the address only: with an amount and a message the link is too long for one QR code."
+msgstr "リンクをテキスト(チャット、メール、請求書)で送ります。上の QR コードにはアドレスのみ含まれます。金額とメッセージ付きのリンクは QR コード1つには長すぎます。"
+
+#: ui/pages/receive.slint:249 ui/pages/settings.slint:391
+msgid "Short address"
+msgstr "短縮アドレス"
+
+#: ui/pages/receive.slint:252
+msgid "Status unavailable"
+msgstr "状態を取得できません"
+
+#: ui/pages/receive.slint:252
+msgid "Not usable yet"
+msgstr "まだ使えません"
+
+#: ui/pages/receive.slint:271
+msgid "Confirming registration. The short address is ready once it is final, in about 10 minutes."
+msgstr "登録を確認中です。確定すると短縮アドレスが使えます(約10分)。"
+
+#: ui/pages/receive.slint:272
+msgid "The node did not answer. The status returns when the node is reachable."
+msgstr "ノードが応答しませんでした。ノードに接続できると状態が戻ります。"
+
+#: ui/pages/receive.slint:273
+#, c-format
+msgid "Receive your first Z0 at the full address above. The short address is then created for {} Z0."
+msgstr "上の完全なアドレスで最初の Z0 を受け取ってください。その後 {} Z0 で短縮アドレスを作成します。"
+
+#: ui/pages/receive.slint:274
+#, c-format
+msgid "Creating it costs {} Z0. Receive your first Z0 at the full address above."
+msgstr "作成には {} Z0 かかります。上の完全なアドレスで最初の Z0 を受け取ってください。"
+
+#: ui/pages/receive.slint:280
+msgid "A shorter address for receiving Z0 in this wallet. Your full address keeps working."
+msgstr "このウォレットでの Z0 受取用の短いアドレスです。完全なアドレスも引き続き使えます。"
+
+#: ui/pages/receive.slint:283 ui/pages/receive.slint:315
+msgid "Create short address"
+msgstr "短縮アドレスを作成"
+
+#: ui/pages/receive.slint:29
+#, c-format
+msgid "QR code of {}"
+msgstr "{} の QR コード"
+
+#: ui/pages/receive.slint:293
+msgid "Registration burn"
+msgstr "登録バーン"
+
+#: ui/pages/receive.slint:293 ui/pages/receive.slint:294 ui/pages/receive.slint:295
+#, c-format
+msgid "{} Z0"
+msgstr "{} Z0"
+
+#: ui/pages/receive.slint:294 ui/pages/send.slint:680
+msgid "Network fee"
+msgstr "ネットワーク手数料"
+
+#: ui/pages/receive.slint:295 ui/pages/send.slint:682
+msgid "Total"
+msgstr "合計"
+
+#: ui/pages/receive.slint:398
+msgid "Your addresses"
+msgstr "あなたのアドレス"
+
+#: ui/pages/receive.slint:402
+msgid "New address"
+msgstr "新規アドレス"
+
+#: ui/pages/receive.slint:41
+msgid "Scan with a z0 wallet"
+msgstr "z0 ウォレットでスキャン"
+
+#: ui/pages/receive.slint:410
+msgid "Give each payer their own address to tell their payments apart. All of them pay into this wallet. Someone who holds two of your addresses can tell they belong together."
+msgstr "支払人ごとに専用アドレスを渡すと、支払いを区別できます。すべてこのウォレットに入金されます。2つのアドレスを持つ人は、それらが同じ持ち主だと分かります。"
+
+#: ui/pages/receive.slint:418
+msgid "LABEL (ONLY YOU SEE IT)"
+msgstr "ラベル(自分だけに表示)"
+
+#: ui/pages/receive.slint:419
+msgid "e.g. Shop, Alice, Pool payouts"
+msgstr "例:店、Alice、プール支払い"
+
+#: ui/pages/receive.slint:419
+msgid "Address label"
+msgstr "アドレスラベル"
+
+#: ui/pages/receive.slint:422 ui/pages/send.slint:692 ui/pages/stake.slint:229
+msgid "PASSPHRASE"
+msgstr "パスフレーズ"
+
+#: ui/pages/receive.slint:423
+msgid "Deriving an address needs the keys for a moment."
+msgstr "アドレスの導出には一時的に鍵が必要です。"
+
+#: ui/pages/receive.slint:451
+msgid "Create address"
+msgstr "アドレスを作成"
+
+#: ui/pages/receive.slint:478
+msgid "Mainnet address"
+msgstr "メインネットアドレス"
+
+#: ui/pages/receive.slint:498
+msgid "Show"
+msgstr "表示"
+
+#: ui/pages/receive.slint:522
+msgid "Copy short address"
+msgstr "短縮アドレスをコピー"
+
+#: ui/pages/receive.slint:545
+msgid "Share an address with a payer, a miner or a pool. Payments arrive privately."
+msgstr "アドレスを支払人、マイナー、プールに共有します。支払いはプライベートに届きます。"
+
+#: ui/pages/receive.slint:589
+#, c-format
+msgid "{} address"
+msgstr "{} アドレス"
+
+#: ui/pages/receive.slint:68
+msgid "YOUR SHORT ADDRESS"
+msgstr "短縮アドレス"
+
+#: ui/pages/receive.slint:68
+msgid "YOUR Z0 ADDRESS"
+msgstr "Z0 アドレス"
+
+#: ui/pages/receive.slint:68
+#, c-format
+msgid "RECEIVE ADDRESS #{}"
+msgstr "受取アドレス #{}"
+
+#: ui/pages/receive.slint:85
+msgid "FINGERPRINT"
+msgstr "フィンガープリント"
+
+#: ui/pages/receive.slint:90
+msgid "The start and end of the address. The payer must see exactly these groups before paying: compare side by side or read them aloud."
+msgstr "アドレスの先頭と末尾です。支払人は支払う前にこのグループを必ず確認します。並べて比較するか読み上げてください。"
+
+#: ui/pages/receive.slint:98 ui/pages/receive.slint:521
+msgid "Copy address"
+msgstr "アドレスをコピー"
+
+#: ui/pages/send.slint:100
+msgid "Build"
+msgstr "作成"
+
+#: ui/pages/send.slint:100 ui/pages/send.slint:259
+msgid "Prove"
+msgstr "証明"
+
+#: ui/pages/send.slint:100
+msgid "Submit"
+msgstr "送信"
+
+#: ui/pages/send.slint:110
+msgid "Runs in the background. You can leave this page and keep using the wallet. Cancel stops it and nothing is sent."
+msgstr "バックグラウンドで実行されます。このページを離れてもウォレットを使えます。キャンセルすると停止し、何も送られません。"
+
+#: ui/pages/send.slint:136
+msgid "Cancel payment"
+msgstr "支払いをキャンセル"
+
+#: ui/pages/send.slint:141
+msgid "Send another"
+msgstr "続けて送金"
+
+#: ui/pages/send.slint:141
+msgid "Close"
+msgstr "閉じる"
+
+#: ui/pages/send.slint:147
+msgid "Back to the payment"
+msgstr "支払いに戻る"
+
+#: ui/pages/send.slint:18
+msgid "Private by design"
+msgstr "設計からプライベート"
+
+#: ui/pages/send.slint:229
+msgid "A private payment to another z0 wallet: the amount and both parties are encrypted on chain."
+msgstr "別の z0 ウォレットへのプライベート支払い:金額と双方の情報はチェーン上で暗号化されます。"
+
+#: ui/pages/send.slint:259
+msgid "Details"
+msgstr "詳細"
+
+#: ui/pages/send.slint:259
+msgid "Review"
+msgstr "確認"
+
+#: ui/pages/send.slint:266
+msgid "Set up the payment prover first"
+msgstr "先に支払いプルーバーを設定してください"
+
+#: ui/pages/send.slint:267
+msgid "Each payment is proved on this computer before it is sent, so no one else ever holds your keys. Settings shows the prover and what it needs."
+msgstr "各支払いは送信前にこのコンピューターで証明されるため、鍵を持つ人は他にいません。設定でプルーバーと必要なものを確認できます。"
+
+#: ui/pages/send.slint:270
+msgid "Open Settings"
+msgstr "設定を開く"
+
+#: ui/pages/send.slint:28
+#, c-format
+msgid "Pay {0}, {1}"
+msgstr "{0} に支払い、{1}"
+
+#: ui/pages/send.slint:296
+msgid "TO"
+msgstr "宛先"
+
+#: ui/pages/send.slint:298
+msgid "Manage contacts"
+msgstr "連絡先を管理"
+
+#: ui/pages/send.slint:328
+msgid "Choose another recipient"
+msgstr "別の宛先を選択"
+
+#: ui/pages/send.slint:336
+msgid "Recipient"
+msgstr "宛先"
+
+#: ui/pages/send.slint:338
+msgid "Paste an address or a z0: link, or search your contacts"
+msgstr "アドレスまたは z0: リンクを貼り付けるか、連絡先を検索"
+
+#: ui/pages/send.slint:338
+#, c-format
+msgid "Paste a z0 address ({}) or a z0: payment link"
+msgstr "z0 アドレス({})または z0: 支払いリンクを貼り付け"
+
+#: ui/pages/send.slint:358
+msgid "Pick from contacts"
+msgstr "連絡先から選択"
+
+#: ui/pages/send.slint:380
+#, c-format
+msgid "No contact matches \"{}\""
+msgstr "\"{}\"に一致する連絡先はありません"
+
+#: ui/pages/send.slint:380
+msgid "YOUR CONTACTS"
+msgstr "連絡先"
+
+#: ui/pages/send.slint:380
+msgid "MATCHING CONTACTS"
+msgstr "一致する連絡先"
+
+#: ui/pages/send.slint:402
+#, c-format
+msgid "Valid address, {}"
+msgstr "有効なアドレス、{}"
+
+#: ui/pages/send.slint:411
+msgid "Save to contacts"
+msgstr "連絡先に保存"
+
+#: ui/pages/send.slint:431
+#, c-format
+msgid "This payment link cannot be used: {}"
+msgstr "この支払いリンクは使用できません:{}"
+
+#: ui/pages/send.slint:445
+#, c-format
+msgid "Payment request {0} {1}"
+msgstr "支払い請求 {0} {1}"
+
+#: ui/pages/send.slint:468
+#, c-format
+msgid "Payment request from {}"
+msgstr "{} からの支払い請求"
+
+#: ui/pages/send.slint:468
+msgid "Payment request"
+msgstr "支払い請求"
+
+#: ui/pages/send.slint:479
+msgid "Clear the payment link"
+msgstr "支払いリンクを消去"
+
+#: ui/pages/send.slint:491
+#, c-format
+msgid "It asks for {0} {1}. "
+msgstr "{0} {1} の請求です。 "
+
+#: ui/pages/send.slint:491
+msgid "It names no amount: enter one below. "
+msgstr "金額の指定なし:下に入力してください。 "
+
+#: ui/pages/send.slint:492
+msgid "Check the fingerprint with the payee."
+msgstr "フィンガープリントを受取人と照合してください。"
+
+#: ui/pages/send.slint:492
+msgid "The name and message come from the link, not from the chain: check the fingerprint with the payee."
+msgstr "名前とメッセージはリンクのもので、チェーンのものではありません:フィンガープリントを受取人と照合してください。"
+
+#: ui/pages/send.slint:504
+msgid "SAVE AS CONTACT"
+msgstr "連絡先として保存"
+
+#: ui/pages/send.slint:510
+msgid "Name, e.g. Alice or Mining pool"
+msgstr "名前、例:Alice、マイニングプール"
+
+#: ui/pages/send.slint:518
+msgid "Save"
+msgstr "保存"
+
+#: ui/pages/send.slint:546 ui/pages/stake.slint:168 ui/pages/stake.slint:393
+msgid "AMOUNT"
+msgstr "金額"
+
+#: ui/pages/send.slint:548 ui/pages/stake.slint:170
+#, c-format
+msgid "Balance: {0} {1}"
+msgstr "残高:{0} {1}"
+
+#: ui/pages/send.slint:559
+#, c-format
+msgid "Amount in {}"
+msgstr "{} の金額"
+
+#: ui/pages/send.slint:573 ui/pages/stake.slint:189
+msgid "Max"
+msgstr "最大"
+
+#: ui/pages/send.slint:582
+msgid "Total with fee: "
+msgstr "手数料込み合計: "
+
+#: ui/pages/send.slint:592
+msgid "NETWORK FEE"
+msgstr "ネットワーク手数料"
+
+#: ui/pages/send.slint:605
+msgid "The fee goes to the miner who includes your payment. Everyone picks from the same four steps, so your fee does not single out your payment."
+msgstr "手数料は支払いを含めたマイナーに支払われます。全員が同じ4段階から選ぶため、手数料であなたの支払いが特定されません。"
+
+#: ui/pages/send.slint:614
+msgid "Review payment"
+msgstr "支払いを確認"
+
+#: ui/pages/send.slint:633
+msgid "YOU ARE SENDING"
+msgstr "送金内容"
+
+#: ui/pages/send.slint:658
+#, c-format
+msgid "To {}"
+msgstr "宛先 {}"
+
+#: ui/pages/send.slint:658
+msgid "To the address in the payment link"
+msgstr "支払いリンクのアドレス"
+
+#: ui/pages/send.slint:658
+msgid "To a pasted address"
+msgstr "貼り付けたアドレス"
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request from {0}: \"{1}\""
+msgstr "{0} からの請求:\"{1}\""
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request from {}"
+msgstr "{} からの請求"
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request: \"{}\""
+msgstr "請求:\"{}\""
+
+#: ui/pages/send.slint:669
+msgid "Request"
+msgstr "請求"
+
+#: ui/pages/send.slint:679 ui/pages/stake.slint:182
+msgid "Amount"
+msgstr "金額"
+
+#: ui/pages/send.slint:683
+msgid "Proof"
+msgstr "証明"
+
+#: ui/pages/send.slint:683
+#, c-format
+msgid "Made on this computer, {}"
+msgstr "このコンピューターで作成、{}"
+
+#: ui/pages/send.slint:688
+msgid "Compare the fingerprint with the recipient"
+msgstr "フィンガープリントを受取人と照合"
+
+#: ui/pages/send.slint:689
+msgid "They see the same start and end of their address on their Receive page. Payments cannot be reversed."
+msgstr "受取人は受取ページで同じアドレスの先頭と末尾を確認できます。支払いは取り消せません。"
+
+#: ui/pages/send.slint:693
+msgid "Unlocks the spending key for this payment only."
+msgstr "この支払いにのみ使う送金鍵のロックを解除します。"
+
+#: ui/pages/send.slint:699
+msgid "Your wallet passphrase"
+msgstr "ウォレットのパスフレーズ"
+
+#: ui/pages/send.slint:713 ui/pages/welcome.slint:128
+msgid "Back"
+msgstr "戻る"
+
+#: ui/pages/send.slint:722
+msgid "Prove and send"
+msgstr "証明して送金"
+
+#: ui/pages/send.slint:744
+msgid "AVAILABLE TO SEND"
+msgstr "送金可能額"
+
+#: ui/pages/send.slint:746
+#, c-format
+msgid "One payment can send up to {0} {1}. Its change comes back to you."
+msgstr "1回の支払いで最大 {0} {1} まで送れます。おつりは手元に戻ります。"
+
+#: ui/pages/send.slint:748
+#, c-format
+msgid "{0} pending, {1} {2} locked"
+msgstr "{0} 件保留、{1} {2} ロック中"
+
+#: ui/pages/send.slint:757
+msgid "Only you and the recipient see the amount."
+msgstr "金額を見られるのはあなたと受取人だけです。"
+
+#: ui/pages/send.slint:758
+msgid "No address appears on chain: only a commitment and an encrypted note."
+msgstr "チェーン上にアドレスは現れません:コミットメントと暗号化ノートのみです。"
+
+#: ui/pages/send.slint:759
+msgid "Your computer proves the payment. No one else holds your keys."
+msgstr "支払いはあなたのコンピューターが証明します。鍵を持つ人は他にいません。"
+
+#: ui/pages/send.slint:85
+msgid "Preparing your payment"
+msgstr "支払いを準備中"
+
+#: ui/pages/send.slint:86
+msgid "Proving your payment"
+msgstr "支払いを証明中"
+
+#: ui/pages/send.slint:87
+msgid "Submitting to your node"
+msgstr "ノードに送信中"
+
+#: ui/pages/send.slint:88
+msgid "Payment submitted"
+msgstr "支払いを送信しました"
+
+#: ui/pages/send.slint:89
+msgid "Payment cancelled"
+msgstr "支払いをキャンセルしました"
+
+#: ui/pages/send.slint:90
+msgid "Payment sent, not confirmed"
+msgstr "支払い送信済み、未確認"
+
+#: ui/pages/send.slint:91
+msgid "Payment queued"
+msgstr "支払いを待機中"
+
+#: ui/pages/send.slint:91
+msgid "Payment failed"
+msgstr "支払いに失敗しました"
+
+#: ui/pages/settings.slint:106
+msgid "Send and receive without a node on this computer. Your keys and the search for your payments stay here. Staking needs your own node."
+msgstr "このコンピューターにノードなしで送受信できます。鍵と支払いの検索はここに留まります。ステーキングには自分のノードが必要です。"
+
+#: ui/pages/settings.slint:108
+msgid "PUBLIC NODES"
+msgstr "公開ノード"
+
+#: ui/pages/settings.slint:109
+msgid "One or more, separated by commas. The next one is used when one is down."
+msgstr "1つ以上をカンマで区切ります。1つが停止中なら次を使います。"
+
+#: ui/pages/settings.slint:110
+msgid "Public nodes"
+msgstr "公開ノード"
+
+#: ui/pages/settings.slint:115
+msgid "Save and connect"
+msgstr "保存して接続"
+
+#: ui/pages/settings.slint:123
+msgid "The wallet reads the chain from a z0d you run, over its RPC. z0d writes rpc-token into its data directory."
+msgstr "ウォレットは自分で実行する z0d から RPC でチェーンを読み取ります。z0d はデータディレクトリに rpc-token を書き込みます。"
+
+#: ui/pages/settings.slint:125 ui/pages/settings.slint:126
+msgid "RPC URL"
+msgstr "RPC URL"
+
+#: ui/pages/settings.slint:130
+msgid "RPC TOKEN FILE"
+msgstr "RPC トークンファイル"
+
+#: ui/pages/settings.slint:131
+msgid "RPC token file"
+msgstr "RPC トークンファイル"
+
+#: ui/pages/settings.slint:131
+msgid "<z0d data dir>/rpc-token"
+msgstr "<z0d データディレクトリ>/rpc-token"
+
+#: ui/pages/settings.slint:136
+msgid "Save and reconnect"
+msgstr "保存して再接続"
+
+#: ui/pages/settings.slint:149
+msgid "Security"
+msgstr "セキュリティ"
+
+#: ui/pages/settings.slint:151
+msgid "Auto-lock"
+msgstr "自動ロック"
+
+#: ui/pages/settings.slint:152
+msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
+msgstr "15分間操作がないとウォレットは自動でサインアウトします(支払いの証明中は除く)。支払い、ステーク、バックアップのたびにパスフレーズを求めます。"
+
+#: ui/pages/settings.slint:153
+msgid "15 min"
+msgstr "15分"
+
+#: ui/pages/settings.slint:161
+msgid "Show this wallet's 24 words again. They restore it anywhere: never type them into a website or share them."
+msgstr "このウォレットの24語をもう一度表示します。どこでも復元できます:Web サイトに入力したり共有したりしないでください。"
+
+#: ui/pages/settings.slint:162
+msgid "This wallet was made without a recovery phrase: its keys are random and cannot be shown as words. Keep its backup files instead."
+msgstr "このウォレットはリカバリーフレーズなしで作成されました。鍵はランダムで、語としては表示できません。代わりにバックアップファイルを保管してください。"
+
+#: ui/pages/settings.slint:169
+msgid "Passphrase to show the recovery phrase"
+msgstr "リカバリーフレーズ表示用のパスフレーズ"
+
+#: ui/pages/settings.slint:181
+msgid "Show words"
+msgstr "語を表示"
+
+#: ui/pages/settings.slint:195
+msgid "Backup files"
+msgstr "バックアップファイル"
+
+#: ui/pages/settings.slint:196
+msgid "The sealed key backup and its recovery key, as two files. Either alone is useless. Together they restore the wallet with a new passphrase."
+msgstr "封印された鍵のバックアップとそのリカバリーキーの2ファイルです。片方だけでは使えません。両方で新しいパスフレーズでウォレットを復元できます。"
+
+#: ui/pages/settings.slint:199 ui/pages/welcome.slint:406 ui/pages/welcome.slint:591
+msgid "BACKUP FILE"
+msgstr "バックアップファイル"
+
+#: ui/pages/settings.slint:200 ui/pages/welcome.slint:407 ui/pages/welcome.slint:592
+msgid "Backup file"
+msgstr "バックアップファイル"
+
+#: ui/pages/settings.slint:203 ui/pages/welcome.slint:410 ui/pages/welcome.slint:595
+msgid "RECOVERY KEY FILE"
+msgstr "リカバリーキーファイル"
+
+#: ui/pages/settings.slint:204 ui/pages/welcome.slint:411 ui/pages/welcome.slint:596
+msgid "Recovery key file"
+msgstr "リカバリーキーファイル"
+
+#: ui/pages/settings.slint:206
+msgid "Store both files offline (USB stick, paper) and in different places. Anyone holding both can take this wallet."
+msgstr "両方のファイルをオフライン(USB、紙)の別々の場所に保管してください。両方を持つ人はウォレットを奪えます。"
+
+#: ui/pages/settings.slint:212
+msgid "Passphrase to export the backup"
+msgstr "バックアップ書き出し用のパスフレーズ"
+
+#: ui/pages/settings.slint:218
+msgid "Export"
+msgstr "書き出し"
+
+#: ui/pages/settings.slint:237
+msgid "Payment prover"
+msgstr "支払いプルーバー"
+
+#: ui/pages/settings.slint:242 ui/pages/stake.slint:216 src/worker.rs:1344
+msgid "Ready"
+msgstr "準備完了"
+
+#: ui/pages/settings.slint:242
+msgid "Problem"
+msgstr "問題あり"
+
+#: ui/pages/settings.slint:242 src/model.rs:864
+msgid "Not set up"
+msgstr "未設定"
+
+#: ui/pages/settings.slint:242
+msgid "Checking"
+msgstr "確認中"
+
+#: ui/pages/settings.slint:248
+msgid "Every payment is proved on this computer before it is sent. The fast prover uses your graphics card when it can and the processor otherwise. The wallet checks its keys against your node."
+msgstr "各支払いは送信前にこのコンピューターで証明されます。高速プルーバーは可能ならグラフィックカード、なければプロセッサーを使います。ウォレットは鍵をノードと照合します。"
+
+#: ui/pages/settings.slint:267
+#, c-format
+msgid ", one payment takes {}"
+msgstr "、1回の支払いに {}"
+
+#: ui/pages/settings.slint:272
+msgid "Check again"
+msgstr "再確認"
+
+#: ui/pages/settings.slint:276
+msgid "DEVELOPER SETUP: OPENVM PROVER"
+msgstr "開発者向け設定:OpenVM プルーバー"
+
+#: ui/pages/settings.slint:278
+msgid "PROVER (z0-openvm-prover)"
+msgstr "プルーバー (z0-openvm-prover)"
+
+#: ui/pages/settings.slint:279
+msgid "Prover"
+msgstr "プルーバー"
+
+#: ui/pages/settings.slint:282
+msgid "GUEST CONFIG (openvm.toml)"
+msgstr "ゲスト設定 (openvm.toml)"
+
+#: ui/pages/settings.slint:283
+msgid "Guest config"
+msgstr "ゲスト設定"
+
+#: ui/pages/settings.slint:286
+msgid "GUEST PROGRAM (.vmexe)"
+msgstr "ゲストプログラム (.vmexe)"
+
+#: ui/pages/settings.slint:287
+msgid "Guest program"
+msgstr "ゲストプログラム"
+
+#: ui/pages/settings.slint:292
+msgid "Save prover"
+msgstr "プルーバーを保存"
+
+#: ui/pages/settings.slint:304
+msgid "Proofs and view keys"
+msgstr "証明とビューキー"
+
+#: ui/pages/settings.slint:308
+msgid "Check a payment proof"
+msgstr "支払い証明を確認"
+
+#: ui/pages/settings.slint:309
+msgid "Someone says they paid you, or a shop wants to see that your payment arrived? Paste the payment proof (z0pay1) and your node checks it against the chain. Make one for a payment you received with the shield button on Balance."
+msgstr "支払ったと言われた、または店が入金を確認したい場合は、支払い証明 (z0pay1) を貼り付けると、ノードがチェーンと照合します。受け取った支払いの証明は残高のシールドボタンで作れます。"
+
+#: ui/pages/settings.slint:313
+msgid "Payment proof"
+msgstr "支払い証明"
+
+#: ui/pages/settings.slint:327
+msgid "Check proof"
+msgstr "証明を確認"
+
+#: ui/pages/settings.slint:339
+msgid "View key"
+msgstr "ビューキー"
+
+#: ui/pages/settings.slint:340
+msgid "Lets an accountant, an auditor or a watch-only wallet see your payments without being able to spend. Incoming shows what arrives. Full also shows what you spend (the exact balance)."
+msgstr "会計士、監査人、閲覧専用ウォレットが、使用はできずに支払いを確認できます。「受取のみ」は入金を表示。「すべて」は支出(正確な残高)も表示します。"
+
+#: ui/pages/settings.slint:343
+msgid "View key level"
+msgstr "ビューキーのレベル"
+
+#: ui/pages/settings.slint:344
+msgid "Incoming only"
+msgstr "受取のみ"
+
+#: ui/pages/settings.slint:344
+msgid "Full (incoming and spent)"
+msgstr "すべて(受取と支出)"
+
+#: ui/pages/settings.slint:349
+msgid "SAVE AS"
+msgstr "保存名"
+
+#: ui/pages/settings.slint:350
+msgid "View key file"
+msgstr "ビューキーファイル"
+
+#: ui/pages/settings.slint:352
+msgid "A view key reveals your whole payment history to whoever holds it. It can never spend, and it cannot be taken back: share it only with someone you trust."
+msgstr "ビューキーは持つ人に全支払い履歴を明かします。使用はできませんが、取り消せません:信頼できる人とだけ共有してください。"
+
+#: ui/pages/settings.slint:358
+msgid "Passphrase to export the view key"
+msgstr "ビューキー書き出し用のパスフレーズ"
+
+#: ui/pages/settings.slint:364
+msgid "Export view key"
+msgstr "ビューキーを書き出す"
+
+#: ui/pages/settings.slint:380
+msgid "Preferences"
+msgstr "環境設定"
+
+#: ui/pages/settings.slint:383
+msgid "No contacts saved yet."
+msgstr "連絡先はまだ保存されていません。"
+
+#: ui/pages/settings.slint:383
+#, c-format
+msgid "{n} contact saved, encrypted next to the wallet file."
+msgid_plural "{n} contacts saved, encrypted next to the wallet file."
+msgstr[0] "{n} 件の連絡先を保存し、ウォレットファイルの横に暗号化しました。"
+
+#: ui/pages/settings.slint:386
+msgid "Manage"
+msgstr "管理"
+
+#: ui/pages/settings.slint:392
+msgid "Create it with your first Z0. This burns a small registration fee once."
+msgstr "最初の Z0 で作成します。少額の登録手数料が1回バーンされます。"
+
+#: ui/pages/settings.slint:396
+msgid "Create the short address automatically"
+msgstr "短縮アドレスを自動作成"
+
+#: ui/pages/settings.slint:405
+msgid "System follows your operating system's light or dark mode."
+msgstr "「システム」は OS のライト/ダークモードに従います。"
+
+#: ui/pages/settings.slint:419 ui/pages/settings.slint:433
+msgid "Language"
+msgstr "言語"
+
+#: ui/pages/settings.slint:420 ui/pages/settings.slint:433
+msgid "The recovery words stay in English."
+msgstr "リカバリーワードは英語のままです。"
+
+#: ui/pages/settings.slint:442
+msgid "System follows your operating system."
+msgstr "「システム」は OS に従います。"
+
+#: ui/pages/settings.slint:456 ui/pages/welcome.slint:378 ui/pages/welcome.slint:457
+msgid "Wallet file"
+msgstr "ウォレットファイル"
+
+#: ui/pages/settings.slint:471
+msgid "Only the passphrase-sealed keys are stored in it. Signing out closes the wallet. Open it again from Sign in."
+msgstr "パスフレーズで封印された鍵のみが保存されます。サインアウトするとウォレットが閉じます。サインインから再度開いてください。"
+
+#: ui/pages/settings.slint:58
+#, c-format
+msgid "Saved in {}"
+msgstr "{} に保存"
+
+#: ui/pages/settings.slint:66
+msgid "Node"
+msgstr "ノード"
+
+#: ui/pages/settings.slint:81
+msgid "Network"
+msgstr "ネットワーク"
+
+#: ui/pages/settings.slint:82
+msgid "The z0 main network."
+msgstr "z0 メインネット。"
+
+#: ui/pages/settings.slint:90
+msgid "How the wallet reaches the chain"
+msgstr "ウォレットがチェーンに接続する方法"
+
+#: ui/pages/settings.slint:91 src/platform/node.rs:466
+msgid "Built-in node"
+msgstr "内蔵ノード"
+
+#: ui/pages/settings.slint:91
+msgid "Public nodes only"
+msgstr "公開ノードのみ"
+
+#: ui/pages/settings.slint:91
+msgid "Your own node"
+msgstr "自分のノード"
+
+#: ui/pages/settings.slint:95
+msgid "The wallet runs its own z0 node in the background. Until it has synced, the public nodes serve you."
+msgstr "ウォレットはバックグラウンドで独自の z0 ノードを実行します。同期が終わるまでは公開ノードを使います。"
+
+#: ui/pages/settings.slint:99
+msgid "Use the built-in node"
+msgstr "内蔵ノードを使う"
+
+#: ui/pages/stake.slint:105
+msgid "Staking on this network is not private"
+msgstr "このネットワークのステーキングは非公開ではありません"
+
+#: ui/pages/stake.slint:109
+msgid "Staking starts when your node has synced"
+msgstr "ノードの同期後にステーキングを開始します"
+
+#: ui/pages/stake.slint:113
+msgid "Staking needs your own node"
+msgstr "ステーキングには自分のノードが必要です"
+
+#: ui/pages/stake.slint:117
+msgid "Your node does not accept stakes"
+msgstr "ノードがステークを受け付けません"
+
+#: ui/pages/stake.slint:124 ui/pages/stake.slint:136
+msgid "STAKED"
+msgstr "ステーク済み"
+
+#: ui/pages/stake.slint:126 ui/pages/stake.slint:137
+msgid "UNBONDING"
+msgstr "アンボンド中"
+
+#: ui/pages/stake.slint:128 ui/pages/stake.slint:141
+msgid "CLAIMED"
+msgstr "請求済み"
+
+#: ui/pages/stake.slint:130 ui/pages/stake.slint:142
+msgid "PER EPOCH"
+msgstr "エポックごと"
+
+#: ui/pages/stake.slint:151 src/model.rs:500
+#, c-format
+msgid "Epoch {}"
+msgstr "エポック {}"
+
+#: ui/pages/stake.slint:163
+msgid "New stake"
+msgstr "新規ステーク"
+
+#: ui/pages/stake.slint:247
+#, c-format
+msgid "Resume {n} bond"
+msgid_plural "Resume {n} bonds"
+msgstr[0] "{n} ボンドを再開"
+
+#: ui/pages/stake.slint:270 ui/pages/stake.slint:274
+msgid "Auto attest"
+msgstr "自動証明"
+
+#: ui/pages/stake.slint:28
+#, c-format
+msgid "Bond {0}, {1} {2}, {3}"
+msgstr "ボンド {0}、{1} {2}、{3}"
+
+#: ui/pages/stake.slint:299
+msgid "Turn on"
+msgstr "オンにする"
+
+#: ui/pages/stake.slint:317
+msgid "Your stakes"
+msgstr "あなたのステーク"
+
+#: ui/pages/stake.slint:323
+msgid "No stakes yet"
+msgstr "ステークはまだありません"
+
+#: ui/pages/stake.slint:344
+msgid "Withdraw bond #"
+msgstr "引き出すボンド番号 #"
+
+#: ui/pages/stake.slint:344
+msgid "Unstake bond #"
+msgstr "アンステークするボンド番号 #"
+
+#: ui/pages/stake.slint:375
+msgid "Claims"
+msgstr "請求"
+
+#: ui/pages/stake.slint:382
+msgid "No claims yet"
+msgstr "請求はまだありません"
+
+#: ui/pages/stake.slint:391
+msgid "EPOCH"
+msgstr "エポック"
+
+#: ui/pages/stake.slint:392
+msgid "BOND"
+msgstr "ボンド"
+
+#: ui/pages/stake.slint:394
+msgid "STATUS"
+msgstr "状態"
+
+#: ui/pages/stake.slint:412 src/format.rs:150
+msgid "Mature"
+msgstr "成熟済み"
+
+#: ui/pages/stake.slint:57 ui/pages/stake.slint:349
+msgid "Unstake"
+msgstr "アンステーク"
+
+#: ui/pages/stake.slint:61 ui/pages/stake.slint:349
+msgid "Withdraw"
+msgstr "引き出し"
+
+#: ui/pages/welcome.slint:160
+msgid "That did not work"
+msgstr "失敗しました"
+
+#: ui/pages/welcome.slint:198
+msgid "Private\npost-quantum cash."
+msgstr "プライベートな\n耐量子キャッシュ。"
+
+#: ui/pages/welcome.slint:207 ui/pages/welcome.slint:275
+msgid "Your keys stay on this computer, sealed with your passphrase."
+msgstr "鍵はこのコンピューターに留まり、パスフレーズで封印されます。"
+
+#: ui/pages/welcome.slint:213
+msgid "Private payments"
+msgstr "プライベート決済"
+
+#: ui/pages/welcome.slint:213
+msgid "Payment amounts, senders and recipients are encrypted. The chain sees commitments and fees."
+msgstr "支払い金額、送信者、受取人は暗号化されます。チェーンにはコミットメントと手数料のみ見えます。"
+
+#: ui/pages/welcome.slint:214
+msgid "Post-quantum keys"
+msgstr "耐量子鍵"
+
+#: ui/pages/welcome.slint:214
+msgid "ML-KEM-1024 and ML-DSA-87: built for the era after quantum computers."
+msgstr "ML-KEM-1024 と ML-DSA-87:量子コンピューター時代のために設計。"
+
+#: ui/pages/welcome.slint:215
+msgid "Your node, your keys"
+msgstr "あなたのノード、あなたの鍵"
+
+#: ui/pages/welcome.slint:215
+msgid "The wallet runs its own node. No server sees your balance."
+msgstr "ウォレットは独自のノードを実行します。残高を見るサーバーはありません。"
+
+#: ui/pages/welcome.slint:222
+msgid "Get started"
+msgstr "はじめる"
+
+#: ui/pages/welcome.slint:226 ui/pages/welcome.slint:282 ui/pages/welcome.slint:325
+msgid "Create a new wallet"
+msgstr "新しいウォレットを作成"
+
+#: ui/pages/welcome.slint:227 ui/pages/welcome.slint:283
+msgid "Fresh post-quantum keys and a 24-word recovery phrase."
+msgstr "新しい耐量子鍵と24語のリカバリーフレーズ。"
+
+#: ui/pages/welcome.slint:232 ui/pages/welcome.slint:288 ui/pages/welcome.slint:484
+msgid "Sign in"
+msgstr "サインイン"
+
+#: ui/pages/welcome.slint:233
+msgid "Open a wallet file on this computer with its passphrase."
+msgstr "このコンピューターのウォレットファイルをパスフレーズで開きます。"
+
+#: ui/pages/welcome.slint:238 ui/pages/welcome.slint:294 ui/pages/welcome.slint:507
+msgid "Restore from 24 words"
+msgstr "24語から復元"
+
+#: ui/pages/welcome.slint:239 ui/pages/welcome.slint:295
+msgid "Your written recovery phrase."
+msgstr "書き留めたリカバリーフレーズ。"
+
+#: ui/pages/welcome.slint:244 ui/pages/welcome.slint:300 ui/pages/welcome.slint:583
+msgid "Restore from backup files"
+msgstr "バックアップファイルから復元"
+
+#: ui/pages/welcome.slint:245
+msgid "A backup file plus its recovery key file."
+msgstr "バックアップファイルとリカバリーキーファイル。"
+
+#: ui/pages/welcome.slint:265
+msgid "Private post-quantum cash."
+msgstr "プライベートな耐量子キャッシュ。"
+
+#: ui/pages/welcome.slint:289
+msgid "Open a wallet file with its passphrase."
+msgstr "ウォレットファイルをパスフレーズで開きます。"
+
+#: ui/pages/welcome.slint:301
+msgid "Backup file plus recovery key file."
+msgstr "バックアップファイルとリカバリーキーファイル。"
+
+#: ui/pages/welcome.slint:326
+msgid "Two minutes. You will write down 24 words at the end."
+msgstr "所要2分。最後に24語を書き留めます。"
+
+#: ui/pages/welcome.slint:347
+msgid "It seals the keys on this computer. At least 8 characters. A long phrase of several words is best."
+msgstr "このコンピューターで鍵を封印します。8文字以上。複数の語からなる長いフレーズが最適です。"
+
+#: ui/pages/welcome.slint:361 ui/pages/welcome.slint:543 ui/pages/welcome.slint:611
+msgid "CONFIRM PASSPHRASE"
+msgstr "パスフレーズの確認"
+
+#: ui/pages/welcome.slint:362 ui/pages/welcome.slint:544 ui/pages/welcome.slint:612
+msgid "The passphrases do not match."
+msgstr "パスフレーズが一致しません。"
+
+#: ui/pages/welcome.slint:363
+msgid "Passphrases match."
+msgstr "パスフレーズが一致しました。"
+
+#: ui/pages/welcome.slint:367 ui/pages/welcome.slint:545 ui/pages/welcome.slint:613
+msgid "Confirm passphrase"
+msgstr "パスフレーズの確認"
+
+#: ui/pages/welcome.slint:375 ui/pages/welcome.slint:456
+msgid "WALLET FILE"
+msgstr "ウォレットファイル"
+
+#: ui/pages/welcome.slint:383
+msgid "A forgotten passphrase cannot be recovered. The 24 words and the backup files restore the wallet with a new one."
+msgstr "忘れたパスフレーズは回復できません。24語とバックアップファイルで、新しいパスフレーズでウォレットを復元できます。"
+
+#: ui/pages/welcome.slint:388
+msgid "Continue"
+msgstr "続ける"
+
+#: ui/pages/welcome.slint:399
+msgid "Also write the backup and recovery key files now (recommended)"
+msgstr "バックアップとリカバリーキーファイルも今すぐ書き出す(推奨)"
+
+#: ui/pages/welcome.slint:415
+msgid "Move both files offline (USB stick, paper) and keep them in different places. Anyone with both can take the wallet."
+msgstr "両方のファイルをオフライン(USB、紙)の別々の場所に保管してください。両方を持つ人はウォレットを奪えます。"
+
+#: ui/pages/welcome.slint:418
+msgid "You can export the backup files later from Settings. The 24 words alone also restore the wallet."
+msgstr "バックアップファイルは後で設定から書き出せます。24語だけでも復元できます。"
+
+#: ui/pages/welcome.slint:425
+msgid "Create wallet"
+msgstr "ウォレットを作成"
+
+#: ui/pages/welcome.slint:448
+msgid "Welcome back"
+msgstr "おかえりなさい"
+
+#: ui/pages/welcome.slint:449
+msgid "Open your wallet file with its passphrase."
+msgstr "パスフレーズでウォレットファイルを開きます。"
+
+#: ui/pages/welcome.slint:461
+msgid "Checked and then forgotten: balances and sync need no keys."
+msgstr "確認後は破棄されます:残高と同期に鍵は不要です。"
+
+#: ui/pages/welcome.slint:481
+msgid "Forgot it? Restore from 24 words"
+msgstr "お忘れですか?24語から復元"
+
+#: ui/pages/welcome.slint:508
+msgid "Type the recovery phrase you wrote down, then choose a new passphrase."
+msgstr "書き留めたリカバリーフレーズを入力し、新しいパスフレーズを選んでください。"
+
+#: ui/pages/welcome.slint:515
+msgid "RECOVERY PHRASE"
+msgstr "リカバリーフレーズ"
+
+#: ui/pages/welcome.slint:516
+msgid "The 24 words in order, separated by spaces. Anyone who sees them can spend the wallet: type them only here."
+msgstr "24語を順番に、スペースで区切って入力します。見た人はウォレットを使えます:ここにだけ入力してください。"
+
+#: ui/pages/welcome.slint:520
+msgid "word1 word2 word3"
+msgstr "word1 word2 word3"
+
+#: ui/pages/welcome.slint:526
+msgid "START SCANNING AT HEIGHT (OPTIONAL)"
+msgstr "スキャン開始高さ(任意)"
+
+#: ui/pages/welcome.slint:527
+msgid "Empty or 0 scans the whole chain. A later height is faster if you know when the wallet was made."
+msgstr "空欄または 0 でチェーン全体をスキャンします。作成時期が分かるなら後の高さの方が速くなります。"
+
+#: ui/pages/welcome.slint:528
+msgid "Start height"
+msgstr "開始高さ"
+
+#: ui/pages/welcome.slint:535 ui/pages/welcome.slint:603
+msgid "NEW PASSPHRASE"
+msgstr "新しいパスフレーズ"
+
+#: ui/pages/welcome.slint:536 ui/pages/welcome.slint:604
+msgid "New passphrase"
+msgstr "新しいパスフレーズ"
+
+#: ui/pages/welcome.slint:548 ui/pages/welcome.slint:616
+msgid "NEW WALLET FILE"
+msgstr "新しいウォレットファイル"
+
+#: ui/pages/welcome.slint:549 ui/pages/welcome.slint:617 src/platform/dialogs.rs:42
+msgid "New wallet file"
+msgstr "新しいウォレットファイル"
+
+#: ui/pages/welcome.slint:557 ui/pages/welcome.slint:625
+msgid "Restore wallet"
+msgstr "ウォレットを復元"
+
+#: ui/pages/welcome.slint:584
+msgid "The backup file and its recovery key file, then a new passphrase."
+msgstr "バックアップファイルとリカバリーキーファイル、そして新しいパスフレーズ。"
+
+#: ui/state.slint:156
+msgid "Z0"
+msgstr "Z0"
+
+#: ui/state.slint:182
+msgid "Preparing uses a 0.004 Z0 fee"
+msgstr "準備に 0.004 Z0 の手数料がかかります"
+
+#: ui/state.slint:192
+msgid "about 20 minutes"
+msgstr "約20分"
+
+#: ui/state.slint:206 src/model.rs:1015
+msgid "Connecting"
+msgstr "接続中"
+
+#: ui/state.slint:208 src/model.rs:1038
+msgid "Not synced yet"
+msgstr "未同期"
+
+#: ui/state.slint:216
+msgid "Waiting for the node"
+msgstr "ノードを待機中"

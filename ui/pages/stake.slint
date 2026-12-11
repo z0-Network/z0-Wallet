@@ -25,7 +25,7 @@ component BondLine inherits Rectangle {
     background: Theme.surface-alt;
     min-height: lay.preferred-height;
     accessible-role: list-item;
-    accessible-label: "Bond " + root.bond.index + ", " + root.bond.amount + " " + WalletState.ticker + ", " + root.bond.status;
+    accessible-label: @tr("Bond {0}, {1} {2}, {3}", root.bond.index, root.bond.amount, WalletState.ticker, root.bond.status);
     lay := HorizontalLayout {
         padding: 14px;
         spacing: 12px;
@@ -54,11 +54,11 @@ component BondLine inherits Rectangle {
         }
         if root.bond.can-unstake : VerticalLayout {
             alignment: center;
-            ZButton { text: "Unstake"; small: true; kind: ButtonKind.soft; clicked => { root.unstake(root.bond.index); } }
+            ZButton { text: @tr("Unstake"); small: true; kind: ButtonKind.soft; clicked => { root.unstake(root.bond.index); } }
         }
         if root.bond.can-withdraw : VerticalLayout {
             alignment: center;
-            ZButton { text: "Withdraw"; small: true; kind: ButtonKind.primary; clicked => { root.withdraw(root.bond.index); } }
+            ZButton { text: @tr("Withdraw"); small: true; kind: ButtonKind.primary; clicked => { root.withdraw(root.bond.index); } }
         }
     }
 }
@@ -97,49 +97,49 @@ export component StakePage inherits Rectangle {
             spacing: Theme.gap;
             alignment: start;
 
-            PageHeader { title: "Stake"; }
+            PageHeader { title: @tr("Stake"); }
 
             if WalletState.stake-dev-native : Banner {
                 kind: 2;
                 icon: @image-url("../icons/shield.svg");
-                title: "Staking on this network is not private";
+                title: @tr("Staking on this network is not private");
             }
             if WalletState.node-light && WalletState.node-builtin : Banner {
                 kind: 0;
-                title: "Staking starts when your node has synced";
+                title: @tr("Staking starts when your node has synced");
             }
             if WalletState.node-light && !WalletState.node-builtin : Banner {
                 kind: 1;
-                title: "Staking needs your own node";
+                title: @tr("Staking needs your own node");
             }
             if !WalletState.stake-enabled && !WalletState.node-light : Banner {
                 kind: 1;
-                title: "Your node does not accept stakes";
+                title: @tr("Your node does not accept stakes");
             }
 
             Card {
                 pad: root.narrow ? 18px : 22px;
                 if !root.narrow : HorizontalLayout {
                     spacing: 24px;
-                    Stat { title: "STAKED"; value: WalletState.stake-bonded; }
+                    Stat { title: @tr("STAKED"); value: WalletState.stake-bonded; }
                     Rectangle { width: 1px; background: Theme.border; }
-                    Stat { title: "UNBONDING"; value: WalletState.stake-unbonding; }
+                    Stat { title: @tr("UNBONDING"); value: WalletState.stake-unbonding; }
                     Rectangle { width: 1px; background: Theme.border; }
-                    Stat { title: "CLAIMED"; value: WalletState.stake-claimed; }
+                    Stat { title: @tr("CLAIMED"); value: WalletState.stake-claimed; }
                     Rectangle { width: 1px; background: Theme.border; }
-                    Stat { title: "PER EPOCH"; value: WalletState.stake-estimate; }
+                    Stat { title: @tr("PER EPOCH"); value: WalletState.stake-estimate; }
                 }
                 if root.narrow : VerticalLayout {
                     spacing: 14px;
                     HorizontalLayout {
                         spacing: 16px;
-                        Stat { size: 16px; title: "STAKED"; value: WalletState.stake-bonded; }
-                        Stat { size: 16px; title: "UNBONDING"; value: WalletState.stake-unbonding; }
+                        Stat { size: 16px; title: @tr("STAKED"); value: WalletState.stake-bonded; }
+                        Stat { size: 16px; title: @tr("UNBONDING"); value: WalletState.stake-unbonding; }
                     }
                     HorizontalLayout {
                         spacing: 16px;
-                        Stat { size: 16px; title: "CLAIMED"; value: WalletState.stake-claimed; }
-                        Stat { size: 16px; title: "PER EPOCH"; value: WalletState.stake-estimate; }
+                        Stat { size: 16px; title: @tr("CLAIMED"); value: WalletState.stake-claimed; }
+                        Stat { size: 16px; title: @tr("PER EPOCH"); value: WalletState.stake-estimate; }
                     }
                 }
                 Divider { }
@@ -148,7 +148,7 @@ export component StakePage inherits Rectangle {
                     VerticalLayout {
                         alignment: center;
                         Pill {
-                            text: "Epoch " + WalletState.stake-epoch;
+                            text: @tr("Epoch {}", WalletState.stake-epoch);
                             tone: WalletState.stake-window-open ? 1 : 4;
                             dot: true;
                         }
@@ -160,14 +160,14 @@ export component StakePage inherits Rectangle {
             Card {
                 pad: root.narrow ? 18px : 24px;
                 space: 16px;
-                SectionTitle { title: "New stake"; icon: @image-url("../icons/layers.svg"); }
+                SectionTitle { title: @tr("New stake"); icon: @image-url("../icons/layers.svg"); }
                 Field {
                     error: root.plan.ok ? "" : root.plan.text;
                     success: root.plan.ok ? root.plan.text : "";
                     HorizontalLayout {
-                        FieldLabel { text: "AMOUNT"; vertical-alignment: center; horizontal-stretch: 1; }
+                        FieldLabel { text: @tr("AMOUNT"); vertical-alignment: center; horizontal-stretch: 1; }
                         Text {
-                            text: "Balance: " + WalletState.spendable + " " + WalletState.ticker;
+                            text: @tr("Balance: {0} {1}", WalletState.spendable, WalletState.ticker);
                             color: Theme.faint;
                             font-size: Theme.size-small;
                             vertical-alignment: center;
@@ -179,14 +179,14 @@ export component StakePage inherits Rectangle {
                         TextField {
                             horizontal-stretch: 1;
                             text <=> root.amount;
-                            label: "Amount";
+                            label: @tr("Amount");
                             placeholder: "0";
                             enabled: root.can-edit;
                         }
                         VerticalLayout {
                             alignment: center;
                             ZButton {
-                                text: "Max";
+                                text: @tr("Max");
                                 small: true;
                                 kind: ButtonKind.soft;
                                 enabled: root.can-edit && WalletState.stake-max != "";
@@ -213,7 +213,7 @@ export component StakePage inherits Rectangle {
                     spacing: 8px;
                     if WalletState.stake-prep != "" : Pill {
                         text: WalletState.stake-prep;
-                        tone: WalletState.stake-prep == "Ready" ? 1 : 4;
+                        tone: WalletState.stake-prep == @tr("Ready") ? 1 : 4;
                         dot: true;
                     }
                     Text {
@@ -226,10 +226,10 @@ export component StakePage inherits Rectangle {
                     }
                 }
                 Field {
-                    label: "PASSPHRASE";
+                    label: @tr("PASSPHRASE");
                     TextField {
                         text <=> root.stake-pass;
-                        label: "Passphrase";
+                        label: @tr("Passphrase");
                         input-type: password;
                         icon: @image-url("../icons/lock.svg");
                         enabled: root.can-edit;
@@ -238,13 +238,13 @@ export component StakePage inherits Rectangle {
                 if WalletState.stake-running : HorizontalLayout {
                     spacing: 10px;
                     VerticalLayout { alignment: center; horizontal-stretch: 1; Caption { text: WalletState.stake-progress; } }
-                    ZButton { text: "Cancel"; kind: ButtonKind.ghost; clicked => { WalletState.cancel-stake(); } }
+                    ZButton { text: @tr("Cancel"); kind: ButtonKind.ghost; clicked => { WalletState.cancel-stake(); } }
                 }
                 if !WalletState.stake-running : HorizontalLayout {
                     alignment: end;
                     spacing: 8px;
                     if WalletState.stake-queued > 0 : ZButton {
-                        text: "Resume " + WalletState.stake-queued + (WalletState.stake-queued == 1 ? " bond" : " bonds");
+                        text: @tr("Resume {n} bond" | "Resume {n} bonds" % WalletState.stake-queued);
                         enabled: root.can-edit && root.stake-pass != "" && !WalletState.busy;
                         clicked => {
                             WalletState.stake("", root.stake-pass);
@@ -252,7 +252,7 @@ export component StakePage inherits Rectangle {
                         }
                     }
                     ZButton {
-                        text: "Stake";
+                        text: @tr("Stake");
                         kind: ButtonKind.primary;
                         icon: @image-url("../icons/layers.svg");
                         wide: root.narrow;
@@ -267,11 +267,11 @@ export component StakePage inherits Rectangle {
                 Divider { }
                 HorizontalLayout {
                     spacing: 12px;
-                    SectionTitle { title: "Auto attest"; icon: @image-url("../icons/zap.svg"); }
+                    SectionTitle { title: @tr("Auto attest"); icon: @image-url("../icons/zap.svg"); }
                     VerticalLayout {
                         alignment: center;
                         Toggle {
-                            label: "Auto attest";
+                            label: @tr("Auto attest");
                             checked: WalletState.auto-attest || root.enabling;
                             enabled: WalletState.stake-enabled;
                             toggled => {
@@ -290,13 +290,13 @@ export component StakePage inherits Rectangle {
                     TextField {
                         text <=> root.attest-pass;
                         input-type: password;
-                        label: "Passphrase";
+                        label: @tr("Passphrase");
                         icon: @image-url("../icons/lock.svg");
-                        placeholder: "Passphrase";
+                        placeholder: @tr("Passphrase");
                     }
-                    ZButton { text: "Cancel"; kind: ButtonKind.ghost; clicked => { root.enabling = false; } }
+                    ZButton { text: @tr("Cancel"); kind: ButtonKind.ghost; clicked => { root.enabling = false; } }
                     ZButton {
-                        text: "Turn on";
+                        text: @tr("Turn on");
                         kind: ButtonKind.primary;
                         enabled: root.attest-pass != "";
                         clicked => {
@@ -314,13 +314,13 @@ export component StakePage inherits Rectangle {
 
             Card {
                 SectionTitle {
-                    title: "Your stakes";
+                    title: @tr("Your stakes");
                     note: WalletState.bonds.length;
                     icon: @image-url("../icons/stake.svg");
                 }
                 if WalletState.bonds.length == 0 : EmptyState {
                     icon: @image-url("../icons/layers.svg");
-                    title: "No stakes yet";
+                    title: @tr("No stakes yet");
                 }
                 for b in WalletState.bonds : BondLine {
                     bond: b;
@@ -341,12 +341,12 @@ export component StakePage inherits Rectangle {
                     VerticalLayout {
                         padding: 14px;
                         spacing: 10px;
-                        Text { text: (root.withdrawing ? "Withdraw bond #" : "Unstake bond #") + root.pick; color: Theme.text; font-weight: 600; wrap: word-wrap; }
+                        Text { text: (root.withdrawing ? @tr("Withdraw bond #") : @tr("Unstake bond #")) + root.pick; color: Theme.text; font-weight: 600; wrap: word-wrap; }
                         HorizontalLayout {
                             spacing: 8px;
-                            TextField { text <=> root.pick-pass; input-type: password; label: "Passphrase"; placeholder: "Passphrase"; }
+                            TextField { text <=> root.pick-pass; input-type: password; label: @tr("Passphrase"); placeholder: @tr("Passphrase"); }
                             ZButton {
-                                text: root.withdrawing ? "Withdraw" : "Unstake";
+                                text: root.withdrawing ? @tr("Withdraw") : @tr("Unstake");
                                 kind: ButtonKind.primary;
                                 enabled: root.pick-pass != "";
                                 clicked => {
@@ -359,7 +359,7 @@ export component StakePage inherits Rectangle {
                                     root.pick = -1;
                                 }
                             }
-                            ZButton { text: "Cancel"; kind: ButtonKind.ghost; clicked => { root.pick = -1; root.pick-pass = ""; } }
+                            ZButton { text: @tr("Cancel"); kind: ButtonKind.ghost; clicked => { root.pick = -1; root.pick-pass = ""; } }
                         }
                     }
                 }
@@ -372,14 +372,14 @@ export component StakePage inherits Rectangle {
                     padding: 20px;
                     padding-bottom: 12px;
                     SectionTitle {
-                        title: "Claims";
+                        title: @tr("Claims");
                         note: WalletState.claims.length;
                         icon: @image-url("../icons/gift.svg");
                     }
                 }
                 if WalletState.claims.length == 0 : EmptyState {
                     icon: @image-url("../icons/gift.svg");
-                    title: "No claims yet";
+                    title: @tr("No claims yet");
                 }
                 if WalletState.claims.length > 0 : VerticalLayout {
                     padding-bottom: 8px;
@@ -388,10 +388,10 @@ export component StakePage inherits Rectangle {
                         padding-right: root.narrow ? 14px : 20px;
                         height: 30px;
                         spacing: root.narrow ? 8px : 14px;
-                        FieldLabel { text: "EPOCH"; width: root.narrow ? 70px : 90px; vertical-alignment: center; }
-                        if !root.narrow : FieldLabel { text: "BOND"; width: 80px; vertical-alignment: center; }
-                        FieldLabel { text: "AMOUNT"; horizontal-stretch: 1; horizontal-alignment: right; vertical-alignment: center; }
-                        FieldLabel { text: "STATUS"; width: root.narrow ? 92px : 220px; vertical-alignment: center; }
+                        FieldLabel { text: @tr("EPOCH"); width: root.narrow ? 70px : 90px; vertical-alignment: center; }
+                        if !root.narrow : FieldLabel { text: @tr("BOND"); width: 80px; vertical-alignment: center; }
+                        FieldLabel { text: @tr("AMOUNT"); horizontal-stretch: 1; horizontal-alignment: right; vertical-alignment: center; }
+                        FieldLabel { text: @tr("STATUS"); width: root.narrow ? 92px : 220px; vertical-alignment: center; }
                     }
                     Rectangle { height: 1px; background: Theme.border; }
                     for c[i] in WalletState.claims : Rectangle {
@@ -409,7 +409,7 @@ export component StakePage inherits Rectangle {
                                 alignment: start;
                                 VerticalLayout {
                                     alignment: center;
-                                    Pill { text: root.narrow ? (c.mature ? "Mature" : "Maturing") : c.status; tone: c.mature ? 1 : 2; dot: true; }
+                                    Pill { text: root.narrow ? (c.mature ? @tr("Mature") : @tr("Maturing")) : c.status; tone: c.mature ? 1 : 2; dot: true; }
                                 }
                             }
                         }

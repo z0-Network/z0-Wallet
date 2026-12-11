@@ -11,7 +11,7 @@ component WordSheet inherits Rectangle {
     property <length> cell-w: (self.width + 8px) / cols;
     height: ceil(WalletState.phrase-words.length / cols) * 46px;
     accessible-role: list;
-    accessible-label: "Recovery phrase, " + WalletState.phrase-words.length + " words";
+    accessible-label: @tr("Recovery phrase, {} words", WalletState.phrase-words.length);
     for word[i] in WalletState.phrase-words : Rectangle {
         x: mod(i, root.cols) * root.cell-w;
         y: floor(i / root.cols) * 46px;
@@ -84,17 +84,17 @@ export component PhraseDialog inherits Rectangle {
                 drop-shadow-offset-y: 18px;
                 drop-shadow-color: Theme.shadow-3;
                 accessible-role: groupbox;
-                accessible-label: "Recovery phrase";
+                accessible-label: @tr("Recovery phrase");
                 content := VerticalLayout {
                     padding: root.width < 500px ? 18px : 28px;
                     spacing: 16px;
                     if WalletState.phrase-quiz : Stepper {
-                        steps: ["Passphrase", "Backup", "24 words", "Check"];
+                        steps: [@tr("Passphrase"), @tr("Backup"), @tr("24 words"), @tr("Check")];
                         current: 2 + root.step;
                         compact: root.width < 620px;
                     }
                     Text {
-                        text: root.step == 0 ? (WalletState.phrase-quiz ? "Write down your 24 words" : "Your recovery phrase") : "Check three words";
+                        text: root.step == 0 ? (WalletState.phrase-quiz ? @tr("Write down your 24 words") : @tr("Your recovery phrase")) : @tr("Check three words");
                         font-size: Theme.size-title;
                         font-family: Theme.serif;
                         font-weight: 400;
@@ -105,25 +105,25 @@ export component PhraseDialog inherits Rectangle {
                     if root.step == 0 : VerticalLayout {
                         spacing: 16px;
                         Muted {
-                            text: "These words are this wallet. With them you can restore it on any computer, even without this file or its passphrase, and so can anyone who sees them. Write them on paper, in order, and keep the paper offline.";
+                            text: @tr("These words are this wallet. With them you can restore it on any computer, even without this file or its passphrase, and so can anyone who sees them. Write them on paper, in order, and keep the paper offline.");
                         }
                         WordSheet { }
                         Banner {
                             kind: 1;
-                            title: "Keep them safe";
-                            text: "Anyone with these words owns this wallet. Paper is safest. If you copy them, paste them only somewhere you trust.";
+                            title: @tr("Keep them safe");
+                            text: @tr("Anyone with these words owns this wallet. Paper is safest. If you copy them, paste them only somewhere you trust.");
                         }
                         HorizontalLayout {
                             alignment: end;
                             spacing: 10px;
                             ZButton {
-                                text: "Copy words";
+                                text: @tr("Copy words");
                                 kind: ButtonKind.soft;
                                 icon: @image-url("../icons/copy.svg");
                                 clicked => { WalletState.copy-phrase(); }
                             }
                             ZButton {
-                                text: WalletState.phrase-quiz ? "I wrote them down" : "Done";
+                                text: WalletState.phrase-quiz ? @tr("I wrote them down") : @tr("Done");
                                 kind: ButtonKind.primary;
                                 icon: WalletState.phrase-quiz ? @image-url("../icons/check.svg") : @image-url("../icons/close.svg");
                                 clicked => {
@@ -138,37 +138,37 @@ export component PhraseDialog inherits Rectangle {
                     }
                     if root.step == 1 : VerticalLayout {
                         spacing: 14px;
-                        Muted { text: "Type these words from your paper to confirm it is complete and in order."; }
+                        Muted { text: @tr("Type these words from your paper to confirm it is complete and in order."); }
                         HorizontalLayout {
                             spacing: 10px;
                             Field {
-                                label: "WORD #" + (WalletState.phrase-quiz-positions[0] + 1);
-                                TextField { text <=> root.a; label: "Word " + (WalletState.phrase-quiz-positions[0] + 1); mono: true; }
+                                label: @tr("WORD #{}", (WalletState.phrase-quiz-positions[0] + 1));
+                                TextField { text <=> root.a; label: @tr("Word {}", (WalletState.phrase-quiz-positions[0] + 1)); mono: true; }
                             }
                             Field {
-                                label: "WORD #" + (WalletState.phrase-quiz-positions[1] + 1);
-                                TextField { text <=> root.b; label: "Word " + (WalletState.phrase-quiz-positions[1] + 1); mono: true; }
+                                label: @tr("WORD #{}", (WalletState.phrase-quiz-positions[1] + 1));
+                                TextField { text <=> root.b; label: @tr("Word {}", (WalletState.phrase-quiz-positions[1] + 1)); mono: true; }
                             }
                             Field {
-                                label: "WORD #" + (WalletState.phrase-quiz-positions[2] + 1);
-                                TextField { text <=> root.c; label: "Word " + (WalletState.phrase-quiz-positions[2] + 1); mono: true; }
+                                label: @tr("WORD #{}", (WalletState.phrase-quiz-positions[2] + 1));
+                                TextField { text <=> root.c; label: @tr("Word {}", (WalletState.phrase-quiz-positions[2] + 1)); mono: true; }
                             }
                         }
                         if root.wrong : Banner {
                             kind: 2;
-                            title: "That does not match";
-                            text: "Check your paper, or go back and copy the words again.";
+                            title: @tr("That does not match");
+                            text: @tr("Check your paper, or go back and copy the words again.");
                         }
                         HorizontalLayout {
                             alignment: end;
                             spacing: 10px;
                             ZButton {
-                                text: "Show the words again";
+                                text: @tr("Show the words again");
                                 kind: ButtonKind.ghost;
                                 clicked => { root.step = 0; root.wrong = false; }
                             }
                             ZButton {
-                                text: "Confirm";
+                                text: @tr("Confirm");
                                 kind: ButtonKind.primary;
                                 enabled: root.a != "" && root.b != "" && root.c != "";
                                 clicked => {

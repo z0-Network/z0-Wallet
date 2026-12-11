@@ -83,6 +83,8 @@ pub enum Command {
     SaveSettings { node: NodeConfig, theme: ThemeMode },
     /// Register the short address with the first funds (on by default).
     SetAutoRegister(bool),
+    /// Display language code, empty for the system's.
+    SetLanguage(String),
     AddContact { label: String, capability: String },
     UpdateContact { index: usize, label: String, capability: String },
     DeleteContact { index: usize },
@@ -766,12 +768,12 @@ impl Core {
             out.push(Event::StakePrep(String::new()));
         }
         let result = match r {
-            Ok(made) => Ok(format!(
-                "{} bond{} submitted.{}",
-                made.len(),
-                if made.len() == 1 { "" } else { "s" },
-                if self.daemon.is_some() { "" } else { " Turn on auto attest to earn rewards." }
-            )),
+            Ok(made) => Ok(match (made.len(), self.daemon.is_some()) {
+                (1, true) => "1 bond submitted.".to_string(),
+                (1, false) => "1 bond submitted. Turn on auto attest to earn rewards.".to_string(),
+                (n, true) => format!("{n} bonds submitted."),
+                (n, false) => format!("{n} bonds submitted. Turn on auto attest to earn rewards."),
+            }),
             Err(_) if cancelled => Ok("Stake stopped.".into()),
             Err(e) => Err(e.to_string()),
         };
@@ -1504,7 +1506,7 @@ impl Core {
                         Ok::<_, WalletError>((w, bonds))
                     })?;
                     self.open_wallet(path, wallet, now, &mut out)?;
-                    let staked = if bonds > 0 { format!(" {bonds} bond(s) recovered.") } else { String::new() };
+                    let staked = if bonds > 0 { if bonds == 1 { " 1 bond recovered.".to_string() } else { format!(" {bonds} bonds recovered.") } } else { String::new() };
                     Ok::<_, WalletError>(format!("Wallet restored from its recovery phrase.{staked} Signing in again finds its payments."))
                 })();
                 out.push(Event::Done { op: Op::Restore, result: r.map_err(|e| e.to_string()) });
@@ -1567,6 +1569,13 @@ impl Core {
                 out.push(Event::Node(NodeStatus::Unknown));
                 self.sched.request_now(now);
                 out.push(Event::Done { op: Op::Settings, result: r.map_err(|e| e.to_string()) });
+            }
+            Command::SetLanguage(code) => {
+                self.settings.language = code;
+                if let Err(e) = self.persist() {
+                    out.push(Event::Done { op: Op::Settings, result: Err(e.to_string()) });
+                }
+                self.sched.request_now(now);
             }
             Command::SetAutoRegister(on) => {
                 self.settings.auto_register = on;
@@ -1856,7 +1865,11 @@ impl Core {
         })?;
         self.open_wallet(path, wallet, now, out)?;
         Ok(if bonds > 0 {
-            format!("Wallet restored with {bonds} bond(s). Syncing to find its notes and claims")
+            if bonds == 1 {
+                "Wallet restored with 1 bond. Syncing to find its notes and claims".to_string()
+            } else {
+                format!("Wallet restored with {bonds} bonds. Syncing to find its notes and claims")
+            }
         } else {
             "Wallet restored. Syncing to find its notes".into()
         })

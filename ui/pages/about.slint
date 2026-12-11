@@ -16,7 +16,7 @@ export component AboutPage inherits Rectangle {
                 spacing: Theme.gap;
                 alignment: start;
 
-                PageHeader { title: "About"; }
+                PageHeader { title: @tr("About"); }
 
                 Card {
                     pad: 24px;
@@ -27,17 +27,17 @@ export component AboutPage inherits Rectangle {
                             width: 64px;
                             height: 64px;
                             accessible-role: image;
-                            accessible-label: "z0 logo";
+                            accessible-label: @tr("z0 logo");
                         }
                         VerticalLayout {
                             alignment: center;
                             spacing: 6px;
-                            Text { text: "z0 Wallet"; font-size: 22px; font-weight: 750; color: Theme.text; }
-                            Muted { text: "Private post-quantum cash, desktop"; }
+                            Text { text: @tr("z0 Wallet"); font-size: 22px; font-weight: 750; color: Theme.text; }
+                            Muted { text: @tr("Private post-quantum cash, desktop"); }
                             HorizontalLayout {
                                 spacing: 8px;
                                 alignment: start;
-                                Pill { text: "v" + WalletState.app-version; tone: 4; }
+                                Pill { text: @tr("v{}", WalletState.app-version); tone: 4; }
                                 Pill { text: WalletState.network; tone: WalletState.network-main ? 1 : 2; dot: true; }
                             }
                         }
@@ -46,20 +46,20 @@ export component AboutPage inherits Rectangle {
 
                 if WalletState.network-notice != "" : Banner {
                     kind: 2;
-                    title: WalletState.network-notice-title + ": not for value";
+                    title: @tr("{}: not for value", WalletState.network-notice-title);
                     text: WalletState.network-notice;
                 }
                 if WalletState.proof-notice != "" : Banner {
                     kind: 0;
-                    title: "Proof parameters";
+                    title: @tr("Proof parameters");
                     text: WalletState.proof-notice;
                 }
 
                 Card {
                     pad: 22px;
-                    SectionTitle { title: "Licences"; }
-                    Muted { text: "z0 Wallet: MIT licence."; }
-                    Muted { text: "The interface is built with Slint, used under the Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0."; }
+                    SectionTitle { title: @tr("Licences"); }
+                    Muted { text: @tr("z0 Wallet: MIT licence."); }
+                    Muted { text: @tr("The interface is built with Slint, used under the Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0."); }
                     HorizontalLayout {
                         alignment: start;
                         AboutSlint { width: 152px; }

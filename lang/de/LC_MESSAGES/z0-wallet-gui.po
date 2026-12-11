@@ -1,0 +1,2636 @@
+# z0 Wallet display text: German.
+msgid ""
+msgstr ""
+"Project-Id-Version: z0 Wallet\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/format.rs
+msgid "less than an hour"
+msgstr "weniger als eine Stunde"
+
+#: src/format.rs
+msgid "about an hour"
+msgstr "etwa eine Stunde"
+
+#: src/format.rs
+#, c-format
+msgid "about {} hours"
+msgstr "etwa {} Stunden"
+
+#: src/format.rs
+msgid "a day"
+msgstr "einen Tag"
+
+#: src/format.rs
+#, c-format
+msgid "about {} days"
+msgstr "etwa {} Tage"
+
+#: src/format.rs
+msgid "about a week"
+msgstr "etwa eine Woche"
+
+#: src/format.rs
+msgid "just now"
+msgstr "gerade eben"
+
+#: src/format.rs
+msgid "a few seconds"
+msgstr "wenige Sekunden"
+
+#: src/format.rs
+msgid "about 1 minute"
+msgstr "etwa 1 Minute"
+
+#: src/format.rs
+msgid "about 20 minutes and 4 GB of memory"
+msgstr "etwa 20 Minuten und 4 GB Speicher"
+
+#: src/format.rs
+#, c-format
+msgid "spendable at block {} (about {})"
+msgstr "verfügbar ab Block {} ({})"
+
+#: src/format.rs
+msgid "no active bond this epoch"
+msgstr "kein aktiver Bond in dieser Epoche"
+
+#: src/format.rs
+#, c-format
+msgid "restore barrier: epoch {} is skipped"
+msgstr "Wiederherstellungsgrenze: Epoche {} wird übersprungen"
+
+#: src/format.rs:123
+msgid "Miner"
+msgstr "Miner"
+
+#: src/format.rs:126
+msgid "Payment"
+msgstr "Zahlung"
+
+#: src/format.rs:127
+msgid "Founder"
+msgstr "Gründer"
+
+#: src/format.rs:128
+msgid "Launch reserve"
+msgstr "Start-Reserve"
+
+#: src/format.rs:152
+msgid "Immature, 1 block left"
+msgstr "Unreif, 1 Block übrig"
+
+#: src/format.rs:154
+#, c-format
+msgid "Immature, {} blocks left"
+msgstr "Unreif, {} Blöcke übrig"
+
+#: src/format.rs:163
+#, c-format
+msgid "{} s ago"
+msgstr "vor {} s"
+
+#: src/format.rs:164
+#, c-format
+msgid "{} min ago"
+msgstr "vor {} Min."
+
+#: src/format.rs:165
+#, c-format
+msgid "{} h ago"
+msgstr "vor {} Std."
+
+#: src/format.rs:166
+#, c-format
+msgid "{} d ago"
+msgstr "vor {} T."
+
+#: src/format.rs:185
+msgid "Too short (at least 8 characters)"
+msgstr "Zu kurz (mindestens 8 Zeichen)"
+
+#: src/format.rs:215
+msgid "Weak: use a longer passphrase"
+msgstr "Schwach: längere Passphrase nutzen"
+
+#: src/format.rs:216
+msgid "Fair"
+msgstr "Mittel"
+
+#: src/format.rs:217
+msgid "Good"
+msgstr "Gut"
+
+#: src/format.rs:218
+msgid "Strong"
+msgstr "Stark"
+
+#: src/format.rs:227
+#, c-format
+msgid "The passphrase must be at least {} bytes."
+msgstr "Die Passphrase muss mindestens {} Bytes haben."
+
+#: src/format.rs:230
+msgid "The two passphrases do not match."
+msgstr "Die beiden Passphrasen stimmen nicht überein."
+
+#: src/main.rs:1069
+msgid "Exporting the view key"
+msgstr "Ansichtsschlüssel wird exportiert"
+
+#: src/main.rs:488
+msgid "Payment sent."
+msgstr "Zahlung gesendet."
+
+#: src/main.rs:524
+msgid "Payment proof copied. It shows this one payment (amount, address, block) and nothing else. Anyone can check it in their wallet."
+msgstr "Zahlungsnachweis kopiert. Er zeigt nur diese eine Zahlung (Betrag, Adresse, Block). Jeder kann ihn in seiner Wallet prüfen."
+
+#: src/main.rs:526
+#, c-format
+msgid "No payment proof: {}"
+msgstr "Kein Zahlungsnachweis: {}"
+
+#: src/main.rs:733
+msgid "Choose where to save the wallet file."
+msgstr "Wählen Sie, wo die Wallet-Datei gespeichert wird."
+
+#: src/main.rs:737
+msgid "Creating the wallet and sealing its keys (Argon2id)"
+msgstr "Wallet wird erstellt, Schlüssel werden versiegelt (Argon2id)"
+
+#: src/main.rs:745 src/main.rs:795
+msgid "Checking the passphrase"
+msgstr "Passphrase wird geprüft"
+
+#: src/main.rs:757
+msgid "Restoring the wallet and sealing its keys (Argon2id)"
+msgstr "Wallet wird wiederhergestellt, Schlüssel werden versiegelt (Argon2id)"
+
+#: src/main.rs:775
+msgid "The start height must be a whole number (or empty)."
+msgstr "Die Starthöhe muss eine ganze Zahl sein (oder leer)."
+
+#: src/main.rs:780
+msgid "Deriving the keys from the 24 words and sealing them (Argon2id)"
+msgstr "Schlüssel werden aus den 24 Wörtern abgeleitet und versiegelt (Argon2id)"
+
+#: src/main.rs:823
+msgid "Could not copy the words. Write them down instead."
+msgstr "Wörter konnten nicht kopiert werden. Schreiben Sie sie stattdessen auf."
+
+#: src/main.rs:826 src/main.rs:832
+msgid "Words copied. The clipboard is cleared in one minute."
+msgstr "Wörter kopiert. Die Zwischenablage wird in einer Minute geleert."
+
+#: src/main.rs:847
+msgid "Copied to the clipboard."
+msgstr "In die Zwischenablage kopiert."
+
+#: src/main.rs:856
+msgid "Exporting the backup"
+msgstr "Backup wird exportiert"
+
+#: src/main.rs:880
+msgid "Add at least one public node."
+msgstr "Mindestens einen öffentlichen Knoten hinzufügen."
+
+#: src/main.rs:975
+msgid "Deriving a new address"
+msgstr "Neue Adresse wird abgeleitet"
+
+#: src/model.rs
+msgid "final"
+msgstr "final"
+
+#: src/model.rs
+msgid "not final yet"
+msgstr "noch nicht final"
+
+#: src/model.rs
+#, c-format
+msgid "attested bond #{} for epoch {} (claim {} {})"
+msgstr "Bond #{} für Epoche {} bestätigt (Anspruch {} {})"
+
+#: src/model.rs
+#, c-format
+msgid "bond #{} attests at height {} (random time in the window)"
+msgstr "Bond #{} bestätigt bei Höhe {} (zufälliger Zeitpunkt im Fenster)"
+
+#: src/model.rs
+msgid "Low"
+msgstr "Niedrig"
+
+#: src/model.rs
+msgid "Normal"
+msgstr "Normal"
+
+#: src/model.rs
+msgid "High"
+msgstr "Hoch"
+
+#: src/model.rs:1002
+msgid "Public nodes not reachable"
+msgstr "Öffentliche Knoten nicht erreichbar"
+
+#: src/model.rs:1003
+msgid "Node offline: z0d is not reachable"
+msgstr "Knoten offline: z0d nicht erreichbar"
+
+#: src/model.rs:1004
+msgid "Node refused the RPC token"
+msgstr "Knoten lehnte das RPC-Token ab"
+
+#: src/model.rs:1005
+msgid "No RPC token: check the token file in Settings"
+msgstr "Kein RPC-Token: Token-Datei in den Einstellungen prüfen"
+
+#: src/model.rs:1006
+msgid "Node syncing, balance kept"
+msgstr "Knoten synchronisiert, Guthaben bleibt"
+
+#: src/model.rs:1007
+#, c-format
+msgid "Wrong network: node serves {}"
+msgstr "Falsches Netzwerk: Knoten bedient {}"
+
+#: src/model.rs:1008
+#, c-format
+msgid "Node error: {}"
+msgstr "Knotenfehler: {}"
+
+#: src/model.rs:1016
+#, c-format
+msgid "Online, {}, height {}"
+msgstr "Online, {}, Höhe {}"
+
+#: src/model.rs:1040
+#, c-format
+msgid "Up to date at height {}"
+msgstr "Aktuell bei Höhe {}"
+
+#: src/model.rs:1042
+#, c-format
+msgid "Synced to height {}"
+msgstr "Synchron bis Höhe {}"
+
+#: src/model.rs:1051
+#, c-format
+msgid "Sync failed: {}"
+msgstr "Sync fehlgeschlagen: {}"
+
+#: src/model.rs:140
+msgid "Sent"
+msgstr "Gesendet"
+
+#: src/model.rs:166 src/model.rs:185
+#, c-format
+msgid "Spendable at block {}"
+msgstr "Verfügbar ab Block {}"
+
+#: src/model.rs:190
+#, c-format
+msgid "{} blocks, {}"
+msgstr "{} Blöcke, {}"
+
+#: src/model.rs:221
+msgid "Primary address"
+msgstr "Hauptadresse"
+
+#: src/model.rs:224
+#, c-format
+msgid "Address #{}"
+msgstr "Adresse Nr. {}"
+
+#: src/model.rs:247
+#, c-format
+msgid "Confirming, {}"
+msgstr "Bestätigung, {}"
+
+#: src/model.rs:306
+#, c-format
+msgid "Auto attest: {}"
+msgstr "Auto-Attest: {}"
+
+#: src/model.rs:308
+#, c-format
+msgid "Checked at height {}"
+msgstr "Geprüft bei Höhe {}"
+
+#: src/model.rs:405
+#, c-format
+msgid "~{} min"
+msgstr "~{} Min."
+
+#: src/model.rs:407
+#, c-format
+msgid "~{} h {} min"
+msgstr "~{} Std. {} Min."
+
+#: src/model.rs:409
+#, c-format
+msgid "~{} days"
+msgstr "~{} Tage"
+
+#: src/model.rs:428
+#, c-format
+msgid "Attestation window open, closes at height {} (in {} blocks, {})"
+msgstr "Attestierungsfenster offen, schließt bei Höhe {} (in {} Blöcken, {})"
+
+#: src/model.rs:431
+#, c-format
+msgid "Next attestation window opens at height {} (in {} blocks, {})"
+msgstr "Nächstes Attestierungsfenster öffnet bei Höhe {} (in {} Blöcken, {})"
+
+#: src/model.rs:433
+msgid "No attestation window (epoch 0)"
+msgstr "Kein Attestierungsfenster (Epoche 0)"
+
+#: src/model.rs:459
+#, c-format
+msgid "{} left"
+msgstr "{} übrig"
+
+#: src/model.rs:463 src/worker.rs:730
+msgid "Starting"
+msgstr "Startet"
+
+#: src/model.rs:464
+msgid "Active"
+msgstr "Aktiv"
+
+#: src/model.rs:465
+msgid "Unbonding"
+msgstr "Unbonding"
+
+#: src/model.rs:466
+msgid "Withdrawable"
+msgstr "Abhebbar"
+
+#: src/model.rs:467
+msgid "Withdrawing"
+msgstr "Wird abgehoben"
+
+#: src/model.rs:468
+msgid "Withdrawn"
+msgstr "Abgehoben"
+
+#: src/model.rs:469
+msgid "Slashed"
+msgstr "Geslasht"
+
+#: src/model.rs:470
+msgid "Removed from staking"
+msgstr "Aus dem Staking entfernt"
+
+#: src/model.rs:478
+#, c-format
+msgid "Earns from epoch {}"
+msgstr "Verdient ab Epoche {}"
+
+#: src/model.rs:483
+#, c-format
+msgid "{} claims, {} {}"
+msgstr "{} Ansprüche, {} {}"
+
+#: src/model.rs:501
+#, c-format
+msgid "Bond #{}"
+msgstr "Bond Nr. {}"
+
+#: src/model.rs:548
+msgid "Enter a number such as 250"
+msgstr "Geben Sie eine Zahl wie 250 ein"
+
+#: src/model.rs:556
+#, c-format
+msgid "{} {} in 1 bond"
+msgstr "{} {} in 1 Bond"
+
+#: src/model.rs:557
+#, c-format
+msgid "{} {} in 1 bond, {} {} stays liquid"
+msgstr "{} {} in 1 Bond, {} {} bleiben liquide"
+
+#: src/model.rs:558
+#, c-format
+msgid "{} {} in {} bonds"
+msgstr "{} {} in {} Bonds"
+
+#: src/model.rs:559
+#, c-format
+msgid "{} {} in {} bonds, {} {} stays liquid"
+msgstr "{} {} in {} Bonds, {} {} bleiben liquide"
+
+#: src/model.rs:563
+#, c-format
+msgid "Minimum {} {}"
+msgstr "Minimum {} {}"
+
+#: src/model.rs:581
+#, c-format
+msgid "Epoch {}, bond #{}, {}{}"
+msgstr "Epoche {}, Bond Nr. {}, {}{}"
+
+#: src/model.rs:630
+msgid "Building the payment and checking it with your node"
+msgstr "Zahlung wird erstellt und mit Ihrem Knoten geprüft"
+
+#: src/model.rs:631
+#, c-format
+msgid "Merging notes for the exact note. {}"
+msgstr "Notes werden für die genaue Note zusammengeführt. {}"
+
+#: src/model.rs:633
+#, c-format
+msgid "Proving the payment: {}m{}s elapsed (about {}%). You can keep using the wallet."
+msgstr "Zahlung wird bewiesen: {} Min. {} Sek. vergangen (etwa {}%). Sie können die Wallet weiter nutzen."
+
+#: src/model.rs:637
+msgid "Submitting the proven payment to your node"
+msgstr "Bewiesene Zahlung wird an Ihren Knoten übergeben"
+
+#: src/model.rs:639
+#, c-format
+msgid "Payment {} submitted after {}m{}s of proving. It can be mined until height {}. The sent note is locked until then."
+msgstr "Zahlung {} nach {} Min. {} Sek. Beweisdauer übermittelt. Sie kann bis Höhe {} gemint werden. Die gesendete Note ist bis dahin gesperrt."
+
+#: src/model.rs:646
+#, c-format
+msgid "Queued, sends at block {}. Your change is confirming; the wallet builds, proves and submits the payment then, also after a restart once you sign in."
+msgstr "Eingereiht, wird bei Block {} gesendet. Ihr Rückgeld wird bestätigt; die Wallet baut, beweist und übermittelt die Zahlung dann, auch nach einem Neustart, sobald Sie sich anmelden."
+
+#: src/model.rs:650
+#, c-format
+msgid "Payment {} was sent and the node did not confirm it. It stays pending until it is mined or height {} passes. Do not send it again before then."
+msgstr "Zahlung {} wurde gesendet, der Knoten hat sie nicht bestätigt. Sie bleibt ausstehend, bis sie gemint wird oder Höhe {} vergeht. Senden Sie sie vorher nicht erneut."
+
+#: src/model.rs:654
+msgid "Payment cancelled. Nothing was submitted."
+msgstr "Zahlung abgebrochen. Nichts wurde übermittelt."
+
+#: src/model.rs:655
+#, c-format
+msgid "Payment failed: {}"
+msgstr "Zahlung fehlgeschlagen: {}"
+
+#: src/model.rs:693
+#, c-format
+msgid "Contact {}, {}"
+msgstr "Kontakt {}, {}"
+
+#: src/model.rs:698
+#, c-format
+msgid "Short address {}, your node resolves it"
+msgstr "Kurzadresse {}, Ihr Knoten löst sie auf"
+
+#: src/model.rs:699
+#, c-format
+msgid "Short address: {}"
+msgstr "Kurzadresse: {}"
+
+#: src/model.rs:756
+#, c-format
+msgid "Preparing uses a {} {} fee"
+msgstr "Die Vorbereitung kostet {} {} Gebühr"
+
+#: src/model.rs:765
+msgid "No fee"
+msgstr "Keine Gebühr"
+
+#: src/model.rs:768
+msgid "Free"
+msgstr "Gratis"
+
+#: src/model.rs:787
+msgid "Enter an amount above zero."
+msgstr "Geben Sie einen Betrag über null ein."
+
+#: src/model.rs:789
+msgid "Enter a number such as 12.5 (up to 8 decimals)."
+msgstr "Geben Sie eine Zahl wie 12,5 ein (bis zu 8 Dezimalstellen)."
+
+#: src/model.rs:794
+#, c-format
+msgid "{} {}. Queued, sends at block {}"
+msgstr "{} {}. Eingereiht, wird bei Block {} gesendet"
+
+#: src/model.rs:795
+#, c-format
+msgid "Nothing is spendable yet: rewards mature {} after their block."
+msgstr "Noch nichts verfügbar: Belohnungen reifen {} nach ihrem Block."
+
+#: src/model.rs:796
+#, c-format
+msgid "Above what one payment can spend now ({} {})."
+msgstr "Über dem, was eine Zahlung jetzt ausgeben kann ({} {})."
+
+#: src/model.rs:829
+#, c-format
+msgid "{} {}. Small notes are merged first, which takes a few blocks"
+msgstr "{} {}. Kleine Notes werden zuerst zusammengeführt, das dauert einige Blöcke"
+
+#: src/model.rs:830
+#, c-format
+msgid "Above what this wallet can send now ({} {})."
+msgstr "Über dem, was diese Wallet jetzt senden kann ({} {})."
+
+#: src/model.rs:865
+msgid "Sending needs a payment prover on this computer. Release builds include one. A development build points at it here."
+msgstr "Senden braucht einen Zahlungs-Prover auf diesem Computer. Release-Builds enthalten einen. Ein Entwickler-Build verweist hier darauf."
+
+#: src/model.rs:874 src/worker.rs:1425
+msgid "OpenVM prover"
+msgstr "OpenVM-Prover"
+
+#: src/model.rs:875
+msgid "Files found. The node accepts only proofs of the pinned program."
+msgstr "Dateien gefunden. Der Knoten akzeptiert nur Beweise des festgelegten Programms."
+
+#: src/model.rs:882 src/worker.rs:1441
+msgid "Fast prover, graphics card"
+msgstr "Schneller Prover, Grafikkarte"
+
+#: src/model.rs:882 src/worker.rs:1441
+msgid "Fast prover, processor"
+msgstr "Schneller Prover, Prozessor"
+
+#: src/model.rs:884
+msgid "Ready. Its keys match the ones your node pins."
+msgstr "Bereit. Seine Schlüssel passen zu denen, die Ihr Knoten festlegt."
+
+#: src/model.rs:886
+#, c-format
+msgid "Ready. Its keys are compared with your node before each payment (not reachable now: {})."
+msgstr "Bereit. Seine Schlüssel werden vor jeder Zahlung mit Ihrem Knoten verglichen (jetzt nicht erreichbar: {})."
+
+#: src/model.rs:899
+#, c-format
+msgid "Valid: {} {} to {} in block {} ({}, {})."
+msgstr "Gültig: {} {} an {} in Block {} ({}, {})."
+
+#: src/model.rs:904
+#, c-format
+msgid "{} confirmations"
+msgstr "{} Bestätigungen"
+
+#: src/model.rs:955
+msgid "The amount must be above zero, or empty to let the payer choose."
+msgstr "Der Betrag muss über null liegen, oder leer, damit der Zahlende wählt."
+
+#: src/model.rs:957
+msgid "Enter the amount as a number such as 12.5 (up to 8 decimals)."
+msgstr "Geben Sie den Betrag als Zahl wie 12,5 ein (bis zu 8 Dezimalstellen)."
+
+#: src/network.rs:47
+msgid "Zero-knowledge proofs, 128-bit security target in the Johnson regime.\nFormat fork-pq128-zk-m5pre-k2-list4."
+msgstr "Zero-Knowledge-Beweise, 128-Bit-Sicherheitsziel im Johnson-Regime.\nFormat fork-pq128-zk-m5pre-k2-list4."
+
+#: src/network.rs:78
+msgid "Test network"
+msgstr "Testnetz"
+
+#: src/network.rs:78
+msgid "Coins on the test network have no value. Use them to try things out."
+msgstr "Coins im Testnetz haben keinen Wert. Zum Ausprobieren nutzen."
+
+#: src/network.rs:79
+msgid "Developer network"
+msgstr "Entwicklernetz"
+
+#: src/network.rs:79
+#, c-format
+msgid "Network {}, for development only. Coins have no value."
+msgstr "Netzwerk {}, nur für die Entwicklung. Coins ohne Wert."
+
+#: src/network.rs:83
+#, c-format
+msgid "{} addresses work only on {}. A main-network address starts with z01, so a payment can never cross networks by mistake."
+msgstr "{}-Adressen funktionieren nur im {}. Eine Hauptnetz-Adresse beginnt mit z01, damit eine Zahlung nie versehentlich das Netz wechselt."
+
+#: src/platform/node.rs:133
+msgid "Attach to a running z0d"
+msgstr "An laufenden z0d anbinden"
+
+#: src/platform/node.rs:442
+msgid "Node starting"
+msgstr "Knoten startet"
+
+#: src/platform/node.rs:450
+msgid "Node syncing"
+msgstr "Knoten synchronisiert"
+
+#: src/platform/node.rs:458
+#, c-format
+msgid "Node syncing {}%"
+msgstr "Knoten synchronisiert {}%"
+
+#: src/settings.rs:140
+#, c-format
+msgid "Could not read settings ({}). Using defaults."
+msgstr "Einstellungen nicht lesbar ({}). Standardwerte werden genutzt."
+
+#: src/settings.rs:155
+#, c-format
+msgid "Settings file is damaged ({}). Using defaults."
+msgstr "Einstellungsdatei beschädigt ({}). Standardwerte werden genutzt."
+
+#: src/settings.rs:172
+msgid "Enter the node's RPC URL, for example http://127.0.0.1:9930."
+msgstr "Geben Sie die RPC-URL des Knotens ein, z. B. http://127.0.0.1:9930."
+
+#: src/settings.rs:175
+msgid "The node URL must not contain spaces."
+msgstr "Die Knoten-URL darf keine Leerzeichen enthalten."
+
+#: src/settings.rs:179
+msgid "The node URL must start with http:// or https://."
+msgstr "Die Knoten-URL muss mit http:// oder https:// beginnen."
+
+#: src/settings.rs:208
+msgid "This node is not on this computer and the connection is not encrypted: the RPC token travels in clear. Prefer a local z0d."
+msgstr "Dieser Knoten liegt nicht auf diesem Computer und die Verbindung ist unverschlüsselt: das RPC-Token geht im Klartext. Besser ein lokaler z0d."
+
+#: src/settings.rs:210
+msgid "This node is not on this computer. The wallet trusts its node for block validity. Use a node you run."
+msgstr "Dieser Knoten liegt nicht auf diesem Computer. Die Wallet vertraut ihrem Knoten bei der Blockgültigkeit. Nutzen Sie einen eigenen Knoten."
+
+#: src/tray.rs:6
+msgid "Open z0 Wallet"
+msgstr "z0 Wallet öffnen"
+
+#: src/worker.rs:1184
+msgid "The merged notes are final: building the payment."
+msgstr "Die zusammengeführten Notes sind final: Zahlung wird gebaut."
+
+#: src/worker.rs:1195
+msgid "Merging small notes first: several payment proofs, then the exact note."
+msgstr "Kleine Notes werden zuerst zusammengeführt: mehrere Zahlungsbeweise, dann die genaue Note."
+
+#: src/worker.rs:1429 src/worker.rs:1433
+msgid "Fast prover"
+msgstr "Schneller Prover"
+
+#: src/worker.rs:1510
+#, c-format
+msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
+msgstr "Wallet aus der Wiederherstellungsphrase wiederhergestellt.{} Erneutes Anmelden findet ihre Zahlungen."
+
+#: src/worker.rs:1541
+msgid "Signed in."
+msgstr "Angemeldet."
+
+#: src/worker.rs:1541
+#, c-format
+msgid "Signed in. {}."
+msgstr "Angemeldet. {}."
+
+#: src/worker.rs:1559
+#, c-format
+msgid "Backup written to {} and recovery key to {}. Store them offline, in different places."
+msgstr "Backup nach {} und Wiederherstellungsschlüssel nach {} geschrieben. Bewahren Sie sie offline an verschiedenen Orten auf."
+
+#: src/worker.rs:1567 src/worker.rs:1582
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+#: src/worker.rs:1587
+msgid "Contact added."
+msgstr "Kontakt hinzugefügt."
+
+#: src/worker.rs:1591
+msgid "Contact saved."
+msgstr "Kontakt gespeichert."
+
+#: src/worker.rs:1595
+#, c-format
+msgid "Deleted {}."
+msgstr "{} gelöscht."
+
+#: src/worker.rs:1616
+#, c-format
+msgid "New address #{} ready. Payments to it arrive in this wallet."
+msgstr "Neue Adresse Nr. {} bereit. Zahlungen daran kommen in dieser Wallet an."
+
+#: src/worker.rs:1644
+msgid "Prover saved. Send is available."
+msgstr "Prover gespeichert. Senden ist verfügbar."
+
+#: src/worker.rs:1714
+msgid "Auto attest is off."
+msgstr "Auto-Attest ist aus."
+
+#: src/worker.rs:1732
+msgid "The mainnet address needs the payment prover. Set it up in Settings first"
+msgstr "Die Mainnet-Adresse braucht den Zahlungs-Prover. Richten Sie ihn zuerst in den Einstellungen ein"
+
+#: src/worker.rs:1747
+#, c-format
+msgid "Not a valid payment: {}"
+msgstr "Keine gültige Zahlung: {}"
+
+#: src/worker.rs:1764
+#, c-format
+msgid "{} view key saved to {}. It shows your payment history to whoever holds it. It can never spend."
+msgstr "{}-Ansichtsschlüssel in {} gespeichert. Er zeigt Ihren Zahlungsverlauf jedem, der ihn hält. Er kann nie ausgeben."
+
+#: src/worker.rs:1765
+msgid "Full"
+msgstr "Vollständig"
+
+#: src/worker.rs:1765
+msgid "Incoming"
+msgstr "Eingehend"
+
+#: src/worker.rs:1808
+msgid "This network needs the payment prover to make a wallet. Set it up in Settings first"
+msgstr "Dieses Netzwerk braucht den Zahlungs-Prover, um eine Wallet zu erstellen. Richten Sie ihn zuerst in den Einstellungen ein"
+
+#: src/worker.rs:1836
+msgid "Wallet created. Export a backup from Settings and store it offline."
+msgstr "Wallet erstellt. Exportieren Sie in den Einstellungen ein Backup und bewahren Sie es offline auf."
+
+#: src/worker.rs:1837
+#, c-format
+msgid "Wallet created. Backup written to {} and recovery key to {}. Store them offline, in different places."
+msgstr "Wallet erstellt. Backup nach {} und Wiederherstellungsschlüssel nach {} geschrieben. Bewahren Sie sie offline an verschiedenen Orten auf."
+
+#: src/worker.rs:1838
+#, c-format
+msgid "Wallet created, but the backup was not written ({}). Export one from Settings."
+msgstr "Wallet erstellt, aber das Backup wurde nicht geschrieben ({}). Exportieren Sie eines in den Einstellungen."
+
+#: src/worker.rs:1869
+msgid "Wallet restored with 1 bond. Syncing to find its notes and claims"
+msgstr "Wallet mit 1 Bond wiederhergestellt. Sync sucht ihre Notes und Ansprüche"
+
+#: src/worker.rs:1871
+#, c-format
+msgid "Wallet restored with {} bonds. Syncing to find its notes and claims"
+msgstr "Wallet mit {} Bonds wiederhergestellt. Sync sucht ihre Notes und Ansprüche"
+
+#: src/worker.rs:1874
+msgid "Wallet restored. Syncing to find its notes"
+msgstr "Wallet wiederhergestellt. Sync sucht ihre Notes"
+
+#: src/worker.rs:244
+#, c-format
+msgid "Preparing, ready in about {} min"
+msgstr "Vorbereitung, bereit in etwa {} Min."
+
+#: src/worker.rs:470
+#, c-format
+msgid "Bond {}, preparing its note"
+msgstr "Bond {}, Note wird vorbereitet"
+
+#: src/worker.rs:472
+#, c-format
+msgid "Bond {}, creating it"
+msgstr "Bond {}, wird erstellt"
+
+#: src/worker.rs:568
+msgid "Auto attest is already on."
+msgstr "Auto-Attest ist bereits an."
+
+#: src/worker.rs:578
+#, c-format
+msgid "Auto attest on. {}."
+msgstr "Auto-Attest an. {}."
+
+#: src/worker.rs:582
+#, c-format
+msgid "Auto attest is on. {}."
+msgstr "Auto-Attest ist an. {}."
+
+#: src/worker.rs:669
+msgid "Preparing its note"
+msgstr "Note wird vorbereitet"
+
+#: src/worker.rs:774
+#, c-format
+msgid "{} bonds submitted."
+msgstr "{} Bonds übermittelt."
+
+#: src/worker.rs:775
+#, c-format
+msgid "{} bonds submitted. Turn on auto attest to earn rewards."
+msgstr "{} Bonds übermittelt. Schalten Sie Auto-Attest ein, um Belohnungen zu verdienen."
+
+#: src/worker.rs:777 src/worker.rs:1664
+msgid "Stake stopped."
+msgstr "Stake gestoppt."
+
+#: src/worker.rs:799
+#, c-format
+msgid "Unstaking bond #{}. Withdraw from epoch {}."
+msgstr "Bond Nr. {} wird unstaked. Abheben ab Epoche {}."
+
+#: src/worker.rs:816
+#, c-format
+msgid "Withdrawing bond #{}. It returns to your balance once final."
+msgstr "Bond Nr. {} wird abgehoben. Er kehrt zu Ihrem Guthaben zurück, sobald final."
+
+#: src/worker.rs:857
+#, c-format
+msgid "Signed out after {} minutes without activity. The wallet's decryption key was wiped from memory. Sign in to continue."
+msgstr "Nach {} Minuten ohne Aktivität abgemeldet. Der Entschlüsselungsschlüssel der Wallet wurde aus dem Speicher gelöscht. Zum Fortfahren anmelden."
+
+#: ui/app.slint:137 ui/nav.slint:279 ui/pages/balance.slint:153
+msgid "Receive"
+msgstr "Empfangen"
+
+#: ui/app.slint:137 ui/nav.slint:282 ui/pages/settings.slint:57
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: ui/app.slint:137 ui/nav.slint:278 ui/pages/balance.slint:152
+msgid "Send"
+msgstr "Senden"
+
+#: ui/app.slint:188
+msgid "Quit z0"
+msgstr "z0 beenden"
+
+#: ui/app.slint:192
+msgid "Quit z0?"
+msgstr "z0 beenden?"
+
+#: ui/app.slint:194
+msgid "Your bonds stop attesting while z0 is closed."
+msgstr "Ihre Bonds bestätigen nicht, solange z0 geschlossen ist."
+
+#: ui/app.slint:201
+msgid "Keep running"
+msgstr "Weiterlaufen"
+
+#: ui/app.slint:202 src/tray.rs:7
+msgid "Quit"
+msgstr "Beenden"
+
+#: ui/components.slint:1087
+#, c-format
+msgid "Strength: {}"
+msgstr "Stärke: {}"
+
+#: ui/components.slint:1287 ui/pages/contacts.slint:126
+#, c-format
+msgid "Fingerprint {}"
+msgstr "Fingerabdruck {}"
+
+#: ui/components.slint:1318
+msgid "On the roadmap"
+msgstr "In Planung"
+
+#: ui/components.slint:517 ui/components.slint:629 ui/components.slint:739
+msgid "Copy"
+msgstr "Kopieren"
+
+#: ui/components.slint:519 ui/pages/contacts.slint:49
+msgid "Copied"
+msgstr "Kopiert"
+
+#: ui/components.slint:624 ui/components.slint:738
+msgid "Cut"
+msgstr "Ausschneiden"
+
+#: ui/components.slint:634 ui/components.slint:740 ui/pages/send.slint:349
+msgid "Paste"
+msgstr "Einfügen"
+
+#: ui/components.slint:639 ui/components.slint:741
+msgid "Select all"
+msgstr "Alles auswählen"
+
+#: ui/components.slint:681
+msgid "Hide passphrase"
+msgstr "Passphrase verbergen"
+
+#: ui/components.slint:681
+msgid "Show passphrase"
+msgstr "Passphrase anzeigen"
+
+#: ui/components.slint:830
+msgid "Browse"
+msgstr "Durchsuchen"
+
+#: ui/nav.slint:190
+msgid "Wallet"
+msgstr "Wallet"
+
+#: ui/nav.slint:209
+msgid "APPEARANCE"
+msgstr "DARSTELLUNG"
+
+#: ui/nav.slint:212 ui/pages/settings.slint:404 ui/pages/settings.slint:410
+msgid "Theme"
+msgstr "Design"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "System"
+msgstr "System"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "Light"
+msgstr "Hell"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "Dark"
+msgstr "Dunkel"
+
+#: ui/nav.slint:222 ui/pages/contacts.slint:90 ui/pages/receive.slint:549
+msgid "Contacts"
+msgstr "Kontakte"
+
+#: ui/nav.slint:223
+msgid "About z0 Wallet"
+msgstr "Über z0 Wallet"
+
+#: ui/nav.slint:224 ui/pages/settings.slint:477
+msgid "Sign out"
+msgstr "Abmelden"
+
+#: ui/nav.slint:250
+msgid "Main navigation"
+msgstr "Hauptnavigation"
+
+#: ui/nav.slint:274 ui/state.slint:115 ui/pages/about.slint:35
+msgid "z0 Wallet"
+msgstr "z0 Wallet"
+
+#: ui/nav.slint:277 ui/pages/balance.slint:394
+msgid "Balance"
+msgstr "Guthaben"
+
+#: ui/nav.slint:280 ui/pages/stake.slint:100 ui/pages/stake.slint:255
+msgid "Stake"
+msgstr "Staken"
+
+#: ui/nav.slint:281 ui/pages/placeholders.slint:14
+msgid "Vault"
+msgstr "Tresor"
+
+#: ui/nav.slint:300
+msgid "Payment in progress, open Send"
+msgstr "Zahlung läuft, Senden öffnen"
+
+#: ui/nav.slint:302
+#, c-format
+msgid "Sending {}%"
+msgstr "Senden {}%"
+
+#: ui/nav.slint:302 ui/nav.slint:302 ui/pages/balance.slint:244
+msgid "Sending"
+msgstr "Senden"
+
+#: ui/nav.slint:351
+msgid "More: contacts, theme, about, sign out"
+msgstr "Mehr: Kontakte, Design, Info, Abmelden"
+
+#: ui/nav.slint:40
+msgid "coming soon"
+msgstr "bald verfügbar"
+
+#: ui/pages/about.slint:19 ui/pages/settings.slint:475
+msgid "About"
+msgstr "Info"
+
+#: ui/pages/about.slint:30
+msgid "z0 logo"
+msgstr "z0-Logo"
+
+#: ui/pages/about.slint:36
+msgid "Private post-quantum cash, desktop"
+msgstr "Private Post-Quanten-Währung, Desktop"
+
+#: ui/pages/about.slint:40
+#, c-format
+msgid "v{}"
+msgstr "v{}"
+
+#: ui/pages/about.slint:49
+#, c-format
+msgid "{}: not for value"
+msgstr "{}: ohne Wert"
+
+#: ui/pages/about.slint:54
+msgid "Proof parameters"
+msgstr "Beweisparameter"
+
+#: ui/pages/about.slint:60
+msgid "Licences"
+msgstr "Lizenzen"
+
+#: ui/pages/about.slint:61
+msgid "z0 Wallet: MIT licence."
+msgstr "z0 Wallet: MIT-Lizenz."
+
+#: ui/pages/about.slint:62
+msgid "The interface is built with Slint, used under the Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0."
+msgstr "Die Oberfläche basiert auf Slint, verwendet unter der Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0."
+
+#: ui/pages/balance.slint:104
+msgid "TOTAL BALANCE"
+msgstr "GESAMTGUTHABEN"
+
+#: ui/pages/balance.slint:136
+#, c-format
+msgid "Total balance {0} {1}"
+msgstr "Gesamtguthaben {0} {1}"
+
+#: ui/pages/balance.slint:175 ui/pages/balance.slint:188 ui/pages/balance.slint:244
+msgid "Spendable"
+msgstr "Verfügbar"
+
+#: ui/pages/balance.slint:176 ui/pages/balance.slint:189 ui/pages/receive.slint:252
+msgid "Confirming"
+msgstr "Bestätigung"
+
+#: ui/pages/balance.slint:177 ui/pages/balance.slint:190 ui/pages/stake.slint:412
+msgid "Maturing"
+msgstr "Reifend"
+
+#: ui/pages/balance.slint:180
+#, c-format
+msgid "{}, coins have no value"
+msgstr "{}, Coins ohne Wert"
+
+#: ui/pages/balance.slint:244 ui/pages/balance.slint:318 src/model.rs:178
+msgid "Spent"
+msgstr "Ausgegeben"
+
+#: ui/pages/balance.slint:248
+#, c-format
+msgid "{0} {1} {2}, block {3}, {4}"
+msgstr "{0} {1} {2}, Block {3}, {4}"
+
+#: ui/pages/balance.slint:267
+msgid "Mining reward"
+msgstr "Mining-Belohnung"
+
+#: ui/pages/balance.slint:267
+msgid "Development reward"
+msgstr "Entwicklungsbelohnung"
+
+#: ui/pages/balance.slint:267
+msgid "Staking claim"
+msgstr "Staking-Anspruch"
+
+#: ui/pages/balance.slint:268 src/model.rs:143
+msgid "Payment sent"
+msgstr "Zahlung gesendet"
+
+#: ui/pages/balance.slint:268 src/model.rs:159
+msgid "Change"
+msgstr "Rückgeld"
+
+#: ui/pages/balance.slint:268
+msgid "Payment received"
+msgstr "Zahlung empfangen"
+
+#: ui/pages/balance.slint:274 src/model.rs:142 src/model.rs:158
+msgid "Pending"
+msgstr "Ausstehend"
+
+#: ui/pages/balance.slint:274
+#, c-format
+msgid "Block {}"
+msgstr "Block {}"
+
+#: ui/pages/balance.slint:341
+msgid "Copy a payment proof for this payment"
+msgstr "Zahlungsnachweis für diese Zahlung kopieren"
+
+#: ui/pages/balance.slint:395
+msgid "Rewards and payments found on this computer."
+msgstr "Belohnungen und Zahlungen auf diesem Computer."
+
+#: ui/pages/balance.slint:401
+#, c-format
+msgid "Synced {}"
+msgstr "Synchron {}"
+
+#: ui/pages/balance.slint:407 src/model.rs:1039
+msgid "Syncing"
+msgstr "Synchronisiere"
+
+#: ui/pages/balance.slint:407
+msgid "Sync now"
+msgstr "Jetzt synchronisieren"
+
+#: ui/pages/balance.slint:428
+msgid "SPENDABLE NOW"
+msgstr "JETZT VERFÜGBAR"
+
+#: ui/pages/balance.slint:430
+#, c-format
+msgid "One payment can send up to {0} {1}."
+msgstr "Eine Zahlung kann bis zu {0} {1} senden."
+
+#: ui/pages/balance.slint:435
+msgid "MATURING"
+msgstr "REIFEND"
+
+#: ui/pages/balance.slint:437
+#, c-format
+msgid "Rewards unlock {} after their block, so a reorganisation cannot take them back."
+msgstr "Belohnungen werden {} nach ihrem Block freigegeben, damit keine Reorganisation sie zurücknehmen kann."
+
+#: ui/pages/balance.slint:442
+msgid "YOUR NODE"
+msgstr "IHR KNOTEN"
+
+#: ui/pages/balance.slint:466
+#, c-format
+msgid "Maturing rewards unlock {} after their block."
+msgstr "Reifende Belohnungen werden {} nach ihrem Block freigegeben."
+
+#: ui/pages/balance.slint:479
+msgid "Activity"
+msgstr "Aktivität"
+
+#: ui/pages/balance.slint:484
+msgid "Mining"
+msgstr "Mining"
+
+#: ui/pages/balance.slint:484 src/format.rs:124
+msgid "Development"
+msgstr "Entwicklung"
+
+#: ui/pages/balance.slint:484 src/format.rs:125 src/worker.rs:475
+msgid "Staking"
+msgstr "Staking"
+
+#: ui/pages/balance.slint:484
+msgid "Received"
+msgstr "Empfangen"
+
+#: ui/pages/balance.slint:511
+msgid "Could not reach the network"
+msgstr "Netzwerk nicht erreichbar"
+
+#: ui/pages/balance.slint:512
+#, c-format
+msgid "{}. Check the node in Settings."
+msgstr "{}. Knoten in den Einstellungen prüfen."
+
+#: ui/pages/balance.slint:513
+msgid "Try again"
+msgstr "Erneut versuchen"
+
+#: ui/pages/balance.slint:518
+msgid "No activity yet"
+msgstr "Noch keine Aktivität"
+
+#: ui/pages/balance.slint:519
+msgid "Share your z0 address to receive a payment, or give its raw hex to a miner or pool as the payout. Rewards and payments appear here after the next sync."
+msgstr "Teilen Sie Ihre z0-Adresse, um eine Zahlung zu empfangen, oder geben Sie das rohe Hex einem Miner oder Pool als Auszahlung. Belohnungen und Zahlungen erscheinen nach der nächsten Synchronisierung hier."
+
+#: ui/pages/balance.slint:520
+msgid "Show my address"
+msgstr "Meine Adresse zeigen"
+
+#: ui/pages/contacts.slint:100
+msgid "Add"
+msgstr "Hinzufügen"
+
+#: ui/pages/contacts.slint:100
+msgid "Add contact"
+msgstr "Kontakt hinzufügen"
+
+#: ui/pages/contacts.slint:112
+msgid "New contact"
+msgstr "Neuer Kontakt"
+
+#: ui/pages/contacts.slint:112
+msgid "Edit contact"
+msgstr "Kontakt bearbeiten"
+
+#: ui/pages/contacts.slint:116
+msgid "NAME"
+msgstr "NAME"
+
+#: ui/pages/contacts.slint:119 ui/pages/send.slint:509
+msgid "Contact name"
+msgstr "Kontaktname"
+
+#: ui/pages/contacts.slint:120
+msgid "e.g. Alice or Mining pool"
+msgstr "z. B. Alice oder Mining-Pool"
+
+#: ui/pages/contacts.slint:124
+msgid "Z0 ADDRESS"
+msgstr "Z0-ADRESSE"
+
+#: ui/pages/contacts.slint:127
+msgid "Paste it from the other wallet's Receive page. Older hex identities are converted. Compare the fingerprint with its owner."
+msgstr "Fügen Sie sie von der Empfangen-Seite der anderen Wallet ein. Ältere Hex-Identitäten werden umgewandelt. Vergleichen Sie den Fingerabdruck mit dem Inhaber."
+
+#: ui/pages/contacts.slint:130
+msgid "Z0 address"
+msgstr "Z0-Adresse"
+
+#: ui/pages/contacts.slint:143 ui/pages/receive.slint:307 ui/pages/receive.slint:443
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: ui/pages/contacts.slint:148
+msgid "Save contact"
+msgstr "Kontakt speichern"
+
+#: ui/pages/contacts.slint:166
+msgid "Search contacts"
+msgstr "Kontakte suchen"
+
+#: ui/pages/contacts.slint:168
+msgid "Search by name, fingerprint or address"
+msgstr "Suche nach Name, Fingerabdruck oder Adresse"
+
+#: ui/pages/contacts.slint:176
+msgid "No contacts yet"
+msgstr "Noch keine Kontakte"
+
+#: ui/pages/contacts.slint:177
+msgid "Save the z0 addresses of people and pools you pay. Send lets you pick them by name, and shows their fingerprint so you can check it."
+msgstr "Speichern Sie die z0-Adressen von Personen und Pools, die Sie bezahlen. Senden lässt Sie sie per Namen wählen und zeigt ihren Fingerabdruck zur Prüfung."
+
+#: ui/pages/contacts.slint:178
+msgid "Add your first contact"
+msgstr "Ersten Kontakt hinzufügen"
+
+#: ui/pages/contacts.slint:183
+msgid "No match"
+msgstr "Kein Treffer"
+
+#: ui/pages/contacts.slint:184
+#, c-format
+msgid "No contact's name, fingerprint or address contains \"{}\"."
+msgstr "Kein Kontaktname, Fingerabdruck oder keine Adresse enthält \"{}\"."
+
+#: ui/pages/contacts.slint:42
+#, c-format
+msgid "Delete {}?"
+msgstr "{} löschen?"
+
+#: ui/pages/contacts.slint:43
+msgid "Delete"
+msgstr "Löschen"
+
+#: ui/pages/contacts.slint:44
+msgid "Keep"
+msgstr "Behalten"
+
+#: ui/pages/contacts.slint:50
+#, c-format
+msgid "Copy {}'s address"
+msgstr "Adresse von {} kopieren"
+
+#: ui/pages/contacts.slint:51
+#, c-format
+msgid "Edit {}"
+msgstr "{} bearbeiten"
+
+#: ui/pages/contacts.slint:52
+#, c-format
+msgid "Delete {}"
+msgstr "{} löschen"
+
+#: ui/pages/contacts.slint:91
+msgid "People and pools you pay, by name. Saved encrypted next to your wallet file."
+msgstr "Personen und Pools, die Sie bezahlen, nach Namen. Verschlüsselt neben Ihrer Wallet-Datei gespeichert."
+
+#: ui/pages/phrase.slint:108
+msgid "These words are this wallet. With them you can restore it on any computer, even without this file or its passphrase, and so can anyone who sees them. Write them on paper, in order, and keep the paper offline."
+msgstr "Diese Wörter sind diese Wallet. Damit stellen Sie sie auf jedem Computer wieder her, auch ohne diese Datei oder ihre Passphrase, und das kann jeder, der sie sieht. Schreiben Sie sie der Reihe nach auf Papier und bewahren Sie es offline auf."
+
+#: ui/pages/phrase.slint:113
+msgid "Keep them safe"
+msgstr "Sicher aufbewahren"
+
+#: ui/pages/phrase.slint:114
+msgid "Anyone with these words owns this wallet. Paper is safest. If you copy them, paste them only somewhere you trust."
+msgstr "Wer diese Wörter hat, besitzt diese Wallet. Papier ist am sichersten. Wenn Sie sie kopieren, fügen Sie sie nur an einem vertrauenswürdigen Ort ein."
+
+#: ui/pages/phrase.slint:120
+msgid "Copy words"
+msgstr "Wörter kopieren"
+
+#: ui/pages/phrase.slint:126
+msgid "I wrote them down"
+msgstr "Ich habe sie aufgeschrieben"
+
+#: ui/pages/phrase.slint:126 ui/pages/send.slint:100
+msgid "Done"
+msgstr "Fertig"
+
+#: ui/pages/phrase.slint:14
+#, c-format
+msgid "Recovery phrase, {} words"
+msgstr "Wiederherstellungsphrase, {} Wörter"
+
+#: ui/pages/phrase.slint:141
+msgid "Type these words from your paper to confirm it is complete and in order."
+msgstr "Geben Sie diese Wörter von Ihrem Papier ein, um Vollständigkeit und Reihenfolge zu bestätigen."
+
+#: ui/pages/phrase.slint:145 ui/pages/phrase.slint:149 ui/pages/phrase.slint:153
+#, c-format
+msgid "WORD #{}"
+msgstr "WORT NR. {}"
+
+#: ui/pages/phrase.slint:146 ui/pages/phrase.slint:150 ui/pages/phrase.slint:154
+#, c-format
+msgid "Word {}"
+msgstr "Wort {}"
+
+#: ui/pages/phrase.slint:159
+msgid "That does not match"
+msgstr "Das stimmt nicht überein"
+
+#: ui/pages/phrase.slint:160
+msgid "Check your paper, or go back and copy the words again."
+msgstr "Prüfen Sie Ihr Papier oder gehen Sie zurück und kopieren Sie die Wörter erneut."
+
+#: ui/pages/phrase.slint:166
+msgid "Show the words again"
+msgstr "Wörter erneut zeigen"
+
+#: ui/pages/phrase.slint:171
+msgid "Confirm"
+msgstr "Bestätigen"
+
+#: ui/pages/phrase.slint:87 ui/pages/settings.slint:159 ui/pages/welcome.slint:519
+msgid "Recovery phrase"
+msgstr "Wiederherstellungsphrase"
+
+#: ui/pages/phrase.slint:92 ui/pages/receive.slint:303 ui/pages/receive.slint:304
+msgid "Passphrase"
+msgstr "Passphrase"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "Backup"
+msgstr "Backup"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "24 words"
+msgstr "24 Wörter"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "Check"
+msgstr "Prüfen"
+
+#: ui/pages/phrase.slint:97
+msgid "Write down your 24 words"
+msgstr "Schreiben Sie Ihre 24 Wörter auf"
+
+#: ui/pages/phrase.slint:97
+msgid "Your recovery phrase"
+msgstr "Ihre Wiederherstellungsphrase"
+
+#: ui/pages/phrase.slint:97
+msgid "Check three words"
+msgstr "Drei Wörter prüfen"
+
+#: ui/pages/placeholders.slint:15
+msgid "Protected funds that take time or more than one approval to move."
+msgstr "Geschützte Mittel, deren Bewegung Zeit oder mehrere Freigaben braucht."
+
+#: ui/pages/placeholders.slint:19
+msgid "Vault is coming after private payments"
+msgstr "Der Tresor kommt nach den privaten Zahlungen"
+
+#: ui/pages/placeholders.slint:20
+msgid "Time-locked and multi-party protected coins: a waiting period, or a second device's approval, before they can move."
+msgstr "Zeitgesperrte und mehrfach geschützte Coins: eine Wartezeit oder die Freigabe eines zweiten Geräts, bevor sie bewegt werden können."
+
+#: ui/pages/receive.slint:104
+msgid "Raw hex"
+msgstr "Rohes Hex"
+
+#: ui/pages/receive.slint:104 ui/pages/receive.slint:523
+msgid "Copy raw hex"
+msgstr "Rohes Hex kopieren"
+
+#: ui/pages/receive.slint:127
+msgid "Hide full address"
+msgstr "Volle Adresse verbergen"
+
+#: ui/pages/receive.slint:127
+msgid "Advanced"
+msgstr "Erweitert"
+
+#: ui/pages/receive.slint:134
+msgid "FULL ADDRESS"
+msgstr "VOLLE ADRESSE"
+
+#: ui/pages/receive.slint:135
+#, c-format
+msgid "{} characters"
+msgstr "{} Zeichen"
+
+#: ui/pages/receive.slint:157
+msgid "Full z0 address"
+msgstr "Volle z0-Adresse"
+
+#: ui/pages/receive.slint:162
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
+msgstr "Absichtlich lang: Sie enthält Ihren Post-Quanten-Schlüssel (ML-KEM-1024), und nichts, was Zahlungen mit Ihnen verknüpft, wird on-chain veröffentlicht. Zum Lesen in Fünfergruppen. Kopieren liefert sie ohne Leerzeichen."
+
+#: ui/pages/receive.slint:180
+msgid "Request a payment"
+msgstr "Zahlung anfordern"
+
+#: ui/pages/receive.slint:183
+msgid "Make a link that fills in this address and, if you like, the amount. The name and message are shown to the payer only. They never go on chain."
+msgstr "Erstellen Sie einen Link, der diese Adresse und, wenn Sie möchten, den Betrag einsetzt. Name und Nachricht sehen nur die Zahlenden. Sie gelangen nie on-chain."
+
+#: ui/pages/receive.slint:188 ui/pages/receive.slint:198
+msgid "AMOUNT (OPTIONAL)"
+msgstr "BETRAG (OPTIONAL)"
+
+#: ui/pages/receive.slint:189 ui/pages/receive.slint:199
+msgid "Requested amount"
+msgstr "Angeforderter Betrag"
+
+#: ui/pages/receive.slint:193 ui/pages/receive.slint:202
+msgid "FROM (YOUR NAME)"
+msgstr "VON (IHR NAME)"
+
+#: ui/pages/receive.slint:194 ui/pages/receive.slint:203
+msgid "Requester name"
+msgstr "Name des Anfordernden"
+
+#: ui/pages/receive.slint:194 ui/pages/receive.slint:203
+msgid "e.g. Alex"
+msgstr "z. B. Alex"
+
+#: ui/pages/receive.slint:206
+msgid "MESSAGE (OPTIONAL)"
+msgstr "NACHRICHT (OPTIONAL)"
+
+#: ui/pages/receive.slint:207
+msgid "Message"
+msgstr "Nachricht"
+
+#: ui/pages/receive.slint:207
+msgid "e.g. Order 42"
+msgstr "z. B. Bestellung 42"
+
+#: ui/pages/receive.slint:228
+msgid "Payment link"
+msgstr "Zahlungslink"
+
+#: ui/pages/receive.slint:230
+msgid "Copy link"
+msgstr "Link kopieren"
+
+#: ui/pages/receive.slint:234
+msgid "Send the link as text (chat, e-mail, invoice). The QR code above holds the address only: with an amount and a message the link is too long for one QR code."
+msgstr "Senden Sie den Link als Text (Chat, E-Mail, Rechnung). Der QR-Code oben enthält nur die Adresse: mit Betrag und Nachricht ist der Link für einen QR-Code zu lang."
+
+#: ui/pages/receive.slint:249 ui/pages/settings.slint:391
+msgid "Short address"
+msgstr "Kurzadresse"
+
+#: ui/pages/receive.slint:252
+msgid "Status unavailable"
+msgstr "Status nicht verfügbar"
+
+#: ui/pages/receive.slint:252
+msgid "Not usable yet"
+msgstr "Noch nicht nutzbar"
+
+#: ui/pages/receive.slint:271
+msgid "Confirming registration. The short address is ready once it is final, in about 10 minutes."
+msgstr "Registrierung wird bestätigt. Die Kurzadresse ist nach Finalisierung bereit, in etwa 10 Minuten."
+
+#: ui/pages/receive.slint:272
+msgid "The node did not answer. The status returns when the node is reachable."
+msgstr "Der Knoten hat nicht geantwortet. Der Status kehrt zurück, sobald der Knoten erreichbar ist."
+
+#: ui/pages/receive.slint:273
+#, c-format
+msgid "Receive your first Z0 at the full address above. The short address is then created for {} Z0."
+msgstr "Empfangen Sie Ihre ersten Z0 an der vollen Adresse oben. Danach wird die Kurzadresse für {} Z0 erstellt."
+
+#: ui/pages/receive.slint:274
+#, c-format
+msgid "Creating it costs {} Z0. Receive your first Z0 at the full address above."
+msgstr "Die Erstellung kostet {} Z0. Empfangen Sie Ihre ersten Z0 an der vollen Adresse oben."
+
+#: ui/pages/receive.slint:280
+msgid "A shorter address for receiving Z0 in this wallet. Your full address keeps working."
+msgstr "Eine kürzere Adresse zum Empfangen von Z0 in dieser Wallet. Ihre volle Adresse funktioniert weiter."
+
+#: ui/pages/receive.slint:283 ui/pages/receive.slint:315
+msgid "Create short address"
+msgstr "Kurzadresse erstellen"
+
+#: ui/pages/receive.slint:29
+#, c-format
+msgid "QR code of {}"
+msgstr "QR-Code von {}"
+
+#: ui/pages/receive.slint:293
+msgid "Registration burn"
+msgstr "Registrierungsverbrennung"
+
+#: ui/pages/receive.slint:293 ui/pages/receive.slint:294 ui/pages/receive.slint:295
+#, c-format
+msgid "{} Z0"
+msgstr "{} Z0"
+
+#: ui/pages/receive.slint:294 ui/pages/send.slint:680
+msgid "Network fee"
+msgstr "Netzwerkgebühr"
+
+#: ui/pages/receive.slint:295 ui/pages/send.slint:682
+msgid "Total"
+msgstr "Gesamt"
+
+#: ui/pages/receive.slint:398
+msgid "Your addresses"
+msgstr "Ihre Adressen"
+
+#: ui/pages/receive.slint:402
+msgid "New address"
+msgstr "Neue Adresse"
+
+#: ui/pages/receive.slint:41
+msgid "Scan with a z0 wallet"
+msgstr "Mit einer z0 Wallet scannen"
+
+#: ui/pages/receive.slint:410
+msgid "Give each payer their own address to tell their payments apart. All of them pay into this wallet. Someone who holds two of your addresses can tell they belong together."
+msgstr "Geben Sie jedem Zahlenden eine eigene Adresse, um Zahlungen zu unterscheiden. Alle zahlen in diese Wallet ein. Wer zwei Ihrer Adressen hat, erkennt, dass sie zusammengehören."
+
+#: ui/pages/receive.slint:418
+msgid "LABEL (ONLY YOU SEE IT)"
+msgstr "BEZEICHNUNG (NUR FÜR SIE SICHTBAR)"
+
+#: ui/pages/receive.slint:419
+msgid "e.g. Shop, Alice, Pool payouts"
+msgstr "z. B. Shop, Alice, Pool-Auszahlungen"
+
+#: ui/pages/receive.slint:419
+msgid "Address label"
+msgstr "Adressbezeichnung"
+
+#: ui/pages/receive.slint:422 ui/pages/send.slint:692 ui/pages/stake.slint:229
+msgid "PASSPHRASE"
+msgstr "PASSPHRASE"
+
+#: ui/pages/receive.slint:423
+msgid "Deriving an address needs the keys for a moment."
+msgstr "Das Ableiten einer Adresse braucht kurz die Schlüssel."
+
+#: ui/pages/receive.slint:451
+msgid "Create address"
+msgstr "Adresse erstellen"
+
+#: ui/pages/receive.slint:478
+msgid "Mainnet address"
+msgstr "Mainnet-Adresse"
+
+#: ui/pages/receive.slint:498
+msgid "Show"
+msgstr "Zeigen"
+
+#: ui/pages/receive.slint:522
+msgid "Copy short address"
+msgstr "Kurzadresse kopieren"
+
+#: ui/pages/receive.slint:545
+msgid "Share an address with a payer, a miner or a pool. Payments arrive privately."
+msgstr "Teilen Sie eine Adresse mit Zahlenden, Minern oder Pools. Zahlungen kommen privat an."
+
+#: ui/pages/receive.slint:589
+#, c-format
+msgid "{} address"
+msgstr "{}-Adresse"
+
+#: ui/pages/receive.slint:68
+msgid "YOUR SHORT ADDRESS"
+msgstr "IHRE KURZADRESSE"
+
+#: ui/pages/receive.slint:68
+msgid "YOUR Z0 ADDRESS"
+msgstr "IHRE Z0-ADRESSE"
+
+#: ui/pages/receive.slint:68
+#, c-format
+msgid "RECEIVE ADDRESS #{}"
+msgstr "EMPFANGSADRESSE NR. {}"
+
+#: ui/pages/receive.slint:85
+msgid "FINGERPRINT"
+msgstr "FINGERABDRUCK"
+
+#: ui/pages/receive.slint:90
+msgid "The start and end of the address. The payer must see exactly these groups before paying: compare side by side or read them aloud."
+msgstr "Anfang und Ende der Adresse. Der Zahlende muss genau diese Gruppen vor der Zahlung sehen: nebeneinander vergleichen oder laut vorlesen."
+
+#: ui/pages/receive.slint:98 ui/pages/receive.slint:521
+msgid "Copy address"
+msgstr "Adresse kopieren"
+
+#: ui/pages/send.slint:100
+msgid "Build"
+msgstr "Bauen"
+
+#: ui/pages/send.slint:100 ui/pages/send.slint:259
+msgid "Prove"
+msgstr "Beweisen"
+
+#: ui/pages/send.slint:100
+msgid "Submit"
+msgstr "Senden"
+
+#: ui/pages/send.slint:110
+msgid "Runs in the background. You can leave this page and keep using the wallet. Cancel stops it and nothing is sent."
+msgstr "Läuft im Hintergrund. Sie können diese Seite verlassen und die Wallet weiter nutzen. Abbrechen stoppt sie, nichts wird gesendet."
+
+#: ui/pages/send.slint:136
+msgid "Cancel payment"
+msgstr "Zahlung abbrechen"
+
+#: ui/pages/send.slint:141
+msgid "Send another"
+msgstr "Weitere senden"
+
+#: ui/pages/send.slint:141
+msgid "Close"
+msgstr "Schließen"
+
+#: ui/pages/send.slint:147
+msgid "Back to the payment"
+msgstr "Zurück zur Zahlung"
+
+#: ui/pages/send.slint:18
+msgid "Private by design"
+msgstr "Privat per Design"
+
+#: ui/pages/send.slint:229
+msgid "A private payment to another z0 wallet: the amount and both parties are encrypted on chain."
+msgstr "Eine private Zahlung an eine andere z0 Wallet: Betrag und beide Parteien sind on-chain verschlüsselt."
+
+#: ui/pages/send.slint:259
+msgid "Details"
+msgstr "Details"
+
+#: ui/pages/send.slint:259
+msgid "Review"
+msgstr "Prüfen"
+
+#: ui/pages/send.slint:266
+msgid "Set up the payment prover first"
+msgstr "Zuerst den Zahlungs-Prover einrichten"
+
+#: ui/pages/send.slint:267
+msgid "Each payment is proved on this computer before it is sent, so no one else ever holds your keys. Settings shows the prover and what it needs."
+msgstr "Jede Zahlung wird vor dem Senden auf diesem Computer bewiesen, damit niemand sonst Ihre Schlüssel hält. Die Einstellungen zeigen den Prover und was er braucht."
+
+#: ui/pages/send.slint:270
+msgid "Open Settings"
+msgstr "Einstellungen öffnen"
+
+#: ui/pages/send.slint:28
+#, c-format
+msgid "Pay {0}, {1}"
+msgstr "{0}, {1} zahlen"
+
+#: ui/pages/send.slint:296
+msgid "TO"
+msgstr "AN"
+
+#: ui/pages/send.slint:298
+msgid "Manage contacts"
+msgstr "Kontakte verwalten"
+
+#: ui/pages/send.slint:328
+msgid "Choose another recipient"
+msgstr "Anderen Empfänger wählen"
+
+#: ui/pages/send.slint:336
+msgid "Recipient"
+msgstr "Empfänger"
+
+#: ui/pages/send.slint:338
+msgid "Paste an address or a z0: link, or search your contacts"
+msgstr "Adresse oder z0:-Link einfügen oder Kontakte durchsuchen"
+
+#: ui/pages/send.slint:338
+#, c-format
+msgid "Paste a z0 address ({}) or a z0: payment link"
+msgstr "z0-Adresse ({}) oder z0:-Zahlungslink einfügen"
+
+#: ui/pages/send.slint:358
+msgid "Pick from contacts"
+msgstr "Aus Kontakten wählen"
+
+#: ui/pages/send.slint:380
+#, c-format
+msgid "No contact matches \"{}\""
+msgstr "Kein Kontakt passt zu \"{}\""
+
+#: ui/pages/send.slint:380
+msgid "YOUR CONTACTS"
+msgstr "IHRE KONTAKTE"
+
+#: ui/pages/send.slint:380
+msgid "MATCHING CONTACTS"
+msgstr "PASSENDE KONTAKTE"
+
+#: ui/pages/send.slint:402
+#, c-format
+msgid "Valid address, {}"
+msgstr "Gültige Adresse, {}"
+
+#: ui/pages/send.slint:411
+msgid "Save to contacts"
+msgstr "In Kontakten speichern"
+
+#: ui/pages/send.slint:431
+#, c-format
+msgid "This payment link cannot be used: {}"
+msgstr "Dieser Zahlungslink ist unbrauchbar: {}"
+
+#: ui/pages/send.slint:445
+#, c-format
+msgid "Payment request {0} {1}"
+msgstr "Zahlungsanforderung {0} {1}"
+
+#: ui/pages/send.slint:468
+#, c-format
+msgid "Payment request from {}"
+msgstr "Zahlungsanforderung von {}"
+
+#: ui/pages/send.slint:468
+msgid "Payment request"
+msgstr "Zahlungsanforderung"
+
+#: ui/pages/send.slint:479
+msgid "Clear the payment link"
+msgstr "Zahlungslink entfernen"
+
+#: ui/pages/send.slint:491
+#, c-format
+msgid "It asks for {0} {1}. "
+msgstr "Gefordert: {0} {1}. "
+
+#: ui/pages/send.slint:491
+msgid "It names no amount: enter one below. "
+msgstr "Kein Betrag genannt: unten eingeben. "
+
+#: ui/pages/send.slint:492
+msgid "Check the fingerprint with the payee."
+msgstr "Fingerabdruck mit dem Empfänger prüfen."
+
+#: ui/pages/send.slint:492
+msgid "The name and message come from the link, not from the chain: check the fingerprint with the payee."
+msgstr "Name und Nachricht stammen aus dem Link, nicht aus der Chain: Fingerabdruck mit dem Empfänger prüfen."
+
+#: ui/pages/send.slint:504
+msgid "SAVE AS CONTACT"
+msgstr "ALS KONTAKT SPEICHERN"
+
+#: ui/pages/send.slint:510
+msgid "Name, e.g. Alice or Mining pool"
+msgstr "Name, z. B. Alice oder Mining-Pool"
+
+#: ui/pages/send.slint:518
+msgid "Save"
+msgstr "Speichern"
+
+#: ui/pages/send.slint:546 ui/pages/stake.slint:168 ui/pages/stake.slint:393
+msgid "AMOUNT"
+msgstr "BETRAG"
+
+#: ui/pages/send.slint:548 ui/pages/stake.slint:170
+#, c-format
+msgid "Balance: {0} {1}"
+msgstr "Guthaben: {0} {1}"
+
+#: ui/pages/send.slint:559
+#, c-format
+msgid "Amount in {}"
+msgstr "Betrag in {}"
+
+#: ui/pages/send.slint:573 ui/pages/stake.slint:189
+msgid "Max"
+msgstr "Max"
+
+#: ui/pages/send.slint:582
+msgid "Total with fee: "
+msgstr "Gesamt mit Gebühr: "
+
+#: ui/pages/send.slint:592
+msgid "NETWORK FEE"
+msgstr "NETZWERKGEBÜHR"
+
+#: ui/pages/send.slint:605
+msgid "The fee goes to the miner who includes your payment. Everyone picks from the same four steps, so your fee does not single out your payment."
+msgstr "Die Gebühr geht an den Miner, der Ihre Zahlung aufnimmt. Alle wählen aus denselben vier Stufen, daher hebt Ihre Gebühr Ihre Zahlung nicht heraus."
+
+#: ui/pages/send.slint:614
+msgid "Review payment"
+msgstr "Zahlung prüfen"
+
+#: ui/pages/send.slint:633
+msgid "YOU ARE SENDING"
+msgstr "SIE SENDEN"
+
+#: ui/pages/send.slint:658
+#, c-format
+msgid "To {}"
+msgstr "An {}"
+
+#: ui/pages/send.slint:658
+msgid "To the address in the payment link"
+msgstr "An die Adresse im Zahlungslink"
+
+#: ui/pages/send.slint:658
+msgid "To a pasted address"
+msgstr "An eine eingefügte Adresse"
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request from {0}: \"{1}\""
+msgstr "Anforderung von {0}: \"{1}\""
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request from {}"
+msgstr "Anforderung von {}"
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request: \"{}\""
+msgstr "Anforderung: \"{}\""
+
+#: ui/pages/send.slint:669
+msgid "Request"
+msgstr "Anforderung"
+
+#: ui/pages/send.slint:679 ui/pages/stake.slint:182
+msgid "Amount"
+msgstr "Betrag"
+
+#: ui/pages/send.slint:683
+msgid "Proof"
+msgstr "Beweis"
+
+#: ui/pages/send.slint:683
+#, c-format
+msgid "Made on this computer, {}"
+msgstr "Auf diesem Computer erstellt, {}"
+
+#: ui/pages/send.slint:688
+msgid "Compare the fingerprint with the recipient"
+msgstr "Fingerabdruck mit dem Empfänger vergleichen"
+
+#: ui/pages/send.slint:689
+msgid "They see the same start and end of their address on their Receive page. Payments cannot be reversed."
+msgstr "Er sieht denselben Anfang und dasselbe Ende seiner Adresse auf der Empfangen-Seite. Zahlungen sind nicht umkehrbar."
+
+#: ui/pages/send.slint:693
+msgid "Unlocks the spending key for this payment only."
+msgstr "Entsperrt den Schlüssel nur für diese Zahlung."
+
+#: ui/pages/send.slint:699
+msgid "Your wallet passphrase"
+msgstr "Ihre Wallet-Passphrase"
+
+#: ui/pages/send.slint:713 ui/pages/welcome.slint:128
+msgid "Back"
+msgstr "Zurück"
+
+#: ui/pages/send.slint:722
+msgid "Prove and send"
+msgstr "Beweisen und senden"
+
+#: ui/pages/send.slint:744
+msgid "AVAILABLE TO SEND"
+msgstr "ZUM SENDEN VERFÜGBAR"
+
+#: ui/pages/send.slint:746
+#, c-format
+msgid "One payment can send up to {0} {1}. Its change comes back to you."
+msgstr "Eine Zahlung kann bis zu {0} {1} senden. Das Rückgeld kommt an Sie zurück."
+
+#: ui/pages/send.slint:748
+#, c-format
+msgid "{0} pending, {1} {2} locked"
+msgstr "{0} ausstehend, {1} {2} gesperrt"
+
+#: ui/pages/send.slint:757
+msgid "Only you and the recipient see the amount."
+msgstr "Nur Sie und der Empfänger sehen den Betrag."
+
+#: ui/pages/send.slint:758
+msgid "No address appears on chain: only a commitment and an encrypted note."
+msgstr "On-chain erscheint keine Adresse: nur eine Verpflichtung und eine verschlüsselte Note."
+
+#: ui/pages/send.slint:759
+msgid "Your computer proves the payment. No one else holds your keys."
+msgstr "Ihr Computer beweist die Zahlung. Niemand sonst hält Ihre Schlüssel."
+
+#: ui/pages/send.slint:85
+msgid "Preparing your payment"
+msgstr "Zahlung wird vorbereitet"
+
+#: ui/pages/send.slint:86
+msgid "Proving your payment"
+msgstr "Zahlung wird bewiesen"
+
+#: ui/pages/send.slint:87
+msgid "Submitting to your node"
+msgstr "Übergabe an Ihren Knoten"
+
+#: ui/pages/send.slint:88
+msgid "Payment submitted"
+msgstr "Zahlung übermittelt"
+
+#: ui/pages/send.slint:89
+msgid "Payment cancelled"
+msgstr "Zahlung abgebrochen"
+
+#: ui/pages/send.slint:90
+msgid "Payment sent, not confirmed"
+msgstr "Zahlung gesendet, nicht bestätigt"
+
+#: ui/pages/send.slint:91
+msgid "Payment queued"
+msgstr "Zahlung eingereiht"
+
+#: ui/pages/send.slint:91
+msgid "Payment failed"
+msgstr "Zahlung fehlgeschlagen"
+
+#: ui/pages/settings.slint:106
+msgid "Send and receive without a node on this computer. Your keys and the search for your payments stay here. Staking needs your own node."
+msgstr "Senden und empfangen ohne Knoten auf diesem Computer. Ihre Schlüssel und die Suche nach Ihren Zahlungen bleiben hier. Staking braucht Ihren eigenen Knoten."
+
+#: ui/pages/settings.slint:108
+msgid "PUBLIC NODES"
+msgstr "ÖFFENTLICHE KNOTEN"
+
+#: ui/pages/settings.slint:109
+msgid "One or more, separated by commas. The next one is used when one is down."
+msgstr "Einer oder mehrere, durch Kommas getrennt. Der nächste wird genutzt, wenn einer ausfällt."
+
+#: ui/pages/settings.slint:110
+msgid "Public nodes"
+msgstr "Öffentliche Knoten"
+
+#: ui/pages/settings.slint:115
+msgid "Save and connect"
+msgstr "Speichern und verbinden"
+
+#: ui/pages/settings.slint:123
+msgid "The wallet reads the chain from a z0d you run, over its RPC. z0d writes rpc-token into its data directory."
+msgstr "Die Wallet liest die Chain von einem z0d, den Sie betreiben, per RPC. z0d schreibt rpc-token in sein Datenverzeichnis."
+
+#: ui/pages/settings.slint:125 ui/pages/settings.slint:126
+msgid "RPC URL"
+msgstr "RPC-URL"
+
+#: ui/pages/settings.slint:130
+msgid "RPC TOKEN FILE"
+msgstr "RPC-TOKEN-DATEI"
+
+#: ui/pages/settings.slint:131
+msgid "RPC token file"
+msgstr "RPC-Token-Datei"
+
+#: ui/pages/settings.slint:131
+msgid "<z0d data dir>/rpc-token"
+msgstr "<z0d-Datenverz.>/rpc-token"
+
+#: ui/pages/settings.slint:136
+msgid "Save and reconnect"
+msgstr "Speichern und neu verbinden"
+
+#: ui/pages/settings.slint:149
+msgid "Security"
+msgstr "Sicherheit"
+
+#: ui/pages/settings.slint:151
+msgid "Auto-lock"
+msgstr "Automatische Sperre"
+
+#: ui/pages/settings.slint:152
+msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
+msgstr "Die Wallet meldet sich nach 15 Minuten ohne Nutzung ab (nie, während eine Zahlung bewiesen wird). Die Passphrase wird bei jeder Zahlung, jedem Stake und jedem Backup verlangt."
+
+#: ui/pages/settings.slint:153
+msgid "15 min"
+msgstr "15 Min."
+
+#: ui/pages/settings.slint:161
+msgid "Show this wallet's 24 words again. They restore it anywhere: never type them into a website or share them."
+msgstr "Die 24 Wörter dieser Wallet erneut zeigen. Sie stellen sie überall wieder her: nie auf einer Website eingeben oder weitergeben."
+
+#: ui/pages/settings.slint:162
+msgid "This wallet was made without a recovery phrase: its keys are random and cannot be shown as words. Keep its backup files instead."
+msgstr "Diese Wallet wurde ohne Wiederherstellungsphrase erstellt: Ihre Schlüssel sind zufällig und nicht als Wörter darstellbar. Bewahren Sie stattdessen die Backup-Dateien auf."
+
+#: ui/pages/settings.slint:169
+msgid "Passphrase to show the recovery phrase"
+msgstr "Passphrase zum Anzeigen der Wiederherstellungsphrase"
+
+#: ui/pages/settings.slint:181
+msgid "Show words"
+msgstr "Wörter zeigen"
+
+#: ui/pages/settings.slint:195
+msgid "Backup files"
+msgstr "Backup-Dateien"
+
+#: ui/pages/settings.slint:196
+msgid "The sealed key backup and its recovery key, as two files. Either alone is useless. Together they restore the wallet with a new passphrase."
+msgstr "Das versiegelte Schlüssel-Backup und sein Wiederherstellungsschlüssel, als zwei Dateien. Jede allein ist nutzlos. Zusammen stellen sie die Wallet mit neuer Passphrase wieder her."
+
+#: ui/pages/settings.slint:199 ui/pages/welcome.slint:406 ui/pages/welcome.slint:591
+msgid "BACKUP FILE"
+msgstr "BACKUP-DATEI"
+
+#: ui/pages/settings.slint:200 ui/pages/welcome.slint:407 ui/pages/welcome.slint:592
+msgid "Backup file"
+msgstr "Backup-Datei"
+
+#: ui/pages/settings.slint:203 ui/pages/welcome.slint:410 ui/pages/welcome.slint:595
+msgid "RECOVERY KEY FILE"
+msgstr "WIEDERHERSTELLUNGSSCHLÜSSELDATEI"
+
+#: ui/pages/settings.slint:204 ui/pages/welcome.slint:411 ui/pages/welcome.slint:596
+msgid "Recovery key file"
+msgstr "Wiederherstellungsschlüsseldatei"
+
+#: ui/pages/settings.slint:206
+msgid "Store both files offline (USB stick, paper) and in different places. Anyone holding both can take this wallet."
+msgstr "Bewahren Sie beide Dateien offline (USB-Stick, Papier) und an verschiedenen Orten auf. Wer beide hat, kann diese Wallet übernehmen."
+
+#: ui/pages/settings.slint:212
+msgid "Passphrase to export the backup"
+msgstr "Passphrase zum Exportieren des Backups"
+
+#: ui/pages/settings.slint:218
+msgid "Export"
+msgstr "Exportieren"
+
+#: ui/pages/settings.slint:237
+msgid "Payment prover"
+msgstr "Zahlungs-Prover"
+
+#: ui/pages/settings.slint:242 ui/pages/stake.slint:216 src/worker.rs:1344
+msgid "Ready"
+msgstr "Bereit"
+
+#: ui/pages/settings.slint:242
+msgid "Problem"
+msgstr "Problem"
+
+#: ui/pages/settings.slint:242 src/model.rs:864
+msgid "Not set up"
+msgstr "Nicht eingerichtet"
+
+#: ui/pages/settings.slint:242
+msgid "Checking"
+msgstr "Prüfung"
+
+#: ui/pages/settings.slint:248
+msgid "Every payment is proved on this computer before it is sent. The fast prover uses your graphics card when it can and the processor otherwise. The wallet checks its keys against your node."
+msgstr "Jede Zahlung wird vor dem Senden auf diesem Computer bewiesen. Der schnelle Prover nutzt Ihre Grafikkarte, wenn möglich, sonst den Prozessor. Die Wallet prüft ihre Schlüssel gegen Ihren Knoten."
+
+#: ui/pages/settings.slint:267
+#, c-format
+msgid ", one payment takes {}"
+msgstr ", eine Zahlung dauert {}"
+
+#: ui/pages/settings.slint:272
+msgid "Check again"
+msgstr "Erneut prüfen"
+
+#: ui/pages/settings.slint:276
+msgid "DEVELOPER SETUP: OPENVM PROVER"
+msgstr "ENTWICKLER-SETUP: OPENVM-PROVER"
+
+#: ui/pages/settings.slint:278
+msgid "PROVER (z0-openvm-prover)"
+msgstr "PROVER (z0-openvm-prover)"
+
+#: ui/pages/settings.slint:279
+msgid "Prover"
+msgstr "Prover"
+
+#: ui/pages/settings.slint:282
+msgid "GUEST CONFIG (openvm.toml)"
+msgstr "GUEST-KONFIG (openvm.toml)"
+
+#: ui/pages/settings.slint:283
+msgid "Guest config"
+msgstr "Guest-Konfig"
+
+#: ui/pages/settings.slint:286
+msgid "GUEST PROGRAM (.vmexe)"
+msgstr "GUEST-PROGRAMM (.vmexe)"
+
+#: ui/pages/settings.slint:287
+msgid "Guest program"
+msgstr "Guest-Programm"
+
+#: ui/pages/settings.slint:292
+msgid "Save prover"
+msgstr "Prover speichern"
+
+#: ui/pages/settings.slint:304
+msgid "Proofs and view keys"
+msgstr "Beweise und Ansichtsschlüssel"
+
+#: ui/pages/settings.slint:308
+msgid "Check a payment proof"
+msgstr "Zahlungsnachweis prüfen"
+
+#: ui/pages/settings.slint:309
+msgid "Someone says they paid you, or a shop wants to see that your payment arrived? Paste the payment proof (z0pay1) and your node checks it against the chain. Make one for a payment you received with the shield button on Balance."
+msgstr "Jemand sagt, er habe Sie bezahlt, oder ein Shop will sehen, dass Ihre Zahlung angekommen ist? Fügen Sie den Zahlungsnachweis (z0pay1) ein, und Ihr Knoten prüft ihn gegen die Chain. Für eine empfangene Zahlung erstellen Sie ihn mit dem Schild-Button im Guthaben."
+
+#: ui/pages/settings.slint:313
+msgid "Payment proof"
+msgstr "Zahlungsnachweis"
+
+#: ui/pages/settings.slint:327
+msgid "Check proof"
+msgstr "Nachweis prüfen"
+
+#: ui/pages/settings.slint:339
+msgid "View key"
+msgstr "Ansichtsschlüssel"
+
+#: ui/pages/settings.slint:340
+msgid "Lets an accountant, an auditor or a watch-only wallet see your payments without being able to spend. Incoming shows what arrives. Full also shows what you spend (the exact balance)."
+msgstr "Lässt einen Buchhalter, Prüfer oder eine Watch-only-Wallet Ihre Zahlungen sehen, ohne ausgeben zu können. Eingehend zeigt, was ankommt. Vollständig zeigt auch, was Sie ausgeben (das genaue Guthaben)."
+
+#: ui/pages/settings.slint:343
+msgid "View key level"
+msgstr "Ansichtsschlüssel-Stufe"
+
+#: ui/pages/settings.slint:344
+msgid "Incoming only"
+msgstr "Nur eingehend"
+
+#: ui/pages/settings.slint:344
+msgid "Full (incoming and spent)"
+msgstr "Vollständig (eingehend und ausgegeben)"
+
+#: ui/pages/settings.slint:349
+msgid "SAVE AS"
+msgstr "SPEICHERN ALS"
+
+#: ui/pages/settings.slint:350
+msgid "View key file"
+msgstr "Ansichtsschlüssel-Datei"
+
+#: ui/pages/settings.slint:352
+msgid "A view key reveals your whole payment history to whoever holds it. It can never spend, and it cannot be taken back: share it only with someone you trust."
+msgstr "Ein Ansichtsschlüssel zeigt Ihren gesamten Zahlungsverlauf jedem, der ihn hält. Er kann nie ausgeben und nicht zurückgenommen werden: teilen Sie ihn nur mit vertrauenswürdigen Personen."
+
+#: ui/pages/settings.slint:358
+msgid "Passphrase to export the view key"
+msgstr "Passphrase zum Exportieren des Ansichtsschlüssels"
+
+#: ui/pages/settings.slint:364
+msgid "Export view key"
+msgstr "Ansichtsschlüssel exportieren"
+
+#: ui/pages/settings.slint:380
+msgid "Preferences"
+msgstr "Präferenzen"
+
+#: ui/pages/settings.slint:383
+msgid "No contacts saved yet."
+msgstr "Noch keine Kontakte gespeichert."
+
+#: ui/pages/settings.slint:383
+#, c-format
+msgid "{n} contact saved, encrypted next to the wallet file."
+msgid_plural "{n} contacts saved, encrypted next to the wallet file."
+msgstr[0] "{n} Kontakt gespeichert, verschlüsselt neben der Wallet-Datei."
+msgstr[1] "{n} Kontakte gespeichert, verschlüsselt neben der Wallet-Datei."
+
+#: ui/pages/settings.slint:386
+msgid "Manage"
+msgstr "Verwalten"
+
+#: ui/pages/settings.slint:392
+msgid "Create it with your first Z0. This burns a small registration fee once."
+msgstr "Erstellen Sie sie mit Ihren ersten Z0. Dabei wird einmalig eine kleine Registrierungsgebühr verbrannt."
+
+#: ui/pages/settings.slint:396
+msgid "Create the short address automatically"
+msgstr "Kurzadresse automatisch erstellen"
+
+#: ui/pages/settings.slint:405
+msgid "System follows your operating system's light or dark mode."
+msgstr "System folgt dem hellen oder dunklen Modus Ihres Betriebssystems."
+
+#: ui/pages/settings.slint:419 ui/pages/settings.slint:433
+msgid "Language"
+msgstr "Sprache"
+
+#: ui/pages/settings.slint:420 ui/pages/settings.slint:433
+msgid "The recovery words stay in English."
+msgstr "Die Wiederherstellungswörter bleiben auf Englisch."
+
+#: ui/pages/settings.slint:442
+msgid "System follows your operating system."
+msgstr "System folgt Ihrem Betriebssystem."
+
+#: ui/pages/settings.slint:456 ui/pages/welcome.slint:378 ui/pages/welcome.slint:457
+msgid "Wallet file"
+msgstr "Wallet-Datei"
+
+#: ui/pages/settings.slint:471
+msgid "Only the passphrase-sealed keys are stored in it. Signing out closes the wallet. Open it again from Sign in."
+msgstr "Darin sind nur die mit der Passphrase versiegelten Schlüssel gespeichert. Abmelden schließt die Wallet. Öffnen Sie sie wieder über Anmelden."
+
+#: ui/pages/settings.slint:58
+#, c-format
+msgid "Saved in {}"
+msgstr "Gespeichert in {}"
+
+#: ui/pages/settings.slint:66
+msgid "Node"
+msgstr "Knoten"
+
+#: ui/pages/settings.slint:81
+msgid "Network"
+msgstr "Netzwerk"
+
+#: ui/pages/settings.slint:82
+msgid "The z0 main network."
+msgstr "Das z0-Hauptnetz."
+
+#: ui/pages/settings.slint:90
+msgid "How the wallet reaches the chain"
+msgstr "Wie die Wallet die Chain erreicht"
+
+#: ui/pages/settings.slint:91 src/platform/node.rs:466
+msgid "Built-in node"
+msgstr "Integrierter Knoten"
+
+#: ui/pages/settings.slint:91
+msgid "Public nodes only"
+msgstr "Nur öffentliche Knoten"
+
+#: ui/pages/settings.slint:91
+msgid "Your own node"
+msgstr "Eigener Knoten"
+
+#: ui/pages/settings.slint:95
+msgid "The wallet runs its own z0 node in the background. Until it has synced, the public nodes serve you."
+msgstr "Die Wallet betreibt im Hintergrund einen eigenen z0-Knoten. Bis er synchron ist, bedienen Sie die öffentlichen Knoten."
+
+#: ui/pages/settings.slint:99
+msgid "Use the built-in node"
+msgstr "Integrierten Knoten nutzen"
+
+#: ui/pages/stake.slint:105
+msgid "Staking on this network is not private"
+msgstr "Staking in diesem Netzwerk ist nicht privat"
+
+#: ui/pages/stake.slint:109
+msgid "Staking starts when your node has synced"
+msgstr "Staking beginnt, wenn Ihr Knoten synchron ist"
+
+#: ui/pages/stake.slint:113
+msgid "Staking needs your own node"
+msgstr "Staking braucht Ihren eigenen Knoten"
+
+#: ui/pages/stake.slint:117
+msgid "Your node does not accept stakes"
+msgstr "Ihr Knoten akzeptiert keine Stakes"
+
+#: ui/pages/stake.slint:124 ui/pages/stake.slint:136
+msgid "STAKED"
+msgstr "GESTAKT"
+
+#: ui/pages/stake.slint:126 ui/pages/stake.slint:137
+msgid "UNBONDING"
+msgstr "UNBONDING"
+
+#: ui/pages/stake.slint:128 ui/pages/stake.slint:141
+msgid "CLAIMED"
+msgstr "ANGESPROCHEN"
+
+#: ui/pages/stake.slint:130 ui/pages/stake.slint:142
+msgid "PER EPOCH"
+msgstr "PRO EPOCHE"
+
+#: ui/pages/stake.slint:151 src/model.rs:500
+#, c-format
+msgid "Epoch {}"
+msgstr "Epoche {}"
+
+#: ui/pages/stake.slint:163
+msgid "New stake"
+msgstr "Neuer Stake"
+
+#: ui/pages/stake.slint:247
+#, c-format
+msgid "Resume {n} bond"
+msgid_plural "Resume {n} bonds"
+msgstr[0] "{n} Bond fortsetzen"
+msgstr[1] "{n} Bonds fortsetzen"
+
+#: ui/pages/stake.slint:270 ui/pages/stake.slint:274
+msgid "Auto attest"
+msgstr "Auto-Attest"
+
+#: ui/pages/stake.slint:28
+#, c-format
+msgid "Bond {0}, {1} {2}, {3}"
+msgstr "Bond {0}, {1} {2}, {3}"
+
+#: ui/pages/stake.slint:299
+msgid "Turn on"
+msgstr "Einschalten"
+
+#: ui/pages/stake.slint:317
+msgid "Your stakes"
+msgstr "Ihre Stakes"
+
+#: ui/pages/stake.slint:323
+msgid "No stakes yet"
+msgstr "Noch keine Stakes"
+
+#: ui/pages/stake.slint:344
+msgid "Withdraw bond #"
+msgstr "Bond abheben Nr."
+
+#: ui/pages/stake.slint:344
+msgid "Unstake bond #"
+msgstr "Bond unstaken Nr."
+
+#: ui/pages/stake.slint:375
+msgid "Claims"
+msgstr "Ansprüche"
+
+#: ui/pages/stake.slint:382
+msgid "No claims yet"
+msgstr "Noch keine Ansprüche"
+
+#: ui/pages/stake.slint:391
+msgid "EPOCH"
+msgstr "EPOCHE"
+
+#: ui/pages/stake.slint:392
+msgid "BOND"
+msgstr "BOND"
+
+#: ui/pages/stake.slint:394
+msgid "STATUS"
+msgstr "STATUS"
+
+#: ui/pages/stake.slint:412 src/format.rs:150
+msgid "Mature"
+msgstr "Gereift"
+
+#: ui/pages/stake.slint:57 ui/pages/stake.slint:349
+msgid "Unstake"
+msgstr "Unstake"
+
+#: ui/pages/stake.slint:61 ui/pages/stake.slint:349
+msgid "Withdraw"
+msgstr "Abheben"
+
+#: ui/pages/welcome.slint:160
+msgid "That did not work"
+msgstr "Das hat nicht geklappt"
+
+#: ui/pages/welcome.slint:198
+msgid "Private\npost-quantum cash."
+msgstr "Private\nPost-Quanten-Währung."
+
+#: ui/pages/welcome.slint:207 ui/pages/welcome.slint:275
+msgid "Your keys stay on this computer, sealed with your passphrase."
+msgstr "Ihre Schlüssel bleiben auf diesem Computer, mit Ihrer Passphrase versiegelt."
+
+#: ui/pages/welcome.slint:213
+msgid "Private payments"
+msgstr "Private Zahlungen"
+
+#: ui/pages/welcome.slint:213
+msgid "Payment amounts, senders and recipients are encrypted. The chain sees commitments and fees."
+msgstr "Beträge, Absender und Empfänger sind verschlüsselt. Die Chain sieht Verpflichtungen und Gebühren."
+
+#: ui/pages/welcome.slint:214
+msgid "Post-quantum keys"
+msgstr "Post-Quanten-Schlüssel"
+
+#: ui/pages/welcome.slint:214
+msgid "ML-KEM-1024 and ML-DSA-87: built for the era after quantum computers."
+msgstr "ML-KEM-1024 und ML-DSA-87: gebaut für die Zeit nach den Quantencomputern."
+
+#: ui/pages/welcome.slint:215
+msgid "Your node, your keys"
+msgstr "Ihr Knoten, Ihre Schlüssel"
+
+#: ui/pages/welcome.slint:215
+msgid "The wallet runs its own node. No server sees your balance."
+msgstr "Die Wallet betreibt einen eigenen Knoten. Kein Server sieht Ihr Guthaben."
+
+#: ui/pages/welcome.slint:222
+msgid "Get started"
+msgstr "Loslegen"
+
+#: ui/pages/welcome.slint:226 ui/pages/welcome.slint:282 ui/pages/welcome.slint:325
+msgid "Create a new wallet"
+msgstr "Neue Wallet erstellen"
+
+#: ui/pages/welcome.slint:227 ui/pages/welcome.slint:283
+msgid "Fresh post-quantum keys and a 24-word recovery phrase."
+msgstr "Frische Post-Quanten-Schlüssel und eine Wiederherstellungsphrase mit 24 Wörtern."
+
+#: ui/pages/welcome.slint:232 ui/pages/welcome.slint:288 ui/pages/welcome.slint:484
+msgid "Sign in"
+msgstr "Anmelden"
+
+#: ui/pages/welcome.slint:233
+msgid "Open a wallet file on this computer with its passphrase."
+msgstr "Eine Wallet-Datei auf diesem Computer mit ihrer Passphrase öffnen."
+
+#: ui/pages/welcome.slint:238 ui/pages/welcome.slint:294 ui/pages/welcome.slint:507
+msgid "Restore from 24 words"
+msgstr "Aus 24 Wörtern wiederherstellen"
+
+#: ui/pages/welcome.slint:239 ui/pages/welcome.slint:295
+msgid "Your written recovery phrase."
+msgstr "Ihre notierte Wiederherstellungsphrase."
+
+#: ui/pages/welcome.slint:244 ui/pages/welcome.slint:300 ui/pages/welcome.slint:583
+msgid "Restore from backup files"
+msgstr "Aus Backup-Dateien wiederherstellen"
+
+#: ui/pages/welcome.slint:245
+msgid "A backup file plus its recovery key file."
+msgstr "Eine Backup-Datei plus ihre Wiederherstellungsschlüsseldatei."
+
+#: ui/pages/welcome.slint:265
+msgid "Private post-quantum cash."
+msgstr "Private Post-Quanten-Währung."
+
+#: ui/pages/welcome.slint:289
+msgid "Open a wallet file with its passphrase."
+msgstr "Wallet-Datei mit Passphrase öffnen."
+
+#: ui/pages/welcome.slint:301
+msgid "Backup file plus recovery key file."
+msgstr "Backup-Datei plus Wiederherstellungsschlüsseldatei."
+
+#: ui/pages/welcome.slint:326
+msgid "Two minutes. You will write down 24 words at the end."
+msgstr "Zwei Minuten. Am Ende schreiben Sie 24 Wörter auf."
+
+#: ui/pages/welcome.slint:347
+msgid "It seals the keys on this computer. At least 8 characters. A long phrase of several words is best."
+msgstr "Sie versiegelt die Schlüssel auf diesem Computer. Mindestens 8 Zeichen. Eine lange Phrase aus mehreren Wörtern ist am besten."
+
+#: ui/pages/welcome.slint:361 ui/pages/welcome.slint:543 ui/pages/welcome.slint:611
+msgid "CONFIRM PASSPHRASE"
+msgstr "PASSPHRASE BESTÄTIGEN"
+
+#: ui/pages/welcome.slint:362 ui/pages/welcome.slint:544 ui/pages/welcome.slint:612
+msgid "The passphrases do not match."
+msgstr "Die Passphrasen stimmen nicht überein."
+
+#: ui/pages/welcome.slint:363
+msgid "Passphrases match."
+msgstr "Passphrasen stimmen überein."
+
+#: ui/pages/welcome.slint:367 ui/pages/welcome.slint:545 ui/pages/welcome.slint:613
+msgid "Confirm passphrase"
+msgstr "Passphrase bestätigen"
+
+#: ui/pages/welcome.slint:375 ui/pages/welcome.slint:456
+msgid "WALLET FILE"
+msgstr "WALLET-DATEI"
+
+#: ui/pages/welcome.slint:383
+msgid "A forgotten passphrase cannot be recovered. The 24 words and the backup files restore the wallet with a new one."
+msgstr "Eine vergessene Passphrase lässt sich nicht wiederherstellen. Die 24 Wörter und die Backup-Dateien stellen die Wallet mit einer neuen wieder her."
+
+#: ui/pages/welcome.slint:388
+msgid "Continue"
+msgstr "Weiter"
+
+#: ui/pages/welcome.slint:399
+msgid "Also write the backup and recovery key files now (recommended)"
+msgstr "Backup- und Wiederherstellungsschlüsseldatei jetzt ebenfalls schreiben (empfohlen)"
+
+#: ui/pages/welcome.slint:415
+msgid "Move both files offline (USB stick, paper) and keep them in different places. Anyone with both can take the wallet."
+msgstr "Bewahren Sie beide Dateien offline (USB-Stick, Papier) und an verschiedenen Orten auf. Wer beide hat, kann die Wallet übernehmen."
+
+#: ui/pages/welcome.slint:418
+msgid "You can export the backup files later from Settings. The 24 words alone also restore the wallet."
+msgstr "Sie können die Backup-Dateien später in den Einstellungen exportieren. Die 24 Wörter allein stellen die Wallet ebenfalls wieder her."
+
+#: ui/pages/welcome.slint:425
+msgid "Create wallet"
+msgstr "Wallet erstellen"
+
+#: ui/pages/welcome.slint:448
+msgid "Welcome back"
+msgstr "Willkommen zurück"
+
+#: ui/pages/welcome.slint:449
+msgid "Open your wallet file with its passphrase."
+msgstr "Öffnen Sie Ihre Wallet-Datei mit Ihrer Passphrase."
+
+#: ui/pages/welcome.slint:461
+msgid "Checked and then forgotten: balances and sync need no keys."
+msgstr "Geprüft und dann vergessen: Guthaben und Sync brauchen keine Schlüssel."
+
+#: ui/pages/welcome.slint:481
+msgid "Forgot it? Restore from 24 words"
+msgstr "Vergessen? Aus 24 Wörtern wiederherstellen"
+
+#: ui/pages/welcome.slint:508
+msgid "Type the recovery phrase you wrote down, then choose a new passphrase."
+msgstr "Geben Sie die notierte Wiederherstellungsphrase ein und wählen Sie dann eine neue Passphrase."
+
+#: ui/pages/welcome.slint:515
+msgid "RECOVERY PHRASE"
+msgstr "WIEDERHERSTELLUNGSPHRASE"
+
+#: ui/pages/welcome.slint:516
+msgid "The 24 words in order, separated by spaces. Anyone who sees them can spend the wallet: type them only here."
+msgstr "Die 24 Wörter der Reihe nach, durch Leerzeichen getrennt. Wer sie sieht, kann die Wallet ausgeben: geben Sie sie nur hier ein."
+
+#: ui/pages/welcome.slint:520
+msgid "word1 word2 word3"
+msgstr "wort1 wort2 wort3"
+
+#: ui/pages/welcome.slint:526
+msgid "START SCANNING AT HEIGHT (OPTIONAL)"
+msgstr "SCAN BEI HÖHE STARTEN (OPTIONAL)"
+
+#: ui/pages/welcome.slint:527
+msgid "Empty or 0 scans the whole chain. A later height is faster if you know when the wallet was made."
+msgstr "Leer oder 0 scannt die ganze Chain. Eine spätere Höhe ist schneller, wenn Sie wissen, wann die Wallet erstellt wurde."
+
+#: ui/pages/welcome.slint:528
+msgid "Start height"
+msgstr "Starthöhe"
+
+#: ui/pages/welcome.slint:535 ui/pages/welcome.slint:603
+msgid "NEW PASSPHRASE"
+msgstr "NEUE PASSPHRASE"
+
+#: ui/pages/welcome.slint:536 ui/pages/welcome.slint:604
+msgid "New passphrase"
+msgstr "Neue Passphrase"
+
+#: ui/pages/welcome.slint:548 ui/pages/welcome.slint:616
+msgid "NEW WALLET FILE"
+msgstr "NEUE WALLET-DATEI"
+
+#: ui/pages/welcome.slint:549 ui/pages/welcome.slint:617 src/platform/dialogs.rs:42
+msgid "New wallet file"
+msgstr "Neue Wallet-Datei"
+
+#: ui/pages/welcome.slint:557 ui/pages/welcome.slint:625
+msgid "Restore wallet"
+msgstr "Wallet wiederherstellen"
+
+#: ui/pages/welcome.slint:584
+msgid "The backup file and its recovery key file, then a new passphrase."
+msgstr "Die Backup-Datei und ihre Wiederherstellungsschlüsseldatei, dann eine neue Passphrase."
+
+#: ui/state.slint:156
+msgid "Z0"
+msgstr "Z0"
+
+#: ui/state.slint:182
+msgid "Preparing uses a 0.004 Z0 fee"
+msgstr "Die Vorbereitung kostet 0,004 Z0 Gebühr"
+
+#: ui/state.slint:192
+msgid "about 20 minutes"
+msgstr "etwa 20 Minuten"
+
+#: ui/state.slint:206 src/model.rs:1015
+msgid "Connecting"
+msgstr "Verbinden"
+
+#: ui/state.slint:208 src/model.rs:1038
+msgid "Not synced yet"
+msgstr "Noch nicht synchron"
+
+#: ui/state.slint:216
+msgid "Waiting for the node"
+msgstr "Warten auf den Knoten"

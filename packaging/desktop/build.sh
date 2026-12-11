@@ -5,7 +5,7 @@
 #   packaging/desktop/build.sh windows   # x86_64-pc-windows-gnu zip (on Linux, needs mingw-w64)
 #   packaging/desktop/build.sh macos     # universal .app in a zip (on macOS, needs Xcode tools)
 #
-# Output goes to dist/. The Linux and Windows archives are complete wallets: besides the GUI they
+# Output goes to dist/. The archives are complete wallets: besides the GUI they
 # hold the built-in node z0d (features z0-node/pqzk, as packaging/release/build.sh builds it),
 # the payment prover pa2-prover (payment-air pqzk build) with its AVX2 build pa2-prover-avx2 (the
 # wallet uses it on CPUs with AVX2) and its CUDA build pa2-prover-cuda, the stake prover sa2-prover (stake-air pqzk build) with
@@ -18,7 +18,8 @@
 #   network/genesis.json               once the chain is launched
 #   network/test/genesis.json          the test network's
 #
-# Windows keeps everything beside "z0 Wallet.exe"; Linux has bin/ and share/z0-wallet/network/.
+# Windows keeps everything beside "z0 Wallet.exe"; Linux has bin/ and share/z0-wallet/network/;
+# the macOS app has the programs in Contents/MacOS and the bundle in Contents/Resources/network.
 # The wallet runs on the test network when started with --test.
 #
 # On a CPU with AVX2, pa2-prover (either build) hands its proofs to pa2-prover-cuda when that
@@ -138,17 +139,18 @@ gfeat=() zfeat=pqzk
 if [ "$one_day" = 1 ]; then
     version="$version-one-day" gfeat=(--features one-day) zfeat=pqzk,one-day
 fi
-build() { cargo build --release --locked -p z0-wallet-gui "${gfeat[@]}" --bin z0-wallet-gui --target "$1"; }
+build() { cargo build --release --locked -p z0-wallet-gui ${gfeat[@]+"${gfeat[@]}"} --bin z0-wallet-gui --target "$1"; }
 
 # z0d and the two provers for target $1.
 build_tools() {
     cargo build --release --locked -p z0-node --features "$zfeat" --bin z0d --target "$1"
     (cd "$sib/payment-air/pqzk" && cargo build --release --locked -p payment-air --bin pa2-prover --target "$1")
+    (cd "$sib/stake-air/pqzk" && cargo build --release --locked -p stake-air --bin sa2-prover --target "$1")
+    case "$1" in x86_64-*) ;; *) return ;; esac
     # Same source with AVX2 field arithmetic, in its own target directory: about twice as fast.
     (cd "$sib/payment-air/pqzk" && RUSTFLAGS="$RUSTFLAGS -C target-feature=+avx2" CARGO_TARGET_DIR="$tdir/avx2" cargo build --release --locked -p payment-air --bin pa2-prover --target "$1")
-    (cd "$sib/stake-air/pqzk" && cargo build --release --locked -p stake-air --bin sa2-prover --target "$1")
     (cd "$sib/stake-air/pqzk" && RUSTFLAGS="$RUSTFLAGS -C target-feature=+avx2" CARGO_TARGET_DIR="$tdir/avx2" cargo build --release --locked -p stake-air --bin sa2-prover --target "$1")
-    if [ "$no_gpu" = 1 ] || [ -n "$pa2_cuda" ]; then return; fi
+    if [ "$no_gpu" = 1 ] || [ -n "$pa2_cuda" ] || [ "$os" = macos ]; then return; fi
     (cd "$sib/payment-air/gpu/pqzk" && CUDA_ARCH="${CUDA_ARCH:-75,86,89,120}" RUSTFLAGS="$RUSTFLAGS -C target-feature=+avx2" CARGO_TARGET_DIR="$tdir/avx2" cargo build --release --locked --bin pa2-prover-cuda --target "$1")
     pa2_cuda="$tdir/avx2/$1/release/pa2-prover-cuda"
 }
@@ -170,7 +172,7 @@ ship_cache() {
         mkdir -p "$k/cache"
         cp "$1"/pk2_*.bin "$1"/pk2_*.sha3 "$k/cache/"
     done
-    for s in $4; do
+    for s in ${4:-}; do
         cp "$1/prep_$s.bin" "$2/$3-main/cache/"
     done
 }
@@ -200,7 +202,7 @@ stage_network() {
     fi
     for m in "$1"/*-suites/*/manifest.txt; do
         check_keys "$(dirname "$m")"
-        echo "manifest ${m#$1/} sha3-512 $(openssl dgst -sha3-512 -r "$m" | cut -d' ' -f1)"
+        echo "manifest ${m#$1/} sha3-512 $(python3 -c 'import hashlib,sys; print(hashlib.sha3_512(open(sys.argv[1],"rb").read()).hexdigest())' "$m")"
     done
 }
 
@@ -290,20 +292,29 @@ windows)
     check_archive "$d.zip" "$(basename "$d")/network"
     echo "$d.zip";;
 macos)
-    # The GUI only: z0d and the provers are not built for macOS yet, so this wallet uses the
-    # public nodes and a prover set in Settings.
-    for t in aarch64-apple-darwin x86_64-apple-darwin; do build $t; done
+    # A universal app: Apple silicon and Intel slices of the GUI, z0d and the provers, the
+    # AVX2 provers for Intel Macs, the network bundle in Contents/Resources/network.
     app="$dist/z0 Wallet.app"
     rm -rf "$app"; mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-    lipo -create -output "$app/Contents/MacOS/z0-wallet-gui" \
-        "$tdir/aarch64-apple-darwin/release/z0-wallet-gui" "$tdir/x86_64-apple-darwin/release/z0-wallet-gui"
+    for t in aarch64-apple-darwin x86_64-apple-darwin; do build $t; build_tools $t; done
+    for b in z0-wallet-gui z0d pa2-prover sa2-prover; do
+        lipo -create -output "$app/Contents/MacOS/$b" "$tdir/aarch64-apple-darwin/release/$b" "$tdir/x86_64-apple-darwin/release/$b"
+    done
+    for b in pa2-prover sa2-prover; do
+        install -m 755 "$tdir/avx2/x86_64-apple-darwin/release/$b" "$app/Contents/MacOS/$b-avx2"
+    done
+    # Debug maps on macOS name the object files by absolute build path: none ship.
+    strip -S -x "$app"/Contents/MacOS/*
+    stage_network "$app/Contents/Resources/network"
     sed "s/@VERSION@/$version/g" "$here/Info.plist" > "$app/Contents/Info.plist"
     cp "$here/z0-wallet.icns" "$here/THIRD-PARTY.txt" "$notices/OFL.txt" "$app/Contents/Resources/"
-    # Ad-hoc signature (Apple Silicon refuses unsigned code). A Developer ID signature and
-    # notarization replace it for public releases.
+    # Ad-hoc signature (Apple silicon refuses unsigned code).
     codesign --force --deep --sign - "$app"
-    (cd "$dist" && ditto -c -k --keepParent "z0 Wallet.app" "z0-wallet-$version-macos-universal.zip")
-    echo "$dist/z0-wallet-$version-macos-universal.zip";;
+    codesign --verify --deep --strict "$app"
+    z="z0-wallet-$version-macos-universal"
+    (cd "$dist" && rm -rf "$z" "$z.zip" && mkdir "$z" && ditto "z0 Wallet.app" "$z/z0 Wallet.app" && ditto -c -k --keepParent "$z" "$z.zip" && rm -rf "$z")
+    check_archive "$dist/$z.zip" "$z/z0 Wallet.app/Contents/Resources/network"
+    echo "$dist/$z.zip";;
 *)
     echo "usage: $0 linux|windows|macos [--pa2-keys DIR] [--sa2-keys DIR] [--pa2-test-keys DIR] [--sa2-test-keys DIR] [--pa2-cache DIR] [--sa2-cache DIR] [--network DIR] [--test-network DIR] [--target-dir DIR] [--one-day] [--pa2-cuda FILE | --no-gpu] [--prep SHAPES] [--no-cache]" >&2; exit 2;;
 esac

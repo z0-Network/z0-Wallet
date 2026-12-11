@@ -125,7 +125,7 @@ component FormHeader inherits VerticalLayout {
     HorizontalLayout {
         alignment: start;
         LinkButton {
-            text: "Back";
+            text: @tr("Back");
             icon: @image-url("../icons/arrow-left.svg");
             clicked => { root.back(); }
         }
@@ -157,7 +157,7 @@ component Busy inherits HorizontalLayout {
 
 component ErrorBanner inherits Banner {
     kind: 2;
-    title: "That did not work";
+    title: @tr("That did not work");
     text: WalletState.form-error;
     visible: WalletState.form-error != "";
     height: WalletState.form-error != "" ? self.preferred-height : 0px;
@@ -195,7 +195,7 @@ export component WelcomePage inherits Rectangle {
                     alignment: center;
                     HorizontalLayout { alignment: start; Image { source: @image-url("../icons/wordmark.svg"); colorize: Theme.text; width: 88px; height: 48px; accessible-role: none; } }
                     Text {
-                        text: "Private\npost-quantum cash.";
+                        text: @tr("Private\npost-quantum cash.");
                         font-size: 48px;
                         font-family: Theme.serif;
                         font-weight: 400;
@@ -204,45 +204,45 @@ export component WelcomePage inherits Rectangle {
                         wrap: word-wrap;
                     }
                     Muted {
-                        text: "Your keys stay on this computer, sealed with your passphrase.";
+                        text: @tr("Your keys stay on this computer, sealed with your passphrase.");
                         font-size: 16px;
                     }
                     VerticalLayout {
                         spacing: 16px;
                         padding-top: 6px;
-                        Feature { icon: @image-url("../icons/eye-off.svg"); title: "Private payments"; text: "Payment amounts, senders and recipients are encrypted. The chain sees commitments and fees."; }
-                        Feature { icon: @image-url("../icons/shield.svg"); title: "Post-quantum keys"; text: "ML-KEM-1024 and ML-DSA-87: built for the era after quantum computers."; }
-                        Feature { icon: @image-url("../icons/server.svg"); title: "Your node, your keys"; text: "The wallet runs its own node. No server sees your balance."; }
+                        Feature { icon: @image-url("../icons/eye-off.svg"); title: @tr("Private payments"); text: @tr("Payment amounts, senders and recipients are encrypted. The chain sees commitments and fees."); }
+                        Feature { icon: @image-url("../icons/shield.svg"); title: @tr("Post-quantum keys"); text: @tr("ML-KEM-1024 and ML-DSA-87: built for the era after quantum computers."); }
+                        Feature { icon: @image-url("../icons/server.svg"); title: @tr("Your node, your keys"); text: @tr("The wallet runs its own node. No server sees your balance."); }
                     }
                 }
                 VerticalLayout {
                     width: 440px;
                     spacing: 12px;
                     alignment: center;
-                    Text { text: "Get started"; font-size: Theme.size-h2; font-weight: 700; color: Theme.text; }
+                    Text { text: @tr("Get started"); font-size: Theme.size-h2; font-weight: 700; color: Theme.text; }
                     Choice {
                         primary: true;
                         icon: @image-url("../icons/wallet-plus.svg");
-                        title: "Create a new wallet";
-                        text: "Fresh post-quantum keys and a 24-word recovery phrase.";
+                        title: @tr("Create a new wallet");
+                        text: @tr("Fresh post-quantum keys and a 24-word recovery phrase.");
                         clicked => { root.go(1); }
                     }
                     Choice {
                         icon: @image-url("../icons/key.svg");
-                        title: "Sign in";
-                        text: "Open a wallet file on this computer with its passphrase.";
+                        title: @tr("Sign in");
+                        text: @tr("Open a wallet file on this computer with its passphrase.");
                         clicked => { root.go(2); }
                     }
                     Choice {
                         icon: @image-url("../icons/restore.svg");
-                        title: "Restore from 24 words";
-                        text: "Your written recovery phrase.";
+                        title: @tr("Restore from 24 words");
+                        text: @tr("Your written recovery phrase.");
                         clicked => { root.go(4); }
                     }
                     Choice {
                         icon: @image-url("../icons/vault.svg");
-                        title: "Restore from backup files";
-                        text: "A backup file plus its recovery key file.";
+                        title: @tr("Restore from backup files");
+                        text: @tr("A backup file plus its recovery key file.");
                         clicked => { root.go(3); }
                     }
                     Rectangle { height: 4px; }
@@ -262,7 +262,7 @@ export component WelcomePage inherits Rectangle {
                 alignment: start;
                 HorizontalLayout { alignment: center; Image { source: @image-url("../icons/wordmark.svg"); colorize: Theme.text; width: 72px; height: 40px; accessible-role: none; } }
                 Text {
-                    text: "Private post-quantum cash.";
+                    text: @tr("Private post-quantum cash.");
                     font-size: root.width < 500px ? 30px : 36px;
                     font-family: Theme.serif;
                     font-weight: 400;
@@ -272,33 +272,33 @@ export component WelcomePage inherits Rectangle {
                     wrap: word-wrap;
                 }
                 Muted {
-                    text: "Your keys stay on this computer, sealed with your passphrase.";
+                    text: @tr("Your keys stay on this computer, sealed with your passphrase.");
                     horizontal-alignment: center;
                 }
                 Rectangle { height: 6px; }
                 Choice {
                     primary: true;
                     icon: @image-url("../icons/wallet-plus.svg");
-                    title: "Create a new wallet";
-                    text: "Fresh post-quantum keys and a 24-word recovery phrase.";
+                    title: @tr("Create a new wallet");
+                    text: @tr("Fresh post-quantum keys and a 24-word recovery phrase.");
                     clicked => { root.go(1); }
                 }
                 Choice {
                     icon: @image-url("../icons/key.svg");
-                    title: "Sign in";
-                    text: "Open a wallet file with its passphrase.";
+                    title: @tr("Sign in");
+                    text: @tr("Open a wallet file with its passphrase.");
                     clicked => { root.go(2); }
                 }
                 Choice {
                     icon: @image-url("../icons/restore.svg");
-                    title: "Restore from 24 words";
-                    text: "Your written recovery phrase.";
+                    title: @tr("Restore from 24 words");
+                    text: @tr("Your written recovery phrase.");
                     clicked => { root.go(4); }
                 }
                 Choice {
                     icon: @image-url("../icons/vault.svg");
-                    title: "Restore from backup files";
-                    text: "Backup file plus recovery key file.";
+                    title: @tr("Restore from backup files");
+                    text: @tr("Backup file plus recovery key file.");
                     clicked => { root.go(3); }
                 }
                 if WalletState.network-notice != "" : Banner {
@@ -322,8 +322,8 @@ export component WelcomePage inherits Rectangle {
                 spacing: 16px;
                 alignment: start;
                 FormHeader {
-                    title: "Create a new wallet";
-                    subtitle: "Two minutes. You will write down 24 words at the end.";
+                    title: @tr("Create a new wallet");
+                    subtitle: @tr("Two minutes. You will write down 24 words at the end.");
                     back => {
                         if root.create-step == 1 {
                             root.create-step = 0;
@@ -335,7 +335,7 @@ export component WelcomePage inherits Rectangle {
                     }
                 }
                 Stepper {
-                    steps: ["Passphrase", "Backup", "24 words", "Check"];
+                    steps: [@tr("Passphrase"), @tr("Backup"), @tr("24 words"), @tr("Check")];
                     current: root.create-step;
                     compact: root.width < 620px;
                 }
@@ -343,12 +343,12 @@ export component WelcomePage inherits Rectangle {
                     pad: 22px;
                     space: 16px;
                     Field {
-                        label: "PASSPHRASE";
-                        hint: "It seals the keys on this computer. At least 8 characters. A long phrase of several words is best.";
+                        label: @tr("PASSPHRASE");
+                        hint: @tr("It seals the keys on this computer. At least 8 characters. A long phrase of several words is best.");
                         TextField {
                             text <=> create.pass;
                             input-type: password;
-                            label: "Passphrase";
+                            label: @tr("Passphrase");
                             icon: @image-url("../icons/lock.svg");
                             enabled: !WalletState.busy;
                         }
@@ -358,13 +358,13 @@ export component WelcomePage inherits Rectangle {
                         label: WalletState.strength(create.pass).label;
                     }
                     Field {
-                        label: "CONFIRM PASSPHRASE";
-                        error: create.confirm != "" && create.confirm != create.pass ? "The passphrases do not match." : "";
-                        success: create.confirm != "" && create.confirm == create.pass ? "Passphrases match." : "";
+                        label: @tr("CONFIRM PASSPHRASE");
+                        error: create.confirm != "" && create.confirm != create.pass ? @tr("The passphrases do not match.") : "";
+                        success: create.confirm != "" && create.confirm == create.pass ? @tr("Passphrases match.") : "";
                         TextField {
                             text <=> create.confirm;
                             input-type: password;
-                            label: "Confirm passphrase";
+                            label: @tr("Confirm passphrase");
                             icon: @image-url("../icons/lock.svg");
                             enabled: !WalletState.busy;
                             invalid: create.confirm != "" && create.confirm != create.pass;
@@ -372,20 +372,20 @@ export component WelcomePage inherits Rectangle {
                         }
                     }
                     Field {
-                        label: "WALLET FILE";
+                        label: @tr("WALLET FILE");
                         PathField {
                             purpose: "new-wallet";
-                            label: "Wallet file";
+                            label: @tr("Wallet file");
                             text <=> create.path;
                             enabled: !WalletState.busy;
                         }
                     }
-                    Caption { text: "A forgotten passphrase cannot be recovered. The 24 words and the backup files restore the wallet with a new one."; }
+                    Caption { text: @tr("A forgotten passphrase cannot be recovered. The 24 words and the backup files restore the wallet with a new one."); }
                 }
                 if root.create-step == 0 : HorizontalLayout {
                     alignment: end;
                     ZButton {
-                        text: "Continue";
+                        text: @tr("Continue");
                         kind: ButtonKind.primary;
                         wide: root.width < 500px;
                         enabled: create.pass-ok && create.path != "";
@@ -396,33 +396,33 @@ export component WelcomePage inherits Rectangle {
                     pad: 22px;
                     space: 14px;
                     CheckBox {
-                        text: "Also write the backup and recovery key files now (recommended)";
+                        text: @tr("Also write the backup and recovery key files now (recommended)");
                         checked <=> create.write-backup;
                         enabled: !WalletState.busy;
                     }
                     if create.write-backup : VerticalLayout {
                         spacing: 14px;
                         Field {
-                            label: "BACKUP FILE";
-                            PathField { purpose: "save-backup"; label: "Backup file"; text <=> create.backup; enabled: !WalletState.busy; }
+                            label: @tr("BACKUP FILE");
+                            PathField { purpose: "save-backup"; label: @tr("Backup file"); text <=> create.backup; enabled: !WalletState.busy; }
                         }
                         Field {
-                            label: "RECOVERY KEY FILE";
-                            PathField { purpose: "save-recovery-key"; label: "Recovery key file"; text <=> create.key; enabled: !WalletState.busy; }
+                            label: @tr("RECOVERY KEY FILE");
+                            PathField { purpose: "save-recovery-key"; label: @tr("Recovery key file"); text <=> create.key; enabled: !WalletState.busy; }
                         }
                         Banner {
                             kind: 1;
-                            text: "Move both files offline (USB stick, paper) and keep them in different places. Anyone with both can take the wallet.";
+                            text: @tr("Move both files offline (USB stick, paper) and keep them in different places. Anyone with both can take the wallet.");
                         }
                     }
-                    if !create.write-backup : Caption { text: "You can export the backup files later from Settings. The 24 words alone also restore the wallet."; }
+                    if !create.write-backup : Caption { text: @tr("You can export the backup files later from Settings. The 24 words alone also restore the wallet."); }
                 }
                 if root.create-step == 1 && WalletState.form-error != "" : ErrorBanner { }
                 if root.create-step == 1 && WalletState.busy : Busy { }
                 if root.create-step == 1 : HorizontalLayout {
                     alignment: end;
                     ZButton {
-                        text: "Create wallet";
+                        text: @tr("Create wallet");
                         kind: ButtonKind.primary;
                         icon: @image-url("../icons/wallet-plus.svg");
                         wide: root.width < 500px;
@@ -445,24 +445,24 @@ export component WelcomePage inherits Rectangle {
                 spacing: 16px;
                 alignment: start;
                 FormHeader {
-                    title: "Welcome back";
-                    subtitle: "Open your wallet file with its passphrase.";
+                    title: @tr("Welcome back");
+                    subtitle: @tr("Open your wallet file with its passphrase.");
                     back => { signin.pass = ""; root.go(0); }
                 }
                 Card {
                     pad: 22px;
                     space: 16px;
                     Field {
-                        label: "WALLET FILE";
-                        PathField { purpose: "open-wallet"; label: "Wallet file"; text <=> signin.path; enabled: !WalletState.busy; }
+                        label: @tr("WALLET FILE");
+                        PathField { purpose: "open-wallet"; label: @tr("Wallet file"); text <=> signin.path; enabled: !WalletState.busy; }
                     }
                     Field {
-                        label: "PASSPHRASE";
-                        hint: "Checked and then forgotten: balances and sync need no keys.";
+                        label: @tr("PASSPHRASE");
+                        hint: @tr("Checked and then forgotten: balances and sync need no keys.");
                         TextField {
                             text <=> signin.pass;
                             input-type: password;
-                            label: "Passphrase";
+                            label: @tr("Passphrase");
                             icon: @image-url("../icons/lock.svg");
                             enabled: !WalletState.busy;
                             accepted => {
@@ -478,10 +478,10 @@ export component WelcomePage inherits Rectangle {
                 if WalletState.busy : Busy { }
                 HorizontalLayout {
                     spacing: 10px;
-                    LinkButton { text: "Forgot it? Restore from 24 words"; clicked => { root.go(4); } }
+                    LinkButton { text: @tr("Forgot it? Restore from 24 words"); clicked => { root.go(4); } }
                     Rectangle { horizontal-stretch: 1; }
                     ZButton {
-                        text: "Sign in";
+                        text: @tr("Sign in");
                         kind: ButtonKind.primary;
                         loading: WalletState.busy;
                         enabled: !WalletState.busy && signin.pass != "" && signin.path != "";
@@ -504,49 +504,49 @@ export component WelcomePage inherits Rectangle {
                 spacing: 16px;
                 alignment: start;
                 FormHeader {
-                    title: "Restore from 24 words";
-                    subtitle: "Type the recovery phrase you wrote down, then choose a new passphrase.";
+                    title: @tr("Restore from 24 words");
+                    subtitle: @tr("Type the recovery phrase you wrote down, then choose a new passphrase.");
                     back => { words.phrase = ""; words.pass = ""; words.confirm = ""; root.go(0); }
                 }
                 Card {
                     pad: 22px;
                     space: 16px;
                     Field {
-                        label: "RECOVERY PHRASE";
-                        hint: "The 24 words in order, separated by spaces. Anyone who sees them can spend the wallet: type them only here.";
+                        label: @tr("RECOVERY PHRASE");
+                        hint: @tr("The 24 words in order, separated by spaces. Anyone who sees them can spend the wallet: type them only here.");
                         TextArea {
                             text <=> words.phrase;
-                            label: "Recovery phrase";
-                            placeholder: "word1 word2 word3";
+                            label: @tr("Recovery phrase");
+                            placeholder: @tr("word1 word2 word3");
                             min-area: 104px;
                             enabled: !WalletState.busy;
                         }
                     }
                     Field {
-                        label: "START SCANNING AT HEIGHT (OPTIONAL)";
-                        hint: "Empty or 0 scans the whole chain. A later height is faster if you know when the wallet was made.";
-                        TextField { text <=> words.birthday; label: "Start height"; placeholder: "0"; enabled: !WalletState.busy; }
+                        label: @tr("START SCANNING AT HEIGHT (OPTIONAL)");
+                        hint: @tr("Empty or 0 scans the whole chain. A later height is faster if you know when the wallet was made.");
+                        TextField { text <=> words.birthday; label: @tr("Start height"); placeholder: "0"; enabled: !WalletState.busy; }
                     }
                 }
                 Card {
                     pad: 22px;
                     space: 16px;
                     Field {
-                        label: "NEW PASSPHRASE";
-                        TextField { text <=> words.pass; input-type: password; label: "New passphrase"; icon: @image-url("../icons/lock.svg"); enabled: !WalletState.busy; }
+                        label: @tr("NEW PASSPHRASE");
+                        TextField { text <=> words.pass; input-type: password; label: @tr("New passphrase"); icon: @image-url("../icons/lock.svg"); enabled: !WalletState.busy; }
                     }
                     if words.pass != "" : StrengthMeter {
                         score: WalletState.strength(words.pass).score;
                         label: WalletState.strength(words.pass).label;
                     }
                     Field {
-                        label: "CONFIRM PASSPHRASE";
-                        error: words.confirm != "" && words.confirm != words.pass ? "The passphrases do not match." : "";
-                        TextField { text <=> words.confirm; input-type: password; label: "Confirm passphrase"; icon: @image-url("../icons/lock.svg"); enabled: !WalletState.busy; invalid: words.confirm != "" && words.confirm != words.pass; }
+                        label: @tr("CONFIRM PASSPHRASE");
+                        error: words.confirm != "" && words.confirm != words.pass ? @tr("The passphrases do not match.") : "";
+                        TextField { text <=> words.confirm; input-type: password; label: @tr("Confirm passphrase"); icon: @image-url("../icons/lock.svg"); enabled: !WalletState.busy; invalid: words.confirm != "" && words.confirm != words.pass; }
                     }
                     Field {
-                        label: "NEW WALLET FILE";
-                        PathField { purpose: "new-wallet"; label: "New wallet file"; text <=> words.path; enabled: !WalletState.busy; }
+                        label: @tr("NEW WALLET FILE");
+                        PathField { purpose: "new-wallet"; label: @tr("New wallet file"); text <=> words.path; enabled: !WalletState.busy; }
                     }
                 }
                 if WalletState.form-error != "" : ErrorBanner { }
@@ -554,7 +554,7 @@ export component WelcomePage inherits Rectangle {
                 HorizontalLayout {
                     alignment: end;
                     ZButton {
-                        text: "Restore wallet";
+                        text: @tr("Restore wallet");
                         kind: ButtonKind.primary;
                         icon: @image-url("../icons/restore.svg");
                         loading: WalletState.busy;
@@ -580,41 +580,41 @@ export component WelcomePage inherits Rectangle {
                 spacing: 16px;
                 alignment: start;
                 FormHeader {
-                    title: "Restore from backup files";
-                    subtitle: "The backup file and its recovery key file, then a new passphrase.";
+                    title: @tr("Restore from backup files");
+                    subtitle: @tr("The backup file and its recovery key file, then a new passphrase.");
                     back => { restore.pass = ""; restore.confirm = ""; root.go(0); }
                 }
                 Card {
                     pad: 22px;
                     space: 16px;
                     Field {
-                        label: "BACKUP FILE";
-                        PathField { purpose: "open-backup"; label: "Backup file"; text <=> restore.backup; placeholder: "wallet.backup.json"; enabled: !WalletState.busy; }
+                        label: @tr("BACKUP FILE");
+                        PathField { purpose: "open-backup"; label: @tr("Backup file"); text <=> restore.backup; placeholder: "wallet.backup.json"; enabled: !WalletState.busy; }
                     }
                     Field {
-                        label: "RECOVERY KEY FILE";
-                        PathField { purpose: "open-recovery-key"; label: "Recovery key file"; text <=> restore.key; placeholder: "wallet.recovery-key.txt"; enabled: !WalletState.busy; }
+                        label: @tr("RECOVERY KEY FILE");
+                        PathField { purpose: "open-recovery-key"; label: @tr("Recovery key file"); text <=> restore.key; placeholder: "wallet.recovery-key.txt"; enabled: !WalletState.busy; }
                     }
                 }
                 Card {
                     pad: 22px;
                     space: 16px;
                     Field {
-                        label: "NEW PASSPHRASE";
-                        TextField { text <=> restore.pass; input-type: password; label: "New passphrase"; icon: @image-url("../icons/lock.svg"); enabled: !WalletState.busy; }
+                        label: @tr("NEW PASSPHRASE");
+                        TextField { text <=> restore.pass; input-type: password; label: @tr("New passphrase"); icon: @image-url("../icons/lock.svg"); enabled: !WalletState.busy; }
                     }
                     if restore.pass != "" : StrengthMeter {
                         score: WalletState.strength(restore.pass).score;
                         label: WalletState.strength(restore.pass).label;
                     }
                     Field {
-                        label: "CONFIRM PASSPHRASE";
-                        error: restore.confirm != "" && restore.confirm != restore.pass ? "The passphrases do not match." : "";
-                        TextField { text <=> restore.confirm; input-type: password; label: "Confirm passphrase"; icon: @image-url("../icons/lock.svg"); enabled: !WalletState.busy; invalid: restore.confirm != "" && restore.confirm != restore.pass; }
+                        label: @tr("CONFIRM PASSPHRASE");
+                        error: restore.confirm != "" && restore.confirm != restore.pass ? @tr("The passphrases do not match.") : "";
+                        TextField { text <=> restore.confirm; input-type: password; label: @tr("Confirm passphrase"); icon: @image-url("../icons/lock.svg"); enabled: !WalletState.busy; invalid: restore.confirm != "" && restore.confirm != restore.pass; }
                     }
                     Field {
-                        label: "NEW WALLET FILE";
-                        PathField { purpose: "new-wallet"; label: "New wallet file"; text <=> restore.path; enabled: !WalletState.busy; }
+                        label: @tr("NEW WALLET FILE");
+                        PathField { purpose: "new-wallet"; label: @tr("New wallet file"); text <=> restore.path; enabled: !WalletState.busy; }
                     }
                 }
                 if WalletState.form-error != "" : ErrorBanner { }
@@ -622,7 +622,7 @@ export component WelcomePage inherits Rectangle {
                 HorizontalLayout {
                     alignment: end;
                     ZButton {
-                        text: "Restore wallet";
+                        text: @tr("Restore wallet");
                         kind: ButtonKind.primary;
                         icon: @image-url("../icons/restore.svg");
                         loading: WalletState.busy;

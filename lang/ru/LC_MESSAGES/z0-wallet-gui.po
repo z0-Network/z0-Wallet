@@ -1,0 +1,2638 @@
+# z0 Wallet display text: Russian.
+msgid ""
+msgstr ""
+"Project-Id-Version: z0 Wallet\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: src/format.rs
+msgid "less than an hour"
+msgstr "меньше часа"
+
+#: src/format.rs
+msgid "about an hour"
+msgstr "около часа"
+
+#: src/format.rs
+#, c-format
+msgid "about {} hours"
+msgstr "около {} ч"
+
+#: src/format.rs
+msgid "a day"
+msgstr "сутки"
+
+#: src/format.rs
+#, c-format
+msgid "about {} days"
+msgstr "около {} дн."
+
+#: src/format.rs
+msgid "about a week"
+msgstr "около недели"
+
+#: src/format.rs
+msgid "just now"
+msgstr "только что"
+
+#: src/format.rs
+msgid "a few seconds"
+msgstr "несколько секунд"
+
+#: src/format.rs
+msgid "about 1 minute"
+msgstr "около 1 минуты"
+
+#: src/format.rs
+msgid "about 20 minutes and 4 GB of memory"
+msgstr "около 20 минут и 4 ГБ памяти"
+
+#: src/format.rs
+#, c-format
+msgid "spendable at block {} (about {})"
+msgstr "доступно с блока {} ({})"
+
+#: src/format.rs
+msgid "no active bond this epoch"
+msgstr "нет активного бонда в этой эпохе"
+
+#: src/format.rs
+#, c-format
+msgid "restore barrier: epoch {} is skipped"
+msgstr "барьер восстановления: эпоха {} пропускается"
+
+#: src/format.rs:123
+msgid "Miner"
+msgstr "Майнер"
+
+#: src/format.rs:126
+msgid "Payment"
+msgstr "Платёж"
+
+#: src/format.rs:127
+msgid "Founder"
+msgstr "Основатель"
+
+#: src/format.rs:128
+msgid "Launch reserve"
+msgstr "Стартовый резерв"
+
+#: src/format.rs:152
+msgid "Immature, 1 block left"
+msgstr "Не созрело, остался 1 блок"
+
+#: src/format.rs:154
+#, c-format
+msgid "Immature, {} blocks left"
+msgstr "Не созрело, осталось блоков: {}"
+
+#: src/format.rs:163
+#, c-format
+msgid "{} s ago"
+msgstr "{} с назад"
+
+#: src/format.rs:164
+#, c-format
+msgid "{} min ago"
+msgstr "{} мин назад"
+
+#: src/format.rs:165
+#, c-format
+msgid "{} h ago"
+msgstr "{} ч назад"
+
+#: src/format.rs:166
+#, c-format
+msgid "{} d ago"
+msgstr "{} дн назад"
+
+#: src/format.rs:185
+msgid "Too short (at least 8 characters)"
+msgstr "Слишком короткий (не менее 8 символов)"
+
+#: src/format.rs:215
+msgid "Weak: use a longer passphrase"
+msgstr "Слабый: нужен пароль подлиннее"
+
+#: src/format.rs:216
+msgid "Fair"
+msgstr "Средний"
+
+#: src/format.rs:217
+msgid "Good"
+msgstr "Хороший"
+
+#: src/format.rs:218
+msgid "Strong"
+msgstr "Надёжный"
+
+#: src/format.rs:227
+#, c-format
+msgid "The passphrase must be at least {} bytes."
+msgstr "Пароль должен быть не короче {} байт."
+
+#: src/format.rs:230
+msgid "The two passphrases do not match."
+msgstr "Два пароля не совпадают."
+
+#: src/main.rs:1069
+msgid "Exporting the view key"
+msgstr "Экспорт ключа просмотра"
+
+#: src/main.rs:488
+msgid "Payment sent."
+msgstr "Платёж отправлен."
+
+#: src/main.rs:524
+msgid "Payment proof copied. It shows this one payment (amount, address, block) and nothing else. Anyone can check it in their wallet."
+msgstr "Доказательство платежа скопировано. Оно показывает только этот платёж (сумма, адрес, блок). Любой может проверить его в своём кошельке."
+
+#: src/main.rs:526
+#, c-format
+msgid "No payment proof: {}"
+msgstr "Нет доказательства платежа: {}"
+
+#: src/main.rs:733
+msgid "Choose where to save the wallet file."
+msgstr "Выберите, куда сохранить файл кошелька."
+
+#: src/main.rs:737
+msgid "Creating the wallet and sealing its keys (Argon2id)"
+msgstr "Создание кошелька и запечатывание ключей (Argon2id)"
+
+#: src/main.rs:745 src/main.rs:795
+msgid "Checking the passphrase"
+msgstr "Проверка пароля"
+
+#: src/main.rs:757
+msgid "Restoring the wallet and sealing its keys (Argon2id)"
+msgstr "Восстановление кошелька и запечатывание ключей (Argon2id)"
+
+#: src/main.rs:775
+msgid "The start height must be a whole number (or empty)."
+msgstr "Начальная высота должна быть целым числом (или пустой)."
+
+#: src/main.rs:780
+msgid "Deriving the keys from the 24 words and sealing them (Argon2id)"
+msgstr "Вывод ключей из 24 слов и их запечатывание (Argon2id)"
+
+#: src/main.rs:823
+msgid "Could not copy the words. Write them down instead."
+msgstr "Не удалось скопировать слова. Запишите их вручную."
+
+#: src/main.rs:826 src/main.rs:832
+msgid "Words copied. The clipboard is cleared in one minute."
+msgstr "Слова скопированы. Буфер обмена очистится через минуту."
+
+#: src/main.rs:847
+msgid "Copied to the clipboard."
+msgstr "Скопировано в буфер обмена."
+
+#: src/main.rs:856
+msgid "Exporting the backup"
+msgstr "Экспорт резервной копии"
+
+#: src/main.rs:880
+msgid "Add at least one public node."
+msgstr "Добавьте хотя бы один публичный узел."
+
+#: src/main.rs:975
+msgid "Deriving a new address"
+msgstr "Создание нового адреса"
+
+#: src/model.rs
+msgid "final"
+msgstr "финально"
+
+#: src/model.rs
+msgid "not final yet"
+msgstr "ещё не финально"
+
+#: src/model.rs
+#, c-format
+msgid "attested bond #{} for epoch {} (claim {} {})"
+msgstr "бонд #{} подтверждён для эпохи {} (выплата {} {})"
+
+#: src/model.rs
+#, c-format
+msgid "bond #{} attests at height {} (random time in the window)"
+msgstr "бонд #{} подтвердит на высоте {} (случайный момент в окне)"
+
+#: src/model.rs
+msgid "Low"
+msgstr "Низкая"
+
+#: src/model.rs
+msgid "Normal"
+msgstr "Обычная"
+
+#: src/model.rs
+msgid "High"
+msgstr "Высокая"
+
+#: src/model.rs:1002
+msgid "Public nodes not reachable"
+msgstr "Публичные узлы недоступны"
+
+#: src/model.rs:1003
+msgid "Node offline: z0d is not reachable"
+msgstr "Узел не в сети: z0d недоступен"
+
+#: src/model.rs:1004
+msgid "Node refused the RPC token"
+msgstr "Узел отклонил токен RPC"
+
+#: src/model.rs:1005
+msgid "No RPC token: check the token file in Settings"
+msgstr "Нет токена RPC: проверьте файл токена в настройках"
+
+#: src/model.rs:1006
+msgid "Node syncing, balance kept"
+msgstr "Узел синхронизируется, баланс сохранён"
+
+#: src/model.rs:1007
+#, c-format
+msgid "Wrong network: node serves {}"
+msgstr "Не та сеть: узел обслуживает {}"
+
+#: src/model.rs:1008
+#, c-format
+msgid "Node error: {}"
+msgstr "Ошибка узла: {}"
+
+#: src/model.rs:1016
+#, c-format
+msgid "Online, {}, height {}"
+msgstr "В сети, {}, высота {}"
+
+#: src/model.rs:1040
+#, c-format
+msgid "Up to date at height {}"
+msgstr "Актуально на высоте {}"
+
+#: src/model.rs:1042
+#, c-format
+msgid "Synced to height {}"
+msgstr "Синхронизировано до высоты {}"
+
+#: src/model.rs:1051
+#, c-format
+msgid "Sync failed: {}"
+msgstr "Сбой синхронизации: {}"
+
+#: src/model.rs:140
+msgid "Sent"
+msgstr "Отправлено"
+
+#: src/model.rs:166 src/model.rs:185
+#, c-format
+msgid "Spendable at block {}"
+msgstr "Доступно с блока {}"
+
+#: src/model.rs:190
+#, c-format
+msgid "{} blocks, {}"
+msgstr "Блоков: {}, {}"
+
+#: src/model.rs:221
+msgid "Primary address"
+msgstr "Основной адрес"
+
+#: src/model.rs:224
+#, c-format
+msgid "Address #{}"
+msgstr "Адрес №{}"
+
+#: src/model.rs:247
+#, c-format
+msgid "Confirming, {}"
+msgstr "Подтверждается, {}"
+
+#: src/model.rs:306
+#, c-format
+msgid "Auto attest: {}"
+msgstr "Автоаттестация: {}"
+
+#: src/model.rs:308
+#, c-format
+msgid "Checked at height {}"
+msgstr "Проверено на высоте {}"
+
+#: src/model.rs:405
+#, c-format
+msgid "~{} min"
+msgstr "~{} мин"
+
+#: src/model.rs:407
+#, c-format
+msgid "~{} h {} min"
+msgstr "~{} ч {} мин"
+
+#: src/model.rs:409
+#, c-format
+msgid "~{} days"
+msgstr "~{} дн."
+
+#: src/model.rs:428
+#, c-format
+msgid "Attestation window open, closes at height {} (in {} blocks, {})"
+msgstr "Окно аттестации открыто, закроется на высоте {} (через {} блоков, {})"
+
+#: src/model.rs:431
+#, c-format
+msgid "Next attestation window opens at height {} (in {} blocks, {})"
+msgstr "Следующее окно аттестации откроется на высоте {} (через {} блоков, {})"
+
+#: src/model.rs:433
+msgid "No attestation window (epoch 0)"
+msgstr "Нет окна аттестации (эпоха 0)"
+
+#: src/model.rs:459
+#, c-format
+msgid "{} left"
+msgstr "Осталось {}"
+
+#: src/model.rs:463 src/worker.rs:730
+msgid "Starting"
+msgstr "Запуск"
+
+#: src/model.rs:464
+msgid "Active"
+msgstr "Активен"
+
+#: src/model.rs:465
+msgid "Unbonding"
+msgstr "Выход из бонда"
+
+#: src/model.rs:466
+msgid "Withdrawable"
+msgstr "Можно вывести"
+
+#: src/model.rs:467
+msgid "Withdrawing"
+msgstr "Вывод"
+
+#: src/model.rs:468
+msgid "Withdrawn"
+msgstr "Выведен"
+
+#: src/model.rs:469
+msgid "Slashed"
+msgstr "Срезан"
+
+#: src/model.rs:470
+msgid "Removed from staking"
+msgstr "Исключён из стейкинга"
+
+#: src/model.rs:478
+#, c-format
+msgid "Earns from epoch {}"
+msgstr "Доход с эпохи {}"
+
+#: src/model.rs:483
+#, c-format
+msgid "{} claims, {} {}"
+msgstr "Клеймов: {}, {} {}"
+
+#: src/model.rs:501
+#, c-format
+msgid "Bond #{}"
+msgstr "Бонд №{}"
+
+#: src/model.rs:548
+msgid "Enter a number such as 250"
+msgstr "Введите число, например 250"
+
+#: src/model.rs:556
+#, c-format
+msgid "{} {} in 1 bond"
+msgstr "{} {} в 1 бонде"
+
+#: src/model.rs:557
+#, c-format
+msgid "{} {} in 1 bond, {} {} stays liquid"
+msgstr "{} {} в 1 бонде, {} {} остаётся свободным"
+
+#: src/model.rs:558
+#, c-format
+msgid "{} {} in {} bonds"
+msgstr "{} {} в {} бондах"
+
+#: src/model.rs:559
+#, c-format
+msgid "{} {} in {} bonds, {} {} stays liquid"
+msgstr "{} {} в {} бондах, {} {} остаётся свободным"
+
+#: src/model.rs:563
+#, c-format
+msgid "Minimum {} {}"
+msgstr "Минимум {} {}"
+
+#: src/model.rs:581
+#, c-format
+msgid "Epoch {}, bond #{}, {}{}"
+msgstr "Эпоха {}, бонд №{}, {}{}"
+
+#: src/model.rs:630
+msgid "Building the payment and checking it with your node"
+msgstr "Сборка платежа и проверка его вашим узлом"
+
+#: src/model.rs:631
+#, c-format
+msgid "Merging notes for the exact note. {}"
+msgstr "Объединение нот для точной ноты. {}"
+
+#: src/model.rs:633
+#, c-format
+msgid "Proving the payment: {}m{}s elapsed (about {}%). You can keep using the wallet."
+msgstr "Доказательство платежа: прошло {} мин {} с (около {}%). Можно пользоваться кошельком."
+
+#: src/model.rs:637
+msgid "Submitting the proven payment to your node"
+msgstr "Передача доказанного платежа вашему узлу"
+
+#: src/model.rs:639
+#, c-format
+msgid "Payment {} submitted after {}m{}s of proving. It can be mined until height {}. The sent note is locked until then."
+msgstr "Платёж {} передан после {} мин {} с доказательства. Его можно намайнить до высоты {}. Отправленная нота до этого заблокирована."
+
+#: src/model.rs:646
+#, c-format
+msgid "Queued, sends at block {}. Your change is confirming; the wallet builds, proves and submits the payment then, also after a restart once you sign in."
+msgstr "В очереди, отправка в блоке {}. Ваша сдача подтверждается; тогда кошелёк соберёт, докажет и передаст платёж, в том числе после перезапуска и входа."
+
+#: src/model.rs:650
+#, c-format
+msgid "Payment {} was sent and the node did not confirm it. It stays pending until it is mined or height {} passes. Do not send it again before then."
+msgstr "Платёж {} отправлен, узел не подтвердил его. Он остаётся в ожидании, пока не будет намайнен или не пройдёт высота {}. Не отправляйте его снова до этого."
+
+#: src/model.rs:654
+msgid "Payment cancelled. Nothing was submitted."
+msgstr "Платёж отменён. Ничего не передано."
+
+#: src/model.rs:655
+#, c-format
+msgid "Payment failed: {}"
+msgstr "Платёж не удался: {}"
+
+#: src/model.rs:693
+#, c-format
+msgid "Contact {}, {}"
+msgstr "Контакт {}, {}"
+
+#: src/model.rs:698
+#, c-format
+msgid "Short address {}, your node resolves it"
+msgstr "Короткий адрес {}, ваш узел его разрешает"
+
+#: src/model.rs:699
+#, c-format
+msgid "Short address: {}"
+msgstr "Короткий адрес: {}"
+
+#: src/model.rs:756
+#, c-format
+msgid "Preparing uses a {} {} fee"
+msgstr "Подготовка стоит комиссию {} {}"
+
+#: src/model.rs:765
+msgid "No fee"
+msgstr "Без комиссии"
+
+#: src/model.rs:768
+msgid "Free"
+msgstr "Бесплатно"
+
+#: src/model.rs:787
+msgid "Enter an amount above zero."
+msgstr "Введите сумму больше нуля."
+
+#: src/model.rs:789
+msgid "Enter a number such as 12.5 (up to 8 decimals)."
+msgstr "Введите число, например 12.5 (до 8 знаков после запятой)."
+
+#: src/model.rs:794
+#, c-format
+msgid "{} {}. Queued, sends at block {}"
+msgstr "{} {}. В очереди, отправка в блоке {}"
+
+#: src/model.rs:795
+#, c-format
+msgid "Nothing is spendable yet: rewards mature {} after their block."
+msgstr "Пока нечего тратить: награды созревают {} после блока."
+
+#: src/model.rs:796
+#, c-format
+msgid "Above what one payment can spend now ({} {})."
+msgstr "Больше, чем можно потратить одним платежом сейчас ({} {})."
+
+#: src/model.rs:829
+#, c-format
+msgid "{} {}. Small notes are merged first, which takes a few blocks"
+msgstr "{} {}. Мелкие ноты сначала объединяются, это займёт несколько блоков"
+
+#: src/model.rs:830
+#, c-format
+msgid "Above what this wallet can send now ({} {})."
+msgstr "Больше, чем этот кошелёк может отправить сейчас ({} {})."
+
+#: src/model.rs:865
+msgid "Sending needs a payment prover on this computer. Release builds include one. A development build points at it here."
+msgstr "Для отправки нужен prover платежей на этом компьютере. В релизные сборки он входит. В сборке разработчика путь к нему задаётся здесь."
+
+#: src/model.rs:874 src/worker.rs:1425
+msgid "OpenVM prover"
+msgstr "Prover OpenVM"
+
+#: src/model.rs:875
+msgid "Files found. The node accepts only proofs of the pinned program."
+msgstr "Файлы найдены. Узел принимает только доказательства закреплённой программы."
+
+#: src/model.rs:882 src/worker.rs:1441
+msgid "Fast prover, graphics card"
+msgstr "Быстрый prover, видеокарта"
+
+#: src/model.rs:882 src/worker.rs:1441
+msgid "Fast prover, processor"
+msgstr "Быстрый prover, процессор"
+
+#: src/model.rs:884
+msgid "Ready. Its keys match the ones your node pins."
+msgstr "Готов. Его ключи совпадают с закреплёнными на вашем узле."
+
+#: src/model.rs:886
+#, c-format
+msgid "Ready. Its keys are compared with your node before each payment (not reachable now: {})."
+msgstr "Готов. Его ключи сверяются с узлом перед каждым платежом (сейчас недоступен: {})."
+
+#: src/model.rs:899
+#, c-format
+msgid "Valid: {} {} to {} in block {} ({}, {})."
+msgstr "Верно: {} {} на {} в блоке {} ({}, {})."
+
+#: src/model.rs:904
+#, c-format
+msgid "{} confirmations"
+msgstr "Подтверждений: {}"
+
+#: src/model.rs:955
+msgid "The amount must be above zero, or empty to let the payer choose."
+msgstr "Сумма должна быть больше нуля или пустой, чтобы плательщик выбрал сам."
+
+#: src/model.rs:957
+msgid "Enter the amount as a number such as 12.5 (up to 8 decimals)."
+msgstr "Введите сумму числом, например 12.5 (до 8 знаков после запятой)."
+
+#: src/network.rs:47
+msgid "Zero-knowledge proofs, 128-bit security target in the Johnson regime.\nFormat fork-pq128-zk-m5pre-k2-list4."
+msgstr "Доказательства с нулевым разглашением, цель безопасности 128 бит в режиме Джонсона.\nФормат fork-pq128-zk-m5pre-k2-list4."
+
+#: src/network.rs:78
+msgid "Test network"
+msgstr "Тестовая сеть"
+
+#: src/network.rs:78
+msgid "Coins on the test network have no value. Use them to try things out."
+msgstr "Монеты тестовой сети не имеют ценности. Пробуйте на них что угодно."
+
+#: src/network.rs:79
+msgid "Developer network"
+msgstr "Сеть разработки"
+
+#: src/network.rs:79
+#, c-format
+msgid "Network {}, for development only. Coins have no value."
+msgstr "Сеть {}, только для разработки. Монеты не имеют ценности."
+
+#: src/network.rs:83
+#, c-format
+msgid "{} addresses work only on {}. A main-network address starts with z01, so a payment can never cross networks by mistake."
+msgstr "Адреса {} работают только в {}. Адрес основной сети начинается с z01, поэтому платёж не может по ошибке уйти в другую сеть."
+
+#: src/platform/node.rs:133
+msgid "Attach to a running z0d"
+msgstr "Подключить к запущенному z0d"
+
+#: src/platform/node.rs:442
+msgid "Node starting"
+msgstr "Узел запускается"
+
+#: src/platform/node.rs:450
+msgid "Node syncing"
+msgstr "Узел синхронизируется"
+
+#: src/platform/node.rs:458
+#, c-format
+msgid "Node syncing {}%"
+msgstr "Узел синхронизируется {}%"
+
+#: src/settings.rs:140
+#, c-format
+msgid "Could not read settings ({}). Using defaults."
+msgstr "Не удалось прочитать настройки ({}). Используются значения по умолчанию."
+
+#: src/settings.rs:155
+#, c-format
+msgid "Settings file is damaged ({}). Using defaults."
+msgstr "Файл настроек повреждён ({}). Используются значения по умолчанию."
+
+#: src/settings.rs:172
+msgid "Enter the node's RPC URL, for example http://127.0.0.1:9930."
+msgstr "Введите RPC URL узла, например http://127.0.0.1:9930."
+
+#: src/settings.rs:175
+msgid "The node URL must not contain spaces."
+msgstr "URL узла не должен содержать пробелов."
+
+#: src/settings.rs:179
+msgid "The node URL must start with http:// or https://."
+msgstr "URL узла должен начинаться с http:// или https://."
+
+#: src/settings.rs:208
+msgid "This node is not on this computer and the connection is not encrypted: the RPC token travels in clear. Prefer a local z0d."
+msgstr "Этот узел не на этом компьютере, и соединение не зашифровано: токен RPC передаётся открытым. Лучше использовать локальный z0d."
+
+#: src/settings.rs:210
+msgid "This node is not on this computer. The wallet trusts its node for block validity. Use a node you run."
+msgstr "Этот узел не на этом компьютере. Кошелёк доверяет узлу в вопросе валидности блоков. Используйте свой узел."
+
+#: src/tray.rs:6
+msgid "Open z0 Wallet"
+msgstr "Открыть кошелёк z0"
+
+#: src/worker.rs:1184
+msgid "The merged notes are final: building the payment."
+msgstr "Объединённые ноты финальны: сборка платежа."
+
+#: src/worker.rs:1195
+msgid "Merging small notes first: several payment proofs, then the exact note."
+msgstr "Сначала объединяем мелкие ноты: несколько доказательств платежа, затем точная нота."
+
+#: src/worker.rs:1429 src/worker.rs:1433
+msgid "Fast prover"
+msgstr "Быстрый prover"
+
+#: src/worker.rs:1510
+#, c-format
+msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
+msgstr "Кошелёк восстановлен по фразе восстановления.{} Повторный вход найдёт его платежи."
+
+#: src/worker.rs:1541
+msgid "Signed in."
+msgstr "Вход выполнен."
+
+#: src/worker.rs:1541
+#, c-format
+msgid "Signed in. {}."
+msgstr "Вход выполнен. {}."
+
+#: src/worker.rs:1559
+#, c-format
+msgid "Backup written to {} and recovery key to {}. Store them offline, in different places."
+msgstr "Резервная копия записана в {}, ключ восстановления в {}. Храните их офлайн, в разных местах."
+
+#: src/worker.rs:1567 src/worker.rs:1582
+msgid "Settings saved."
+msgstr "Настройки сохранены."
+
+#: src/worker.rs:1587
+msgid "Contact added."
+msgstr "Контакт добавлен."
+
+#: src/worker.rs:1591
+msgid "Contact saved."
+msgstr "Контакт сохранён."
+
+#: src/worker.rs:1595
+#, c-format
+msgid "Deleted {}."
+msgstr "Удалено: {}."
+
+#: src/worker.rs:1616
+#, c-format
+msgid "New address #{} ready. Payments to it arrive in this wallet."
+msgstr "Новый адрес №{} готов. Платежи на него приходят в этот кошелёк."
+
+#: src/worker.rs:1644
+msgid "Prover saved. Send is available."
+msgstr "Prover сохранён. Отправка доступна."
+
+#: src/worker.rs:1714
+msgid "Auto attest is off."
+msgstr "Автоаттестация выключена."
+
+#: src/worker.rs:1732
+msgid "The mainnet address needs the payment prover. Set it up in Settings first"
+msgstr "Для адреса основной сети нужен prover платежей. Сначала настройте его в настройках"
+
+#: src/worker.rs:1747
+#, c-format
+msgid "Not a valid payment: {}"
+msgstr "Неверный платёж: {}"
+
+#: src/worker.rs:1764
+#, c-format
+msgid "{} view key saved to {}. It shows your payment history to whoever holds it. It can never spend."
+msgstr "Ключ просмотра ({}) сохранён в {}. Он показывает вашу историю платежей тому, у кого он есть. Он никогда не тратит."
+
+#: src/worker.rs:1765
+msgid "Full"
+msgstr "Полный"
+
+#: src/worker.rs:1765
+msgid "Incoming"
+msgstr "Входящие"
+
+#: src/worker.rs:1808
+msgid "This network needs the payment prover to make a wallet. Set it up in Settings first"
+msgstr "Для создания кошелька в этой сети нужен prover платежей. Сначала настройте его в настройках"
+
+#: src/worker.rs:1836
+msgid "Wallet created. Export a backup from Settings and store it offline."
+msgstr "Кошелёк создан. Экспортируйте резервную копию в настройках и храните её офлайн."
+
+#: src/worker.rs:1837
+#, c-format
+msgid "Wallet created. Backup written to {} and recovery key to {}. Store them offline, in different places."
+msgstr "Кошелёк создан. Резервная копия записана в {}, ключ восстановления в {}. Храните их офлайн, в разных местах."
+
+#: src/worker.rs:1838
+#, c-format
+msgid "Wallet created, but the backup was not written ({}). Export one from Settings."
+msgstr "Кошелёк создан, но резервная копия не записана ({}). Экспортируйте её в настройках."
+
+#: src/worker.rs:1869
+msgid "Wallet restored with 1 bond. Syncing to find its notes and claims"
+msgstr "Кошелёк восстановлен с 1 бондом. Синхронизация для поиска его нот и клеймов"
+
+#: src/worker.rs:1871
+#, c-format
+msgid "Wallet restored with {} bonds. Syncing to find its notes and claims"
+msgstr "Кошелёк восстановлен, бондов: {}. Синхронизация для поиска их нот и клеймов"
+
+#: src/worker.rs:1874
+msgid "Wallet restored. Syncing to find its notes"
+msgstr "Кошелёк восстановлен. Синхронизация для поиска его нот"
+
+#: src/worker.rs:244
+#, c-format
+msgid "Preparing, ready in about {} min"
+msgstr "Подготовка, готово примерно через {} мин"
+
+#: src/worker.rs:470
+#, c-format
+msgid "Bond {}, preparing its note"
+msgstr "Бонд {}, подготовка его ноты"
+
+#: src/worker.rs:472
+#, c-format
+msgid "Bond {}, creating it"
+msgstr "Бонд {}, создаётся"
+
+#: src/worker.rs:568
+msgid "Auto attest is already on."
+msgstr "Автоаттестация уже включена."
+
+#: src/worker.rs:578
+#, c-format
+msgid "Auto attest on. {}."
+msgstr "Автоаттестация включена. {}."
+
+#: src/worker.rs:582
+#, c-format
+msgid "Auto attest is on. {}."
+msgstr "Автоаттестация включена. {}."
+
+#: src/worker.rs:669
+msgid "Preparing its note"
+msgstr "Подготовка его ноты"
+
+#: src/worker.rs:774
+#, c-format
+msgid "{} bonds submitted."
+msgstr "Бондов передано: {}."
+
+#: src/worker.rs:775
+#, c-format
+msgid "{} bonds submitted. Turn on auto attest to earn rewards."
+msgstr "Бондов передано: {}. Включите автоаттестацию, чтобы получать награды."
+
+#: src/worker.rs:777 src/worker.rs:1664
+msgid "Stake stopped."
+msgstr "Стейк остановлен."
+
+#: src/worker.rs:799
+#, c-format
+msgid "Unstaking bond #{}. Withdraw from epoch {}."
+msgstr "Снятие бонда №{} со стейка. Вывод с эпохи {}."
+
+#: src/worker.rs:816
+#, c-format
+msgid "Withdrawing bond #{}. It returns to your balance once final."
+msgstr "Вывод бонда №{}. Он вернётся на баланс после финализации."
+
+#: src/worker.rs:857
+#, c-format
+msgid "Signed out after {} minutes without activity. The wallet's decryption key was wiped from memory. Sign in to continue."
+msgstr "Выход через {} мин без активности. Ключ расшифровки кошелька стёрт из памяти. Войдите, чтобы продолжить."
+
+#: ui/app.slint:137 ui/nav.slint:279 ui/pages/balance.slint:153
+msgid "Receive"
+msgstr "Получить"
+
+#: ui/app.slint:137 ui/nav.slint:282 ui/pages/settings.slint:57
+msgid "Settings"
+msgstr "Настройки"
+
+#: ui/app.slint:137 ui/nav.slint:278 ui/pages/balance.slint:152
+msgid "Send"
+msgstr "Отправить"
+
+#: ui/app.slint:188
+msgid "Quit z0"
+msgstr "Выйти из z0"
+
+#: ui/app.slint:192
+msgid "Quit z0?"
+msgstr "Выйти из z0?"
+
+#: ui/app.slint:194
+msgid "Your bonds stop attesting while z0 is closed."
+msgstr "Ваши бонды не аттестуют, пока z0 закрыт."
+
+#: ui/app.slint:201
+msgid "Keep running"
+msgstr "Не закрывать"
+
+#: ui/app.slint:202 src/tray.rs:7
+msgid "Quit"
+msgstr "Выйти"
+
+#: ui/components.slint:1087
+#, c-format
+msgid "Strength: {}"
+msgstr "Надёжность: {}"
+
+#: ui/components.slint:1287 ui/pages/contacts.slint:126
+#, c-format
+msgid "Fingerprint {}"
+msgstr "Отпечаток {}"
+
+#: ui/components.slint:1318
+msgid "On the roadmap"
+msgstr "В планах"
+
+#: ui/components.slint:517 ui/components.slint:629 ui/components.slint:739
+msgid "Copy"
+msgstr "Копировать"
+
+#: ui/components.slint:519 ui/pages/contacts.slint:49
+msgid "Copied"
+msgstr "Скопировано"
+
+#: ui/components.slint:624 ui/components.slint:738
+msgid "Cut"
+msgstr "Вырезать"
+
+#: ui/components.slint:634 ui/components.slint:740 ui/pages/send.slint:349
+msgid "Paste"
+msgstr "Вставить"
+
+#: ui/components.slint:639 ui/components.slint:741
+msgid "Select all"
+msgstr "Выделить всё"
+
+#: ui/components.slint:681
+msgid "Hide passphrase"
+msgstr "Скрыть пароль"
+
+#: ui/components.slint:681
+msgid "Show passphrase"
+msgstr "Показать пароль"
+
+#: ui/components.slint:830
+msgid "Browse"
+msgstr "Обзор"
+
+#: ui/nav.slint:190
+msgid "Wallet"
+msgstr "Кошелёк"
+
+#: ui/nav.slint:209
+msgid "APPEARANCE"
+msgstr "ОФОРМЛЕНИЕ"
+
+#: ui/nav.slint:212 ui/pages/settings.slint:404 ui/pages/settings.slint:410
+msgid "Theme"
+msgstr "Тема"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "System"
+msgstr "Системная"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "Light"
+msgstr "Светлая"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "Dark"
+msgstr "Тёмная"
+
+#: ui/nav.slint:222 ui/pages/contacts.slint:90 ui/pages/receive.slint:549
+msgid "Contacts"
+msgstr "Контакты"
+
+#: ui/nav.slint:223
+msgid "About z0 Wallet"
+msgstr "О кошельке z0"
+
+#: ui/nav.slint:224 ui/pages/settings.slint:477
+msgid "Sign out"
+msgstr "Выйти"
+
+#: ui/nav.slint:250
+msgid "Main navigation"
+msgstr "Главная навигация"
+
+#: ui/nav.slint:274 ui/state.slint:115 ui/pages/about.slint:35
+msgid "z0 Wallet"
+msgstr "Кошелёк z0"
+
+#: ui/nav.slint:277 ui/pages/balance.slint:394
+msgid "Balance"
+msgstr "Баланс"
+
+#: ui/nav.slint:280 ui/pages/stake.slint:100 ui/pages/stake.slint:255
+msgid "Stake"
+msgstr "Стейкинг"
+
+#: ui/nav.slint:281 ui/pages/placeholders.slint:14
+msgid "Vault"
+msgstr "Сейф"
+
+#: ui/nav.slint:300
+msgid "Payment in progress, open Send"
+msgstr "Платёж выполняется, откройте «Отправить»"
+
+#: ui/nav.slint:302
+#, c-format
+msgid "Sending {}%"
+msgstr "Отправка {}%"
+
+#: ui/nav.slint:302 ui/nav.slint:302 ui/pages/balance.slint:244
+msgid "Sending"
+msgstr "Отправка"
+
+#: ui/nav.slint:351
+msgid "More: contacts, theme, about, sign out"
+msgstr "Ещё: контакты, тема, о программе, выход"
+
+#: ui/nav.slint:40
+msgid "coming soon"
+msgstr "скоро"
+
+#: ui/pages/about.slint:19 ui/pages/settings.slint:475
+msgid "About"
+msgstr "О программе"
+
+#: ui/pages/about.slint:30
+msgid "z0 logo"
+msgstr "Логотип z0"
+
+#: ui/pages/about.slint:36
+msgid "Private post-quantum cash, desktop"
+msgstr "Приватные постквантовые деньги, ПК"
+
+#: ui/pages/about.slint:40
+#, c-format
+msgid "v{}"
+msgstr "v{}"
+
+#: ui/pages/about.slint:49
+#, c-format
+msgid "{}: not for value"
+msgstr "{}: не имеет ценности"
+
+#: ui/pages/about.slint:54
+msgid "Proof parameters"
+msgstr "Параметры доказательств"
+
+#: ui/pages/about.slint:60
+msgid "Licences"
+msgstr "Лицензии"
+
+#: ui/pages/about.slint:61
+msgid "z0 Wallet: MIT licence."
+msgstr "Кошелёк z0: лицензия MIT."
+
+#: ui/pages/about.slint:62
+msgid "The interface is built with Slint, used under the Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0."
+msgstr "Интерфейс создан на Slint по лицензии Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0."
+
+#: ui/pages/balance.slint:104
+msgid "TOTAL BALANCE"
+msgstr "ОБЩИЙ БАЛАНС"
+
+#: ui/pages/balance.slint:136
+#, c-format
+msgid "Total balance {0} {1}"
+msgstr "Общий баланс {0} {1}"
+
+#: ui/pages/balance.slint:175 ui/pages/balance.slint:188 ui/pages/balance.slint:244
+msgid "Spendable"
+msgstr "Доступно"
+
+#: ui/pages/balance.slint:176 ui/pages/balance.slint:189 ui/pages/receive.slint:252
+msgid "Confirming"
+msgstr "Подтверждается"
+
+#: ui/pages/balance.slint:177 ui/pages/balance.slint:190 ui/pages/stake.slint:412
+msgid "Maturing"
+msgstr "Созревает"
+
+#: ui/pages/balance.slint:180
+#, c-format
+msgid "{}, coins have no value"
+msgstr "{}, монеты не имеют ценности"
+
+#: ui/pages/balance.slint:244 ui/pages/balance.slint:318 src/model.rs:178
+msgid "Spent"
+msgstr "Потрачено"
+
+#: ui/pages/balance.slint:248
+#, c-format
+msgid "{0} {1} {2}, block {3}, {4}"
+msgstr "{0} {1} {2}, блок {3}, {4}"
+
+#: ui/pages/balance.slint:267
+msgid "Mining reward"
+msgstr "Награда за майнинг"
+
+#: ui/pages/balance.slint:267
+msgid "Development reward"
+msgstr "Награда разработки"
+
+#: ui/pages/balance.slint:267
+msgid "Staking claim"
+msgstr "Клейм стейкинга"
+
+#: ui/pages/balance.slint:268 src/model.rs:143
+msgid "Payment sent"
+msgstr "Платёж отправлен"
+
+#: ui/pages/balance.slint:268 src/model.rs:159
+msgid "Change"
+msgstr "Сдача"
+
+#: ui/pages/balance.slint:268
+msgid "Payment received"
+msgstr "Платёж получен"
+
+#: ui/pages/balance.slint:274 src/model.rs:142 src/model.rs:158
+msgid "Pending"
+msgstr "В ожидании"
+
+#: ui/pages/balance.slint:274
+#, c-format
+msgid "Block {}"
+msgstr "Блок {}"
+
+#: ui/pages/balance.slint:341
+msgid "Copy a payment proof for this payment"
+msgstr "Скопировать доказательство платежа"
+
+#: ui/pages/balance.slint:395
+msgid "Rewards and payments found on this computer."
+msgstr "Награды и платежи, найденные на этом компьютере."
+
+#: ui/pages/balance.slint:401
+#, c-format
+msgid "Synced {}"
+msgstr "Синхр. {}"
+
+#: ui/pages/balance.slint:407 src/model.rs:1039
+msgid "Syncing"
+msgstr "Синхронизация"
+
+#: ui/pages/balance.slint:407
+msgid "Sync now"
+msgstr "Синхронизировать"
+
+#: ui/pages/balance.slint:428
+msgid "SPENDABLE NOW"
+msgstr "ДОСТУПНО СЕЙЧАС"
+
+#: ui/pages/balance.slint:430
+#, c-format
+msgid "One payment can send up to {0} {1}."
+msgstr "Одним платежом можно отправить до {0} {1}."
+
+#: ui/pages/balance.slint:435
+msgid "MATURING"
+msgstr "СОЗРЕВАЕТ"
+
+#: ui/pages/balance.slint:437
+#, c-format
+msgid "Rewards unlock {} after their block, so a reorganisation cannot take them back."
+msgstr "Награды открываются через {} после блока, чтобы реорганизация не могла их отменить."
+
+#: ui/pages/balance.slint:442
+msgid "YOUR NODE"
+msgstr "ВАШ УЗЕЛ"
+
+#: ui/pages/balance.slint:466
+#, c-format
+msgid "Maturing rewards unlock {} after their block."
+msgstr "Созревающие награды открываются через {} после блока."
+
+#: ui/pages/balance.slint:479
+msgid "Activity"
+msgstr "Активность"
+
+#: ui/pages/balance.slint:484
+msgid "Mining"
+msgstr "Майнинг"
+
+#: ui/pages/balance.slint:484 src/format.rs:124
+msgid "Development"
+msgstr "Разработка"
+
+#: ui/pages/balance.slint:484 src/format.rs:125 src/worker.rs:475
+msgid "Staking"
+msgstr "Стейкинг"
+
+#: ui/pages/balance.slint:484
+msgid "Received"
+msgstr "Получено"
+
+#: ui/pages/balance.slint:511
+msgid "Could not reach the network"
+msgstr "Не удалось связаться с сетью"
+
+#: ui/pages/balance.slint:512
+#, c-format
+msgid "{}. Check the node in Settings."
+msgstr "{}. Проверьте узел в настройках."
+
+#: ui/pages/balance.slint:513
+msgid "Try again"
+msgstr "Повторить"
+
+#: ui/pages/balance.slint:518
+msgid "No activity yet"
+msgstr "Пока нет активности"
+
+#: ui/pages/balance.slint:519
+msgid "Share your z0 address to receive a payment, or give its raw hex to a miner or pool as the payout. Rewards and payments appear here after the next sync."
+msgstr "Поделитесь адресом z0, чтобы получить платёж, или передайте его hex майнеру или пулу для выплат. Награды и платежи появятся здесь после следующей синхронизации."
+
+#: ui/pages/balance.slint:520
+msgid "Show my address"
+msgstr "Показать мой адрес"
+
+#: ui/pages/contacts.slint:100
+msgid "Add"
+msgstr "Добавить"
+
+#: ui/pages/contacts.slint:100
+msgid "Add contact"
+msgstr "Добавить контакт"
+
+#: ui/pages/contacts.slint:112
+msgid "New contact"
+msgstr "Новый контакт"
+
+#: ui/pages/contacts.slint:112
+msgid "Edit contact"
+msgstr "Изменить контакт"
+
+#: ui/pages/contacts.slint:116
+msgid "NAME"
+msgstr "ИМЯ"
+
+#: ui/pages/contacts.slint:119 ui/pages/send.slint:509
+msgid "Contact name"
+msgstr "Имя контакта"
+
+#: ui/pages/contacts.slint:120
+msgid "e.g. Alice or Mining pool"
+msgstr "напр. Алиса или пул майнинга"
+
+#: ui/pages/contacts.slint:124
+msgid "Z0 ADDRESS"
+msgstr "АДРЕС Z0"
+
+#: ui/pages/contacts.slint:127
+msgid "Paste it from the other wallet's Receive page. Older hex identities are converted. Compare the fingerprint with its owner."
+msgstr "Вставьте со страницы «Получить» другого кошелька. Старые hex-адреса будут преобразованы. Сверьте отпечаток с владельцем."
+
+#: ui/pages/contacts.slint:130
+msgid "Z0 address"
+msgstr "Адрес z0"
+
+#: ui/pages/contacts.slint:143 ui/pages/receive.slint:307 ui/pages/receive.slint:443
+msgid "Cancel"
+msgstr "Отмена"
+
+#: ui/pages/contacts.slint:148
+msgid "Save contact"
+msgstr "Сохранить контакт"
+
+#: ui/pages/contacts.slint:166
+msgid "Search contacts"
+msgstr "Поиск контактов"
+
+#: ui/pages/contacts.slint:168
+msgid "Search by name, fingerprint or address"
+msgstr "Поиск по имени, отпечатку или адресу"
+
+#: ui/pages/contacts.slint:176
+msgid "No contacts yet"
+msgstr "Пока нет контактов"
+
+#: ui/pages/contacts.slint:177
+msgid "Save the z0 addresses of people and pools you pay. Send lets you pick them by name, and shows their fingerprint so you can check it."
+msgstr "Сохраните адреса z0 людей и пулов, которым вы платите. В «Отправить» их можно выбрать по имени, а отпечаток поможет проверить адрес."
+
+#: ui/pages/contacts.slint:178
+msgid "Add your first contact"
+msgstr "Добавить первый контакт"
+
+#: ui/pages/contacts.slint:183
+msgid "No match"
+msgstr "Нет совпадений"
+
+#: ui/pages/contacts.slint:184
+#, c-format
+msgid "No contact's name, fingerprint or address contains \"{}\"."
+msgstr "Ни имя, ни отпечаток, ни адрес контактов не содержат \"{}\"."
+
+#: ui/pages/contacts.slint:42
+#, c-format
+msgid "Delete {}?"
+msgstr "Удалить {}?"
+
+#: ui/pages/contacts.slint:43
+msgid "Delete"
+msgstr "Удалить"
+
+#: ui/pages/contacts.slint:44
+msgid "Keep"
+msgstr "Оставить"
+
+#: ui/pages/contacts.slint:50
+#, c-format
+msgid "Copy {}'s address"
+msgstr "Копировать адрес {}"
+
+#: ui/pages/contacts.slint:51
+#, c-format
+msgid "Edit {}"
+msgstr "Изменить {}"
+
+#: ui/pages/contacts.slint:52
+#, c-format
+msgid "Delete {}"
+msgstr "Удалить {}"
+
+#: ui/pages/contacts.slint:91
+msgid "People and pools you pay, by name. Saved encrypted next to your wallet file."
+msgstr "Люди и пулы, которым вы платите, по именам. Хранится в зашифрованном виде рядом с файлом кошелька."
+
+#: ui/pages/phrase.slint:108
+msgid "These words are this wallet. With them you can restore it on any computer, even without this file or its passphrase, and so can anyone who sees them. Write them on paper, in order, and keep the paper offline."
+msgstr "Эти слова и есть кошелёк. С ними его можно восстановить на любом компьютере, даже без этого файла и пароля, и так же сможет любой, кто их увидит. Запишите их на бумаге по порядку и храните бумагу офлайн."
+
+#: ui/pages/phrase.slint:113
+msgid "Keep them safe"
+msgstr "Храните в безопасности"
+
+#: ui/pages/phrase.slint:114
+msgid "Anyone with these words owns this wallet. Paper is safest. If you copy them, paste them only somewhere you trust."
+msgstr "Любой, у кого есть эти слова, владеет кошельком. Бумага надёжнее всего. Если копируете, вставляйте только в надёжном месте."
+
+#: ui/pages/phrase.slint:120
+msgid "Copy words"
+msgstr "Копировать слова"
+
+#: ui/pages/phrase.slint:126
+msgid "I wrote them down"
+msgstr "Я записал(а)"
+
+#: ui/pages/phrase.slint:126 ui/pages/send.slint:100
+msgid "Done"
+msgstr "Готово"
+
+#: ui/pages/phrase.slint:14
+#, c-format
+msgid "Recovery phrase, {} words"
+msgstr "Фраза восстановления, слов: {}"
+
+#: ui/pages/phrase.slint:141
+msgid "Type these words from your paper to confirm it is complete and in order."
+msgstr "Введите слова с вашей бумаги, чтобы убедиться, что запись полная и по порядку."
+
+#: ui/pages/phrase.slint:145 ui/pages/phrase.slint:149 ui/pages/phrase.slint:153
+#, c-format
+msgid "WORD #{}"
+msgstr "СЛОВО №{}"
+
+#: ui/pages/phrase.slint:146 ui/pages/phrase.slint:150 ui/pages/phrase.slint:154
+#, c-format
+msgid "Word {}"
+msgstr "Слово {}"
+
+#: ui/pages/phrase.slint:159
+msgid "That does not match"
+msgstr "Не совпадает"
+
+#: ui/pages/phrase.slint:160
+msgid "Check your paper, or go back and copy the words again."
+msgstr "Проверьте бумагу или вернитесь и скопируйте слова снова."
+
+#: ui/pages/phrase.slint:166
+msgid "Show the words again"
+msgstr "Показать слова снова"
+
+#: ui/pages/phrase.slint:171
+msgid "Confirm"
+msgstr "Подтвердить"
+
+#: ui/pages/phrase.slint:87 ui/pages/settings.slint:159 ui/pages/welcome.slint:519
+msgid "Recovery phrase"
+msgstr "Фраза восстановления"
+
+#: ui/pages/phrase.slint:92 ui/pages/receive.slint:303 ui/pages/receive.slint:304
+msgid "Passphrase"
+msgstr "Пароль"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "Backup"
+msgstr "Резервная копия"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "24 words"
+msgstr "24 слова"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "Check"
+msgstr "Проверка"
+
+#: ui/pages/phrase.slint:97
+msgid "Write down your 24 words"
+msgstr "Запишите 24 слова"
+
+#: ui/pages/phrase.slint:97
+msgid "Your recovery phrase"
+msgstr "Ваша фраза восстановления"
+
+#: ui/pages/phrase.slint:97
+msgid "Check three words"
+msgstr "Проверьте три слова"
+
+#: ui/pages/placeholders.slint:15
+msgid "Protected funds that take time or more than one approval to move."
+msgstr "Защищённые средства, для перевода которых нужно время или несколько подтверждений."
+
+#: ui/pages/placeholders.slint:19
+msgid "Vault is coming after private payments"
+msgstr "Сейф появится после приватных платежей"
+
+#: ui/pages/placeholders.slint:20
+msgid "Time-locked and multi-party protected coins: a waiting period, or a second device's approval, before they can move."
+msgstr "Монеты с блокировкой по времени и несколькими подписями: срок ожидания или подтверждение второго устройства перед переводом."
+
+#: ui/pages/receive.slint:104
+msgid "Raw hex"
+msgstr "Сырой hex"
+
+#: ui/pages/receive.slint:104 ui/pages/receive.slint:523
+msgid "Copy raw hex"
+msgstr "Копировать hex"
+
+#: ui/pages/receive.slint:127
+msgid "Hide full address"
+msgstr "Скрыть полный адрес"
+
+#: ui/pages/receive.slint:127
+msgid "Advanced"
+msgstr "Дополнительно"
+
+#: ui/pages/receive.slint:134
+msgid "FULL ADDRESS"
+msgstr "ПОЛНЫЙ АДРЕС"
+
+#: ui/pages/receive.slint:135
+#, c-format
+msgid "{} characters"
+msgstr "Символов: {}"
+
+#: ui/pages/receive.slint:157
+msgid "Full z0 address"
+msgstr "Полный адрес z0"
+
+#: ui/pages/receive.slint:162
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
+msgstr "Он длинный по замыслу: содержит ваш постквантовый (ML-KEM-1024) открытый ключ, а в цепочке не публикуется ничего, что связывало бы платежи с вами. Разбит на группы по пять для чтения. Копируется без пробелов."
+
+#: ui/pages/receive.slint:180
+msgid "Request a payment"
+msgstr "Запросить платёж"
+
+#: ui/pages/receive.slint:183
+msgid "Make a link that fills in this address and, if you like, the amount. The name and message are shown to the payer only. They never go on chain."
+msgstr "Создайте ссылку с этим адресом и, по желанию, суммой. Имя и сообщение видит только плательщик. В цепочку они не попадают."
+
+#: ui/pages/receive.slint:188 ui/pages/receive.slint:198
+msgid "AMOUNT (OPTIONAL)"
+msgstr "СУММА (НЕОБЯЗАТЕЛЬНО)"
+
+#: ui/pages/receive.slint:189 ui/pages/receive.slint:199
+msgid "Requested amount"
+msgstr "Запрошенная сумма"
+
+#: ui/pages/receive.slint:193 ui/pages/receive.slint:202
+msgid "FROM (YOUR NAME)"
+msgstr "ОТ (ВАШЕ ИМЯ)"
+
+#: ui/pages/receive.slint:194 ui/pages/receive.slint:203
+msgid "Requester name"
+msgstr "Имя запрашивающего"
+
+#: ui/pages/receive.slint:194 ui/pages/receive.slint:203
+msgid "e.g. Alex"
+msgstr "напр. Алекс"
+
+#: ui/pages/receive.slint:206
+msgid "MESSAGE (OPTIONAL)"
+msgstr "СООБЩЕНИЕ (НЕОБЯЗАТЕЛЬНО)"
+
+#: ui/pages/receive.slint:207
+msgid "Message"
+msgstr "Сообщение"
+
+#: ui/pages/receive.slint:207
+msgid "e.g. Order 42"
+msgstr "напр. Заказ 42"
+
+#: ui/pages/receive.slint:228
+msgid "Payment link"
+msgstr "Ссылка на платёж"
+
+#: ui/pages/receive.slint:230
+msgid "Copy link"
+msgstr "Копировать ссылку"
+
+#: ui/pages/receive.slint:234
+msgid "Send the link as text (chat, e-mail, invoice). The QR code above holds the address only: with an amount and a message the link is too long for one QR code."
+msgstr "Отправьте ссылку текстом (чат, почта, счёт). QR-код выше содержит только адрес: со суммой и сообщением ссылка слишком длинна для одного QR-кода."
+
+#: ui/pages/receive.slint:249 ui/pages/settings.slint:391
+msgid "Short address"
+msgstr "Короткий адрес"
+
+#: ui/pages/receive.slint:252
+msgid "Status unavailable"
+msgstr "Статус недоступен"
+
+#: ui/pages/receive.slint:252
+msgid "Not usable yet"
+msgstr "Пока непригоден"
+
+#: ui/pages/receive.slint:271
+msgid "Confirming registration. The short address is ready once it is final, in about 10 minutes."
+msgstr "Подтверждение регистрации. Короткий адрес будет готов после финализации, примерно через 10 минут."
+
+#: ui/pages/receive.slint:272
+msgid "The node did not answer. The status returns when the node is reachable."
+msgstr "Узел не ответил. Статус вернётся, когда узел станет доступен."
+
+#: ui/pages/receive.slint:273
+#, c-format
+msgid "Receive your first Z0 at the full address above. The short address is then created for {} Z0."
+msgstr "Получите первые Z0 на полный адрес выше. Тогда короткий адрес будет создан за {} Z0."
+
+#: ui/pages/receive.slint:274
+#, c-format
+msgid "Creating it costs {} Z0. Receive your first Z0 at the full address above."
+msgstr "Создание стоит {} Z0. Получите первые Z0 на полный адрес выше."
+
+#: ui/pages/receive.slint:280
+msgid "A shorter address for receiving Z0 in this wallet. Your full address keeps working."
+msgstr "Более короткий адрес для получения Z0 в этом кошельке. Полный адрес продолжает работать."
+
+#: ui/pages/receive.slint:283 ui/pages/receive.slint:315
+msgid "Create short address"
+msgstr "Создать короткий адрес"
+
+#: ui/pages/receive.slint:29
+#, c-format
+msgid "QR code of {}"
+msgstr "QR-код {}"
+
+#: ui/pages/receive.slint:293
+msgid "Registration burn"
+msgstr "Сжигание при регистрации"
+
+#: ui/pages/receive.slint:293 ui/pages/receive.slint:294 ui/pages/receive.slint:295
+#, c-format
+msgid "{} Z0"
+msgstr "{} Z0"
+
+#: ui/pages/receive.slint:294 ui/pages/send.slint:680
+msgid "Network fee"
+msgstr "Комиссия сети"
+
+#: ui/pages/receive.slint:295 ui/pages/send.slint:682
+msgid "Total"
+msgstr "Итого"
+
+#: ui/pages/receive.slint:398
+msgid "Your addresses"
+msgstr "Ваши адреса"
+
+#: ui/pages/receive.slint:402
+msgid "New address"
+msgstr "Новый адрес"
+
+#: ui/pages/receive.slint:41
+msgid "Scan with a z0 wallet"
+msgstr "Сканируйте кошельком z0"
+
+#: ui/pages/receive.slint:410
+msgid "Give each payer their own address to tell their payments apart. All of them pay into this wallet. Someone who holds two of your addresses can tell they belong together."
+msgstr "Дайте каждому плательщику свой адрес, чтобы различать платежи. Все они ведут в этот кошелёк. Тот, у кого два ваших адреса, поймёт, что они связаны."
+
+#: ui/pages/receive.slint:418
+msgid "LABEL (ONLY YOU SEE IT)"
+msgstr "МЕТКА (ВИДНА ТОЛЬКО ВАМ)"
+
+#: ui/pages/receive.slint:419
+msgid "e.g. Shop, Alice, Pool payouts"
+msgstr "напр. Магазин, Алиса, Выплаты пула"
+
+#: ui/pages/receive.slint:419
+msgid "Address label"
+msgstr "Метка адреса"
+
+#: ui/pages/receive.slint:422 ui/pages/send.slint:692 ui/pages/stake.slint:229
+msgid "PASSPHRASE"
+msgstr "ПАРОЛЬ"
+
+#: ui/pages/receive.slint:423
+msgid "Deriving an address needs the keys for a moment."
+msgstr "Для создания адреса на миг нужны ключи."
+
+#: ui/pages/receive.slint:451
+msgid "Create address"
+msgstr "Создать адрес"
+
+#: ui/pages/receive.slint:478
+msgid "Mainnet address"
+msgstr "Адрес основной сети"
+
+#: ui/pages/receive.slint:498
+msgid "Show"
+msgstr "Показать"
+
+#: ui/pages/receive.slint:522
+msgid "Copy short address"
+msgstr "Копировать короткий адрес"
+
+#: ui/pages/receive.slint:545
+msgid "Share an address with a payer, a miner or a pool. Payments arrive privately."
+msgstr "Передайте адрес плательщику, майнеру или пулу. Платежи приходят приватно."
+
+#: ui/pages/receive.slint:589
+#, c-format
+msgid "{} address"
+msgstr "Адрес {}"
+
+#: ui/pages/receive.slint:68
+msgid "YOUR SHORT ADDRESS"
+msgstr "ВАШ КОРОТКИЙ АДРЕС"
+
+#: ui/pages/receive.slint:68
+msgid "YOUR Z0 ADDRESS"
+msgstr "ВАШ АДРЕС Z0"
+
+#: ui/pages/receive.slint:68
+#, c-format
+msgid "RECEIVE ADDRESS #{}"
+msgstr "АДРЕС ПОЛУЧЕНИЯ №{}"
+
+#: ui/pages/receive.slint:85
+msgid "FINGERPRINT"
+msgstr "ОТПЕЧАТОК"
+
+#: ui/pages/receive.slint:90
+msgid "The start and end of the address. The payer must see exactly these groups before paying: compare side by side or read them aloud."
+msgstr "Начало и конец адреса. Плательщик должен увидеть именно эти группы перед оплатой: сравните рядом или прочитайте вслух."
+
+#: ui/pages/receive.slint:98 ui/pages/receive.slint:521
+msgid "Copy address"
+msgstr "Копировать адрес"
+
+#: ui/pages/send.slint:100
+msgid "Build"
+msgstr "Сборка"
+
+#: ui/pages/send.slint:100 ui/pages/send.slint:259
+msgid "Prove"
+msgstr "Доказ."
+
+#: ui/pages/send.slint:100
+msgid "Submit"
+msgstr "Передача"
+
+#: ui/pages/send.slint:110
+msgid "Runs in the background. You can leave this page and keep using the wallet. Cancel stops it and nothing is sent."
+msgstr "Работает в фоне. Можно покинуть страницу и пользоваться кошельком. «Отмена» останавливает процесс, ничего не отправляется."
+
+#: ui/pages/send.slint:136
+msgid "Cancel payment"
+msgstr "Отменить платёж"
+
+#: ui/pages/send.slint:141
+msgid "Send another"
+msgstr "Отправить ещё"
+
+#: ui/pages/send.slint:141
+msgid "Close"
+msgstr "Закрыть"
+
+#: ui/pages/send.slint:147
+msgid "Back to the payment"
+msgstr "Назад к платежу"
+
+#: ui/pages/send.slint:18
+msgid "Private by design"
+msgstr "Приватно по замыслу"
+
+#: ui/pages/send.slint:229
+msgid "A private payment to another z0 wallet: the amount and both parties are encrypted on chain."
+msgstr "Приватный платёж на другой кошелёк z0: сумма и обе стороны зашифрованы в цепочке."
+
+#: ui/pages/send.slint:259
+msgid "Details"
+msgstr "Подробности"
+
+#: ui/pages/send.slint:259
+msgid "Review"
+msgstr "Проверка"
+
+#: ui/pages/send.slint:266
+msgid "Set up the payment prover first"
+msgstr "Сначала настройте средство доказательств"
+
+#: ui/pages/send.slint:267
+msgid "Each payment is proved on this computer before it is sent, so no one else ever holds your keys. Settings shows the prover and what it needs."
+msgstr "Каждый платёж доказывается на этом компьютере перед отправкой, поэтому ваши ключи никому не доступны. Настройки показывают prover и что ему нужно."
+
+#: ui/pages/send.slint:270
+msgid "Open Settings"
+msgstr "Открыть настройки"
+
+#: ui/pages/send.slint:28
+#, c-format
+msgid "Pay {0}, {1}"
+msgstr "Платёж {0}, {1}"
+
+#: ui/pages/send.slint:296
+msgid "TO"
+msgstr "КОМУ"
+
+#: ui/pages/send.slint:298
+msgid "Manage contacts"
+msgstr "Управление контактами"
+
+#: ui/pages/send.slint:328
+msgid "Choose another recipient"
+msgstr "Выбрать другого получателя"
+
+#: ui/pages/send.slint:336
+msgid "Recipient"
+msgstr "Получатель"
+
+#: ui/pages/send.slint:338
+msgid "Paste an address or a z0: link, or search your contacts"
+msgstr "Вставьте адрес или ссылку z0:, либо найдите в контактах"
+
+#: ui/pages/send.slint:338
+#, c-format
+msgid "Paste a z0 address ({}) or a z0: payment link"
+msgstr "Вставьте адрес z0 ({}) или платёжную ссылку z0:"
+
+#: ui/pages/send.slint:358
+msgid "Pick from contacts"
+msgstr "Выбрать из контактов"
+
+#: ui/pages/send.slint:380
+#, c-format
+msgid "No contact matches \"{}\""
+msgstr "Нет контакта \"{}\""
+
+#: ui/pages/send.slint:380
+msgid "YOUR CONTACTS"
+msgstr "ВАШИ КОНТАКТЫ"
+
+#: ui/pages/send.slint:380
+msgid "MATCHING CONTACTS"
+msgstr "ПОДХОДЯЩИЕ КОНТАКТЫ"
+
+#: ui/pages/send.slint:402
+#, c-format
+msgid "Valid address, {}"
+msgstr "Адрес верен, {}"
+
+#: ui/pages/send.slint:411
+msgid "Save to contacts"
+msgstr "Сохранить в контакты"
+
+#: ui/pages/send.slint:431
+#, c-format
+msgid "This payment link cannot be used: {}"
+msgstr "Эту платёжную ссылку нельзя использовать: {}"
+
+#: ui/pages/send.slint:445
+#, c-format
+msgid "Payment request {0} {1}"
+msgstr "Запрос платежа {0} {1}"
+
+#: ui/pages/send.slint:468
+#, c-format
+msgid "Payment request from {}"
+msgstr "Запрос платежа от {}"
+
+#: ui/pages/send.slint:468
+msgid "Payment request"
+msgstr "Запрос платежа"
+
+#: ui/pages/send.slint:479
+msgid "Clear the payment link"
+msgstr "Очистить платёжную ссылку"
+
+#: ui/pages/send.slint:491
+#, c-format
+msgid "It asks for {0} {1}. "
+msgstr "Запрашивает {0} {1}. "
+
+#: ui/pages/send.slint:491
+msgid "It names no amount: enter one below. "
+msgstr "Сумма не указана: введите её ниже. "
+
+#: ui/pages/send.slint:492
+msgid "Check the fingerprint with the payee."
+msgstr "Сверьте отпечаток с получателем."
+
+#: ui/pages/send.slint:492
+msgid "The name and message come from the link, not from the chain: check the fingerprint with the payee."
+msgstr "Имя и сообщение взяты из ссылки, а не из цепочки: сверьте отпечаток с получателем."
+
+#: ui/pages/send.slint:504
+msgid "SAVE AS CONTACT"
+msgstr "СОХРАНИТЬ КАК КОНТАКТ"
+
+#: ui/pages/send.slint:510
+msgid "Name, e.g. Alice or Mining pool"
+msgstr "Имя, напр. Алиса или пул майнинга"
+
+#: ui/pages/send.slint:518
+msgid "Save"
+msgstr "Сохранить"
+
+#: ui/pages/send.slint:546 ui/pages/stake.slint:168 ui/pages/stake.slint:393
+msgid "AMOUNT"
+msgstr "СУММА"
+
+#: ui/pages/send.slint:548 ui/pages/stake.slint:170
+#, c-format
+msgid "Balance: {0} {1}"
+msgstr "Баланс: {0} {1}"
+
+#: ui/pages/send.slint:559
+#, c-format
+msgid "Amount in {}"
+msgstr "Сумма в {}"
+
+#: ui/pages/send.slint:573 ui/pages/stake.slint:189
+msgid "Max"
+msgstr "Макс."
+
+#: ui/pages/send.slint:582
+msgid "Total with fee: "
+msgstr "Всего с комиссией: "
+
+#: ui/pages/send.slint:592
+msgid "NETWORK FEE"
+msgstr "КОМИССИЯ СЕТИ"
+
+#: ui/pages/send.slint:605
+msgid "The fee goes to the miner who includes your payment. Everyone picks from the same four steps, so your fee does not single out your payment."
+msgstr "Комиссия идёт майнеру, включившему ваш платёж. Все выбирают из тех же четырёх ступеней, так что комиссия не выделяет ваш платёж."
+
+#: ui/pages/send.slint:614
+msgid "Review payment"
+msgstr "Проверить платёж"
+
+#: ui/pages/send.slint:633
+msgid "YOU ARE SENDING"
+msgstr "ВЫ ОТПРАВЛЯЕТЕ"
+
+#: ui/pages/send.slint:658
+#, c-format
+msgid "To {}"
+msgstr "Кому: {}"
+
+#: ui/pages/send.slint:658
+msgid "To the address in the payment link"
+msgstr "На адрес из платёжной ссылки"
+
+#: ui/pages/send.slint:658
+msgid "To a pasted address"
+msgstr "На вставленный адрес"
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request from {0}: \"{1}\""
+msgstr "Запрос от {0}: \"{1}\""
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request from {}"
+msgstr "Запрос от {}"
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request: \"{}\""
+msgstr "Запрос: \"{}\""
+
+#: ui/pages/send.slint:669
+msgid "Request"
+msgstr "Запрос"
+
+#: ui/pages/send.slint:679 ui/pages/stake.slint:182
+msgid "Amount"
+msgstr "Сумма"
+
+#: ui/pages/send.slint:683
+msgid "Proof"
+msgstr "Доказательство"
+
+#: ui/pages/send.slint:683
+#, c-format
+msgid "Made on this computer, {}"
+msgstr "Создано на этом компьютере, {}"
+
+#: ui/pages/send.slint:688
+msgid "Compare the fingerprint with the recipient"
+msgstr "Сверьте отпечаток с получателем"
+
+#: ui/pages/send.slint:689
+msgid "They see the same start and end of their address on their Receive page. Payments cannot be reversed."
+msgstr "Он видит те же начало и конец своего адреса на странице «Получить». Платежи нельзя отменить."
+
+#: ui/pages/send.slint:693
+msgid "Unlocks the spending key for this payment only."
+msgstr "Разблокирует ключ траты только для этого платежа."
+
+#: ui/pages/send.slint:699
+msgid "Your wallet passphrase"
+msgstr "Пароль вашего кошелька"
+
+#: ui/pages/send.slint:713 ui/pages/welcome.slint:128
+msgid "Back"
+msgstr "Назад"
+
+#: ui/pages/send.slint:722
+msgid "Prove and send"
+msgstr "Доказать и отправить"
+
+#: ui/pages/send.slint:744
+msgid "AVAILABLE TO SEND"
+msgstr "ДОСТУПНО К ОТПРАВКЕ"
+
+#: ui/pages/send.slint:746
+#, c-format
+msgid "One payment can send up to {0} {1}. Its change comes back to you."
+msgstr "Одним платежом можно отправить до {0} {1}. Сдача вернётся к вам."
+
+#: ui/pages/send.slint:748
+#, c-format
+msgid "{0} pending, {1} {2} locked"
+msgstr "{0} в ожидании, {1} {2} заблокировано"
+
+#: ui/pages/send.slint:757
+msgid "Only you and the recipient see the amount."
+msgstr "Сумму видите только вы и получатель."
+
+#: ui/pages/send.slint:758
+msgid "No address appears on chain: only a commitment and an encrypted note."
+msgstr "В цепочке нет адреса: только обязательство и зашифрованная заметка."
+
+#: ui/pages/send.slint:759
+msgid "Your computer proves the payment. No one else holds your keys."
+msgstr "Ваш компьютер доказывает платёж. Ваши ключи ни у кого нет."
+
+#: ui/pages/send.slint:85
+msgid "Preparing your payment"
+msgstr "Подготовка платежа"
+
+#: ui/pages/send.slint:86
+msgid "Proving your payment"
+msgstr "Доказательство платежа"
+
+#: ui/pages/send.slint:87
+msgid "Submitting to your node"
+msgstr "Передача вашему узлу"
+
+#: ui/pages/send.slint:88
+msgid "Payment submitted"
+msgstr "Платёж передан"
+
+#: ui/pages/send.slint:89
+msgid "Payment cancelled"
+msgstr "Платёж отменён"
+
+#: ui/pages/send.slint:90
+msgid "Payment sent, not confirmed"
+msgstr "Платёж отправлен, не подтверждён"
+
+#: ui/pages/send.slint:91
+msgid "Payment queued"
+msgstr "Платёж в очереди"
+
+#: ui/pages/send.slint:91
+msgid "Payment failed"
+msgstr "Платёж не удался"
+
+#: ui/pages/settings.slint:106
+msgid "Send and receive without a node on this computer. Your keys and the search for your payments stay here. Staking needs your own node."
+msgstr "Отправка и получение без узла на этом компьютере. Ваши ключи и поиск ваших платежей остаются здесь. Для стейкинга нужен свой узел."
+
+#: ui/pages/settings.slint:108
+msgid "PUBLIC NODES"
+msgstr "ПУБЛИЧНЫЕ УЗЛЫ"
+
+#: ui/pages/settings.slint:109
+msgid "One or more, separated by commas. The next one is used when one is down."
+msgstr "Один или несколько через запятую. Если один недоступен, используется следующий."
+
+#: ui/pages/settings.slint:110
+msgid "Public nodes"
+msgstr "Публичные узлы"
+
+#: ui/pages/settings.slint:115
+msgid "Save and connect"
+msgstr "Сохранить и подключить"
+
+#: ui/pages/settings.slint:123
+msgid "The wallet reads the chain from a z0d you run, over its RPC. z0d writes rpc-token into its data directory."
+msgstr "Кошелёк читает цепочку с запущенного вами z0d через его RPC. z0d записывает rpc-token в свой каталог данных."
+
+#: ui/pages/settings.slint:125 ui/pages/settings.slint:126
+msgid "RPC URL"
+msgstr "RPC URL"
+
+#: ui/pages/settings.slint:130
+msgid "RPC TOKEN FILE"
+msgstr "ФАЙЛ ТОКЕНА RPC"
+
+#: ui/pages/settings.slint:131
+msgid "RPC token file"
+msgstr "Файл токена RPC"
+
+#: ui/pages/settings.slint:131
+msgid "<z0d data dir>/rpc-token"
+msgstr "<каталог данных z0d>/rpc-token"
+
+#: ui/pages/settings.slint:136
+msgid "Save and reconnect"
+msgstr "Сохранить и переподключить"
+
+#: ui/pages/settings.slint:149
+msgid "Security"
+msgstr "Безопасность"
+
+#: ui/pages/settings.slint:151
+msgid "Auto-lock"
+msgstr "Автоблокировка"
+
+#: ui/pages/settings.slint:152
+msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
+msgstr "Кошелёк закрывается сам через 15 минут без использования (но не во время доказательства платежа). Пароль запрашивается при каждом платеже, стейке и резервной копии."
+
+#: ui/pages/settings.slint:153
+msgid "15 min"
+msgstr "15 мин"
+
+#: ui/pages/settings.slint:161
+msgid "Show this wallet's 24 words again. They restore it anywhere: never type them into a website or share them."
+msgstr "Показать 24 слова кошелька снова. Они восстанавливают его где угодно: не вводите их на сайтах и не делитесь ими."
+
+#: ui/pages/settings.slint:162
+msgid "This wallet was made without a recovery phrase: its keys are random and cannot be shown as words. Keep its backup files instead."
+msgstr "Кошелёк создан без фразы восстановления: его ключи случайны и не могут быть показаны словами. Храните файлы резервной копии."
+
+#: ui/pages/settings.slint:169
+msgid "Passphrase to show the recovery phrase"
+msgstr "Пароль для показа фразы восстановления"
+
+#: ui/pages/settings.slint:181
+msgid "Show words"
+msgstr "Показать слова"
+
+#: ui/pages/settings.slint:195
+msgid "Backup files"
+msgstr "Файлы резервной копии"
+
+#: ui/pages/settings.slint:196
+msgid "The sealed key backup and its recovery key, as two files. Either alone is useless. Together they restore the wallet with a new passphrase."
+msgstr "Запечатанная копия ключей и её ключ восстановления, два файла. По отдельности они бесполезны. Вместе они восстанавливают кошелёк с новым паролем."
+
+#: ui/pages/settings.slint:199 ui/pages/welcome.slint:406 ui/pages/welcome.slint:591
+msgid "BACKUP FILE"
+msgstr "ФАЙЛ РЕЗЕРВНОЙ КОПИИ"
+
+#: ui/pages/settings.slint:200 ui/pages/welcome.slint:407 ui/pages/welcome.slint:592
+msgid "Backup file"
+msgstr "Файл резервной копии"
+
+#: ui/pages/settings.slint:203 ui/pages/welcome.slint:410 ui/pages/welcome.slint:595
+msgid "RECOVERY KEY FILE"
+msgstr "ФАЙЛ КЛЮЧА ВОССТАНОВЛЕНИЯ"
+
+#: ui/pages/settings.slint:204 ui/pages/welcome.slint:411 ui/pages/welcome.slint:596
+msgid "Recovery key file"
+msgstr "Файл ключа восстановления"
+
+#: ui/pages/settings.slint:206
+msgid "Store both files offline (USB stick, paper) and in different places. Anyone holding both can take this wallet."
+msgstr "Храните оба файла офлайн (флешка, бумага) и в разных местах. Кто владеет обоими, может забрать кошелёк."
+
+#: ui/pages/settings.slint:212
+msgid "Passphrase to export the backup"
+msgstr "Пароль для экспорта резервной копии"
+
+#: ui/pages/settings.slint:218
+msgid "Export"
+msgstr "Экспорт"
+
+#: ui/pages/settings.slint:237
+msgid "Payment prover"
+msgstr "Prover платежей"
+
+#: ui/pages/settings.slint:242 ui/pages/stake.slint:216 src/worker.rs:1344
+msgid "Ready"
+msgstr "Готов"
+
+#: ui/pages/settings.slint:242
+msgid "Problem"
+msgstr "Проблема"
+
+#: ui/pages/settings.slint:242 src/model.rs:864
+msgid "Not set up"
+msgstr "Не настроен"
+
+#: ui/pages/settings.slint:242
+msgid "Checking"
+msgstr "Проверка"
+
+#: ui/pages/settings.slint:248
+msgid "Every payment is proved on this computer before it is sent. The fast prover uses your graphics card when it can and the processor otherwise. The wallet checks its keys against your node."
+msgstr "Каждый платёж доказывается на этом компьютере перед отправкой. Быстрый prover использует видеокарту, если может, иначе процессор. Кошелёк сверяет его ключи с вашим узлом."
+
+#: ui/pages/settings.slint:267
+#, c-format
+msgid ", one payment takes {}"
+msgstr ", один платёж занимает {}"
+
+#: ui/pages/settings.slint:272
+msgid "Check again"
+msgstr "Проверить снова"
+
+#: ui/pages/settings.slint:276
+msgid "DEVELOPER SETUP: OPENVM PROVER"
+msgstr "НАСТРОЙКА РАЗРАБОТЧИКА: PROVER OPENVM"
+
+#: ui/pages/settings.slint:278
+msgid "PROVER (z0-openvm-prover)"
+msgstr "PROVER (z0-openvm-prover)"
+
+#: ui/pages/settings.slint:279
+msgid "Prover"
+msgstr "Prover"
+
+#: ui/pages/settings.slint:282
+msgid "GUEST CONFIG (openvm.toml)"
+msgstr "КОНФИГ GUEST (openvm.toml)"
+
+#: ui/pages/settings.slint:283
+msgid "Guest config"
+msgstr "Конфиг guest"
+
+#: ui/pages/settings.slint:286
+msgid "GUEST PROGRAM (.vmexe)"
+msgstr "ПРОГРАММА GUEST (.vmexe)"
+
+#: ui/pages/settings.slint:287
+msgid "Guest program"
+msgstr "Программа guest"
+
+#: ui/pages/settings.slint:292
+msgid "Save prover"
+msgstr "Сохранить prover"
+
+#: ui/pages/settings.slint:304
+msgid "Proofs and view keys"
+msgstr "Доказательства и ключи просмотра"
+
+#: ui/pages/settings.slint:308
+msgid "Check a payment proof"
+msgstr "Проверить доказательство платежа"
+
+#: ui/pages/settings.slint:309
+msgid "Someone says they paid you, or a shop wants to see that your payment arrived? Paste the payment proof (z0pay1) and your node checks it against the chain. Make one for a payment you received with the shield button on Balance."
+msgstr "Кто-то говорит, что заплатил вам, или магазин хочет увидеть, что ваш платёж дошёл? Вставьте доказательство платежа (z0pay1), и ваш узел сверит его с цепочкой. Создайте его для полученного платежа кнопкой-щитом на странице «Баланс»."
+
+#: ui/pages/settings.slint:313
+msgid "Payment proof"
+msgstr "Доказательство платежа"
+
+#: ui/pages/settings.slint:327
+msgid "Check proof"
+msgstr "Проверить"
+
+#: ui/pages/settings.slint:339
+msgid "View key"
+msgstr "Ключ просмотра"
+
+#: ui/pages/settings.slint:340
+msgid "Lets an accountant, an auditor or a watch-only wallet see your payments without being able to spend. Incoming shows what arrives. Full also shows what you spend (the exact balance)."
+msgstr "Позволяет бухгалтеру, аудитору или кошельку только для просмотра видеть ваши платежи без права тратить. «Входящие» показывает поступления. «Полный» показывает и ваши траты (точный баланс)."
+
+#: ui/pages/settings.slint:343
+msgid "View key level"
+msgstr "Уровень ключа просмотра"
+
+#: ui/pages/settings.slint:344
+msgid "Incoming only"
+msgstr "Только входящие"
+
+#: ui/pages/settings.slint:344
+msgid "Full (incoming and spent)"
+msgstr "Полный (входящие и траты)"
+
+#: ui/pages/settings.slint:349
+msgid "SAVE AS"
+msgstr "СОХРАНИТЬ КАК"
+
+#: ui/pages/settings.slint:350
+msgid "View key file"
+msgstr "Файл ключа просмотра"
+
+#: ui/pages/settings.slint:352
+msgid "A view key reveals your whole payment history to whoever holds it. It can never spend, and it cannot be taken back: share it only with someone you trust."
+msgstr "Ключ просмотра раскрывает всю историю ваших платежей тому, у кого он есть. Он никогда не тратит и не может быть отозван: делитесь им только с тем, кому доверяете."
+
+#: ui/pages/settings.slint:358
+msgid "Passphrase to export the view key"
+msgstr "Пароль для экспорта ключа просмотра"
+
+#: ui/pages/settings.slint:364
+msgid "Export view key"
+msgstr "Экспорт ключа просмотра"
+
+#: ui/pages/settings.slint:380
+msgid "Preferences"
+msgstr "Предпочтения"
+
+#: ui/pages/settings.slint:383
+msgid "No contacts saved yet."
+msgstr "Контактов пока нет."
+
+#: ui/pages/settings.slint:383
+#, c-format
+msgid "{n} contact saved, encrypted next to the wallet file."
+msgid_plural "{n} contacts saved, encrypted next to the wallet file."
+msgstr[0] "{n} контакт сохранён, зашифрован рядом с файлом кошелька."
+msgstr[1] "{n} контакта сохранено, зашифрованы рядом с файлом кошелька."
+msgstr[2] "{n} контактов сохранено, зашифрованы рядом с файлом кошелька."
+
+#: ui/pages/settings.slint:386
+msgid "Manage"
+msgstr "Управление"
+
+#: ui/pages/settings.slint:392
+msgid "Create it with your first Z0. This burns a small registration fee once."
+msgstr "Создаётся с вашими первыми Z0. Однократно сжигается небольшая плата за регистрацию."
+
+#: ui/pages/settings.slint:396
+msgid "Create the short address automatically"
+msgstr "Создать короткий адрес автоматически"
+
+#: ui/pages/settings.slint:405
+msgid "System follows your operating system's light or dark mode."
+msgstr "«Системная» следует светлому или тёмному режиму вашей ОС."
+
+#: ui/pages/settings.slint:419 ui/pages/settings.slint:433
+msgid "Language"
+msgstr "Язык"
+
+#: ui/pages/settings.slint:420 ui/pages/settings.slint:433
+msgid "The recovery words stay in English."
+msgstr "Слова восстановления остаются на английском."
+
+#: ui/pages/settings.slint:442
+msgid "System follows your operating system."
+msgstr "«Системный» следует языку вашей ОС."
+
+#: ui/pages/settings.slint:456 ui/pages/welcome.slint:378 ui/pages/welcome.slint:457
+msgid "Wallet file"
+msgstr "Файл кошелька"
+
+#: ui/pages/settings.slint:471
+msgid "Only the passphrase-sealed keys are stored in it. Signing out closes the wallet. Open it again from Sign in."
+msgstr "В нём хранятся только ключи, запечатанные паролем. Выход закрывает кошелёк. Откройте его снова через «Войти»."
+
+#: ui/pages/settings.slint:58
+#, c-format
+msgid "Saved in {}"
+msgstr "Сохранено в {}"
+
+#: ui/pages/settings.slint:66
+msgid "Node"
+msgstr "Узел"
+
+#: ui/pages/settings.slint:81
+msgid "Network"
+msgstr "Сеть"
+
+#: ui/pages/settings.slint:82
+msgid "The z0 main network."
+msgstr "Основная сеть z0."
+
+#: ui/pages/settings.slint:90
+msgid "How the wallet reaches the chain"
+msgstr "Как кошелёк подключается к цепочке"
+
+#: ui/pages/settings.slint:91 src/platform/node.rs:466
+msgid "Built-in node"
+msgstr "Встроенный узел"
+
+#: ui/pages/settings.slint:91
+msgid "Public nodes only"
+msgstr "Только публичные узлы"
+
+#: ui/pages/settings.slint:91
+msgid "Your own node"
+msgstr "Ваш узел"
+
+#: ui/pages/settings.slint:95
+msgid "The wallet runs its own z0 node in the background. Until it has synced, the public nodes serve you."
+msgstr "Кошелёк запускает собственный узел z0 в фоне. Пока он не синхронизирован, вас обслуживают публичные узлы."
+
+#: ui/pages/settings.slint:99
+msgid "Use the built-in node"
+msgstr "Использовать встроенный узел"
+
+#: ui/pages/stake.slint:105
+msgid "Staking on this network is not private"
+msgstr "Стейкинг в этой сети не приватный"
+
+#: ui/pages/stake.slint:109
+msgid "Staking starts when your node has synced"
+msgstr "Стейкинг начнётся после синхронизации узла"
+
+#: ui/pages/stake.slint:113
+msgid "Staking needs your own node"
+msgstr "Для стейкинга нужен свой узел"
+
+#: ui/pages/stake.slint:117
+msgid "Your node does not accept stakes"
+msgstr "Ваш узел не принимает стейки"
+
+#: ui/pages/stake.slint:124 ui/pages/stake.slint:136
+msgid "STAKED"
+msgstr "В СТЕЙКЕ"
+
+#: ui/pages/stake.slint:126 ui/pages/stake.slint:137
+msgid "UNBONDING"
+msgstr "ВЫХОД ИЗ БОНДА"
+
+#: ui/pages/stake.slint:128 ui/pages/stake.slint:141
+msgid "CLAIMED"
+msgstr "ПОЛУЧЕНО"
+
+#: ui/pages/stake.slint:130 ui/pages/stake.slint:142
+msgid "PER EPOCH"
+msgstr "ЗА ЭПОХУ"
+
+#: ui/pages/stake.slint:151 src/model.rs:500
+#, c-format
+msgid "Epoch {}"
+msgstr "Эпоха {}"
+
+#: ui/pages/stake.slint:163
+msgid "New stake"
+msgstr "Новый стейк"
+
+#: ui/pages/stake.slint:247
+#, c-format
+msgid "Resume {n} bond"
+msgid_plural "Resume {n} bonds"
+msgstr[0] "Возобновить {n} бонд"
+msgstr[1] "Возобновить {n} бонда"
+msgstr[2] "Возобновить {n} бондов"
+
+#: ui/pages/stake.slint:270 ui/pages/stake.slint:274
+msgid "Auto attest"
+msgstr "Автоаттестация"
+
+#: ui/pages/stake.slint:28
+#, c-format
+msgid "Bond {0}, {1} {2}, {3}"
+msgstr "Бонд {0}, {1} {2}, {3}"
+
+#: ui/pages/stake.slint:299
+msgid "Turn on"
+msgstr "Включить"
+
+#: ui/pages/stake.slint:317
+msgid "Your stakes"
+msgstr "Ваши стейки"
+
+#: ui/pages/stake.slint:323
+msgid "No stakes yet"
+msgstr "Пока нет стейков"
+
+#: ui/pages/stake.slint:344
+msgid "Withdraw bond #"
+msgstr "Вывести бонд №"
+
+#: ui/pages/stake.slint:344
+msgid "Unstake bond #"
+msgstr "Снять бонд №"
+
+#: ui/pages/stake.slint:375
+msgid "Claims"
+msgstr "Клеймы"
+
+#: ui/pages/stake.slint:382
+msgid "No claims yet"
+msgstr "Пока нет клеймов"
+
+#: ui/pages/stake.slint:391
+msgid "EPOCH"
+msgstr "ЭПОХА"
+
+#: ui/pages/stake.slint:392
+msgid "BOND"
+msgstr "БОНД"
+
+#: ui/pages/stake.slint:394
+msgid "STATUS"
+msgstr "СТАТУС"
+
+#: ui/pages/stake.slint:412 src/format.rs:150
+msgid "Mature"
+msgstr "Созрело"
+
+#: ui/pages/stake.slint:57 ui/pages/stake.slint:349
+msgid "Unstake"
+msgstr "Снять со стейка"
+
+#: ui/pages/stake.slint:61 ui/pages/stake.slint:349
+msgid "Withdraw"
+msgstr "Вывести"
+
+#: ui/pages/welcome.slint:160
+msgid "That did not work"
+msgstr "Не получилось"
+
+#: ui/pages/welcome.slint:198
+msgid "Private\npost-quantum cash."
+msgstr "Приватные\nпостквантовые деньги."
+
+#: ui/pages/welcome.slint:207 ui/pages/welcome.slint:275
+msgid "Your keys stay on this computer, sealed with your passphrase."
+msgstr "Ваши ключи остаются на этом компьютере, запечатанные вашим паролем."
+
+#: ui/pages/welcome.slint:213
+msgid "Private payments"
+msgstr "Приватные платежи"
+
+#: ui/pages/welcome.slint:213
+msgid "Payment amounts, senders and recipients are encrypted. The chain sees commitments and fees."
+msgstr "Суммы, отправители и получатели платежей зашифрованы. Цепочка видит обязательства и комиссии."
+
+#: ui/pages/welcome.slint:214
+msgid "Post-quantum keys"
+msgstr "Постквантовые ключи"
+
+#: ui/pages/welcome.slint:214
+msgid "ML-KEM-1024 and ML-DSA-87: built for the era after quantum computers."
+msgstr "ML-KEM-1024 и ML-DSA-87: для эпохи после квантовых компьютеров."
+
+#: ui/pages/welcome.slint:215
+msgid "Your node, your keys"
+msgstr "Ваш узел, ваши ключи"
+
+#: ui/pages/welcome.slint:215
+msgid "The wallet runs its own node. No server sees your balance."
+msgstr "Кошелёк запускает свой узел. Ни один сервер не видит ваш баланс."
+
+#: ui/pages/welcome.slint:222
+msgid "Get started"
+msgstr "Начать"
+
+#: ui/pages/welcome.slint:226 ui/pages/welcome.slint:282 ui/pages/welcome.slint:325
+msgid "Create a new wallet"
+msgstr "Создать новый кошелёк"
+
+#: ui/pages/welcome.slint:227 ui/pages/welcome.slint:283
+msgid "Fresh post-quantum keys and a 24-word recovery phrase."
+msgstr "Новые постквантовые ключи и фраза восстановления из 24 слов."
+
+#: ui/pages/welcome.slint:232 ui/pages/welcome.slint:288 ui/pages/welcome.slint:484
+msgid "Sign in"
+msgstr "Войти"
+
+#: ui/pages/welcome.slint:233
+msgid "Open a wallet file on this computer with its passphrase."
+msgstr "Откройте файл кошелька на этом компьютере с паролем."
+
+#: ui/pages/welcome.slint:238 ui/pages/welcome.slint:294 ui/pages/welcome.slint:507
+msgid "Restore from 24 words"
+msgstr "Восстановить по 24 словам"
+
+#: ui/pages/welcome.slint:239 ui/pages/welcome.slint:295
+msgid "Your written recovery phrase."
+msgstr "Ваша записанная фраза восстановления."
+
+#: ui/pages/welcome.slint:244 ui/pages/welcome.slint:300 ui/pages/welcome.slint:583
+msgid "Restore from backup files"
+msgstr "Восстановить из резервной копии"
+
+#: ui/pages/welcome.slint:245
+msgid "A backup file plus its recovery key file."
+msgstr "Файл резервной копии и файл ключа восстановления."
+
+#: ui/pages/welcome.slint:265
+msgid "Private post-quantum cash."
+msgstr "Приватные постквантовые деньги."
+
+#: ui/pages/welcome.slint:289
+msgid "Open a wallet file with its passphrase."
+msgstr "Откройте файл кошелька с паролем."
+
+#: ui/pages/welcome.slint:301
+msgid "Backup file plus recovery key file."
+msgstr "Файл резервной копии и файл ключа восстановления."
+
+#: ui/pages/welcome.slint:326
+msgid "Two minutes. You will write down 24 words at the end."
+msgstr "Две минуты. В конце вы запишете 24 слова."
+
+#: ui/pages/welcome.slint:347
+msgid "It seals the keys on this computer. At least 8 characters. A long phrase of several words is best."
+msgstr "Он запечатывает ключи на этом компьютере. Не менее 8 символов. Лучше всего длинная фраза из нескольких слов."
+
+#: ui/pages/welcome.slint:361 ui/pages/welcome.slint:543 ui/pages/welcome.slint:611
+msgid "CONFIRM PASSPHRASE"
+msgstr "ПОДТВЕРДИТЕ ПАРОЛЬ"
+
+#: ui/pages/welcome.slint:362 ui/pages/welcome.slint:544 ui/pages/welcome.slint:612
+msgid "The passphrases do not match."
+msgstr "Пароли не совпадают."
+
+#: ui/pages/welcome.slint:363
+msgid "Passphrases match."
+msgstr "Пароли совпадают."
+
+#: ui/pages/welcome.slint:367 ui/pages/welcome.slint:545 ui/pages/welcome.slint:613
+msgid "Confirm passphrase"
+msgstr "Подтвердите пароль"
+
+#: ui/pages/welcome.slint:375 ui/pages/welcome.slint:456
+msgid "WALLET FILE"
+msgstr "ФАЙЛ КОШЕЛЬКА"
+
+#: ui/pages/welcome.slint:383
+msgid "A forgotten passphrase cannot be recovered. The 24 words and the backup files restore the wallet with a new one."
+msgstr "Забытый пароль восстановить нельзя. 24 слова и файлы резервной копии восстанавливают кошелёк с новым паролем."
+
+#: ui/pages/welcome.slint:388
+msgid "Continue"
+msgstr "Продолжить"
+
+#: ui/pages/welcome.slint:399
+msgid "Also write the backup and recovery key files now (recommended)"
+msgstr "Также записать файлы резервной копии и ключа восстановления сейчас (рекомендуется)"
+
+#: ui/pages/welcome.slint:415
+msgid "Move both files offline (USB stick, paper) and keep them in different places. Anyone with both can take the wallet."
+msgstr "Перенесите оба файла офлайн (флешка, бумага) и храните в разных местах. Кто владеет обоими, может забрать кошелёк."
+
+#: ui/pages/welcome.slint:418
+msgid "You can export the backup files later from Settings. The 24 words alone also restore the wallet."
+msgstr "Файлы резервной копии можно экспортировать позже в настройках. Восстановить кошелёк можно и по одним 24 словам."
+
+#: ui/pages/welcome.slint:425
+msgid "Create wallet"
+msgstr "Создать кошелёк"
+
+#: ui/pages/welcome.slint:448
+msgid "Welcome back"
+msgstr "С возвращением"
+
+#: ui/pages/welcome.slint:449
+msgid "Open your wallet file with its passphrase."
+msgstr "Откройте файл кошелька с паролем."
+
+#: ui/pages/welcome.slint:461
+msgid "Checked and then forgotten: balances and sync need no keys."
+msgstr "Проверяется и забывается: балансу и синхронизации ключи не нужны."
+
+#: ui/pages/welcome.slint:481
+msgid "Forgot it? Restore from 24 words"
+msgstr "Забыли? Восстановить по 24 словам"
+
+#: ui/pages/welcome.slint:508
+msgid "Type the recovery phrase you wrote down, then choose a new passphrase."
+msgstr "Введите записанную фразу восстановления, затем выберите новый пароль."
+
+#: ui/pages/welcome.slint:515
+msgid "RECOVERY PHRASE"
+msgstr "ФРАЗА ВОССТАНОВЛЕНИЯ"
+
+#: ui/pages/welcome.slint:516
+msgid "The 24 words in order, separated by spaces. Anyone who sees them can spend the wallet: type them only here."
+msgstr "24 слова по порядку через пробел. Любой, кто их увидит, сможет тратить средства кошелька: вводите только здесь."
+
+#: ui/pages/welcome.slint:520
+msgid "word1 word2 word3"
+msgstr "слово1 слово2 слово3"
+
+#: ui/pages/welcome.slint:526
+msgid "START SCANNING AT HEIGHT (OPTIONAL)"
+msgstr "НАЧАТЬ СКАНИРОВАНИЕ С ВЫСОТЫ (НЕОБЯЗАТЕЛЬНО)"
+
+#: ui/pages/welcome.slint:527
+msgid "Empty or 0 scans the whole chain. A later height is faster if you know when the wallet was made."
+msgstr "Пусто или 0 сканирует всю цепочку. Более поздняя высота быстрее, если вы знаете, когда создан кошелёк."
+
+#: ui/pages/welcome.slint:528
+msgid "Start height"
+msgstr "Начальная высота"
+
+#: ui/pages/welcome.slint:535 ui/pages/welcome.slint:603
+msgid "NEW PASSPHRASE"
+msgstr "НОВЫЙ ПАРОЛЬ"
+
+#: ui/pages/welcome.slint:536 ui/pages/welcome.slint:604
+msgid "New passphrase"
+msgstr "Новый пароль"
+
+#: ui/pages/welcome.slint:548 ui/pages/welcome.slint:616
+msgid "NEW WALLET FILE"
+msgstr "НОВЫЙ ФАЙЛ КОШЕЛЬКА"
+
+#: ui/pages/welcome.slint:549 ui/pages/welcome.slint:617 src/platform/dialogs.rs:42
+msgid "New wallet file"
+msgstr "Новый файл кошелька"
+
+#: ui/pages/welcome.slint:557 ui/pages/welcome.slint:625
+msgid "Restore wallet"
+msgstr "Восстановить кошелёк"
+
+#: ui/pages/welcome.slint:584
+msgid "The backup file and its recovery key file, then a new passphrase."
+msgstr "Файл резервной копии и его файл ключа восстановления, затем новый пароль."
+
+#: ui/state.slint:156
+msgid "Z0"
+msgstr "Z0"
+
+#: ui/state.slint:182
+msgid "Preparing uses a 0.004 Z0 fee"
+msgstr "Подготовка стоит комиссию 0.004 Z0"
+
+#: ui/state.slint:192
+msgid "about 20 minutes"
+msgstr "около 20 минут"
+
+#: ui/state.slint:206 src/model.rs:1015
+msgid "Connecting"
+msgstr "Подключение"
+
+#: ui/state.slint:208 src/model.rs:1038
+msgid "Not synced yet"
+msgstr "Ещё не синхронизирован"
+
+#: ui/state.slint:216
+msgid "Waiting for the node"
+msgstr "Ожидание узла"

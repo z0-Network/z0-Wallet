@@ -37,7 +37,7 @@ export component NavButton inherits Rectangle {
     accessible-role: tab;
     accessible-label: root.label;
     accessible-item-selected: root.selected;
-    accessible-description: root.soon ? "coming soon" : "";
+    accessible-description: root.soon ? @tr("coming soon") : "";
     accessible-action-default => { root.clicked(); }
     fs := FocusScope {
         focus-on-click: false;
@@ -187,7 +187,7 @@ export component MoreMenu inherits Rectangle {
                 spacing: 3px;
                 alignment: center;
                 horizontal-stretch: 1;
-                Text { text: "Wallet"; color: Theme.text; font-family: Theme.serif; font-size: 17px; }
+                Text { text: @tr("Wallet"); color: Theme.text; font-family: Theme.serif; font-size: 17px; }
                 Text { text: WalletState.fingerprint; color: Theme.muted; font-family: Theme.mono; font-size: Theme.size-small; overflow: elide; }
             }
         }
@@ -206,11 +206,11 @@ export component MoreMenu inherits Rectangle {
             padding-top: 12px;
             padding-bottom: 10px;
             spacing: 8px;
-            Text { text: "APPEARANCE"; color: Theme.faint; font-size: Theme.size-overline; font-weight: 700; letter-spacing: 0.8px; }
+            Text { text: @tr("APPEARANCE"); color: Theme.faint; font-size: Theme.size-overline; font-weight: 700; letter-spacing: 0.8px; }
             Segmented {
                 small: true;
-                label: "Theme";
-                options: ["System", "Light", "Dark"];
+                label: @tr("Theme");
+                options: [@tr("System"), @tr("Light"), @tr("Dark")];
                 selected: WalletState.theme-mode;
                 select(i) => { WalletState.set-theme(i); }
             }
@@ -219,9 +219,9 @@ export component MoreMenu inherits Rectangle {
         VerticalLayout {
             padding-top: 4px;
             spacing: 2px;
-            MenuRow { label: "Contacts"; icon: @image-url("icons/book.svg"); note: WalletState.all-contacts.length; clicked => { root.navigate(4); root.close(); } }
-            MenuRow { label: "About z0 Wallet"; icon: @image-url("icons/info.svg"); clicked => { root.navigate(7); root.close(); } }
-            MenuRow { label: "Sign out"; icon: @image-url("icons/logout.svg"); tone: Theme.danger; clicked => { root.close(); WalletState.sign-out(); } }
+            MenuRow { label: @tr("Contacts"); icon: @image-url("icons/book.svg"); note: WalletState.all-contacts.length; clicked => { root.navigate(4); root.close(); } }
+            MenuRow { label: @tr("About z0 Wallet"); icon: @image-url("icons/info.svg"); clicked => { root.navigate(7); root.close(); } }
+            MenuRow { label: @tr("Sign out"); icon: @image-url("icons/logout.svg"); tone: Theme.danger; clicked => { root.close(); WalletState.sign-out(); } }
         }
     }
 }
@@ -247,7 +247,7 @@ export component NavBar inherits Rectangle {
     drop-shadow-color: Theme.shadow-2;
     clip: true;
     accessible-role: tab-list;
-    accessible-label: "Main navigation";
+    accessible-label: @tr("Main navigation");
 
     Flickable {
         width: parent.width;
@@ -271,15 +271,15 @@ export component NavBar inherits Rectangle {
                     width: 30px;
                     height: 16px;
                     accessible-role: image;
-                    accessible-label: "z0 Wallet";
+                    accessible-label: @tr("z0 Wallet");
                 }
             }
-            NavButton { label: "Balance"; icon: @image-url("icons/balance.svg"); compact: root.compact; selected: root.page == 0; clicked => { root.navigate(0); } }
-            NavButton { label: "Send"; icon: @image-url("icons/send.svg"); compact: root.compact; selected: root.page == 1; soon: !WalletState.prover-configured; clicked => { root.navigate(1); } }
-            NavButton { label: "Receive"; icon: @image-url("icons/receive.svg"); compact: root.compact; selected: root.page == 2; clicked => { root.navigate(2); } }
-            NavButton { label: "Stake"; icon: @image-url("icons/stake.svg"); compact: root.compact; selected: root.page == 5; clicked => { root.navigate(5); } }
-            NavButton { label: "Vault"; icon: @image-url("icons/vault.svg"); compact: root.compact; selected: root.page == 3; soon: true; clicked => { root.navigate(3); } }
-            NavButton { label: "Settings"; icon: @image-url("icons/settings.svg"); compact: root.compact; selected: root.page == 6; clicked => { root.navigate(6); } }
+            NavButton { label: @tr("Balance"); icon: @image-url("icons/balance.svg"); compact: root.compact; selected: root.page == 0; clicked => { root.navigate(0); } }
+            NavButton { label: @tr("Send"); icon: @image-url("icons/send.svg"); compact: root.compact; selected: root.page == 1; soon: !WalletState.prover-configured; clicked => { root.navigate(1); } }
+            NavButton { label: @tr("Receive"); icon: @image-url("icons/receive.svg"); compact: root.compact; selected: root.page == 2; clicked => { root.navigate(2); } }
+            NavButton { label: @tr("Stake"); icon: @image-url("icons/stake.svg"); compact: root.compact; selected: root.page == 5; clicked => { root.navigate(5); } }
+            NavButton { label: @tr("Vault"); icon: @image-url("icons/vault.svg"); compact: root.compact; selected: root.page == 3; soon: true; clicked => { root.navigate(3); } }
+            NavButton { label: @tr("Settings"); icon: @image-url("icons/settings.svg"); compact: root.compact; selected: root.page == 6; clicked => { root.navigate(6); } }
             // Divider
             VerticalLayout {
                 alignment: center;
@@ -297,9 +297,9 @@ export component NavBar inherits Rectangle {
                     border-radius: Theme.radius-large;
                     background: sending-touch.has-hover ? Theme.hover : Theme.surface-alt;
                     accessible-role: button;
-                    accessible-label: "Payment in progress, open Send";
+                    accessible-label: @tr("Payment in progress, open Send");
                     sending := Text {
-                        text: WalletState.send-state == 2 ? (root.compact ? round(WalletState.send-progress * 100) + "%" : "Sending " + round(WalletState.send-progress * 100) + "%") : (root.compact ? "Sending" : "Sending");
+                        text: WalletState.send-state == 2 ? (root.compact ? round(WalletState.send-progress * 100) + "%" : @tr("Sending {}%", round(WalletState.send-progress * 100))) : (root.compact ? @tr("Sending") : @tr("Sending"));
                         color: Theme.text;
                         font-size: Theme.size-small;
                         font-weight: 650;
@@ -348,7 +348,7 @@ export component NavBar inherits Rectangle {
             }
             RoundButton {
                 icon: @image-url("icons/more.svg");
-                label: "More: contacts, theme, about, sign out";
+                label: @tr("More: contacts, theme, about, sign out");
                 active: root.page == 7 || root.page == 4;
                 clicked => { menu.show(); }
             }

@@ -11,13 +11,13 @@ export component VaultPage inherits Rectangle {
         spacing: Theme.gap;
         alignment: start;
         PageHeader {
-            title: "Vault";
-            subtitle: "Protected funds that take time or more than one approval to move.";
+            title: @tr("Vault");
+            subtitle: @tr("Protected funds that take time or more than one approval to move.");
         }
         ComingSoon {
             icon: @image-url("../icons/vault.svg");
-            title: "Vault is coming after private payments";
-            text: "Time-locked and multi-party protected coins: a waiting period, or a second device's approval, before they can move.";
+            title: @tr("Vault is coming after private payments");
+            text: @tr("Time-locked and multi-party protected coins: a waiting period, or a second device's approval, before they can move.");
         }
     }
 }

@@ -39,17 +39,17 @@ component ContactLine inherits Rectangle {
         if root.confirming : HorizontalLayout {
             spacing: 8px;
             alignment: end;
-            if !root.narrow : Text { text: "Delete " + root.contact.label + "?"; color: Theme.danger; vertical-alignment: center; font-size: Theme.size-small; }
-            VerticalLayout { alignment: center; ZButton { text: "Delete"; small: true; kind: ButtonKind.danger; clicked => { root.delete(); } } }
-            VerticalLayout { alignment: center; ZButton { text: "Keep"; small: true; clicked => { root.keep(); } } }
+            if !root.narrow : Text { text: @tr("Delete {}?", root.contact.label); color: Theme.danger; vertical-alignment: center; font-size: Theme.size-small; }
+            VerticalLayout { alignment: center; ZButton { text: @tr("Delete"); small: true; kind: ButtonKind.danger; clicked => { root.delete(); } } }
+            VerticalLayout { alignment: center; ZButton { text: @tr("Keep"); small: true; clicked => { root.keep(); } } }
         }
         if !root.confirming : HorizontalLayout {
             spacing: 2px;
             alignment: end;
-            if root.copied : Text { text: "Copied"; color: Theme.success; font-size: Theme.size-small; vertical-alignment: center; }
-            VerticalLayout { alignment: center; IconButton { icon: root.copied ? @image-url("../icons/check.svg") : @image-url("../icons/copy.svg"); label: "Copy " + root.contact.label + "'s address"; clicked => { root.copy(); } } }
-            VerticalLayout { alignment: center; IconButton { icon: @image-url("../icons/edit.svg"); label: "Edit " + root.contact.label; clicked => { root.edit(); } } }
-            VerticalLayout { alignment: center; IconButton { icon: @image-url("../icons/trash.svg"); label: "Delete " + root.contact.label; tone: Theme.danger; clicked => { root.ask-delete(); } } }
+            if root.copied : Text { text: @tr("Copied"); color: Theme.success; font-size: Theme.size-small; vertical-alignment: center; }
+            VerticalLayout { alignment: center; IconButton { icon: root.copied ? @image-url("../icons/check.svg") : @image-url("../icons/copy.svg"); label: @tr("Copy {}'s address", root.contact.label); clicked => { root.copy(); } } }
+            VerticalLayout { alignment: center; IconButton { icon: @image-url("../icons/edit.svg"); label: @tr("Edit {}", root.contact.label); clicked => { root.edit(); } } }
+            VerticalLayout { alignment: center; IconButton { icon: @image-url("../icons/trash.svg"); label: @tr("Delete {}", root.contact.label); tone: Theme.danger; clicked => { root.ask-delete(); } } }
         }
     }
     Rectangle {
@@ -62,7 +62,7 @@ component ContactLine inherits Rectangle {
 }
 
 export component ContactsPage inherits Rectangle {
-    in property <string> back-label: "Send";
+    in property <string> back-label: @tr("Send");
     callback go-back;
     property <bool> narrow: root.width < 720px;
     // Editor state: index being edited (-1 new).
@@ -87,8 +87,8 @@ export component ContactsPage inherits Rectangle {
         spacing: Theme.gap;
 
         PageHeader {
-            title: "Contacts";
-            subtitle: "People and pools you pay, by name. Saved encrypted next to your wallet file.";
+            title: @tr("Contacts");
+            subtitle: @tr("People and pools you pay, by name. Saved encrypted next to your wallet file.");
             back: root.back-label;
             go-back => {
                 WalletState.contact-editor-open = false;
@@ -97,7 +97,7 @@ export component ContactsPage inherits Rectangle {
             if !WalletState.contact-editor-open : VerticalLayout {
                 alignment: end;
                 ZButton {
-                    text: root.narrow ? "Add" : "Add contact";
+                    text: root.narrow ? @tr("Add") : @tr("Add contact");
                     kind: ButtonKind.primary;
                     icon: @image-url("../icons/user-plus.svg");
                     clicked => { root.open-editor(-1, "", ""); }
@@ -109,25 +109,25 @@ export component ContactsPage inherits Rectangle {
             pad: 22px;
             space: 14px;
             SectionTitle {
-                title: root.editing < 0 ? "New contact" : "Edit contact";
+                title: root.editing < 0 ? @tr("New contact") : @tr("Edit contact");
                 icon: @image-url("../icons/user-plus.svg");
             }
             Field {
-                label: "NAME";
+                label: @tr("NAME");
                 TextField {
                     text <=> root.edit-label;
-                    label: "Contact name";
-                    placeholder: "e.g. Alice or Mining pool";
+                    label: @tr("Contact name");
+                    placeholder: @tr("e.g. Alice or Mining pool");
                 }
             }
             Field {
-                label: "Z0 ADDRESS";
+                label: @tr("Z0 ADDRESS");
                 error: !root.edit-check.ok ? root.edit-check.text : "";
-                success: root.edit-check.ok ? "Fingerprint " + root.edit-check.text : "";
-                hint: "Paste it from the other wallet's Receive page. Older hex identities are converted. Compare the fingerprint with its owner.";
+                success: root.edit-check.ok ? @tr("Fingerprint {}", root.edit-check.text) : "";
+                hint: @tr("Paste it from the other wallet's Receive page. Older hex identities are converted. Compare the fingerprint with its owner.");
                 TextArea {
                     text <=> root.edit-identity;
-                    label: "Z0 address";
+                    label: @tr("Z0 address");
                     mono: true;
                     min-area: 88px;
                     font-size: 12px;
@@ -140,12 +140,12 @@ export component ContactsPage inherits Rectangle {
                 alignment: end;
                 spacing: 10px;
                 ZButton {
-                    text: "Cancel";
+                    text: @tr("Cancel");
                     kind: ButtonKind.ghost;
                     clicked => { WalletState.contact-editor-open = false; }
                 }
                 ZButton {
-                    text: "Save contact";
+                    text: @tr("Save contact");
                     kind: ButtonKind.primary;
                     icon: @image-url("../icons/check.svg");
                     enabled: root.edit-label != "" && root.edit-check.ok;
@@ -163,9 +163,9 @@ export component ContactsPage inherits Rectangle {
                 spacing: 10px;
                 TextField {
                     text <=> root.query;
-                    label: "Search contacts";
+                    label: @tr("Search contacts");
                     icon: @image-url("../icons/search.svg");
-                    placeholder: "Search by name, fingerprint or address";
+                    placeholder: @tr("Search by name, fingerprint or address");
                     edited(text) => { WalletState.search-contacts(text); }
                 }
             }
@@ -173,15 +173,15 @@ export component ContactsPage inherits Rectangle {
             if WalletState.all-contacts.length == 0 : EmptyState {
                 vertical-stretch: 1;
                 icon: @image-url("../icons/book.svg");
-                title: "No contacts yet";
-                text: "Save the z0 addresses of people and pools you pay. Send lets you pick them by name, and shows their fingerprint so you can check it.";
-                ZButton { text: "Add your first contact"; kind: ButtonKind.primary; icon: @image-url("../icons/user-plus.svg"); clicked => { root.open-editor(-1, "", ""); } }
+                title: @tr("No contacts yet");
+                text: @tr("Save the z0 addresses of people and pools you pay. Send lets you pick them by name, and shows their fingerprint so you can check it.");
+                ZButton { text: @tr("Add your first contact"); kind: ButtonKind.primary; icon: @image-url("../icons/user-plus.svg"); clicked => { root.open-editor(-1, "", ""); } }
             }
             if WalletState.all-contacts.length > 0 && WalletState.contacts.length == 0 : EmptyState {
                 vertical-stretch: 1;
                 icon: @image-url("../icons/search.svg");
-                title: "No match";
-                text: "No contact's name, fingerprint or address contains \"" + root.query + "\".";
+                title: @tr("No match");
+                text: @tr("No contact's name, fingerprint or address contains \"{}\".", root.query);
             }
             if WalletState.contacts.length > 0 : ListView {
                 vertical-stretch: 1;

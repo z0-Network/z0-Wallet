@@ -1,0 +1,2634 @@
+# z0 Wallet display text: Chinese (Simplified).
+msgid ""
+msgstr ""
+"Project-Id-Version: z0 Wallet\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/format.rs
+msgid "less than an hour"
+msgstr "不到一小时"
+
+#: src/format.rs
+msgid "about an hour"
+msgstr "约一小时"
+
+#: src/format.rs
+#, c-format
+msgid "about {} hours"
+msgstr "约 {} 小时"
+
+#: src/format.rs
+msgid "a day"
+msgstr "一天"
+
+#: src/format.rs
+#, c-format
+msgid "about {} days"
+msgstr "约 {} 天"
+
+#: src/format.rs
+msgid "about a week"
+msgstr "约一周"
+
+#: src/format.rs
+msgid "just now"
+msgstr "刚刚"
+
+#: src/format.rs
+msgid "a few seconds"
+msgstr "几秒钟"
+
+#: src/format.rs
+msgid "about 1 minute"
+msgstr "约 1 分钟"
+
+#: src/format.rs
+msgid "about 20 minutes and 4 GB of memory"
+msgstr "约 20 分钟和 4 GB 内存"
+
+#: src/format.rs
+#, c-format
+msgid "spendable at block {} (about {})"
+msgstr "区块 {} 起可花费（{}）"
+
+#: src/format.rs
+msgid "no active bond this epoch"
+msgstr "本周期无有效质押"
+
+#: src/format.rs
+#, c-format
+msgid "restore barrier: epoch {} is skipped"
+msgstr "恢复屏障：跳过周期 {}"
+
+#: src/format.rs:123
+msgid "Miner"
+msgstr "矿工"
+
+#: src/format.rs:126
+msgid "Payment"
+msgstr "付款"
+
+#: src/format.rs:127
+msgid "Founder"
+msgstr "创始人"
+
+#: src/format.rs:128
+msgid "Launch reserve"
+msgstr "启动储备"
+
+#: src/format.rs:152
+msgid "Immature, 1 block left"
+msgstr "未成熟,剩 1 个区块"
+
+#: src/format.rs:154
+#, c-format
+msgid "Immature, {} blocks left"
+msgstr "未成熟,剩 {} 个区块"
+
+#: src/format.rs:163
+#, c-format
+msgid "{} s ago"
+msgstr "{} 秒前"
+
+#: src/format.rs:164
+#, c-format
+msgid "{} min ago"
+msgstr "{} 分钟前"
+
+#: src/format.rs:165
+#, c-format
+msgid "{} h ago"
+msgstr "{} 小时前"
+
+#: src/format.rs:166
+#, c-format
+msgid "{} d ago"
+msgstr "{} 天前"
+
+#: src/format.rs:185
+msgid "Too short (at least 8 characters)"
+msgstr "太短(至少 8 个字符)"
+
+#: src/format.rs:215
+msgid "Weak: use a longer passphrase"
+msgstr "弱:请使用更长的口令"
+
+#: src/format.rs:216
+msgid "Fair"
+msgstr "一般"
+
+#: src/format.rs:217
+msgid "Good"
+msgstr "良好"
+
+#: src/format.rs:218
+msgid "Strong"
+msgstr "强"
+
+#: src/format.rs:227
+#, c-format
+msgid "The passphrase must be at least {} bytes."
+msgstr "口令至少需要 {} 字节。"
+
+#: src/format.rs:230
+msgid "The two passphrases do not match."
+msgstr "两次口令不一致。"
+
+#: src/main.rs:1069
+msgid "Exporting the view key"
+msgstr "正在导出查看密钥"
+
+#: src/main.rs:488
+msgid "Payment sent."
+msgstr "付款已发送。"
+
+#: src/main.rs:524
+msgid "Payment proof copied. It shows this one payment (amount, address, block) and nothing else. Anyone can check it in their wallet."
+msgstr "付款证明已复制。它只显示这一笔付款(金额、地址、区块)。任何人都可在其钱包中验证。"
+
+#: src/main.rs:526
+#, c-format
+msgid "No payment proof: {}"
+msgstr "无付款证明:{}"
+
+#: src/main.rs:733
+msgid "Choose where to save the wallet file."
+msgstr "请选择钱包文件的保存位置。"
+
+#: src/main.rs:737
+msgid "Creating the wallet and sealing its keys (Argon2id)"
+msgstr "正在创建钱包并密封密钥 (Argon2id)"
+
+#: src/main.rs:745 src/main.rs:795
+msgid "Checking the passphrase"
+msgstr "正在检查口令"
+
+#: src/main.rs:757
+msgid "Restoring the wallet and sealing its keys (Argon2id)"
+msgstr "正在恢复钱包并密封密钥 (Argon2id)"
+
+#: src/main.rs:775
+msgid "The start height must be a whole number (or empty)."
+msgstr "起始高度必须为整数(或留空)。"
+
+#: src/main.rs:780
+msgid "Deriving the keys from the 24 words and sealing them (Argon2id)"
+msgstr "正在从 24 个词派生密钥并密封 (Argon2id)"
+
+#: src/main.rs:823
+msgid "Could not copy the words. Write them down instead."
+msgstr "无法复制词语。请改为抄写。"
+
+#: src/main.rs:826 src/main.rs:832
+msgid "Words copied. The clipboard is cleared in one minute."
+msgstr "词语已复制。剪贴板将在一分钟后清除。"
+
+#: src/main.rs:847
+msgid "Copied to the clipboard."
+msgstr "已复制到剪贴板。"
+
+#: src/main.rs:856
+msgid "Exporting the backup"
+msgstr "正在导出备份"
+
+#: src/main.rs:880
+msgid "Add at least one public node."
+msgstr "请至少添加一个公共节点。"
+
+#: src/main.rs:975
+msgid "Deriving a new address"
+msgstr "正在派生新地址"
+
+#: src/model.rs
+msgid "final"
+msgstr "已最终确认"
+
+#: src/model.rs
+msgid "not final yet"
+msgstr "尚未最终确认"
+
+#: src/model.rs
+#, c-format
+msgid "attested bond #{} for epoch {} (claim {} {})"
+msgstr "质押 #{} 已为周期 {} 证明（领取 {} {}）"
+
+#: src/model.rs
+#, c-format
+msgid "bond #{} attests at height {} (random time in the window)"
+msgstr "质押 #{} 将在高度 {} 证明（窗口内随机时间）"
+
+#: src/model.rs
+msgid "Low"
+msgstr "低"
+
+#: src/model.rs
+msgid "Normal"
+msgstr "标准"
+
+#: src/model.rs
+msgid "High"
+msgstr "高"
+
+#: src/model.rs:1002
+msgid "Public nodes not reachable"
+msgstr "公共节点无法连接"
+
+#: src/model.rs:1003
+msgid "Node offline: z0d is not reachable"
+msgstr "节点离线:无法连接 z0d"
+
+#: src/model.rs:1004
+msgid "Node refused the RPC token"
+msgstr "节点拒绝了 RPC 令牌"
+
+#: src/model.rs:1005
+msgid "No RPC token: check the token file in Settings"
+msgstr "无 RPC 令牌:请检查设置中的令牌文件"
+
+#: src/model.rs:1006
+msgid "Node syncing, balance kept"
+msgstr "节点同步中,余额已保留"
+
+#: src/model.rs:1007
+#, c-format
+msgid "Wrong network: node serves {}"
+msgstr "网络错误:节点服务于 {}"
+
+#: src/model.rs:1008
+#, c-format
+msgid "Node error: {}"
+msgstr "节点错误:{}"
+
+#: src/model.rs:1016
+#, c-format
+msgid "Online, {}, height {}"
+msgstr "在线,{},高度 {}"
+
+#: src/model.rs:1040
+#, c-format
+msgid "Up to date at height {}"
+msgstr "已是最新,高度 {}"
+
+#: src/model.rs:1042
+#, c-format
+msgid "Synced to height {}"
+msgstr "已同步至高度 {}"
+
+#: src/model.rs:1051
+#, c-format
+msgid "Sync failed: {}"
+msgstr "同步失败:{}"
+
+#: src/model.rs:140
+msgid "Sent"
+msgstr "已发送"
+
+#: src/model.rs:166 src/model.rs:185
+#, c-format
+msgid "Spendable at block {}"
+msgstr "区块 {} 起可花费"
+
+#: src/model.rs:190
+#, c-format
+msgid "{} blocks, {}"
+msgstr "{} 个区块,{}"
+
+#: src/model.rs:221
+msgid "Primary address"
+msgstr "主地址"
+
+#: src/model.rs:224
+#, c-format
+msgid "Address #{}"
+msgstr "地址 #{}"
+
+#: src/model.rs:247
+#, c-format
+msgid "Confirming, {}"
+msgstr "确认中,{}"
+
+#: src/model.rs:306
+#, c-format
+msgid "Auto attest: {}"
+msgstr "自动见证:{}"
+
+#: src/model.rs:308
+#, c-format
+msgid "Checked at height {}"
+msgstr "检查于高度 {}"
+
+#: src/model.rs:405
+#, c-format
+msgid "~{} min"
+msgstr "~{} 分钟"
+
+#: src/model.rs:407
+#, c-format
+msgid "~{} h {} min"
+msgstr "~{} 小时 {} 分钟"
+
+#: src/model.rs:409
+#, c-format
+msgid "~{} days"
+msgstr "~{} 天"
+
+#: src/model.rs:428
+#, c-format
+msgid "Attestation window open, closes at height {} (in {} blocks, {})"
+msgstr "见证窗口已开启,于高度 {} 关闭({} 个区块后,{})"
+
+#: src/model.rs:431
+#, c-format
+msgid "Next attestation window opens at height {} (in {} blocks, {})"
+msgstr "下一个见证窗口于高度 {} 开启({} 个区块后,{})"
+
+#: src/model.rs:433
+msgid "No attestation window (epoch 0)"
+msgstr "无见证窗口(周期 0)"
+
+#: src/model.rs:459
+#, c-format
+msgid "{} left"
+msgstr "剩 {}"
+
+#: src/model.rs:463 src/worker.rs:730
+msgid "Starting"
+msgstr "启动中"
+
+#: src/model.rs:464
+msgid "Active"
+msgstr "活跃"
+
+#: src/model.rs:465
+msgid "Unbonding"
+msgstr "解除中"
+
+#: src/model.rs:466
+msgid "Withdrawable"
+msgstr "可提取"
+
+#: src/model.rs:467
+msgid "Withdrawing"
+msgstr "提取中"
+
+#: src/model.rs:468
+msgid "Withdrawn"
+msgstr "已提取"
+
+#: src/model.rs:469
+msgid "Slashed"
+msgstr "已罚没"
+
+#: src/model.rs:470
+msgid "Removed from staking"
+msgstr "已移出质押"
+
+#: src/model.rs:478
+#, c-format
+msgid "Earns from epoch {}"
+msgstr "自周期 {} 起获益"
+
+#: src/model.rs:483
+#, c-format
+msgid "{} claims, {} {}"
+msgstr "{} 次领取,{} {}"
+
+#: src/model.rs:501
+#, c-format
+msgid "Bond #{}"
+msgstr "质押单 #{}"
+
+#: src/model.rs:548
+msgid "Enter a number such as 250"
+msgstr "请输入数字,如 250"
+
+#: src/model.rs:556
+#, c-format
+msgid "{} {} in 1 bond"
+msgstr "1 个质押单中 {} {}"
+
+#: src/model.rs:557
+#, c-format
+msgid "{} {} in 1 bond, {} {} stays liquid"
+msgstr "1 个质押单中 {} {},{} {} 保持流动"
+
+#: src/model.rs:558
+#, c-format
+msgid "{} {} in {} bonds"
+msgstr "{} 个质押单中 {} {}"
+
+#: src/model.rs:559
+#, c-format
+msgid "{} {} in {} bonds, {} {} stays liquid"
+msgstr "{} 个质押单中 {} {},{} {} 保持流动"
+
+#: src/model.rs:563
+#, c-format
+msgid "Minimum {} {}"
+msgstr "最少 {} {}"
+
+#: src/model.rs:581
+#, c-format
+msgid "Epoch {}, bond #{}, {}{}"
+msgstr "周期 {},质押单 #{},{}{}"
+
+#: src/model.rs:630
+msgid "Building the payment and checking it with your node"
+msgstr "正在构建付款并与您的节点核对"
+
+#: src/model.rs:631
+#, c-format
+msgid "Merging notes for the exact note. {}"
+msgstr "正在合并票据以得到精确票据。{}"
+
+#: src/model.rs:633
+#, c-format
+msgid "Proving the payment: {}m{}s elapsed (about {}%). You can keep using the wallet."
+msgstr "正在证明付款:已用 {} 分 {} 秒(约 {}%)。您可继续使用钱包。"
+
+#: src/model.rs:637
+msgid "Submitting the proven payment to your node"
+msgstr "正在向您的节点提交已证明的付款"
+
+#: src/model.rs:639
+#, c-format
+msgid "Payment {} submitted after {}m{}s of proving. It can be mined until height {}. The sent note is locked until then."
+msgstr "付款 {} 已在证明 {} 分 {} 秒后提交。可在高度 {} 前被打包。在此之前已发送的票据保持锁定。"
+
+#: src/model.rs:646
+#, c-format
+msgid "Queued, sends at block {}. Your change is confirming; the wallet builds, proves and submits the payment then, also after a restart once you sign in."
+msgstr "已排队,于区块 {} 发送。您的找零正在确认;届时钱包会构建、证明并提交付款,重启后登录也会继续。"
+
+#: src/model.rs:650
+#, c-format
+msgid "Payment {} was sent and the node did not confirm it. It stays pending until it is mined or height {} passes. Do not send it again before then."
+msgstr "付款 {} 已发送,但节点未确认。在其被打包或高度 {} 过去之前保持待处理。在此之前请勿重复发送。"
+
+#: src/model.rs:654
+msgid "Payment cancelled. Nothing was submitted."
+msgstr "付款已取消。未提交任何内容。"
+
+#: src/model.rs:655
+#, c-format
+msgid "Payment failed: {}"
+msgstr "付款失败:{}"
+
+#: src/model.rs:693
+#, c-format
+msgid "Contact {}, {}"
+msgstr "联系人 {},{}"
+
+#: src/model.rs:698
+#, c-format
+msgid "Short address {}, your node resolves it"
+msgstr "短地址 {},由您的节点解析"
+
+#: src/model.rs:699
+#, c-format
+msgid "Short address: {}"
+msgstr "短地址:{}"
+
+#: src/model.rs:756
+#, c-format
+msgid "Preparing uses a {} {} fee"
+msgstr "准备需 {} {} 手续费"
+
+#: src/model.rs:765
+msgid "No fee"
+msgstr "无手续费"
+
+#: src/model.rs:768
+msgid "Free"
+msgstr "免费"
+
+#: src/model.rs:787
+msgid "Enter an amount above zero."
+msgstr "请输入大于零的金额。"
+
+#: src/model.rs:789
+msgid "Enter a number such as 12.5 (up to 8 decimals)."
+msgstr "请输入数字,如 12.5(最多 8 位小数)。"
+
+#: src/model.rs:794
+#, c-format
+msgid "{} {}. Queued, sends at block {}"
+msgstr "{} {}。已排队,于区块 {} 发送"
+
+#: src/model.rs:795
+#, c-format
+msgid "Nothing is spendable yet: rewards mature {} after their block."
+msgstr "暂无可花费:奖励在其区块后 {} 成熟。"
+
+#: src/model.rs:796
+#, c-format
+msgid "Above what one payment can spend now ({} {})."
+msgstr "超过当前单笔付款可花费额({} {})。"
+
+#: src/model.rs:829
+#, c-format
+msgid "{} {}. Small notes are merged first, which takes a few blocks"
+msgstr "{} {}。先合并小额票据,需几个区块"
+
+#: src/model.rs:830
+#, c-format
+msgid "Above what this wallet can send now ({} {})."
+msgstr "超过此钱包当前可发送额({} {})。"
+
+#: src/model.rs:865
+msgid "Sending needs a payment prover on this computer. Release builds include one. A development build points at it here."
+msgstr "发送需要此电脑上的付款证明器。正式版自带。开发版请在此指定。"
+
+#: src/model.rs:874 src/worker.rs:1425
+msgid "OpenVM prover"
+msgstr "OpenVM 证明器"
+
+#: src/model.rs:875
+msgid "Files found. The node accepts only proofs of the pinned program."
+msgstr "已找到文件。节点只接受固定程序的证明。"
+
+#: src/model.rs:882 src/worker.rs:1441
+msgid "Fast prover, graphics card"
+msgstr "快速证明器,显卡"
+
+#: src/model.rs:882 src/worker.rs:1441
+msgid "Fast prover, processor"
+msgstr "快速证明器,处理器"
+
+#: src/model.rs:884
+msgid "Ready. Its keys match the ones your node pins."
+msgstr "就绪。其密钥与您的节点固定的一致。"
+
+#: src/model.rs:886
+#, c-format
+msgid "Ready. Its keys are compared with your node before each payment (not reachable now: {})."
+msgstr "就绪。每次付款前会与您的节点核对其密钥(当前无法连接:{})。"
+
+#: src/model.rs:899
+#, c-format
+msgid "Valid: {} {} to {} in block {} ({}, {})."
+msgstr "有效:{} {} 至 {},区块 {}({},{})。"
+
+#: src/model.rs:904
+#, c-format
+msgid "{} confirmations"
+msgstr "{} 个确认"
+
+#: src/model.rs:955
+msgid "The amount must be above zero, or empty to let the payer choose."
+msgstr "金额必须大于零,或留空由付款人决定。"
+
+#: src/model.rs:957
+msgid "Enter the amount as a number such as 12.5 (up to 8 decimals)."
+msgstr "请输入数字金额,如 12.5(最多 8 位小数)。"
+
+#: src/network.rs:47
+msgid "Zero-knowledge proofs, 128-bit security target in the Johnson regime.\nFormat fork-pq128-zk-m5pre-k2-list4."
+msgstr "零知识证明,约翰逊区域 128 位安全目标。\n格式 fork-pq128-zk-m5pre-k2-list4。"
+
+#: src/network.rs:78
+msgid "Test network"
+msgstr "测试网"
+
+#: src/network.rs:78
+msgid "Coins on the test network have no value. Use them to try things out."
+msgstr "测试网上的代币无价值。可用来试用。"
+
+#: src/network.rs:79
+msgid "Developer network"
+msgstr "开发网"
+
+#: src/network.rs:79
+#, c-format
+msgid "Network {}, for development only. Coins have no value."
+msgstr "网络 {},仅供开发。代币无价值。"
+
+#: src/network.rs:83
+#, c-format
+msgid "{} addresses work only on {}. A main-network address starts with z01, so a payment can never cross networks by mistake."
+msgstr "{} 地址仅在 {} 上有效。主网地址以 z01 开头,付款不会误跨网络。"
+
+#: src/platform/node.rs:133
+msgid "Attach to a running z0d"
+msgstr "连接到运行中的 z0d"
+
+#: src/platform/node.rs:442
+msgid "Node starting"
+msgstr "节点启动中"
+
+#: src/platform/node.rs:450
+msgid "Node syncing"
+msgstr "节点同步中"
+
+#: src/platform/node.rs:458
+#, c-format
+msgid "Node syncing {}%"
+msgstr "节点同步中 {}%"
+
+#: src/settings.rs:140
+#, c-format
+msgid "Could not read settings ({}). Using defaults."
+msgstr "无法读取设置({})。使用默认值。"
+
+#: src/settings.rs:155
+#, c-format
+msgid "Settings file is damaged ({}). Using defaults."
+msgstr "设置文件已损坏({})。使用默认值。"
+
+#: src/settings.rs:172
+msgid "Enter the node's RPC URL, for example http://127.0.0.1:9930."
+msgstr "请输入节点的 RPC URL,例如 http://127.0.0.1:9930。"
+
+#: src/settings.rs:175
+msgid "The node URL must not contain spaces."
+msgstr "节点 URL 不能包含空格。"
+
+#: src/settings.rs:179
+msgid "The node URL must start with http:// or https://."
+msgstr "节点 URL 必须以 http:// 或 https:// 开头。"
+
+#: src/settings.rs:208
+msgid "This node is not on this computer and the connection is not encrypted: the RPC token travels in clear. Prefer a local z0d."
+msgstr "此节点不在本机且连接未加密:RPC 令牌将明文传输。建议使用本地 z0d。"
+
+#: src/settings.rs:210
+msgid "This node is not on this computer. The wallet trusts its node for block validity. Use a node you run."
+msgstr "此节点不在本机。钱包信任其节点的区块有效性。请使用自己运行的节点。"
+
+#: src/tray.rs:6
+msgid "Open z0 Wallet"
+msgstr "打开 z0 钱包"
+
+#: src/worker.rs:1184
+msgid "The merged notes are final: building the payment."
+msgstr "合并的票据已最终确认:正在构建付款。"
+
+#: src/worker.rs:1195
+msgid "Merging small notes first: several payment proofs, then the exact note."
+msgstr "先合并小额票据:若干付款证明,然后是精确票据。"
+
+#: src/worker.rs:1429 src/worker.rs:1433
+msgid "Fast prover"
+msgstr "快速证明器"
+
+#: src/worker.rs:1510
+#, c-format
+msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
+msgstr "钱包已从恢复短语恢复。{}再次登录即可找到其付款。"
+
+#: src/worker.rs:1541
+msgid "Signed in."
+msgstr "已登录。"
+
+#: src/worker.rs:1541
+#, c-format
+msgid "Signed in. {}."
+msgstr "已登录。{}。"
+
+#: src/worker.rs:1559
+#, c-format
+msgid "Backup written to {} and recovery key to {}. Store them offline, in different places."
+msgstr "备份已写入 {},恢复密钥已写入 {}。请离线分开保存。"
+
+#: src/worker.rs:1567 src/worker.rs:1582
+msgid "Settings saved."
+msgstr "设置已保存。"
+
+#: src/worker.rs:1587
+msgid "Contact added."
+msgstr "联系人已添加。"
+
+#: src/worker.rs:1591
+msgid "Contact saved."
+msgstr "联系人已保存。"
+
+#: src/worker.rs:1595
+#, c-format
+msgid "Deleted {}."
+msgstr "已删除 {}。"
+
+#: src/worker.rs:1616
+#, c-format
+msgid "New address #{} ready. Payments to it arrive in this wallet."
+msgstr "新地址 #{} 已就绪。付入该地址的款项会到此钱包。"
+
+#: src/worker.rs:1644
+msgid "Prover saved. Send is available."
+msgstr "证明器已保存。可以发送。"
+
+#: src/worker.rs:1714
+msgid "Auto attest is off."
+msgstr "自动见证已关闭。"
+
+#: src/worker.rs:1732
+msgid "The mainnet address needs the payment prover. Set it up in Settings first"
+msgstr "主网地址需要付款证明器。请先在设置中设置"
+
+#: src/worker.rs:1747
+#, c-format
+msgid "Not a valid payment: {}"
+msgstr "付款无效:{}"
+
+#: src/worker.rs:1764
+#, c-format
+msgid "{} view key saved to {}. It shows your payment history to whoever holds it. It can never spend."
+msgstr "{} 查看密钥已保存到 {}。持有者可查看您的付款记录。它无法花费。"
+
+#: src/worker.rs:1765
+msgid "Full"
+msgstr "完整"
+
+#: src/worker.rs:1765
+msgid "Incoming"
+msgstr "收入"
+
+#: src/worker.rs:1808
+msgid "This network needs the payment prover to make a wallet. Set it up in Settings first"
+msgstr "此网络创建钱包需要付款证明器。请先在设置中设置"
+
+#: src/worker.rs:1836
+msgid "Wallet created. Export a backup from Settings and store it offline."
+msgstr "钱包已创建。请在设置中导出备份并离线保存。"
+
+#: src/worker.rs:1837
+#, c-format
+msgid "Wallet created. Backup written to {} and recovery key to {}. Store them offline, in different places."
+msgstr "钱包已创建。备份已写入 {},恢复密钥已写入 {}。请离线分开保存。"
+
+#: src/worker.rs:1838
+#, c-format
+msgid "Wallet created, but the backup was not written ({}). Export one from Settings."
+msgstr "钱包已创建,但备份未写入({})。请在设置中导出。"
+
+#: src/worker.rs:1869
+msgid "Wallet restored with 1 bond. Syncing to find its notes and claims"
+msgstr "钱包已用 1 个质押单恢复。正在同步以查找其票据和领取"
+
+#: src/worker.rs:1871
+#, c-format
+msgid "Wallet restored with {} bonds. Syncing to find its notes and claims"
+msgstr "钱包已用 {} 个质押单恢复。正在同步以查找其票据和领取"
+
+#: src/worker.rs:1874
+msgid "Wallet restored. Syncing to find its notes"
+msgstr "钱包已恢复。正在同步以查找其票据"
+
+#: src/worker.rs:244
+#, c-format
+msgid "Preparing, ready in about {} min"
+msgstr "准备中,约 {} 分钟后就绪"
+
+#: src/worker.rs:470
+#, c-format
+msgid "Bond {}, preparing its note"
+msgstr "质押单 {},正在准备票据"
+
+#: src/worker.rs:472
+#, c-format
+msgid "Bond {}, creating it"
+msgstr "质押单 {},正在创建"
+
+#: src/worker.rs:568
+msgid "Auto attest is already on."
+msgstr "自动见证已开启。"
+
+#: src/worker.rs:578
+#, c-format
+msgid "Auto attest on. {}."
+msgstr "自动见证已开启。{}。"
+
+#: src/worker.rs:582
+#, c-format
+msgid "Auto attest is on. {}."
+msgstr "自动见证已开启。{}。"
+
+#: src/worker.rs:669
+msgid "Preparing its note"
+msgstr "正在准备票据"
+
+#: src/worker.rs:774
+#, c-format
+msgid "{} bonds submitted."
+msgstr "已提交 {} 个质押单。"
+
+#: src/worker.rs:775
+#, c-format
+msgid "{} bonds submitted. Turn on auto attest to earn rewards."
+msgstr "已提交 {} 个质押单。开启自动见证以获得奖励。"
+
+#: src/worker.rs:777 src/worker.rs:1664
+msgid "Stake stopped."
+msgstr "质押已停止。"
+
+#: src/worker.rs:799
+#, c-format
+msgid "Unstaking bond #{}. Withdraw from epoch {}."
+msgstr "正在取消质押单 #{}。从周期 {} 起可提取。"
+
+#: src/worker.rs:816
+#, c-format
+msgid "Withdrawing bond #{}. It returns to your balance once final."
+msgstr "正在提取质押单 #{}。最终确认后返回余额。"
+
+#: src/worker.rs:857
+#, c-format
+msgid "Signed out after {} minutes without activity. The wallet's decryption key was wiped from memory. Sign in to continue."
+msgstr "无操作 {} 分钟后已退出登录。钱包解密密钥已从内存清除。请登录以继续。"
+
+#: ui/app.slint:137 ui/nav.slint:279 ui/pages/balance.slint:153
+msgid "Receive"
+msgstr "接收"
+
+#: ui/app.slint:137 ui/nav.slint:282 ui/pages/settings.slint:57
+msgid "Settings"
+msgstr "设置"
+
+#: ui/app.slint:137 ui/nav.slint:278 ui/pages/balance.slint:152
+msgid "Send"
+msgstr "发送"
+
+#: ui/app.slint:188
+msgid "Quit z0"
+msgstr "退出 z0"
+
+#: ui/app.slint:192
+msgid "Quit z0?"
+msgstr "退出 z0?"
+
+#: ui/app.slint:194
+msgid "Your bonds stop attesting while z0 is closed."
+msgstr "z0 关闭期间,您的质押单将停止见证。"
+
+#: ui/app.slint:201
+msgid "Keep running"
+msgstr "继续运行"
+
+#: ui/app.slint:202 src/tray.rs:7
+msgid "Quit"
+msgstr "退出"
+
+#: ui/components.slint:1087
+#, c-format
+msgid "Strength: {}"
+msgstr "强度:{}"
+
+#: ui/components.slint:1287 ui/pages/contacts.slint:126
+#, c-format
+msgid "Fingerprint {}"
+msgstr "指纹 {}"
+
+#: ui/components.slint:1318
+msgid "On the roadmap"
+msgstr "路线图中"
+
+#: ui/components.slint:517 ui/components.slint:629 ui/components.slint:739
+msgid "Copy"
+msgstr "复制"
+
+#: ui/components.slint:519 ui/pages/contacts.slint:49
+msgid "Copied"
+msgstr "已复制"
+
+#: ui/components.slint:624 ui/components.slint:738
+msgid "Cut"
+msgstr "剪切"
+
+#: ui/components.slint:634 ui/components.slint:740 ui/pages/send.slint:349
+msgid "Paste"
+msgstr "粘贴"
+
+#: ui/components.slint:639 ui/components.slint:741
+msgid "Select all"
+msgstr "全选"
+
+#: ui/components.slint:681
+msgid "Hide passphrase"
+msgstr "隐藏口令"
+
+#: ui/components.slint:681
+msgid "Show passphrase"
+msgstr "显示口令"
+
+#: ui/components.slint:830
+msgid "Browse"
+msgstr "浏览"
+
+#: ui/nav.slint:190
+msgid "Wallet"
+msgstr "钱包"
+
+#: ui/nav.slint:209
+msgid "APPEARANCE"
+msgstr "外观"
+
+#: ui/nav.slint:212 ui/pages/settings.slint:404 ui/pages/settings.slint:410
+msgid "Theme"
+msgstr "主题"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "System"
+msgstr "系统"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "Light"
+msgstr "浅色"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "Dark"
+msgstr "深色"
+
+#: ui/nav.slint:222 ui/pages/contacts.slint:90 ui/pages/receive.slint:549
+msgid "Contacts"
+msgstr "联系人"
+
+#: ui/nav.slint:223
+msgid "About z0 Wallet"
+msgstr "关于 z0 钱包"
+
+#: ui/nav.slint:224 ui/pages/settings.slint:477
+msgid "Sign out"
+msgstr "退出登录"
+
+#: ui/nav.slint:250
+msgid "Main navigation"
+msgstr "主导航"
+
+#: ui/nav.slint:274 ui/state.slint:115 ui/pages/about.slint:35
+msgid "z0 Wallet"
+msgstr "z0 钱包"
+
+#: ui/nav.slint:277 ui/pages/balance.slint:394
+msgid "Balance"
+msgstr "余额"
+
+#: ui/nav.slint:280 ui/pages/stake.slint:100 ui/pages/stake.slint:255
+msgid "Stake"
+msgstr "质押"
+
+#: ui/nav.slint:281 ui/pages/placeholders.slint:14
+msgid "Vault"
+msgstr "保险库"
+
+#: ui/nav.slint:300
+msgid "Payment in progress, open Send"
+msgstr "付款进行中,打开发送"
+
+#: ui/nav.slint:302
+#, c-format
+msgid "Sending {}%"
+msgstr "发送中 {}%"
+
+#: ui/nav.slint:302 ui/nav.slint:302 ui/pages/balance.slint:244
+msgid "Sending"
+msgstr "发送中"
+
+#: ui/nav.slint:351
+msgid "More: contacts, theme, about, sign out"
+msgstr "更多:联系人、主题、关于、退出登录"
+
+#: ui/nav.slint:40
+msgid "coming soon"
+msgstr "即将推出"
+
+#: ui/pages/about.slint:19 ui/pages/settings.slint:475
+msgid "About"
+msgstr "关于"
+
+#: ui/pages/about.slint:30
+msgid "z0 logo"
+msgstr "z0 标志"
+
+#: ui/pages/about.slint:36
+msgid "Private post-quantum cash, desktop"
+msgstr "私密抗量子现金,桌面版"
+
+#: ui/pages/about.slint:40
+#, c-format
+msgid "v{}"
+msgstr "v{}"
+
+#: ui/pages/about.slint:49
+#, c-format
+msgid "{}: not for value"
+msgstr "{}:无价值"
+
+#: ui/pages/about.slint:54
+msgid "Proof parameters"
+msgstr "证明参数"
+
+#: ui/pages/about.slint:60
+msgid "Licences"
+msgstr "许可证"
+
+#: ui/pages/about.slint:61
+msgid "z0 Wallet: MIT licence."
+msgstr "z0 钱包:MIT 许可证。"
+
+#: ui/pages/about.slint:62
+msgid "The interface is built with Slint, used under the Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0."
+msgstr "界面基于 Slint 构建,依据 Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0 使用。"
+
+#: ui/pages/balance.slint:104
+msgid "TOTAL BALANCE"
+msgstr "总余额"
+
+#: ui/pages/balance.slint:136
+#, c-format
+msgid "Total balance {0} {1}"
+msgstr "总余额 {0} {1}"
+
+#: ui/pages/balance.slint:175 ui/pages/balance.slint:188 ui/pages/balance.slint:244
+msgid "Spendable"
+msgstr "可花费"
+
+#: ui/pages/balance.slint:176 ui/pages/balance.slint:189 ui/pages/receive.slint:252
+msgid "Confirming"
+msgstr "确认中"
+
+#: ui/pages/balance.slint:177 ui/pages/balance.slint:190 ui/pages/stake.slint:412
+msgid "Maturing"
+msgstr "成熟中"
+
+#: ui/pages/balance.slint:180
+#, c-format
+msgid "{}, coins have no value"
+msgstr "{},代币无价值"
+
+#: ui/pages/balance.slint:244 ui/pages/balance.slint:318 src/model.rs:178
+msgid "Spent"
+msgstr "已花费"
+
+#: ui/pages/balance.slint:248
+#, c-format
+msgid "{0} {1} {2}, block {3}, {4}"
+msgstr "{0} {1} {2},区块 {3},{4}"
+
+#: ui/pages/balance.slint:267
+msgid "Mining reward"
+msgstr "挖矿奖励"
+
+#: ui/pages/balance.slint:267
+msgid "Development reward"
+msgstr "开发奖励"
+
+#: ui/pages/balance.slint:267
+msgid "Staking claim"
+msgstr "质押领取"
+
+#: ui/pages/balance.slint:268 src/model.rs:143
+msgid "Payment sent"
+msgstr "已发送付款"
+
+#: ui/pages/balance.slint:268 src/model.rs:159
+msgid "Change"
+msgstr "找零"
+
+#: ui/pages/balance.slint:268
+msgid "Payment received"
+msgstr "已收到付款"
+
+#: ui/pages/balance.slint:274 src/model.rs:142 src/model.rs:158
+msgid "Pending"
+msgstr "待处理"
+
+#: ui/pages/balance.slint:274
+#, c-format
+msgid "Block {}"
+msgstr "区块 {}"
+
+#: ui/pages/balance.slint:341
+msgid "Copy a payment proof for this payment"
+msgstr "复制此笔付款的付款证明"
+
+#: ui/pages/balance.slint:395
+msgid "Rewards and payments found on this computer."
+msgstr "在此电脑上找到的奖励和付款。"
+
+#: ui/pages/balance.slint:401
+#, c-format
+msgid "Synced {}"
+msgstr "已同步 {}"
+
+#: ui/pages/balance.slint:407 src/model.rs:1039
+msgid "Syncing"
+msgstr "同步中"
+
+#: ui/pages/balance.slint:407
+msgid "Sync now"
+msgstr "立即同步"
+
+#: ui/pages/balance.slint:428
+msgid "SPENDABLE NOW"
+msgstr "当前可花费"
+
+#: ui/pages/balance.slint:430
+#, c-format
+msgid "One payment can send up to {0} {1}."
+msgstr "单笔付款最多可发送 {0} {1}。"
+
+#: ui/pages/balance.slint:435
+msgid "MATURING"
+msgstr "成熟中"
+
+#: ui/pages/balance.slint:437
+#, c-format
+msgid "Rewards unlock {} after their block, so a reorganisation cannot take them back."
+msgstr "奖励在其区块后 {} 解锁,以免区块重组将其收回。"
+
+#: ui/pages/balance.slint:442
+msgid "YOUR NODE"
+msgstr "您的节点"
+
+#: ui/pages/balance.slint:466
+#, c-format
+msgid "Maturing rewards unlock {} after their block."
+msgstr "成熟中的奖励在其区块后 {} 解锁。"
+
+#: ui/pages/balance.slint:479
+msgid "Activity"
+msgstr "活动"
+
+#: ui/pages/balance.slint:484
+msgid "Mining"
+msgstr "挖矿"
+
+#: ui/pages/balance.slint:484 src/format.rs:124
+msgid "Development"
+msgstr "开发"
+
+#: ui/pages/balance.slint:484 src/format.rs:125 src/worker.rs:475
+msgid "Staking"
+msgstr "质押"
+
+#: ui/pages/balance.slint:484
+msgid "Received"
+msgstr "已收到"
+
+#: ui/pages/balance.slint:511
+msgid "Could not reach the network"
+msgstr "无法连接网络"
+
+#: ui/pages/balance.slint:512
+#, c-format
+msgid "{}. Check the node in Settings."
+msgstr "{}。请在设置中检查节点。"
+
+#: ui/pages/balance.slint:513
+msgid "Try again"
+msgstr "重试"
+
+#: ui/pages/balance.slint:518
+msgid "No activity yet"
+msgstr "暂无活动"
+
+#: ui/pages/balance.slint:519
+msgid "Share your z0 address to receive a payment, or give its raw hex to a miner or pool as the payout. Rewards and payments appear here after the next sync."
+msgstr "分享您的 z0 地址以收款,或将其原始 hex 作为收款地址交给矿工或矿池。奖励和付款将在下次同步后显示在此。"
+
+#: ui/pages/balance.slint:520
+msgid "Show my address"
+msgstr "显示我的地址"
+
+#: ui/pages/contacts.slint:100
+msgid "Add"
+msgstr "添加"
+
+#: ui/pages/contacts.slint:100
+msgid "Add contact"
+msgstr "添加联系人"
+
+#: ui/pages/contacts.slint:112
+msgid "New contact"
+msgstr "新联系人"
+
+#: ui/pages/contacts.slint:112
+msgid "Edit contact"
+msgstr "编辑联系人"
+
+#: ui/pages/contacts.slint:116
+msgid "NAME"
+msgstr "名称"
+
+#: ui/pages/contacts.slint:119 ui/pages/send.slint:509
+msgid "Contact name"
+msgstr "联系人名称"
+
+#: ui/pages/contacts.slint:120
+msgid "e.g. Alice or Mining pool"
+msgstr "例如 Alice 或矿池"
+
+#: ui/pages/contacts.slint:124
+msgid "Z0 ADDRESS"
+msgstr "Z0 地址"
+
+#: ui/pages/contacts.slint:127
+msgid "Paste it from the other wallet's Receive page. Older hex identities are converted. Compare the fingerprint with its owner."
+msgstr "从对方钱包的接收页面粘贴。旧版 hex 身份会被转换。请与其所有者核对指纹。"
+
+#: ui/pages/contacts.slint:130
+msgid "Z0 address"
+msgstr "Z0 地址"
+
+#: ui/pages/contacts.slint:143 ui/pages/receive.slint:307 ui/pages/receive.slint:443
+msgid "Cancel"
+msgstr "取消"
+
+#: ui/pages/contacts.slint:148
+msgid "Save contact"
+msgstr "保存联系人"
+
+#: ui/pages/contacts.slint:166
+msgid "Search contacts"
+msgstr "搜索联系人"
+
+#: ui/pages/contacts.slint:168
+msgid "Search by name, fingerprint or address"
+msgstr "按名称、指纹或地址搜索"
+
+#: ui/pages/contacts.slint:176
+msgid "No contacts yet"
+msgstr "暂无联系人"
+
+#: ui/pages/contacts.slint:177
+msgid "Save the z0 addresses of people and pools you pay. Send lets you pick them by name, and shows their fingerprint so you can check it."
+msgstr "保存您付款对象的 z0 地址。发送时可按名称选择,并显示其指纹供您核对。"
+
+#: ui/pages/contacts.slint:178
+msgid "Add your first contact"
+msgstr "添加第一个联系人"
+
+#: ui/pages/contacts.slint:183
+msgid "No match"
+msgstr "无匹配"
+
+#: ui/pages/contacts.slint:184
+#, c-format
+msgid "No contact's name, fingerprint or address contains \"{}\"."
+msgstr "没有联系人的名称、指纹或地址包含\"{}\"。"
+
+#: ui/pages/contacts.slint:42
+#, c-format
+msgid "Delete {}?"
+msgstr "删除 {}?"
+
+#: ui/pages/contacts.slint:43
+msgid "Delete"
+msgstr "删除"
+
+#: ui/pages/contacts.slint:44
+msgid "Keep"
+msgstr "保留"
+
+#: ui/pages/contacts.slint:50
+#, c-format
+msgid "Copy {}'s address"
+msgstr "复制 {} 的地址"
+
+#: ui/pages/contacts.slint:51
+#, c-format
+msgid "Edit {}"
+msgstr "编辑 {}"
+
+#: ui/pages/contacts.slint:52
+#, c-format
+msgid "Delete {}"
+msgstr "删除 {}"
+
+#: ui/pages/contacts.slint:91
+msgid "People and pools you pay, by name. Saved encrypted next to your wallet file."
+msgstr "您按名称付款的人员和矿池。加密保存在钱包文件旁。"
+
+#: ui/pages/phrase.slint:108
+msgid "These words are this wallet. With them you can restore it on any computer, even without this file or its passphrase, and so can anyone who sees them. Write them on paper, in order, and keep the paper offline."
+msgstr "这些词就是这个钱包。凭它们可在任何电脑上恢复钱包,无需此文件或其口令,看到它们的人也可以。请按顺序抄在纸上,并离线保存。"
+
+#: ui/pages/phrase.slint:113
+msgid "Keep them safe"
+msgstr "妥善保管"
+
+#: ui/pages/phrase.slint:114
+msgid "Anyone with these words owns this wallet. Paper is safest. If you copy them, paste them only somewhere you trust."
+msgstr "拥有这些词的人即拥有此钱包。纸张最安全。如需复制,请只粘贴到可信之处。"
+
+#: ui/pages/phrase.slint:120
+msgid "Copy words"
+msgstr "复制词语"
+
+#: ui/pages/phrase.slint:126
+msgid "I wrote them down"
+msgstr "我已抄写"
+
+#: ui/pages/phrase.slint:126 ui/pages/send.slint:100
+msgid "Done"
+msgstr "完成"
+
+#: ui/pages/phrase.slint:14
+#, c-format
+msgid "Recovery phrase, {} words"
+msgstr "恢复短语,{} 个词"
+
+#: ui/pages/phrase.slint:141
+msgid "Type these words from your paper to confirm it is complete and in order."
+msgstr "请对照纸上内容输入这些词,以确认完整且顺序正确。"
+
+#: ui/pages/phrase.slint:145 ui/pages/phrase.slint:149 ui/pages/phrase.slint:153
+#, c-format
+msgid "WORD #{}"
+msgstr "第 {} 个词"
+
+#: ui/pages/phrase.slint:146 ui/pages/phrase.slint:150 ui/pages/phrase.slint:154
+#, c-format
+msgid "Word {}"
+msgstr "词 {}"
+
+#: ui/pages/phrase.slint:159
+msgid "That does not match"
+msgstr "不匹配"
+
+#: ui/pages/phrase.slint:160
+msgid "Check your paper, or go back and copy the words again."
+msgstr "请检查纸上内容,或返回重新复制词语。"
+
+#: ui/pages/phrase.slint:166
+msgid "Show the words again"
+msgstr "再次显示词语"
+
+#: ui/pages/phrase.slint:171
+msgid "Confirm"
+msgstr "确认"
+
+#: ui/pages/phrase.slint:87 ui/pages/settings.slint:159 ui/pages/welcome.slint:519
+msgid "Recovery phrase"
+msgstr "恢复短语"
+
+#: ui/pages/phrase.slint:92 ui/pages/receive.slint:303 ui/pages/receive.slint:304
+msgid "Passphrase"
+msgstr "口令"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "Backup"
+msgstr "备份"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "24 words"
+msgstr "24 个词"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "Check"
+msgstr "核对"
+
+#: ui/pages/phrase.slint:97
+msgid "Write down your 24 words"
+msgstr "抄写您的 24 个词"
+
+#: ui/pages/phrase.slint:97
+msgid "Your recovery phrase"
+msgstr "您的恢复短语"
+
+#: ui/pages/phrase.slint:97
+msgid "Check three words"
+msgstr "核对三个词"
+
+#: ui/pages/placeholders.slint:15
+msgid "Protected funds that take time or more than one approval to move."
+msgstr "受保护的资金,转出需要等待或多方批准。"
+
+#: ui/pages/placeholders.slint:19
+msgid "Vault is coming after private payments"
+msgstr "保险库将在隐私支付之后推出"
+
+#: ui/pages/placeholders.slint:20
+msgid "Time-locked and multi-party protected coins: a waiting period, or a second device's approval, before they can move."
+msgstr "时间锁与多方保护的代币:转出前需等待一段时间,或经第二台设备批准。"
+
+#: ui/pages/receive.slint:104
+msgid "Raw hex"
+msgstr "原始 hex"
+
+#: ui/pages/receive.slint:104 ui/pages/receive.slint:523
+msgid "Copy raw hex"
+msgstr "复制原始 hex"
+
+#: ui/pages/receive.slint:127
+msgid "Hide full address"
+msgstr "隐藏完整地址"
+
+#: ui/pages/receive.slint:127
+msgid "Advanced"
+msgstr "高级"
+
+#: ui/pages/receive.slint:134
+msgid "FULL ADDRESS"
+msgstr "完整地址"
+
+#: ui/pages/receive.slint:135
+#, c-format
+msgid "{} characters"
+msgstr "{} 个字符"
+
+#: ui/pages/receive.slint:157
+msgid "Full z0 address"
+msgstr "完整 z0 地址"
+
+#: ui/pages/receive.slint:162
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
+msgstr "设计上较长:它包含您的抗量子 (ML-KEM-1024) 公钥,链上不公布任何可将付款与您关联的信息。按五位分组便于阅读。复制时不含空格。"
+
+#: ui/pages/receive.slint:180
+msgid "Request a payment"
+msgstr "请求付款"
+
+#: ui/pages/receive.slint:183
+msgid "Make a link that fills in this address and, if you like, the amount. The name and message are shown to the payer only. They never go on chain."
+msgstr "生成一个填好此地址(可选金额)的链接。名称和留言仅向付款人显示,不会上链。"
+
+#: ui/pages/receive.slint:188 ui/pages/receive.slint:198
+msgid "AMOUNT (OPTIONAL)"
+msgstr "金额(可选)"
+
+#: ui/pages/receive.slint:189 ui/pages/receive.slint:199
+msgid "Requested amount"
+msgstr "请求金额"
+
+#: ui/pages/receive.slint:193 ui/pages/receive.slint:202
+msgid "FROM (YOUR NAME)"
+msgstr "来自(您的名称)"
+
+#: ui/pages/receive.slint:194 ui/pages/receive.slint:203
+msgid "Requester name"
+msgstr "请求者名称"
+
+#: ui/pages/receive.slint:194 ui/pages/receive.slint:203
+msgid "e.g. Alex"
+msgstr "例如 Alex"
+
+#: ui/pages/receive.slint:206
+msgid "MESSAGE (OPTIONAL)"
+msgstr "留言(可选)"
+
+#: ui/pages/receive.slint:207
+msgid "Message"
+msgstr "留言"
+
+#: ui/pages/receive.slint:207
+msgid "e.g. Order 42"
+msgstr "例如 订单 42"
+
+#: ui/pages/receive.slint:228
+msgid "Payment link"
+msgstr "付款链接"
+
+#: ui/pages/receive.slint:230
+msgid "Copy link"
+msgstr "复制链接"
+
+#: ui/pages/receive.slint:234
+msgid "Send the link as text (chat, e-mail, invoice). The QR code above holds the address only: with an amount and a message the link is too long for one QR code."
+msgstr "将链接以文本发送(聊天、邮件、发票)。上方二维码仅含地址:带金额和留言的链接过长,无法放入一个二维码。"
+
+#: ui/pages/receive.slint:249 ui/pages/settings.slint:391
+msgid "Short address"
+msgstr "短地址"
+
+#: ui/pages/receive.slint:252
+msgid "Status unavailable"
+msgstr "状态不可用"
+
+#: ui/pages/receive.slint:252
+msgid "Not usable yet"
+msgstr "暂不可用"
+
+#: ui/pages/receive.slint:271
+msgid "Confirming registration. The short address is ready once it is final, in about 10 minutes."
+msgstr "正在确认注册。确认最终后短地址即可使用,约需 10 分钟。"
+
+#: ui/pages/receive.slint:272
+msgid "The node did not answer. The status returns when the node is reachable."
+msgstr "节点未响应。节点可达时将恢复状态。"
+
+#: ui/pages/receive.slint:273
+#, c-format
+msgid "Receive your first Z0 at the full address above. The short address is then created for {} Z0."
+msgstr "请先向上方完整地址接收首笔 Z0。之后将以 {} Z0 创建短地址。"
+
+#: ui/pages/receive.slint:274
+#, c-format
+msgid "Creating it costs {} Z0. Receive your first Z0 at the full address above."
+msgstr "创建需 {} Z0。请先向上方完整地址接收首笔 Z0。"
+
+#: ui/pages/receive.slint:280
+msgid "A shorter address for receiving Z0 in this wallet. Your full address keeps working."
+msgstr "此钱包中更短的收款地址。您的完整地址仍然有效。"
+
+#: ui/pages/receive.slint:283 ui/pages/receive.slint:315
+msgid "Create short address"
+msgstr "创建短地址"
+
+#: ui/pages/receive.slint:29
+#, c-format
+msgid "QR code of {}"
+msgstr "{} 的二维码"
+
+#: ui/pages/receive.slint:293
+msgid "Registration burn"
+msgstr "注册销毁"
+
+#: ui/pages/receive.slint:293 ui/pages/receive.slint:294 ui/pages/receive.slint:295
+#, c-format
+msgid "{} Z0"
+msgstr "{} Z0"
+
+#: ui/pages/receive.slint:294 ui/pages/send.slint:680
+msgid "Network fee"
+msgstr "网络手续费"
+
+#: ui/pages/receive.slint:295 ui/pages/send.slint:682
+msgid "Total"
+msgstr "合计"
+
+#: ui/pages/receive.slint:398
+msgid "Your addresses"
+msgstr "您的地址"
+
+#: ui/pages/receive.slint:402
+msgid "New address"
+msgstr "新地址"
+
+#: ui/pages/receive.slint:41
+msgid "Scan with a z0 wallet"
+msgstr "用 z0 钱包扫描"
+
+#: ui/pages/receive.slint:410
+msgid "Give each payer their own address to tell their payments apart. All of them pay into this wallet. Someone who holds two of your addresses can tell they belong together."
+msgstr "为每位付款人提供各自的地址,以区分其付款。所有地址都付入此钱包。持有您两个地址的人可知它们属于同一人。"
+
+#: ui/pages/receive.slint:418
+msgid "LABEL (ONLY YOU SEE IT)"
+msgstr "标签(仅您可见)"
+
+#: ui/pages/receive.slint:419
+msgid "e.g. Shop, Alice, Pool payouts"
+msgstr "例如 商店、Alice、矿池收款"
+
+#: ui/pages/receive.slint:419
+msgid "Address label"
+msgstr "地址标签"
+
+#: ui/pages/receive.slint:422 ui/pages/send.slint:692 ui/pages/stake.slint:229
+msgid "PASSPHRASE"
+msgstr "口令"
+
+#: ui/pages/receive.slint:423
+msgid "Deriving an address needs the keys for a moment."
+msgstr "派生地址需要临时使用密钥。"
+
+#: ui/pages/receive.slint:451
+msgid "Create address"
+msgstr "创建地址"
+
+#: ui/pages/receive.slint:478
+msgid "Mainnet address"
+msgstr "主网地址"
+
+#: ui/pages/receive.slint:498
+msgid "Show"
+msgstr "显示"
+
+#: ui/pages/receive.slint:522
+msgid "Copy short address"
+msgstr "复制短地址"
+
+#: ui/pages/receive.slint:545
+msgid "Share an address with a payer, a miner or a pool. Payments arrive privately."
+msgstr "将地址分享给付款人、矿工或矿池。付款将私密到账。"
+
+#: ui/pages/receive.slint:589
+#, c-format
+msgid "{} address"
+msgstr "{} 地址"
+
+#: ui/pages/receive.slint:68
+msgid "YOUR SHORT ADDRESS"
+msgstr "您的短地址"
+
+#: ui/pages/receive.slint:68
+msgid "YOUR Z0 ADDRESS"
+msgstr "您的 Z0 地址"
+
+#: ui/pages/receive.slint:68
+#, c-format
+msgid "RECEIVE ADDRESS #{}"
+msgstr "收款地址 #{}"
+
+#: ui/pages/receive.slint:85
+msgid "FINGERPRINT"
+msgstr "指纹"
+
+#: ui/pages/receive.slint:90
+msgid "The start and end of the address. The payer must see exactly these groups before paying: compare side by side or read them aloud."
+msgstr "地址的开头和结尾。付款人付款前必须看到这些分组:并排比对或朗读。"
+
+#: ui/pages/receive.slint:98 ui/pages/receive.slint:521
+msgid "Copy address"
+msgstr "复制地址"
+
+#: ui/pages/send.slint:100
+msgid "Build"
+msgstr "构建"
+
+#: ui/pages/send.slint:100 ui/pages/send.slint:259
+msgid "Prove"
+msgstr "证明"
+
+#: ui/pages/send.slint:100
+msgid "Submit"
+msgstr "提交"
+
+#: ui/pages/send.slint:110
+msgid "Runs in the background. You can leave this page and keep using the wallet. Cancel stops it and nothing is sent."
+msgstr "在后台运行。您可以离开此页面继续使用钱包。取消将停止,且不会发送任何内容。"
+
+#: ui/pages/send.slint:136
+msgid "Cancel payment"
+msgstr "取消付款"
+
+#: ui/pages/send.slint:141
+msgid "Send another"
+msgstr "再发一笔"
+
+#: ui/pages/send.slint:141
+msgid "Close"
+msgstr "关闭"
+
+#: ui/pages/send.slint:147
+msgid "Back to the payment"
+msgstr "返回付款"
+
+#: ui/pages/send.slint:18
+msgid "Private by design"
+msgstr "默认私密"
+
+#: ui/pages/send.slint:229
+msgid "A private payment to another z0 wallet: the amount and both parties are encrypted on chain."
+msgstr "向另一个 z0 钱包的私密付款:金额和双方均在链上加密。"
+
+#: ui/pages/send.slint:259
+msgid "Details"
+msgstr "详情"
+
+#: ui/pages/send.slint:259
+msgid "Review"
+msgstr "审核"
+
+#: ui/pages/send.slint:266
+msgid "Set up the payment prover first"
+msgstr "请先设置付款证明器"
+
+#: ui/pages/send.slint:267
+msgid "Each payment is proved on this computer before it is sent, so no one else ever holds your keys. Settings shows the prover and what it needs."
+msgstr "每笔付款在发送前都在此电脑上证明,因此无人持有您的密钥。设置中显示证明器及其需求。"
+
+#: ui/pages/send.slint:270
+msgid "Open Settings"
+msgstr "打开设置"
+
+#: ui/pages/send.slint:28
+#, c-format
+msgid "Pay {0}, {1}"
+msgstr "付款 {0},{1}"
+
+#: ui/pages/send.slint:296
+msgid "TO"
+msgstr "收款人"
+
+#: ui/pages/send.slint:298
+msgid "Manage contacts"
+msgstr "管理联系人"
+
+#: ui/pages/send.slint:328
+msgid "Choose another recipient"
+msgstr "选择其他收款人"
+
+#: ui/pages/send.slint:336
+msgid "Recipient"
+msgstr "收款人"
+
+#: ui/pages/send.slint:338
+msgid "Paste an address or a z0: link, or search your contacts"
+msgstr "粘贴地址或 z0: 链接,或搜索联系人"
+
+#: ui/pages/send.slint:338
+#, c-format
+msgid "Paste a z0 address ({}) or a z0: payment link"
+msgstr "粘贴 z0 地址({})或 z0: 付款链接"
+
+#: ui/pages/send.slint:358
+msgid "Pick from contacts"
+msgstr "从联系人选择"
+
+#: ui/pages/send.slint:380
+#, c-format
+msgid "No contact matches \"{}\""
+msgstr "没有联系人匹配\"{}\""
+
+#: ui/pages/send.slint:380
+msgid "YOUR CONTACTS"
+msgstr "您的联系人"
+
+#: ui/pages/send.slint:380
+msgid "MATCHING CONTACTS"
+msgstr "匹配的联系人"
+
+#: ui/pages/send.slint:402
+#, c-format
+msgid "Valid address, {}"
+msgstr "地址有效,{}"
+
+#: ui/pages/send.slint:411
+msgid "Save to contacts"
+msgstr "保存到联系人"
+
+#: ui/pages/send.slint:431
+#, c-format
+msgid "This payment link cannot be used: {}"
+msgstr "此付款链接无法使用:{}"
+
+#: ui/pages/send.slint:445
+#, c-format
+msgid "Payment request {0} {1}"
+msgstr "付款请求 {0} {1}"
+
+#: ui/pages/send.slint:468
+#, c-format
+msgid "Payment request from {}"
+msgstr "来自 {} 的付款请求"
+
+#: ui/pages/send.slint:468
+msgid "Payment request"
+msgstr "付款请求"
+
+#: ui/pages/send.slint:479
+msgid "Clear the payment link"
+msgstr "清除付款链接"
+
+#: ui/pages/send.slint:491
+#, c-format
+msgid "It asks for {0} {1}. "
+msgstr "请求金额 {0} {1}。 "
+
+#: ui/pages/send.slint:491
+msgid "It names no amount: enter one below. "
+msgstr "未指定金额:请在下方输入。 "
+
+#: ui/pages/send.slint:492
+msgid "Check the fingerprint with the payee."
+msgstr "请与收款人核对指纹。"
+
+#: ui/pages/send.slint:492
+msgid "The name and message come from the link, not from the chain: check the fingerprint with the payee."
+msgstr "名称和留言来自链接,而非链上:请与收款人核对指纹。"
+
+#: ui/pages/send.slint:504
+msgid "SAVE AS CONTACT"
+msgstr "保存为联系人"
+
+#: ui/pages/send.slint:510
+msgid "Name, e.g. Alice or Mining pool"
+msgstr "名称,例如 Alice 或矿池"
+
+#: ui/pages/send.slint:518
+msgid "Save"
+msgstr "保存"
+
+#: ui/pages/send.slint:546 ui/pages/stake.slint:168 ui/pages/stake.slint:393
+msgid "AMOUNT"
+msgstr "金额"
+
+#: ui/pages/send.slint:548 ui/pages/stake.slint:170
+#, c-format
+msgid "Balance: {0} {1}"
+msgstr "余额:{0} {1}"
+
+#: ui/pages/send.slint:559
+#, c-format
+msgid "Amount in {}"
+msgstr "{} 金额"
+
+#: ui/pages/send.slint:573 ui/pages/stake.slint:189
+msgid "Max"
+msgstr "最大"
+
+#: ui/pages/send.slint:582
+msgid "Total with fee: "
+msgstr "含手续费合计: "
+
+#: ui/pages/send.slint:592
+msgid "NETWORK FEE"
+msgstr "网络手续费"
+
+#: ui/pages/send.slint:605
+msgid "The fee goes to the miner who includes your payment. Everyone picks from the same four steps, so your fee does not single out your payment."
+msgstr "手续费付给打包您付款的矿工。所有人都从相同的四档中选择,因此手续费不会暴露您的付款。"
+
+#: ui/pages/send.slint:614
+msgid "Review payment"
+msgstr "审核付款"
+
+#: ui/pages/send.slint:633
+msgid "YOU ARE SENDING"
+msgstr "您正在发送"
+
+#: ui/pages/send.slint:658
+#, c-format
+msgid "To {}"
+msgstr "收款方 {}"
+
+#: ui/pages/send.slint:658
+msgid "To the address in the payment link"
+msgstr "链接中的地址"
+
+#: ui/pages/send.slint:658
+msgid "To a pasted address"
+msgstr "粘贴的地址"
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request from {0}: \"{1}\""
+msgstr "来自 {0} 的请求:\"{1}\""
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request from {}"
+msgstr "来自 {} 的请求"
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request: \"{}\""
+msgstr "请求:\"{}\""
+
+#: ui/pages/send.slint:669
+msgid "Request"
+msgstr "请求"
+
+#: ui/pages/send.slint:679 ui/pages/stake.slint:182
+msgid "Amount"
+msgstr "金额"
+
+#: ui/pages/send.slint:683
+msgid "Proof"
+msgstr "证明"
+
+#: ui/pages/send.slint:683
+#, c-format
+msgid "Made on this computer, {}"
+msgstr "在此电脑上生成,{}"
+
+#: ui/pages/send.slint:688
+msgid "Compare the fingerprint with the recipient"
+msgstr "请与收款人核对指纹"
+
+#: ui/pages/send.slint:689
+msgid "They see the same start and end of their address on their Receive page. Payments cannot be reversed."
+msgstr "对方在其接收页面看到相同的地址开头和结尾。付款无法撤销。"
+
+#: ui/pages/send.slint:693
+msgid "Unlocks the spending key for this payment only."
+msgstr "仅为本次付款解锁花费密钥。"
+
+#: ui/pages/send.slint:699
+msgid "Your wallet passphrase"
+msgstr "您的钱包口令"
+
+#: ui/pages/send.slint:713 ui/pages/welcome.slint:128
+msgid "Back"
+msgstr "返回"
+
+#: ui/pages/send.slint:722
+msgid "Prove and send"
+msgstr "证明并发送"
+
+#: ui/pages/send.slint:744
+msgid "AVAILABLE TO SEND"
+msgstr "可发送"
+
+#: ui/pages/send.slint:746
+#, c-format
+msgid "One payment can send up to {0} {1}. Its change comes back to you."
+msgstr "单笔付款最多可发送 {0} {1}。找零将返还给您。"
+
+#: ui/pages/send.slint:748
+#, c-format
+msgid "{0} pending, {1} {2} locked"
+msgstr "{0} 笔待处理,{1} {2} 已锁定"
+
+#: ui/pages/send.slint:757
+msgid "Only you and the recipient see the amount."
+msgstr "仅您和收款人可见金额。"
+
+#: ui/pages/send.slint:758
+msgid "No address appears on chain: only a commitment and an encrypted note."
+msgstr "链上不出现任何地址:仅有承诺和加密票据。"
+
+#: ui/pages/send.slint:759
+msgid "Your computer proves the payment. No one else holds your keys."
+msgstr "由您的电脑证明付款。无人持有您的密钥。"
+
+#: ui/pages/send.slint:85
+msgid "Preparing your payment"
+msgstr "正在准备付款"
+
+#: ui/pages/send.slint:86
+msgid "Proving your payment"
+msgstr "正在证明付款"
+
+#: ui/pages/send.slint:87
+msgid "Submitting to your node"
+msgstr "正在提交到节点"
+
+#: ui/pages/send.slint:88
+msgid "Payment submitted"
+msgstr "付款已提交"
+
+#: ui/pages/send.slint:89
+msgid "Payment cancelled"
+msgstr "付款已取消"
+
+#: ui/pages/send.slint:90
+msgid "Payment sent, not confirmed"
+msgstr "付款已发送,未确认"
+
+#: ui/pages/send.slint:91
+msgid "Payment queued"
+msgstr "付款已排队"
+
+#: ui/pages/send.slint:91
+msgid "Payment failed"
+msgstr "付款失败"
+
+#: ui/pages/settings.slint:106
+msgid "Send and receive without a node on this computer. Your keys and the search for your payments stay here. Staking needs your own node."
+msgstr "无需本机节点即可收发。您的密钥和付款搜索留在本机。质押需要自有节点。"
+
+#: ui/pages/settings.slint:108
+msgid "PUBLIC NODES"
+msgstr "公共节点"
+
+#: ui/pages/settings.slint:109
+msgid "One or more, separated by commas. The next one is used when one is down."
+msgstr "可填多个,以逗号分隔。某个故障时使用下一个。"
+
+#: ui/pages/settings.slint:110
+msgid "Public nodes"
+msgstr "公共节点"
+
+#: ui/pages/settings.slint:115
+msgid "Save and connect"
+msgstr "保存并连接"
+
+#: ui/pages/settings.slint:123
+msgid "The wallet reads the chain from a z0d you run, over its RPC. z0d writes rpc-token into its data directory."
+msgstr "钱包通过 RPC 从您运行的 z0d 读取区块链。z0d 将 rpc-token 写入其数据目录。"
+
+#: ui/pages/settings.slint:125 ui/pages/settings.slint:126
+msgid "RPC URL"
+msgstr "RPC URL"
+
+#: ui/pages/settings.slint:130
+msgid "RPC TOKEN FILE"
+msgstr "RPC 令牌文件"
+
+#: ui/pages/settings.slint:131
+msgid "RPC token file"
+msgstr "RPC 令牌文件"
+
+#: ui/pages/settings.slint:131
+msgid "<z0d data dir>/rpc-token"
+msgstr "<z0d 数据目录>/rpc-token"
+
+#: ui/pages/settings.slint:136
+msgid "Save and reconnect"
+msgstr "保存并重连"
+
+#: ui/pages/settings.slint:149
+msgid "Security"
+msgstr "安全"
+
+#: ui/pages/settings.slint:151
+msgid "Auto-lock"
+msgstr "自动锁定"
+
+#: ui/pages/settings.slint:152
+msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
+msgstr "钱包在无操作 15 分钟后自动退出(付款证明期间不会)。每次付款、质押和备份都会要求输入口令。"
+
+#: ui/pages/settings.slint:153
+msgid "15 min"
+msgstr "15 分钟"
+
+#: ui/pages/settings.slint:161
+msgid "Show this wallet's 24 words again. They restore it anywhere: never type them into a website or share them."
+msgstr "再次显示此钱包的 24 个词。它们可在任何地方恢复钱包:切勿输入网站或分享。"
+
+#: ui/pages/settings.slint:162
+msgid "This wallet was made without a recovery phrase: its keys are random and cannot be shown as words. Keep its backup files instead."
+msgstr "此钱包创建时没有恢复短语:密钥为随机生成,无法显示为词。请改为保管其备份文件。"
+
+#: ui/pages/settings.slint:169
+msgid "Passphrase to show the recovery phrase"
+msgstr "显示恢复短语所需口令"
+
+#: ui/pages/settings.slint:181
+msgid "Show words"
+msgstr "显示词语"
+
+#: ui/pages/settings.slint:195
+msgid "Backup files"
+msgstr "备份文件"
+
+#: ui/pages/settings.slint:196
+msgid "The sealed key backup and its recovery key, as two files. Either alone is useless. Together they restore the wallet with a new passphrase."
+msgstr "密封的密钥备份及其恢复密钥,共两个文件。单独任一个都没用。两者一起可用新口令恢复钱包。"
+
+#: ui/pages/settings.slint:199 ui/pages/welcome.slint:406 ui/pages/welcome.slint:591
+msgid "BACKUP FILE"
+msgstr "备份文件"
+
+#: ui/pages/settings.slint:200 ui/pages/welcome.slint:407 ui/pages/welcome.slint:592
+msgid "Backup file"
+msgstr "备份文件"
+
+#: ui/pages/settings.slint:203 ui/pages/welcome.slint:410 ui/pages/welcome.slint:595
+msgid "RECOVERY KEY FILE"
+msgstr "恢复密钥文件"
+
+#: ui/pages/settings.slint:204 ui/pages/welcome.slint:411 ui/pages/welcome.slint:596
+msgid "Recovery key file"
+msgstr "恢复密钥文件"
+
+#: ui/pages/settings.slint:206
+msgid "Store both files offline (USB stick, paper) and in different places. Anyone holding both can take this wallet."
+msgstr "请将两个文件离线保存(U 盘、纸张)且分开存放。同时持有两者的人可取走此钱包。"
+
+#: ui/pages/settings.slint:212
+msgid "Passphrase to export the backup"
+msgstr "导出备份所需口令"
+
+#: ui/pages/settings.slint:218
+msgid "Export"
+msgstr "导出"
+
+#: ui/pages/settings.slint:237
+msgid "Payment prover"
+msgstr "付款证明器"
+
+#: ui/pages/settings.slint:242 ui/pages/stake.slint:216 src/worker.rs:1344
+msgid "Ready"
+msgstr "就绪"
+
+#: ui/pages/settings.slint:242
+msgid "Problem"
+msgstr "有问题"
+
+#: ui/pages/settings.slint:242 src/model.rs:864
+msgid "Not set up"
+msgstr "未设置"
+
+#: ui/pages/settings.slint:242
+msgid "Checking"
+msgstr "检查中"
+
+#: ui/pages/settings.slint:248
+msgid "Every payment is proved on this computer before it is sent. The fast prover uses your graphics card when it can and the processor otherwise. The wallet checks its keys against your node."
+msgstr "每笔付款在发送前都在此电脑上证明。快速证明器可用时使用显卡,否则使用处理器。钱包会与您的节点核对其密钥。"
+
+#: ui/pages/settings.slint:267
+#, c-format
+msgid ", one payment takes {}"
+msgstr ",单笔付款需 {}"
+
+#: ui/pages/settings.slint:272
+msgid "Check again"
+msgstr "重新检查"
+
+#: ui/pages/settings.slint:276
+msgid "DEVELOPER SETUP: OPENVM PROVER"
+msgstr "开发者设置:OpenVM 证明器"
+
+#: ui/pages/settings.slint:278
+msgid "PROVER (z0-openvm-prover)"
+msgstr "证明器 (z0-openvm-prover)"
+
+#: ui/pages/settings.slint:279
+msgid "Prover"
+msgstr "证明器"
+
+#: ui/pages/settings.slint:282
+msgid "GUEST CONFIG (openvm.toml)"
+msgstr "来宾配置 (openvm.toml)"
+
+#: ui/pages/settings.slint:283
+msgid "Guest config"
+msgstr "来宾配置"
+
+#: ui/pages/settings.slint:286
+msgid "GUEST PROGRAM (.vmexe)"
+msgstr "来宾程序 (.vmexe)"
+
+#: ui/pages/settings.slint:287
+msgid "Guest program"
+msgstr "来宾程序"
+
+#: ui/pages/settings.slint:292
+msgid "Save prover"
+msgstr "保存证明器"
+
+#: ui/pages/settings.slint:304
+msgid "Proofs and view keys"
+msgstr "证明和查看密钥"
+
+#: ui/pages/settings.slint:308
+msgid "Check a payment proof"
+msgstr "验证付款证明"
+
+#: ui/pages/settings.slint:309
+msgid "Someone says they paid you, or a shop wants to see that your payment arrived? Paste the payment proof (z0pay1) and your node checks it against the chain. Make one for a payment you received with the shield button on Balance."
+msgstr "有人说已向您付款,或商店想确认您的付款已到账?粘贴付款证明 (z0pay1),您的节点会对照区块链验证。对收到的付款,可用余额页的盾牌按钮生成。"
+
+#: ui/pages/settings.slint:313
+msgid "Payment proof"
+msgstr "付款证明"
+
+#: ui/pages/settings.slint:327
+msgid "Check proof"
+msgstr "验证证明"
+
+#: ui/pages/settings.slint:339
+msgid "View key"
+msgstr "查看密钥"
+
+#: ui/pages/settings.slint:340
+msgid "Lets an accountant, an auditor or a watch-only wallet see your payments without being able to spend. Incoming shows what arrives. Full also shows what you spend (the exact balance)."
+msgstr "让会计、审计师或仅观察钱包查看您的付款而无法花费。\"仅收入\"显示收到的款项。\"完整\"还显示您花费的款项(精确余额)。"
+
+#: ui/pages/settings.slint:343
+msgid "View key level"
+msgstr "查看密钥级别"
+
+#: ui/pages/settings.slint:344
+msgid "Incoming only"
+msgstr "仅收入"
+
+#: ui/pages/settings.slint:344
+msgid "Full (incoming and spent)"
+msgstr "完整(收入和支出)"
+
+#: ui/pages/settings.slint:349
+msgid "SAVE AS"
+msgstr "另存为"
+
+#: ui/pages/settings.slint:350
+msgid "View key file"
+msgstr "查看密钥文件"
+
+#: ui/pages/settings.slint:352
+msgid "A view key reveals your whole payment history to whoever holds it. It can never spend, and it cannot be taken back: share it only with someone you trust."
+msgstr "查看密钥会向持有者披露您的全部付款记录。它无法花费,也无法收回:只分享给您信任的人。"
+
+#: ui/pages/settings.slint:358
+msgid "Passphrase to export the view key"
+msgstr "导出查看密钥所需口令"
+
+#: ui/pages/settings.slint:364
+msgid "Export view key"
+msgstr "导出查看密钥"
+
+#: ui/pages/settings.slint:380
+msgid "Preferences"
+msgstr "偏好设置"
+
+#: ui/pages/settings.slint:383
+msgid "No contacts saved yet."
+msgstr "尚未保存联系人。"
+
+#: ui/pages/settings.slint:383
+#, c-format
+msgid "{n} contact saved, encrypted next to the wallet file."
+msgid_plural "{n} contacts saved, encrypted next to the wallet file."
+msgstr[0] "已保存 {n} 位联系人,加密存放在钱包文件旁。"
+
+#: ui/pages/settings.slint:386
+msgid "Manage"
+msgstr "管理"
+
+#: ui/pages/settings.slint:392
+msgid "Create it with your first Z0. This burns a small registration fee once."
+msgstr "收到首笔 Z0 时创建。这会一次性销毁少量注册费。"
+
+#: ui/pages/settings.slint:396
+msgid "Create the short address automatically"
+msgstr "自动创建短地址"
+
+#: ui/pages/settings.slint:405
+msgid "System follows your operating system's light or dark mode."
+msgstr "\"系统\"跟随操作系统的浅色或深色模式。"
+
+#: ui/pages/settings.slint:419 ui/pages/settings.slint:433
+msgid "Language"
+msgstr "语言"
+
+#: ui/pages/settings.slint:420 ui/pages/settings.slint:433
+msgid "The recovery words stay in English."
+msgstr "恢复词仍为英文。"
+
+#: ui/pages/settings.slint:442
+msgid "System follows your operating system."
+msgstr "\"系统\"跟随操作系统。"
+
+#: ui/pages/settings.slint:456 ui/pages/welcome.slint:378 ui/pages/welcome.slint:457
+msgid "Wallet file"
+msgstr "钱包文件"
+
+#: ui/pages/settings.slint:471
+msgid "Only the passphrase-sealed keys are stored in it. Signing out closes the wallet. Open it again from Sign in."
+msgstr "其中仅保存口令密封的密钥。退出登录会关闭钱包。请从登录再次打开。"
+
+#: ui/pages/settings.slint:58
+#, c-format
+msgid "Saved in {}"
+msgstr "已保存于 {}"
+
+#: ui/pages/settings.slint:66
+msgid "Node"
+msgstr "节点"
+
+#: ui/pages/settings.slint:81
+msgid "Network"
+msgstr "网络"
+
+#: ui/pages/settings.slint:82
+msgid "The z0 main network."
+msgstr "z0 主网。"
+
+#: ui/pages/settings.slint:90
+msgid "How the wallet reaches the chain"
+msgstr "钱包如何连接区块链"
+
+#: ui/pages/settings.slint:91 src/platform/node.rs:466
+msgid "Built-in node"
+msgstr "内置节点"
+
+#: ui/pages/settings.slint:91
+msgid "Public nodes only"
+msgstr "仅公共节点"
+
+#: ui/pages/settings.slint:91
+msgid "Your own node"
+msgstr "自有节点"
+
+#: ui/pages/settings.slint:95
+msgid "The wallet runs its own z0 node in the background. Until it has synced, the public nodes serve you."
+msgstr "钱包在后台运行自己的 z0 节点。同步完成前由公共节点为您服务。"
+
+#: ui/pages/settings.slint:99
+msgid "Use the built-in node"
+msgstr "使用内置节点"
+
+#: ui/pages/stake.slint:105
+msgid "Staking on this network is not private"
+msgstr "此网络上的质押不具私密性"
+
+#: ui/pages/stake.slint:109
+msgid "Staking starts when your node has synced"
+msgstr "节点同步后开始质押"
+
+#: ui/pages/stake.slint:113
+msgid "Staking needs your own node"
+msgstr "质押需要自有节点"
+
+#: ui/pages/stake.slint:117
+msgid "Your node does not accept stakes"
+msgstr "您的节点不接受质押"
+
+#: ui/pages/stake.slint:124 ui/pages/stake.slint:136
+msgid "STAKED"
+msgstr "已质押"
+
+#: ui/pages/stake.slint:126 ui/pages/stake.slint:137
+msgid "UNBONDING"
+msgstr "解除中"
+
+#: ui/pages/stake.slint:128 ui/pages/stake.slint:141
+msgid "CLAIMED"
+msgstr "已领取"
+
+#: ui/pages/stake.slint:130 ui/pages/stake.slint:142
+msgid "PER EPOCH"
+msgstr "每周期"
+
+#: ui/pages/stake.slint:151 src/model.rs:500
+#, c-format
+msgid "Epoch {}"
+msgstr "周期 {}"
+
+#: ui/pages/stake.slint:163
+msgid "New stake"
+msgstr "新质押"
+
+#: ui/pages/stake.slint:247
+#, c-format
+msgid "Resume {n} bond"
+msgid_plural "Resume {n} bonds"
+msgstr[0] "恢复 {n} 个质押单"
+
+#: ui/pages/stake.slint:270 ui/pages/stake.slint:274
+msgid "Auto attest"
+msgstr "自动见证"
+
+#: ui/pages/stake.slint:28
+#, c-format
+msgid "Bond {0}, {1} {2}, {3}"
+msgstr "质押单 {0},{1} {2},{3}"
+
+#: ui/pages/stake.slint:299
+msgid "Turn on"
+msgstr "开启"
+
+#: ui/pages/stake.slint:317
+msgid "Your stakes"
+msgstr "您的质押"
+
+#: ui/pages/stake.slint:323
+msgid "No stakes yet"
+msgstr "暂无质押"
+
+#: ui/pages/stake.slint:344
+msgid "Withdraw bond #"
+msgstr "提取质押单 #"
+
+#: ui/pages/stake.slint:344
+msgid "Unstake bond #"
+msgstr "取消质押单 #"
+
+#: ui/pages/stake.slint:375
+msgid "Claims"
+msgstr "领取"
+
+#: ui/pages/stake.slint:382
+msgid "No claims yet"
+msgstr "暂无领取"
+
+#: ui/pages/stake.slint:391
+msgid "EPOCH"
+msgstr "周期"
+
+#: ui/pages/stake.slint:392
+msgid "BOND"
+msgstr "质押单"
+
+#: ui/pages/stake.slint:394
+msgid "STATUS"
+msgstr "状态"
+
+#: ui/pages/stake.slint:412 src/format.rs:150
+msgid "Mature"
+msgstr "已成熟"
+
+#: ui/pages/stake.slint:57 ui/pages/stake.slint:349
+msgid "Unstake"
+msgstr "取消质押"
+
+#: ui/pages/stake.slint:61 ui/pages/stake.slint:349
+msgid "Withdraw"
+msgstr "提取"
+
+#: ui/pages/welcome.slint:160
+msgid "That did not work"
+msgstr "未成功"
+
+#: ui/pages/welcome.slint:198
+msgid "Private\npost-quantum cash."
+msgstr "私密\n抗量子现金。"
+
+#: ui/pages/welcome.slint:207 ui/pages/welcome.slint:275
+msgid "Your keys stay on this computer, sealed with your passphrase."
+msgstr "您的密钥留在此电脑上,以口令密封。"
+
+#: ui/pages/welcome.slint:213
+msgid "Private payments"
+msgstr "私密付款"
+
+#: ui/pages/welcome.slint:213
+msgid "Payment amounts, senders and recipients are encrypted. The chain sees commitments and fees."
+msgstr "付款金额、发送方和接收方均已加密。链上只能看到承诺和手续费。"
+
+#: ui/pages/welcome.slint:214
+msgid "Post-quantum keys"
+msgstr "抗量子密钥"
+
+#: ui/pages/welcome.slint:214
+msgid "ML-KEM-1024 and ML-DSA-87: built for the era after quantum computers."
+msgstr "ML-KEM-1024 和 ML-DSA-87:为量子计算机时代而建。"
+
+#: ui/pages/welcome.slint:215
+msgid "Your node, your keys"
+msgstr "您的节点,您的密钥"
+
+#: ui/pages/welcome.slint:215
+msgid "The wallet runs its own node. No server sees your balance."
+msgstr "钱包运行自己的节点。没有服务器能看到您的余额。"
+
+#: ui/pages/welcome.slint:222
+msgid "Get started"
+msgstr "开始使用"
+
+#: ui/pages/welcome.slint:226 ui/pages/welcome.slint:282 ui/pages/welcome.slint:325
+msgid "Create a new wallet"
+msgstr "创建新钱包"
+
+#: ui/pages/welcome.slint:227 ui/pages/welcome.slint:283
+msgid "Fresh post-quantum keys and a 24-word recovery phrase."
+msgstr "全新的抗量子密钥和 24 词恢复短语。"
+
+#: ui/pages/welcome.slint:232 ui/pages/welcome.slint:288 ui/pages/welcome.slint:484
+msgid "Sign in"
+msgstr "登录"
+
+#: ui/pages/welcome.slint:233
+msgid "Open a wallet file on this computer with its passphrase."
+msgstr "用口令打开此电脑上的钱包文件。"
+
+#: ui/pages/welcome.slint:238 ui/pages/welcome.slint:294 ui/pages/welcome.slint:507
+msgid "Restore from 24 words"
+msgstr "用 24 个词恢复"
+
+#: ui/pages/welcome.slint:239 ui/pages/welcome.slint:295
+msgid "Your written recovery phrase."
+msgstr "您抄写的恢复短语。"
+
+#: ui/pages/welcome.slint:244 ui/pages/welcome.slint:300 ui/pages/welcome.slint:583
+msgid "Restore from backup files"
+msgstr "从备份文件恢复"
+
+#: ui/pages/welcome.slint:245
+msgid "A backup file plus its recovery key file."
+msgstr "备份文件及其恢复密钥文件。"
+
+#: ui/pages/welcome.slint:265
+msgid "Private post-quantum cash."
+msgstr "私密抗量子现金。"
+
+#: ui/pages/welcome.slint:289
+msgid "Open a wallet file with its passphrase."
+msgstr "用口令打开钱包文件。"
+
+#: ui/pages/welcome.slint:301
+msgid "Backup file plus recovery key file."
+msgstr "备份文件加恢复密钥文件。"
+
+#: ui/pages/welcome.slint:326
+msgid "Two minutes. You will write down 24 words at the end."
+msgstr "两分钟。最后您将抄写 24 个词。"
+
+#: ui/pages/welcome.slint:347
+msgid "It seals the keys on this computer. At least 8 characters. A long phrase of several words is best."
+msgstr "用于密封此电脑上的密钥。至少 8 个字符。建议使用由多个词组成的长口令。"
+
+#: ui/pages/welcome.slint:361 ui/pages/welcome.slint:543 ui/pages/welcome.slint:611
+msgid "CONFIRM PASSPHRASE"
+msgstr "确认口令"
+
+#: ui/pages/welcome.slint:362 ui/pages/welcome.slint:544 ui/pages/welcome.slint:612
+msgid "The passphrases do not match."
+msgstr "两次口令不一致。"
+
+#: ui/pages/welcome.slint:363
+msgid "Passphrases match."
+msgstr "口令一致。"
+
+#: ui/pages/welcome.slint:367 ui/pages/welcome.slint:545 ui/pages/welcome.slint:613
+msgid "Confirm passphrase"
+msgstr "确认口令"
+
+#: ui/pages/welcome.slint:375 ui/pages/welcome.slint:456
+msgid "WALLET FILE"
+msgstr "钱包文件"
+
+#: ui/pages/welcome.slint:383
+msgid "A forgotten passphrase cannot be recovered. The 24 words and the backup files restore the wallet with a new one."
+msgstr "忘记的口令无法找回。24 个词和备份文件可用新口令恢复钱包。"
+
+#: ui/pages/welcome.slint:388
+msgid "Continue"
+msgstr "继续"
+
+#: ui/pages/welcome.slint:399
+msgid "Also write the backup and recovery key files now (recommended)"
+msgstr "同时写入备份和恢复密钥文件(推荐)"
+
+#: ui/pages/welcome.slint:415
+msgid "Move both files offline (USB stick, paper) and keep them in different places. Anyone with both can take the wallet."
+msgstr "将两个文件离线保存(U 盘、纸张)并分开存放。同时持有两者的人可取走钱包。"
+
+#: ui/pages/welcome.slint:418
+msgid "You can export the backup files later from Settings. The 24 words alone also restore the wallet."
+msgstr "您以后可在设置中导出备份文件。仅凭 24 个词也可恢复钱包。"
+
+#: ui/pages/welcome.slint:425
+msgid "Create wallet"
+msgstr "创建钱包"
+
+#: ui/pages/welcome.slint:448
+msgid "Welcome back"
+msgstr "欢迎回来"
+
+#: ui/pages/welcome.slint:449
+msgid "Open your wallet file with its passphrase."
+msgstr "用口令打开您的钱包文件。"
+
+#: ui/pages/welcome.slint:461
+msgid "Checked and then forgotten: balances and sync need no keys."
+msgstr "校验后即丢弃:余额和同步无需密钥。"
+
+#: ui/pages/welcome.slint:481
+msgid "Forgot it? Restore from 24 words"
+msgstr "忘记了?用 24 个词恢复"
+
+#: ui/pages/welcome.slint:508
+msgid "Type the recovery phrase you wrote down, then choose a new passphrase."
+msgstr "输入您抄写的恢复短语,然后选择新口令。"
+
+#: ui/pages/welcome.slint:515
+msgid "RECOVERY PHRASE"
+msgstr "恢复短语"
+
+#: ui/pages/welcome.slint:516
+msgid "The 24 words in order, separated by spaces. Anyone who sees them can spend the wallet: type them only here."
+msgstr "按顺序输入 24 个词,以空格分隔。看到它们的人都能花费此钱包:只在此处输入。"
+
+#: ui/pages/welcome.slint:520
+msgid "word1 word2 word3"
+msgstr "word1 word2 word3"
+
+#: ui/pages/welcome.slint:526
+msgid "START SCANNING AT HEIGHT (OPTIONAL)"
+msgstr "起始扫描高度(可选)"
+
+#: ui/pages/welcome.slint:527
+msgid "Empty or 0 scans the whole chain. A later height is faster if you know when the wallet was made."
+msgstr "留空或 0 将扫描整条链。若知道钱包创建时间,较晚的高度更快。"
+
+#: ui/pages/welcome.slint:528
+msgid "Start height"
+msgstr "起始高度"
+
+#: ui/pages/welcome.slint:535 ui/pages/welcome.slint:603
+msgid "NEW PASSPHRASE"
+msgstr "新口令"
+
+#: ui/pages/welcome.slint:536 ui/pages/welcome.slint:604
+msgid "New passphrase"
+msgstr "新口令"
+
+#: ui/pages/welcome.slint:548 ui/pages/welcome.slint:616
+msgid "NEW WALLET FILE"
+msgstr "新钱包文件"
+
+#: ui/pages/welcome.slint:549 ui/pages/welcome.slint:617 src/platform/dialogs.rs:42
+msgid "New wallet file"
+msgstr "新钱包文件"
+
+#: ui/pages/welcome.slint:557 ui/pages/welcome.slint:625
+msgid "Restore wallet"
+msgstr "恢复钱包"
+
+#: ui/pages/welcome.slint:584
+msgid "The backup file and its recovery key file, then a new passphrase."
+msgstr "备份文件及其恢复密钥文件,然后设置新口令。"
+
+#: ui/state.slint:156
+msgid "Z0"
+msgstr "Z0"
+
+#: ui/state.slint:182
+msgid "Preparing uses a 0.004 Z0 fee"
+msgstr "准备需 0.004 Z0 手续费"
+
+#: ui/state.slint:192
+msgid "about 20 minutes"
+msgstr "约 20 分钟"
+
+#: ui/state.slint:206 src/model.rs:1015
+msgid "Connecting"
+msgstr "连接中"
+
+#: ui/state.slint:208 src/model.rs:1038
+msgid "Not synced yet"
+msgstr "尚未同步"
+
+#: ui/state.slint:216
+msgid "Waiting for the node"
+msgstr "等待节点"

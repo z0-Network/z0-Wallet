@@ -1,0 +1,2634 @@
+# z0 Wallet display text: Vietnamese.
+msgid ""
+msgstr ""
+"Project-Id-Version: z0 Wallet\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/format.rs
+msgid "less than an hour"
+msgstr "dưới một giờ"
+
+#: src/format.rs
+msgid "about an hour"
+msgstr "khoảng một giờ"
+
+#: src/format.rs
+#, c-format
+msgid "about {} hours"
+msgstr "khoảng {} giờ"
+
+#: src/format.rs
+msgid "a day"
+msgstr "một ngày"
+
+#: src/format.rs
+#, c-format
+msgid "about {} days"
+msgstr "khoảng {} ngày"
+
+#: src/format.rs
+msgid "about a week"
+msgstr "khoảng một tuần"
+
+#: src/format.rs
+msgid "just now"
+msgstr "vừa xong"
+
+#: src/format.rs
+msgid "a few seconds"
+msgstr "vài giây"
+
+#: src/format.rs
+msgid "about 1 minute"
+msgstr "khoảng 1 phút"
+
+#: src/format.rs
+msgid "about 20 minutes and 4 GB of memory"
+msgstr "khoảng 20 phút và 4 GB bộ nhớ"
+
+#: src/format.rs
+#, c-format
+msgid "spendable at block {} (about {})"
+msgstr "có thể chi ở khối {} ({})"
+
+#: src/format.rs
+msgid "no active bond this epoch"
+msgstr "không có bond hoạt động trong epoch này"
+
+#: src/format.rs
+#, c-format
+msgid "restore barrier: epoch {} is skipped"
+msgstr "rào khôi phục: bỏ qua epoch {}"
+
+#: src/format.rs:123
+msgid "Miner"
+msgstr "Thợ đào"
+
+#: src/format.rs:126
+msgid "Payment"
+msgstr "Thanh toán"
+
+#: src/format.rs:127
+msgid "Founder"
+msgstr "Người sáng lập"
+
+#: src/format.rs:128
+msgid "Launch reserve"
+msgstr "Quỹ khởi động"
+
+#: src/format.rs:152
+msgid "Immature, 1 block left"
+msgstr "Chưa chín, còn 1 khối"
+
+#: src/format.rs:154
+#, c-format
+msgid "Immature, {} blocks left"
+msgstr "Chưa chín, còn {} khối"
+
+#: src/format.rs:163
+#, c-format
+msgid "{} s ago"
+msgstr "{} giây trước"
+
+#: src/format.rs:164
+#, c-format
+msgid "{} min ago"
+msgstr "{} phút trước"
+
+#: src/format.rs:165
+#, c-format
+msgid "{} h ago"
+msgstr "{} giờ trước"
+
+#: src/format.rs:166
+#, c-format
+msgid "{} d ago"
+msgstr "{} ngày trước"
+
+#: src/format.rs:185
+msgid "Too short (at least 8 characters)"
+msgstr "Quá ngắn (ít nhất 8 ký tự)"
+
+#: src/format.rs:215
+msgid "Weak: use a longer passphrase"
+msgstr "Yếu: dùng cụm dài hơn"
+
+#: src/format.rs:216
+msgid "Fair"
+msgstr "Khá"
+
+#: src/format.rs:217
+msgid "Good"
+msgstr "Tốt"
+
+#: src/format.rs:218
+msgid "Strong"
+msgstr "Mạnh"
+
+#: src/format.rs:227
+#, c-format
+msgid "The passphrase must be at least {} bytes."
+msgstr "Cụm mật khẩu phải dài ít nhất {} byte."
+
+#: src/format.rs:230
+msgid "The two passphrases do not match."
+msgstr "Hai cụm mật khẩu không khớp."
+
+#: src/main.rs:1069
+msgid "Exporting the view key"
+msgstr "Đang xuất view key"
+
+#: src/main.rs:488
+msgid "Payment sent."
+msgstr "Đã gửi thanh toán."
+
+#: src/main.rs:524
+msgid "Payment proof copied. It shows this one payment (amount, address, block) and nothing else. Anyone can check it in their wallet."
+msgstr "Đã sao chép bằng chứng thanh toán. Nó chỉ cho thấy thanh toán này (số tiền, địa chỉ, khối). Ai cũng có thể kiểm tra trong ví của họ."
+
+#: src/main.rs:526
+#, c-format
+msgid "No payment proof: {}"
+msgstr "Không có bằng chứng thanh toán: {}"
+
+#: src/main.rs:733
+msgid "Choose where to save the wallet file."
+msgstr "Chọn nơi lưu tệp ví."
+
+#: src/main.rs:737
+msgid "Creating the wallet and sealing its keys (Argon2id)"
+msgstr "Đang tạo ví và niêm phong khóa (Argon2id)"
+
+#: src/main.rs:745 src/main.rs:795
+msgid "Checking the passphrase"
+msgstr "Đang kiểm tra cụm mật khẩu"
+
+#: src/main.rs:757
+msgid "Restoring the wallet and sealing its keys (Argon2id)"
+msgstr "Đang khôi phục ví và niêm phong khóa (Argon2id)"
+
+#: src/main.rs:775
+msgid "The start height must be a whole number (or empty)."
+msgstr "Độ cao bắt đầu phải là số nguyên (hoặc để trống)."
+
+#: src/main.rs:780
+msgid "Deriving the keys from the 24 words and sealing them (Argon2id)"
+msgstr "Đang dẫn xuất khóa từ 24 từ và niêm phong (Argon2id)"
+
+#: src/main.rs:823
+msgid "Could not copy the words. Write them down instead."
+msgstr "Không sao chép được các từ. Hãy ghi ra giấy."
+
+#: src/main.rs:826 src/main.rs:832
+msgid "Words copied. The clipboard is cleared in one minute."
+msgstr "Đã sao chép các từ. Bộ nhớ tạm sẽ xóa sau một phút."
+
+#: src/main.rs:847
+msgid "Copied to the clipboard."
+msgstr "Đã sao chép vào bộ nhớ tạm."
+
+#: src/main.rs:856
+msgid "Exporting the backup"
+msgstr "Đang xuất sao lưu"
+
+#: src/main.rs:880
+msgid "Add at least one public node."
+msgstr "Thêm ít nhất một node công cộng."
+
+#: src/main.rs:975
+msgid "Deriving a new address"
+msgstr "Đang dẫn xuất địa chỉ mới"
+
+#: src/model.rs
+msgid "final"
+msgstr "đã chốt"
+
+#: src/model.rs
+msgid "not final yet"
+msgstr "chưa chốt"
+
+#: src/model.rs
+#, c-format
+msgid "attested bond #{} for epoch {} (claim {} {})"
+msgstr "bond #{} đã xác thực cho epoch {} (nhận {} {})"
+
+#: src/model.rs
+#, c-format
+msgid "bond #{} attests at height {} (random time in the window)"
+msgstr "bond #{} xác thực ở độ cao {} (thời điểm ngẫu nhiên trong cửa sổ)"
+
+#: src/model.rs
+msgid "Low"
+msgstr "Thấp"
+
+#: src/model.rs
+msgid "Normal"
+msgstr "Bình thường"
+
+#: src/model.rs
+msgid "High"
+msgstr "Cao"
+
+#: src/model.rs:1002
+msgid "Public nodes not reachable"
+msgstr "Không truy cập được node công cộng"
+
+#: src/model.rs:1003
+msgid "Node offline: z0d is not reachable"
+msgstr "Node ngoại tuyến: không truy cập được z0d"
+
+#: src/model.rs:1004
+msgid "Node refused the RPC token"
+msgstr "Node từ chối token RPC"
+
+#: src/model.rs:1005
+msgid "No RPC token: check the token file in Settings"
+msgstr "Không có token RPC: kiểm tra tệp token trong Cài đặt"
+
+#: src/model.rs:1006
+msgid "Node syncing, balance kept"
+msgstr "Node đang đồng bộ, giữ nguyên số dư"
+
+#: src/model.rs:1007
+#, c-format
+msgid "Wrong network: node serves {}"
+msgstr "Sai mạng: node phục vụ {}"
+
+#: src/model.rs:1008
+#, c-format
+msgid "Node error: {}"
+msgstr "Lỗi node: {}"
+
+#: src/model.rs:1016
+#, c-format
+msgid "Online, {}, height {}"
+msgstr "Trực tuyến, {}, độ cao {}"
+
+#: src/model.rs:1040
+#, c-format
+msgid "Up to date at height {}"
+msgstr "Đã cập nhật ở độ cao {}"
+
+#: src/model.rs:1042
+#, c-format
+msgid "Synced to height {}"
+msgstr "Đã đồng bộ đến độ cao {}"
+
+#: src/model.rs:1051
+#, c-format
+msgid "Sync failed: {}"
+msgstr "Đồng bộ thất bại: {}"
+
+#: src/model.rs:140
+msgid "Sent"
+msgstr "Đã gửi"
+
+#: src/model.rs:166 src/model.rs:185
+#, c-format
+msgid "Spendable at block {}"
+msgstr "Chi được ở khối {}"
+
+#: src/model.rs:190
+#, c-format
+msgid "{} blocks, {}"
+msgstr "{} khối, {}"
+
+#: src/model.rs:221
+msgid "Primary address"
+msgstr "Địa chỉ chính"
+
+#: src/model.rs:224
+#, c-format
+msgid "Address #{}"
+msgstr "Địa chỉ #{}"
+
+#: src/model.rs:247
+#, c-format
+msgid "Confirming, {}"
+msgstr "Đang xác nhận, {}"
+
+#: src/model.rs:306
+#, c-format
+msgid "Auto attest: {}"
+msgstr "Tự chứng thực: {}"
+
+#: src/model.rs:308
+#, c-format
+msgid "Checked at height {}"
+msgstr "Đã kiểm tra ở độ cao {}"
+
+#: src/model.rs:405
+#, c-format
+msgid "~{} min"
+msgstr "~{} phút"
+
+#: src/model.rs:407
+#, c-format
+msgid "~{} h {} min"
+msgstr "~{} giờ {} phút"
+
+#: src/model.rs:409
+#, c-format
+msgid "~{} days"
+msgstr "~{} ngày"
+
+#: src/model.rs:428
+#, c-format
+msgid "Attestation window open, closes at height {} (in {} blocks, {})"
+msgstr "Cửa sổ chứng thực đang mở, đóng ở độ cao {} (sau {} khối, {})"
+
+#: src/model.rs:431
+#, c-format
+msgid "Next attestation window opens at height {} (in {} blocks, {})"
+msgstr "Cửa sổ chứng thực kế tiếp mở ở độ cao {} (sau {} khối, {})"
+
+#: src/model.rs:433
+msgid "No attestation window (epoch 0)"
+msgstr "Không có cửa sổ chứng thực (epoch 0)"
+
+#: src/model.rs:459
+#, c-format
+msgid "{} left"
+msgstr "Còn {}"
+
+#: src/model.rs:463 src/worker.rs:730
+msgid "Starting"
+msgstr "Đang bắt đầu"
+
+#: src/model.rs:464
+msgid "Active"
+msgstr "Hoạt động"
+
+#: src/model.rs:465
+msgid "Unbonding"
+msgstr "Unbonding"
+
+#: src/model.rs:466
+msgid "Withdrawable"
+msgstr "Có thể rút"
+
+#: src/model.rs:467
+msgid "Withdrawing"
+msgstr "Đang rút"
+
+#: src/model.rs:468
+msgid "Withdrawn"
+msgstr "Đã rút"
+
+#: src/model.rs:469
+msgid "Slashed"
+msgstr "Bị slash"
+
+#: src/model.rs:470
+msgid "Removed from staking"
+msgstr "Đã loại khỏi staking"
+
+#: src/model.rs:478
+#, c-format
+msgid "Earns from epoch {}"
+msgstr "Sinh lời từ epoch {}"
+
+#: src/model.rs:483
+#, c-format
+msgid "{} claims, {} {}"
+msgstr "{} claim, {} {}"
+
+#: src/model.rs:501
+#, c-format
+msgid "Bond #{}"
+msgstr "Bond #{}"
+
+#: src/model.rs:548
+msgid "Enter a number such as 250"
+msgstr "Nhập một số như 250"
+
+#: src/model.rs:556
+#, c-format
+msgid "{} {} in 1 bond"
+msgstr "{} {} trong 1 bond"
+
+#: src/model.rs:557
+#, c-format
+msgid "{} {} in 1 bond, {} {} stays liquid"
+msgstr "{} {} trong 1 bond, {} {} còn tự do"
+
+#: src/model.rs:558
+#, c-format
+msgid "{} {} in {} bonds"
+msgstr "{} {} trong {} bond"
+
+#: src/model.rs:559
+#, c-format
+msgid "{} {} in {} bonds, {} {} stays liquid"
+msgstr "{} {} trong {} bond, {} {} còn tự do"
+
+#: src/model.rs:563
+#, c-format
+msgid "Minimum {} {}"
+msgstr "Tối thiểu {} {}"
+
+#: src/model.rs:581
+#, c-format
+msgid "Epoch {}, bond #{}, {}{}"
+msgstr "Epoch {}, bond #{}, {}{}"
+
+#: src/model.rs:630
+msgid "Building the payment and checking it with your node"
+msgstr "Đang dựng thanh toán và kiểm tra với node của bạn"
+
+#: src/model.rs:631
+#, c-format
+msgid "Merging notes for the exact note. {}"
+msgstr "Đang gộp note để có note chính xác. {}"
+
+#: src/model.rs:633
+#, c-format
+msgid "Proving the payment: {}m{}s elapsed (about {}%). You can keep using the wallet."
+msgstr "Đang chứng minh thanh toán: đã {} phút {} giây (khoảng {}%). Bạn có thể tiếp tục dùng ví."
+
+#: src/model.rs:637
+msgid "Submitting the proven payment to your node"
+msgstr "Đang nộp thanh toán đã chứng minh cho node của bạn"
+
+#: src/model.rs:639
+#, c-format
+msgid "Payment {} submitted after {}m{}s of proving. It can be mined until height {}. The sent note is locked until then."
+msgstr "Thanh toán {} đã nộp sau {} phút {} giây chứng minh. Có thể được đào đến độ cao {}. Note đã gửi bị khóa đến lúc đó."
+
+#: src/model.rs:646
+#, c-format
+msgid "Queued, sends at block {}. Your change is confirming; the wallet builds, proves and submits the payment then, also after a restart once you sign in."
+msgstr "Đang chờ, gửi ở khối {}. Tiền thối của bạn đang xác nhận; khi đó ví dựng, chứng minh và nộp thanh toán, cả sau khi khởi động lại và đăng nhập."
+
+#: src/model.rs:650
+#, c-format
+msgid "Payment {} was sent and the node did not confirm it. It stays pending until it is mined or height {} passes. Do not send it again before then."
+msgstr "Thanh toán {} đã gửi và node chưa xác nhận. Nó vẫn chờ đến khi được đào hoặc qua độ cao {}. Đừng gửi lại trước đó."
+
+#: src/model.rs:654
+msgid "Payment cancelled. Nothing was submitted."
+msgstr "Đã hủy thanh toán. Không có gì được nộp."
+
+#: src/model.rs:655
+#, c-format
+msgid "Payment failed: {}"
+msgstr "Thanh toán thất bại: {}"
+
+#: src/model.rs:693
+#, c-format
+msgid "Contact {}, {}"
+msgstr "Liên hệ {}, {}"
+
+#: src/model.rs:698
+#, c-format
+msgid "Short address {}, your node resolves it"
+msgstr "Địa chỉ ngắn {}, node của bạn phân giải"
+
+#: src/model.rs:699
+#, c-format
+msgid "Short address: {}"
+msgstr "Địa chỉ ngắn: {}"
+
+#: src/model.rs:756
+#, c-format
+msgid "Preparing uses a {} {} fee"
+msgstr "Chuẩn bị tốn phí {} {}"
+
+#: src/model.rs:765
+msgid "No fee"
+msgstr "Không phí"
+
+#: src/model.rs:768
+msgid "Free"
+msgstr "Miễn phí"
+
+#: src/model.rs:787
+msgid "Enter an amount above zero."
+msgstr "Nhập số tiền lớn hơn không."
+
+#: src/model.rs:789
+msgid "Enter a number such as 12.5 (up to 8 decimals)."
+msgstr "Nhập một số như 12.5 (tối đa 8 chữ số thập phân)."
+
+#: src/model.rs:794
+#, c-format
+msgid "{} {}. Queued, sends at block {}"
+msgstr "{} {}. Đang chờ, gửi ở khối {}"
+
+#: src/model.rs:795
+#, c-format
+msgid "Nothing is spendable yet: rewards mature {} after their block."
+msgstr "Chưa có gì để chi: thưởng chín sau {} kể từ khối của chúng."
+
+#: src/model.rs:796
+#, c-format
+msgid "Above what one payment can spend now ({} {})."
+msgstr "Vượt mức một thanh toán có thể chi hiện nay ({} {})."
+
+#: src/model.rs:829
+#, c-format
+msgid "{} {}. Small notes are merged first, which takes a few blocks"
+msgstr "{} {}. Note nhỏ được gộp trước, mất vài khối"
+
+#: src/model.rs:830
+#, c-format
+msgid "Above what this wallet can send now ({} {})."
+msgstr "Vượt mức ví này có thể gửi hiện nay ({} {})."
+
+#: src/model.rs:865
+msgid "Sending needs a payment prover on this computer. Release builds include one. A development build points at it here."
+msgstr "Gửi cần prover thanh toán trên máy này. Bản phát hành đã kèm sẵn. Bản phát triển trỏ tới nó tại đây."
+
+#: src/model.rs:874 src/worker.rs:1425
+msgid "OpenVM prover"
+msgstr "Prover OpenVM"
+
+#: src/model.rs:875
+msgid "Files found. The node accepts only proofs of the pinned program."
+msgstr "Đã tìm thấy tệp. Node chỉ nhận bằng chứng của chương trình đã ghim."
+
+#: src/model.rs:882 src/worker.rs:1441
+msgid "Fast prover, graphics card"
+msgstr "Prover nhanh, card đồ họa"
+
+#: src/model.rs:882 src/worker.rs:1441
+msgid "Fast prover, processor"
+msgstr "Prover nhanh, bộ xử lý"
+
+#: src/model.rs:884
+msgid "Ready. Its keys match the ones your node pins."
+msgstr "Sẵn sàng. Khóa của nó khớp với khóa node của bạn ghim."
+
+#: src/model.rs:886
+#, c-format
+msgid "Ready. Its keys are compared with your node before each payment (not reachable now: {})."
+msgstr "Sẵn sàng. Khóa của nó được đối chiếu với node trước mỗi thanh toán (hiện không truy cập được: {})."
+
+#: src/model.rs:899
+#, c-format
+msgid "Valid: {} {} to {} in block {} ({}, {})."
+msgstr "Hợp lệ: {} {} đến {} ở khối {} ({}, {})."
+
+#: src/model.rs:904
+#, c-format
+msgid "{} confirmations"
+msgstr "{} xác nhận"
+
+#: src/model.rs:955
+msgid "The amount must be above zero, or empty to let the payer choose."
+msgstr "Số tiền phải lớn hơn không, hoặc để trống cho người trả tự chọn."
+
+#: src/model.rs:957
+msgid "Enter the amount as a number such as 12.5 (up to 8 decimals)."
+msgstr "Nhập số tiền dạng số như 12.5 (tối đa 8 chữ số thập phân)."
+
+#: src/network.rs:47
+msgid "Zero-knowledge proofs, 128-bit security target in the Johnson regime.\nFormat fork-pq128-zk-m5pre-k2-list4."
+msgstr "Bằng chứng không tiết lộ, mục tiêu bảo mật 128 bit theo chế độ Johnson.\nĐịnh dạng fork-pq128-zk-m5pre-k2-list4."
+
+#: src/network.rs:78
+msgid "Test network"
+msgstr "Mạng thử nghiệm"
+
+#: src/network.rs:78
+msgid "Coins on the test network have no value. Use them to try things out."
+msgstr "Tiền xu trên mạng thử nghiệm không có giá trị. Dùng để thử."
+
+#: src/network.rs:79
+msgid "Developer network"
+msgstr "Mạng phát triển"
+
+#: src/network.rs:79
+#, c-format
+msgid "Network {}, for development only. Coins have no value."
+msgstr "Mạng {}, chỉ để phát triển. Tiền xu không có giá trị."
+
+#: src/network.rs:83
+#, c-format
+msgid "{} addresses work only on {}. A main-network address starts with z01, so a payment can never cross networks by mistake."
+msgstr "Địa chỉ {} chỉ dùng trên {}. Địa chỉ mạng chính bắt đầu bằng z01, nên thanh toán không thể nhầm sang mạng khác."
+
+#: src/platform/node.rs:133
+msgid "Attach to a running z0d"
+msgstr "Gắn vào z0d đang chạy"
+
+#: src/platform/node.rs:442
+msgid "Node starting"
+msgstr "Node đang khởi động"
+
+#: src/platform/node.rs:450
+msgid "Node syncing"
+msgstr "Node đang đồng bộ"
+
+#: src/platform/node.rs:458
+#, c-format
+msgid "Node syncing {}%"
+msgstr "Node đang đồng bộ {}%"
+
+#: src/settings.rs:140
+#, c-format
+msgid "Could not read settings ({}). Using defaults."
+msgstr "Không đọc được cài đặt ({}). Dùng mặc định."
+
+#: src/settings.rs:155
+#, c-format
+msgid "Settings file is damaged ({}). Using defaults."
+msgstr "Tệp cài đặt bị hỏng ({}). Dùng mặc định."
+
+#: src/settings.rs:172
+msgid "Enter the node's RPC URL, for example http://127.0.0.1:9930."
+msgstr "Nhập RPC URL của node, ví dụ http://127.0.0.1:9930."
+
+#: src/settings.rs:175
+msgid "The node URL must not contain spaces."
+msgstr "URL node không được chứa dấu cách."
+
+#: src/settings.rs:179
+msgid "The node URL must start with http:// or https://."
+msgstr "URL node phải bắt đầu bằng http:// hoặc https://."
+
+#: src/settings.rs:208
+msgid "This node is not on this computer and the connection is not encrypted: the RPC token travels in clear. Prefer a local z0d."
+msgstr "Node này không ở máy này và kết nối không được mã hóa: token RPC đi dạng rõ. Nên dùng z0d cục bộ."
+
+#: src/settings.rs:210
+msgid "This node is not on this computer. The wallet trusts its node for block validity. Use a node you run."
+msgstr "Node này không ở máy này. Ví tin node về tính hợp lệ của khối. Hãy dùng node bạn tự chạy."
+
+#: src/tray.rs:6
+msgid "Open z0 Wallet"
+msgstr "Mở ví z0"
+
+#: src/worker.rs:1184
+msgid "The merged notes are final: building the payment."
+msgstr "Các note đã gộp đã hoàn tất: đang dựng thanh toán."
+
+#: src/worker.rs:1195
+msgid "Merging small notes first: several payment proofs, then the exact note."
+msgstr "Gộp note nhỏ trước: vài bằng chứng thanh toán, rồi note chính xác."
+
+#: src/worker.rs:1429 src/worker.rs:1433
+msgid "Fast prover"
+msgstr "Prover nhanh"
+
+#: src/worker.rs:1510
+#, c-format
+msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
+msgstr "Đã khôi phục ví từ cụm khôi phục.{} Đăng nhập lại sẽ tìm thấy thanh toán của nó."
+
+#: src/worker.rs:1541
+msgid "Signed in."
+msgstr "Đã đăng nhập."
+
+#: src/worker.rs:1541
+#, c-format
+msgid "Signed in. {}."
+msgstr "Đã đăng nhập. {}."
+
+#: src/worker.rs:1559
+#, c-format
+msgid "Backup written to {} and recovery key to {}. Store them offline, in different places."
+msgstr "Đã ghi sao lưu vào {} và khóa khôi phục vào {}. Cất ngoại tuyến, ở các nơi khác nhau."
+
+#: src/worker.rs:1567 src/worker.rs:1582
+msgid "Settings saved."
+msgstr "Đã lưu cài đặt."
+
+#: src/worker.rs:1587
+msgid "Contact added."
+msgstr "Đã thêm liên hệ."
+
+#: src/worker.rs:1591
+msgid "Contact saved."
+msgstr "Đã lưu liên hệ."
+
+#: src/worker.rs:1595
+#, c-format
+msgid "Deleted {}."
+msgstr "Đã xóa {}."
+
+#: src/worker.rs:1616
+#, c-format
+msgid "New address #{} ready. Payments to it arrive in this wallet."
+msgstr "Địa chỉ mới #{} đã sẵn sàng. Thanh toán đến nó vào ví này."
+
+#: src/worker.rs:1644
+msgid "Prover saved. Send is available."
+msgstr "Đã lưu prover. Có thể Gửi."
+
+#: src/worker.rs:1714
+msgid "Auto attest is off."
+msgstr "Đã tắt tự chứng thực."
+
+#: src/worker.rs:1732
+msgid "The mainnet address needs the payment prover. Set it up in Settings first"
+msgstr "Địa chỉ mainnet cần prover thanh toán. Hãy thiết lập trong Cài đặt trước"
+
+#: src/worker.rs:1747
+#, c-format
+msgid "Not a valid payment: {}"
+msgstr "Thanh toán không hợp lệ: {}"
+
+#: src/worker.rs:1764
+#, c-format
+msgid "{} view key saved to {}. It shows your payment history to whoever holds it. It can never spend."
+msgstr "Đã lưu view key {} vào {}. Nó cho người giữ thấy lịch sử thanh toán của bạn. Nó không bao giờ chi tiêu được."
+
+#: src/worker.rs:1765
+msgid "Full"
+msgstr "Đầy đủ"
+
+#: src/worker.rs:1765
+msgid "Incoming"
+msgstr "Tiền vào"
+
+#: src/worker.rs:1808
+msgid "This network needs the payment prover to make a wallet. Set it up in Settings first"
+msgstr "Mạng này cần prover thanh toán để tạo ví. Hãy thiết lập trong Cài đặt trước"
+
+#: src/worker.rs:1836
+msgid "Wallet created. Export a backup from Settings and store it offline."
+msgstr "Đã tạo ví. Xuất sao lưu từ Cài đặt và cất ngoại tuyến."
+
+#: src/worker.rs:1837
+#, c-format
+msgid "Wallet created. Backup written to {} and recovery key to {}. Store them offline, in different places."
+msgstr "Đã tạo ví. Đã ghi sao lưu vào {} và khóa khôi phục vào {}. Cất ngoại tuyến, ở các nơi khác nhau."
+
+#: src/worker.rs:1838
+#, c-format
+msgid "Wallet created, but the backup was not written ({}). Export one from Settings."
+msgstr "Đã tạo ví nhưng chưa ghi sao lưu ({}). Hãy xuất từ Cài đặt."
+
+#: src/worker.rs:1869
+msgid "Wallet restored with 1 bond. Syncing to find its notes and claims"
+msgstr "Đã khôi phục ví với 1 bond. Đang đồng bộ để tìm note và claim"
+
+#: src/worker.rs:1871
+#, c-format
+msgid "Wallet restored with {} bonds. Syncing to find its notes and claims"
+msgstr "Đã khôi phục ví với {} bond. Đang đồng bộ để tìm note và claim"
+
+#: src/worker.rs:1874
+msgid "Wallet restored. Syncing to find its notes"
+msgstr "Đã khôi phục ví. Đang đồng bộ để tìm note"
+
+#: src/worker.rs:244
+#, c-format
+msgid "Preparing, ready in about {} min"
+msgstr "Đang chuẩn bị, xong sau khoảng {} phút"
+
+#: src/worker.rs:470
+#, c-format
+msgid "Bond {}, preparing its note"
+msgstr "Bond {}, đang chuẩn bị note"
+
+#: src/worker.rs:472
+#, c-format
+msgid "Bond {}, creating it"
+msgstr "Bond {}, đang tạo"
+
+#: src/worker.rs:568
+msgid "Auto attest is already on."
+msgstr "Tự chứng thực đã bật."
+
+#: src/worker.rs:578
+#, c-format
+msgid "Auto attest on. {}."
+msgstr "Đã bật tự chứng thực. {}."
+
+#: src/worker.rs:582
+#, c-format
+msgid "Auto attest is on. {}."
+msgstr "Tự chứng thực đang bật. {}."
+
+#: src/worker.rs:669
+msgid "Preparing its note"
+msgstr "Đang chuẩn bị note"
+
+#: src/worker.rs:774
+#, c-format
+msgid "{} bonds submitted."
+msgstr "Đã nộp {} bond."
+
+#: src/worker.rs:775
+#, c-format
+msgid "{} bonds submitted. Turn on auto attest to earn rewards."
+msgstr "Đã nộp {} bond. Bật tự chứng thực để nhận thưởng."
+
+#: src/worker.rs:777 src/worker.rs:1664
+msgid "Stake stopped."
+msgstr "Đã dừng stake."
+
+#: src/worker.rs:799
+#, c-format
+msgid "Unstaking bond #{}. Withdraw from epoch {}."
+msgstr "Đang unstake bond #{}. Rút từ epoch {}."
+
+#: src/worker.rs:816
+#, c-format
+msgid "Withdrawing bond #{}. It returns to your balance once final."
+msgstr "Đang rút bond #{}. Quay về số dư khi hoàn tất."
+
+#: src/worker.rs:857
+#, c-format
+msgid "Signed out after {} minutes without activity. The wallet's decryption key was wiped from memory. Sign in to continue."
+msgstr "Đã đăng xuất sau {} phút không hoạt động. Khóa giải mã của ví đã bị xóa khỏi bộ nhớ. Đăng nhập để tiếp tục."
+
+#: ui/app.slint:137 ui/nav.slint:279 ui/pages/balance.slint:153
+msgid "Receive"
+msgstr "Nhận"
+
+#: ui/app.slint:137 ui/nav.slint:282 ui/pages/settings.slint:57
+msgid "Settings"
+msgstr "Cài đặt"
+
+#: ui/app.slint:137 ui/nav.slint:278 ui/pages/balance.slint:152
+msgid "Send"
+msgstr "Gửi"
+
+#: ui/app.slint:188
+msgid "Quit z0"
+msgstr "Thoát z0"
+
+#: ui/app.slint:192
+msgid "Quit z0?"
+msgstr "Thoát z0?"
+
+#: ui/app.slint:194
+msgid "Your bonds stop attesting while z0 is closed."
+msgstr "Các bond của bạn ngừng chứng thực khi z0 đóng."
+
+#: ui/app.slint:201
+msgid "Keep running"
+msgstr "Tiếp tục chạy"
+
+#: ui/app.slint:202 src/tray.rs:7
+msgid "Quit"
+msgstr "Thoát"
+
+#: ui/components.slint:1087
+#, c-format
+msgid "Strength: {}"
+msgstr "Độ mạnh: {}"
+
+#: ui/components.slint:1287 ui/pages/contacts.slint:126
+#, c-format
+msgid "Fingerprint {}"
+msgstr "Dấu vân tay {}"
+
+#: ui/components.slint:1318
+msgid "On the roadmap"
+msgstr "Trong lộ trình"
+
+#: ui/components.slint:517 ui/components.slint:629 ui/components.slint:739
+msgid "Copy"
+msgstr "Sao chép"
+
+#: ui/components.slint:519 ui/pages/contacts.slint:49
+msgid "Copied"
+msgstr "Đã sao chép"
+
+#: ui/components.slint:624 ui/components.slint:738
+msgid "Cut"
+msgstr "Cắt"
+
+#: ui/components.slint:634 ui/components.slint:740 ui/pages/send.slint:349
+msgid "Paste"
+msgstr "Dán"
+
+#: ui/components.slint:639 ui/components.slint:741
+msgid "Select all"
+msgstr "Chọn tất cả"
+
+#: ui/components.slint:681
+msgid "Hide passphrase"
+msgstr "Ẩn cụm mật khẩu"
+
+#: ui/components.slint:681
+msgid "Show passphrase"
+msgstr "Hiện cụm mật khẩu"
+
+#: ui/components.slint:830
+msgid "Browse"
+msgstr "Duyệt"
+
+#: ui/nav.slint:190
+msgid "Wallet"
+msgstr "Ví"
+
+#: ui/nav.slint:209
+msgid "APPEARANCE"
+msgstr "GIAO DIỆN"
+
+#: ui/nav.slint:212 ui/pages/settings.slint:404 ui/pages/settings.slint:410
+msgid "Theme"
+msgstr "Chủ đề"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "System"
+msgstr "Hệ thống"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "Light"
+msgstr "Sáng"
+
+#: ui/nav.slint:213 ui/pages/settings.slint:411 ui/pages/settings.slint:445
+msgid "Dark"
+msgstr "Tối"
+
+#: ui/nav.slint:222 ui/pages/contacts.slint:90 ui/pages/receive.slint:549
+msgid "Contacts"
+msgstr "Liên hệ"
+
+#: ui/nav.slint:223
+msgid "About z0 Wallet"
+msgstr "Giới thiệu ví z0"
+
+#: ui/nav.slint:224 ui/pages/settings.slint:477
+msgid "Sign out"
+msgstr "Đăng xuất"
+
+#: ui/nav.slint:250
+msgid "Main navigation"
+msgstr "Điều hướng chính"
+
+#: ui/nav.slint:274 ui/state.slint:115 ui/pages/about.slint:35
+msgid "z0 Wallet"
+msgstr "Ví z0"
+
+#: ui/nav.slint:277 ui/pages/balance.slint:394
+msgid "Balance"
+msgstr "Số dư"
+
+#: ui/nav.slint:280 ui/pages/stake.slint:100 ui/pages/stake.slint:255
+msgid "Stake"
+msgstr "Stake"
+
+#: ui/nav.slint:281 ui/pages/placeholders.slint:14
+msgid "Vault"
+msgstr "Két"
+
+#: ui/nav.slint:300
+msgid "Payment in progress, open Send"
+msgstr "Đang thanh toán, mở Gửi"
+
+#: ui/nav.slint:302
+#, c-format
+msgid "Sending {}%"
+msgstr "Đang gửi {}%"
+
+#: ui/nav.slint:302 ui/nav.slint:302 ui/pages/balance.slint:244
+msgid "Sending"
+msgstr "Đang gửi"
+
+#: ui/nav.slint:351
+msgid "More: contacts, theme, about, sign out"
+msgstr "Thêm: liên hệ, chủ đề, giới thiệu, đăng xuất"
+
+#: ui/nav.slint:40
+msgid "coming soon"
+msgstr "sắp có"
+
+#: ui/pages/about.slint:19 ui/pages/settings.slint:475
+msgid "About"
+msgstr "Giới thiệu"
+
+#: ui/pages/about.slint:30
+msgid "z0 logo"
+msgstr "Logo z0"
+
+#: ui/pages/about.slint:36
+msgid "Private post-quantum cash, desktop"
+msgstr "Tiền mặt riêng tư hậu lượng tử, máy tính"
+
+#: ui/pages/about.slint:40
+#, c-format
+msgid "v{}"
+msgstr "v{}"
+
+#: ui/pages/about.slint:49
+#, c-format
+msgid "{}: not for value"
+msgstr "{}: không có giá trị"
+
+#: ui/pages/about.slint:54
+msgid "Proof parameters"
+msgstr "Tham số chứng minh"
+
+#: ui/pages/about.slint:60
+msgid "Licences"
+msgstr "Giấy phép"
+
+#: ui/pages/about.slint:61
+msgid "z0 Wallet: MIT licence."
+msgstr "Ví z0: giấy phép MIT."
+
+#: ui/pages/about.slint:62
+msgid "The interface is built with Slint, used under the Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0."
+msgstr "Giao diện được xây dựng bằng Slint, theo Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0."
+
+#: ui/pages/balance.slint:104
+msgid "TOTAL BALANCE"
+msgstr "TỔNG SỐ DƯ"
+
+#: ui/pages/balance.slint:136
+#, c-format
+msgid "Total balance {0} {1}"
+msgstr "Tổng số dư {0} {1}"
+
+#: ui/pages/balance.slint:175 ui/pages/balance.slint:188 ui/pages/balance.slint:244
+msgid "Spendable"
+msgstr "Có thể chi"
+
+#: ui/pages/balance.slint:176 ui/pages/balance.slint:189 ui/pages/receive.slint:252
+msgid "Confirming"
+msgstr "Đang xác nhận"
+
+#: ui/pages/balance.slint:177 ui/pages/balance.slint:190 ui/pages/stake.slint:412
+msgid "Maturing"
+msgstr "Đang chín"
+
+#: ui/pages/balance.slint:180
+#, c-format
+msgid "{}, coins have no value"
+msgstr "{}, tiền xu không có giá trị"
+
+#: ui/pages/balance.slint:244 ui/pages/balance.slint:318 src/model.rs:178
+msgid "Spent"
+msgstr "Đã chi"
+
+#: ui/pages/balance.slint:248
+#, c-format
+msgid "{0} {1} {2}, block {3}, {4}"
+msgstr "{0} {1} {2}, khối {3}, {4}"
+
+#: ui/pages/balance.slint:267
+msgid "Mining reward"
+msgstr "Thưởng đào"
+
+#: ui/pages/balance.slint:267
+msgid "Development reward"
+msgstr "Thưởng phát triển"
+
+#: ui/pages/balance.slint:267
+msgid "Staking claim"
+msgstr "Claim staking"
+
+#: ui/pages/balance.slint:268 src/model.rs:143
+msgid "Payment sent"
+msgstr "Đã gửi thanh toán"
+
+#: ui/pages/balance.slint:268 src/model.rs:159
+msgid "Change"
+msgstr "Tiền thối"
+
+#: ui/pages/balance.slint:268
+msgid "Payment received"
+msgstr "Đã nhận thanh toán"
+
+#: ui/pages/balance.slint:274 src/model.rs:142 src/model.rs:158
+msgid "Pending"
+msgstr "Đang chờ"
+
+#: ui/pages/balance.slint:274
+#, c-format
+msgid "Block {}"
+msgstr "Khối {}"
+
+#: ui/pages/balance.slint:341
+msgid "Copy a payment proof for this payment"
+msgstr "Sao chép bằng chứng thanh toán này"
+
+#: ui/pages/balance.slint:395
+msgid "Rewards and payments found on this computer."
+msgstr "Phần thưởng và khoản thanh toán tìm thấy trên máy này."
+
+#: ui/pages/balance.slint:401
+#, c-format
+msgid "Synced {}"
+msgstr "Đồng bộ {}"
+
+#: ui/pages/balance.slint:407 src/model.rs:1039
+msgid "Syncing"
+msgstr "Đang đồng bộ"
+
+#: ui/pages/balance.slint:407
+msgid "Sync now"
+msgstr "Đồng bộ ngay"
+
+#: ui/pages/balance.slint:428
+msgid "SPENDABLE NOW"
+msgstr "CÓ THỂ CHI NGAY"
+
+#: ui/pages/balance.slint:430
+#, c-format
+msgid "One payment can send up to {0} {1}."
+msgstr "Một lần thanh toán gửi tối đa {0} {1}."
+
+#: ui/pages/balance.slint:435
+msgid "MATURING"
+msgstr "ĐANG CHÍN"
+
+#: ui/pages/balance.slint:437
+#, c-format
+msgid "Rewards unlock {} after their block, so a reorganisation cannot take them back."
+msgstr "Thưởng mở khóa sau {} kể từ khối của chúng, để việc tổ chức lại không thể thu hồi."
+
+#: ui/pages/balance.slint:442
+msgid "YOUR NODE"
+msgstr "NODE CỦA BẠN"
+
+#: ui/pages/balance.slint:466
+#, c-format
+msgid "Maturing rewards unlock {} after their block."
+msgstr "Thưởng đang chín mở khóa sau {} kể từ khối của chúng."
+
+#: ui/pages/balance.slint:479
+msgid "Activity"
+msgstr "Hoạt động"
+
+#: ui/pages/balance.slint:484
+msgid "Mining"
+msgstr "Đào"
+
+#: ui/pages/balance.slint:484 src/format.rs:124
+msgid "Development"
+msgstr "Phát triển"
+
+#: ui/pages/balance.slint:484 src/format.rs:125 src/worker.rs:475
+msgid "Staking"
+msgstr "Staking"
+
+#: ui/pages/balance.slint:484
+msgid "Received"
+msgstr "Đã nhận"
+
+#: ui/pages/balance.slint:511
+msgid "Could not reach the network"
+msgstr "Không thể kết nối mạng"
+
+#: ui/pages/balance.slint:512
+#, c-format
+msgid "{}. Check the node in Settings."
+msgstr "{}. Kiểm tra node trong Cài đặt."
+
+#: ui/pages/balance.slint:513
+msgid "Try again"
+msgstr "Thử lại"
+
+#: ui/pages/balance.slint:518
+msgid "No activity yet"
+msgstr "Chưa có hoạt động"
+
+#: ui/pages/balance.slint:519
+msgid "Share your z0 address to receive a payment, or give its raw hex to a miner or pool as the payout. Rewards and payments appear here after the next sync."
+msgstr "Chia sẻ địa chỉ z0 để nhận thanh toán, hoặc đưa hex thô cho thợ đào hoặc pool làm địa chỉ trả thưởng. Phần thưởng và khoản thanh toán sẽ hiện ở đây sau lần đồng bộ tiếp theo."
+
+#: ui/pages/balance.slint:520
+msgid "Show my address"
+msgstr "Hiện địa chỉ của tôi"
+
+#: ui/pages/contacts.slint:100
+msgid "Add"
+msgstr "Thêm"
+
+#: ui/pages/contacts.slint:100
+msgid "Add contact"
+msgstr "Thêm liên hệ"
+
+#: ui/pages/contacts.slint:112
+msgid "New contact"
+msgstr "Liên hệ mới"
+
+#: ui/pages/contacts.slint:112
+msgid "Edit contact"
+msgstr "Sửa liên hệ"
+
+#: ui/pages/contacts.slint:116
+msgid "NAME"
+msgstr "TÊN"
+
+#: ui/pages/contacts.slint:119 ui/pages/send.slint:509
+msgid "Contact name"
+msgstr "Tên liên hệ"
+
+#: ui/pages/contacts.slint:120
+msgid "e.g. Alice or Mining pool"
+msgstr "vd. Alice hoặc pool đào"
+
+#: ui/pages/contacts.slint:124
+msgid "Z0 ADDRESS"
+msgstr "ĐỊA CHỈ Z0"
+
+#: ui/pages/contacts.slint:127
+msgid "Paste it from the other wallet's Receive page. Older hex identities are converted. Compare the fingerprint with its owner."
+msgstr "Dán từ trang Nhận của ví kia. Danh tính hex cũ sẽ được chuyển đổi. Đối chiếu dấu vân tay với chủ sở hữu."
+
+#: ui/pages/contacts.slint:130
+msgid "Z0 address"
+msgstr "Địa chỉ z0"
+
+#: ui/pages/contacts.slint:143 ui/pages/receive.slint:307 ui/pages/receive.slint:443
+msgid "Cancel"
+msgstr "Hủy"
+
+#: ui/pages/contacts.slint:148
+msgid "Save contact"
+msgstr "Lưu liên hệ"
+
+#: ui/pages/contacts.slint:166
+msgid "Search contacts"
+msgstr "Tìm liên hệ"
+
+#: ui/pages/contacts.slint:168
+msgid "Search by name, fingerprint or address"
+msgstr "Tìm theo tên, dấu vân tay hoặc địa chỉ"
+
+#: ui/pages/contacts.slint:176
+msgid "No contacts yet"
+msgstr "Chưa có liên hệ"
+
+#: ui/pages/contacts.slint:177
+msgid "Save the z0 addresses of people and pools you pay. Send lets you pick them by name, and shows their fingerprint so you can check it."
+msgstr "Lưu địa chỉ z0 của người và pool bạn trả tiền. Gửi cho phép chọn theo tên và hiện dấu vân tay để bạn kiểm tra."
+
+#: ui/pages/contacts.slint:178
+msgid "Add your first contact"
+msgstr "Thêm liên hệ đầu tiên"
+
+#: ui/pages/contacts.slint:183
+msgid "No match"
+msgstr "Không khớp"
+
+#: ui/pages/contacts.slint:184
+#, c-format
+msgid "No contact's name, fingerprint or address contains \"{}\"."
+msgstr "Không có tên, dấu vân tay hay địa chỉ liên hệ nào chứa \"{}\"."
+
+#: ui/pages/contacts.slint:42
+#, c-format
+msgid "Delete {}?"
+msgstr "Xóa {}?"
+
+#: ui/pages/contacts.slint:43
+msgid "Delete"
+msgstr "Xóa"
+
+#: ui/pages/contacts.slint:44
+msgid "Keep"
+msgstr "Giữ lại"
+
+#: ui/pages/contacts.slint:50
+#, c-format
+msgid "Copy {}'s address"
+msgstr "Sao chép địa chỉ của {}"
+
+#: ui/pages/contacts.slint:51
+#, c-format
+msgid "Edit {}"
+msgstr "Sửa {}"
+
+#: ui/pages/contacts.slint:52
+#, c-format
+msgid "Delete {}"
+msgstr "Xóa {}"
+
+#: ui/pages/contacts.slint:91
+msgid "People and pools you pay, by name. Saved encrypted next to your wallet file."
+msgstr "Người và pool bạn trả tiền, theo tên. Lưu mã hóa cạnh tệp ví."
+
+#: ui/pages/phrase.slint:108
+msgid "These words are this wallet. With them you can restore it on any computer, even without this file or its passphrase, and so can anyone who sees them. Write them on paper, in order, and keep the paper offline."
+msgstr "Các từ này chính là ví. Với chúng, bạn có thể khôi phục ví trên mọi máy, kể cả khi không có tệp này hay cụm mật khẩu, và bất kỳ ai thấy chúng cũng vậy. Ghi chúng ra giấy, theo thứ tự, và giữ giấy ngoại tuyến."
+
+#: ui/pages/phrase.slint:113
+msgid "Keep them safe"
+msgstr "Giữ an toàn"
+
+#: ui/pages/phrase.slint:114
+msgid "Anyone with these words owns this wallet. Paper is safest. If you copy them, paste them only somewhere you trust."
+msgstr "Ai có các từ này là chủ ví. Giấy là an toàn nhất. Nếu sao chép, chỉ dán ở nơi bạn tin cậy."
+
+#: ui/pages/phrase.slint:120
+msgid "Copy words"
+msgstr "Sao chép từ"
+
+#: ui/pages/phrase.slint:126
+msgid "I wrote them down"
+msgstr "Tôi đã ghi lại"
+
+#: ui/pages/phrase.slint:126 ui/pages/send.slint:100
+msgid "Done"
+msgstr "Xong"
+
+#: ui/pages/phrase.slint:14
+#, c-format
+msgid "Recovery phrase, {} words"
+msgstr "Cụm khôi phục, {} từ"
+
+#: ui/pages/phrase.slint:141
+msgid "Type these words from your paper to confirm it is complete and in order."
+msgstr "Gõ các từ này từ tờ giấy để xác nhận đầy đủ và đúng thứ tự."
+
+#: ui/pages/phrase.slint:145 ui/pages/phrase.slint:149 ui/pages/phrase.slint:153
+#, c-format
+msgid "WORD #{}"
+msgstr "TỪ #{}"
+
+#: ui/pages/phrase.slint:146 ui/pages/phrase.slint:150 ui/pages/phrase.slint:154
+#, c-format
+msgid "Word {}"
+msgstr "Từ {}"
+
+#: ui/pages/phrase.slint:159
+msgid "That does not match"
+msgstr "Không khớp"
+
+#: ui/pages/phrase.slint:160
+msgid "Check your paper, or go back and copy the words again."
+msgstr "Kiểm tra tờ giấy, hoặc quay lại và sao chép lại các từ."
+
+#: ui/pages/phrase.slint:166
+msgid "Show the words again"
+msgstr "Hiện lại các từ"
+
+#: ui/pages/phrase.slint:171
+msgid "Confirm"
+msgstr "Xác nhận"
+
+#: ui/pages/phrase.slint:87 ui/pages/settings.slint:159 ui/pages/welcome.slint:519
+msgid "Recovery phrase"
+msgstr "Cụm khôi phục"
+
+#: ui/pages/phrase.slint:92 ui/pages/receive.slint:303 ui/pages/receive.slint:304
+msgid "Passphrase"
+msgstr "Cụm mật khẩu"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "Backup"
+msgstr "Sao lưu"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "24 words"
+msgstr "24 từ"
+
+#: ui/pages/phrase.slint:92 ui/pages/welcome.slint:338
+msgid "Check"
+msgstr "Kiểm tra"
+
+#: ui/pages/phrase.slint:97
+msgid "Write down your 24 words"
+msgstr "Ghi lại 24 từ của bạn"
+
+#: ui/pages/phrase.slint:97
+msgid "Your recovery phrase"
+msgstr "Cụm khôi phục của bạn"
+
+#: ui/pages/phrase.slint:97
+msgid "Check three words"
+msgstr "Kiểm tra ba từ"
+
+#: ui/pages/placeholders.slint:15
+msgid "Protected funds that take time or more than one approval to move."
+msgstr "Khoản tiền được bảo vệ, cần thời gian hoặc nhiều lần duyệt để chuyển."
+
+#: ui/pages/placeholders.slint:19
+msgid "Vault is coming after private payments"
+msgstr "Két sẽ có sau thanh toán riêng tư"
+
+#: ui/pages/placeholders.slint:20
+msgid "Time-locked and multi-party protected coins: a waiting period, or a second device's approval, before they can move."
+msgstr "Tiền khóa theo thời gian và nhiều bên: thời gian chờ, hoặc thiết bị thứ hai duyệt, trước khi chuyển được."
+
+#: ui/pages/receive.slint:104
+msgid "Raw hex"
+msgstr "Hex thô"
+
+#: ui/pages/receive.slint:104 ui/pages/receive.slint:523
+msgid "Copy raw hex"
+msgstr "Sao chép hex thô"
+
+#: ui/pages/receive.slint:127
+msgid "Hide full address"
+msgstr "Ẩn địa chỉ đầy đủ"
+
+#: ui/pages/receive.slint:127
+msgid "Advanced"
+msgstr "Nâng cao"
+
+#: ui/pages/receive.slint:134
+msgid "FULL ADDRESS"
+msgstr "ĐỊA CHỈ ĐẦY ĐỦ"
+
+#: ui/pages/receive.slint:135
+#, c-format
+msgid "{} characters"
+msgstr "{} ký tự"
+
+#: ui/pages/receive.slint:157
+msgid "Full z0 address"
+msgstr "Địa chỉ z0 đầy đủ"
+
+#: ui/pages/receive.slint:162
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
+msgstr "Dài có chủ đích: nó chứa khóa công khai hậu lượng tử (ML-KEM-1024) của bạn, và không có gì liên kết thanh toán với bạn được công bố trên chuỗi. Nhóm theo năm để dễ đọc. Sao chép sẽ không có dấu cách."
+
+#: ui/pages/receive.slint:180
+msgid "Request a payment"
+msgstr "Yêu cầu thanh toán"
+
+#: ui/pages/receive.slint:183
+msgid "Make a link that fills in this address and, if you like, the amount. The name and message are shown to the payer only. They never go on chain."
+msgstr "Tạo liên kết điền sẵn địa chỉ này và, nếu muốn, số tiền. Tên và lời nhắn chỉ hiện cho người trả. Chúng không bao giờ lên chuỗi."
+
+#: ui/pages/receive.slint:188 ui/pages/receive.slint:198
+msgid "AMOUNT (OPTIONAL)"
+msgstr "SỐ TIỀN (TÙY CHỌN)"
+
+#: ui/pages/receive.slint:189 ui/pages/receive.slint:199
+msgid "Requested amount"
+msgstr "Số tiền yêu cầu"
+
+#: ui/pages/receive.slint:193 ui/pages/receive.slint:202
+msgid "FROM (YOUR NAME)"
+msgstr "TỪ (TÊN CỦA BẠN)"
+
+#: ui/pages/receive.slint:194 ui/pages/receive.slint:203
+msgid "Requester name"
+msgstr "Tên người yêu cầu"
+
+#: ui/pages/receive.slint:194 ui/pages/receive.slint:203
+msgid "e.g. Alex"
+msgstr "vd. Alex"
+
+#: ui/pages/receive.slint:206
+msgid "MESSAGE (OPTIONAL)"
+msgstr "LỜI NHẮN (TÙY CHỌN)"
+
+#: ui/pages/receive.slint:207
+msgid "Message"
+msgstr "Lời nhắn"
+
+#: ui/pages/receive.slint:207
+msgid "e.g. Order 42"
+msgstr "vd. Đơn hàng 42"
+
+#: ui/pages/receive.slint:228
+msgid "Payment link"
+msgstr "Liên kết thanh toán"
+
+#: ui/pages/receive.slint:230
+msgid "Copy link"
+msgstr "Sao chép liên kết"
+
+#: ui/pages/receive.slint:234
+msgid "Send the link as text (chat, e-mail, invoice). The QR code above holds the address only: with an amount and a message the link is too long for one QR code."
+msgstr "Gửi liên kết dạng văn bản (chat, email, hóa đơn). Mã QR phía trên chỉ chứa địa chỉ: có số tiền và lời nhắn thì liên kết quá dài cho một mã QR."
+
+#: ui/pages/receive.slint:249 ui/pages/settings.slint:391
+msgid "Short address"
+msgstr "Địa chỉ ngắn"
+
+#: ui/pages/receive.slint:252
+msgid "Status unavailable"
+msgstr "Không có trạng thái"
+
+#: ui/pages/receive.slint:252
+msgid "Not usable yet"
+msgstr "Chưa dùng được"
+
+#: ui/pages/receive.slint:271
+msgid "Confirming registration. The short address is ready once it is final, in about 10 minutes."
+msgstr "Đang xác nhận đăng ký. Địa chỉ ngắn sẵn sàng khi hoàn tất, khoảng 10 phút."
+
+#: ui/pages/receive.slint:272
+msgid "The node did not answer. The status returns when the node is reachable."
+msgstr "Node không trả lời. Trạng thái sẽ trở lại khi node truy cập được."
+
+#: ui/pages/receive.slint:273
+#, c-format
+msgid "Receive your first Z0 at the full address above. The short address is then created for {} Z0."
+msgstr "Nhận Z0 đầu tiên tại địa chỉ đầy đủ ở trên. Sau đó địa chỉ ngắn được tạo với {} Z0."
+
+#: ui/pages/receive.slint:274
+#, c-format
+msgid "Creating it costs {} Z0. Receive your first Z0 at the full address above."
+msgstr "Tạo địa chỉ tốn {} Z0. Nhận Z0 đầu tiên tại địa chỉ đầy đủ ở trên."
+
+#: ui/pages/receive.slint:280
+msgid "A shorter address for receiving Z0 in this wallet. Your full address keeps working."
+msgstr "Địa chỉ ngắn hơn để nhận Z0 trong ví này. Địa chỉ đầy đủ vẫn dùng được."
+
+#: ui/pages/receive.slint:283 ui/pages/receive.slint:315
+msgid "Create short address"
+msgstr "Tạo địa chỉ ngắn"
+
+#: ui/pages/receive.slint:29
+#, c-format
+msgid "QR code of {}"
+msgstr "Mã QR của {}"
+
+#: ui/pages/receive.slint:293
+msgid "Registration burn"
+msgstr "Đốt khi đăng ký"
+
+#: ui/pages/receive.slint:293 ui/pages/receive.slint:294 ui/pages/receive.slint:295
+#, c-format
+msgid "{} Z0"
+msgstr "{} Z0"
+
+#: ui/pages/receive.slint:294 ui/pages/send.slint:680
+msgid "Network fee"
+msgstr "Phí mạng"
+
+#: ui/pages/receive.slint:295 ui/pages/send.slint:682
+msgid "Total"
+msgstr "Tổng"
+
+#: ui/pages/receive.slint:398
+msgid "Your addresses"
+msgstr "Các địa chỉ của bạn"
+
+#: ui/pages/receive.slint:402
+msgid "New address"
+msgstr "Địa chỉ mới"
+
+#: ui/pages/receive.slint:41
+msgid "Scan with a z0 wallet"
+msgstr "Quét bằng ví z0"
+
+#: ui/pages/receive.slint:410
+msgid "Give each payer their own address to tell their payments apart. All of them pay into this wallet. Someone who holds two of your addresses can tell they belong together."
+msgstr "Cho mỗi người trả một địa chỉ riêng để phân biệt thanh toán. Tất cả đều trả vào ví này. Ai giữ hai địa chỉ của bạn có thể biết chúng cùng thuộc về nhau."
+
+#: ui/pages/receive.slint:418
+msgid "LABEL (ONLY YOU SEE IT)"
+msgstr "NHÃN (CHỈ BẠN THẤY)"
+
+#: ui/pages/receive.slint:419
+msgid "e.g. Shop, Alice, Pool payouts"
+msgstr "vd. Cửa hàng, Alice, Trả thưởng pool"
+
+#: ui/pages/receive.slint:419
+msgid "Address label"
+msgstr "Nhãn địa chỉ"
+
+#: ui/pages/receive.slint:422 ui/pages/send.slint:692 ui/pages/stake.slint:229
+msgid "PASSPHRASE"
+msgstr "CỤM MẬT KHẨU"
+
+#: ui/pages/receive.slint:423
+msgid "Deriving an address needs the keys for a moment."
+msgstr "Tạo địa chỉ cần khóa trong giây lát."
+
+#: ui/pages/receive.slint:451
+msgid "Create address"
+msgstr "Tạo địa chỉ"
+
+#: ui/pages/receive.slint:478
+msgid "Mainnet address"
+msgstr "Địa chỉ mainnet"
+
+#: ui/pages/receive.slint:498
+msgid "Show"
+msgstr "Hiện"
+
+#: ui/pages/receive.slint:522
+msgid "Copy short address"
+msgstr "Sao chép địa chỉ ngắn"
+
+#: ui/pages/receive.slint:545
+msgid "Share an address with a payer, a miner or a pool. Payments arrive privately."
+msgstr "Chia sẻ địa chỉ với người trả, thợ đào hoặc pool. Thanh toán đến một cách riêng tư."
+
+#: ui/pages/receive.slint:589
+#, c-format
+msgid "{} address"
+msgstr "Địa chỉ {}"
+
+#: ui/pages/receive.slint:68
+msgid "YOUR SHORT ADDRESS"
+msgstr "ĐỊA CHỈ NGẮN CỦA BẠN"
+
+#: ui/pages/receive.slint:68
+msgid "YOUR Z0 ADDRESS"
+msgstr "ĐỊA CHỈ Z0 CỦA BẠN"
+
+#: ui/pages/receive.slint:68
+#, c-format
+msgid "RECEIVE ADDRESS #{}"
+msgstr "ĐỊA CHỈ NHẬN #{}"
+
+#: ui/pages/receive.slint:85
+msgid "FINGERPRINT"
+msgstr "DẤU VÂN TAY"
+
+#: ui/pages/receive.slint:90
+msgid "The start and end of the address. The payer must see exactly these groups before paying: compare side by side or read them aloud."
+msgstr "Phần đầu và cuối của địa chỉ. Người trả phải thấy đúng các nhóm này trước khi trả: so sánh cạnh nhau hoặc đọc to."
+
+#: ui/pages/receive.slint:98 ui/pages/receive.slint:521
+msgid "Copy address"
+msgstr "Sao chép địa chỉ"
+
+#: ui/pages/send.slint:100
+msgid "Build"
+msgstr "Dựng"
+
+#: ui/pages/send.slint:100 ui/pages/send.slint:259
+msgid "Prove"
+msgstr "Chứng minh"
+
+#: ui/pages/send.slint:100
+msgid "Submit"
+msgstr "Nộp"
+
+#: ui/pages/send.slint:110
+msgid "Runs in the background. You can leave this page and keep using the wallet. Cancel stops it and nothing is sent."
+msgstr "Chạy nền. Bạn có thể rời trang và tiếp tục dùng ví. Hủy sẽ dừng lại và không gửi gì."
+
+#: ui/pages/send.slint:136
+msgid "Cancel payment"
+msgstr "Hủy thanh toán"
+
+#: ui/pages/send.slint:141
+msgid "Send another"
+msgstr "Gửi tiếp"
+
+#: ui/pages/send.slint:141
+msgid "Close"
+msgstr "Đóng"
+
+#: ui/pages/send.slint:147
+msgid "Back to the payment"
+msgstr "Quay lại thanh toán"
+
+#: ui/pages/send.slint:18
+msgid "Private by design"
+msgstr "Riêng tư theo thiết kế"
+
+#: ui/pages/send.slint:229
+msgid "A private payment to another z0 wallet: the amount and both parties are encrypted on chain."
+msgstr "Thanh toán riêng tư tới ví z0 khác: số tiền và cả hai bên được mã hóa trên chuỗi."
+
+#: ui/pages/send.slint:259
+msgid "Details"
+msgstr "Chi tiết"
+
+#: ui/pages/send.slint:259
+msgid "Review"
+msgstr "Xem lại"
+
+#: ui/pages/send.slint:266
+msgid "Set up the payment prover first"
+msgstr "Hãy thiết lập prover thanh toán trước"
+
+#: ui/pages/send.slint:267
+msgid "Each payment is proved on this computer before it is sent, so no one else ever holds your keys. Settings shows the prover and what it needs."
+msgstr "Mỗi thanh toán được chứng minh trên máy này trước khi gửi, nên không ai khác giữ khóa của bạn. Cài đặt hiện prover và những gì nó cần."
+
+#: ui/pages/send.slint:270
+msgid "Open Settings"
+msgstr "Mở Cài đặt"
+
+#: ui/pages/send.slint:28
+#, c-format
+msgid "Pay {0}, {1}"
+msgstr "Trả {0}, {1}"
+
+#: ui/pages/send.slint:296
+msgid "TO"
+msgstr "ĐẾN"
+
+#: ui/pages/send.slint:298
+msgid "Manage contacts"
+msgstr "Quản lý liên hệ"
+
+#: ui/pages/send.slint:328
+msgid "Choose another recipient"
+msgstr "Chọn người nhận khác"
+
+#: ui/pages/send.slint:336
+msgid "Recipient"
+msgstr "Người nhận"
+
+#: ui/pages/send.slint:338
+msgid "Paste an address or a z0: link, or search your contacts"
+msgstr "Dán địa chỉ hoặc liên kết z0:, hoặc tìm trong liên hệ"
+
+#: ui/pages/send.slint:338
+#, c-format
+msgid "Paste a z0 address ({}) or a z0: payment link"
+msgstr "Dán địa chỉ z0 ({}) hoặc liên kết thanh toán z0:"
+
+#: ui/pages/send.slint:358
+msgid "Pick from contacts"
+msgstr "Chọn từ liên hệ"
+
+#: ui/pages/send.slint:380
+#, c-format
+msgid "No contact matches \"{}\""
+msgstr "Không có liên hệ khớp \"{}\""
+
+#: ui/pages/send.slint:380
+msgid "YOUR CONTACTS"
+msgstr "LIÊN HỆ CỦA BẠN"
+
+#: ui/pages/send.slint:380
+msgid "MATCHING CONTACTS"
+msgstr "LIÊN HỆ KHỚP"
+
+#: ui/pages/send.slint:402
+#, c-format
+msgid "Valid address, {}"
+msgstr "Địa chỉ hợp lệ, {}"
+
+#: ui/pages/send.slint:411
+msgid "Save to contacts"
+msgstr "Lưu vào liên hệ"
+
+#: ui/pages/send.slint:431
+#, c-format
+msgid "This payment link cannot be used: {}"
+msgstr "Không dùng được liên kết thanh toán này: {}"
+
+#: ui/pages/send.slint:445
+#, c-format
+msgid "Payment request {0} {1}"
+msgstr "Yêu cầu thanh toán {0} {1}"
+
+#: ui/pages/send.slint:468
+#, c-format
+msgid "Payment request from {}"
+msgstr "Yêu cầu thanh toán từ {}"
+
+#: ui/pages/send.slint:468
+msgid "Payment request"
+msgstr "Yêu cầu thanh toán"
+
+#: ui/pages/send.slint:479
+msgid "Clear the payment link"
+msgstr "Xóa liên kết thanh toán"
+
+#: ui/pages/send.slint:491
+#, c-format
+msgid "It asks for {0} {1}. "
+msgstr "Yêu cầu {0} {1}. "
+
+#: ui/pages/send.slint:491
+msgid "It names no amount: enter one below. "
+msgstr "Không nêu số tiền: nhập bên dưới. "
+
+#: ui/pages/send.slint:492
+msgid "Check the fingerprint with the payee."
+msgstr "Đối chiếu dấu vân tay với người nhận."
+
+#: ui/pages/send.slint:492
+msgid "The name and message come from the link, not from the chain: check the fingerprint with the payee."
+msgstr "Tên và lời nhắn lấy từ liên kết, không phải từ chuỗi: đối chiếu dấu vân tay với người nhận."
+
+#: ui/pages/send.slint:504
+msgid "SAVE AS CONTACT"
+msgstr "LƯU THÀNH LIÊN HỆ"
+
+#: ui/pages/send.slint:510
+msgid "Name, e.g. Alice or Mining pool"
+msgstr "Tên, vd. Alice hoặc pool đào"
+
+#: ui/pages/send.slint:518
+msgid "Save"
+msgstr "Lưu"
+
+#: ui/pages/send.slint:546 ui/pages/stake.slint:168 ui/pages/stake.slint:393
+msgid "AMOUNT"
+msgstr "SỐ TIỀN"
+
+#: ui/pages/send.slint:548 ui/pages/stake.slint:170
+#, c-format
+msgid "Balance: {0} {1}"
+msgstr "Số dư: {0} {1}"
+
+#: ui/pages/send.slint:559
+#, c-format
+msgid "Amount in {}"
+msgstr "Số tiền theo {}"
+
+#: ui/pages/send.slint:573 ui/pages/stake.slint:189
+msgid "Max"
+msgstr "Tối đa"
+
+#: ui/pages/send.slint:582
+msgid "Total with fee: "
+msgstr "Tổng cả phí: "
+
+#: ui/pages/send.slint:592
+msgid "NETWORK FEE"
+msgstr "PHÍ MẠNG"
+
+#: ui/pages/send.slint:605
+msgid "The fee goes to the miner who includes your payment. Everyone picks from the same four steps, so your fee does not single out your payment."
+msgstr "Phí thuộc về thợ đào đưa thanh toán của bạn vào khối. Mọi người chọn từ cùng bốn mức, nên phí không làm lộ thanh toán của bạn."
+
+#: ui/pages/send.slint:614
+msgid "Review payment"
+msgstr "Xem lại thanh toán"
+
+#: ui/pages/send.slint:633
+msgid "YOU ARE SENDING"
+msgstr "BẠN ĐANG GỬI"
+
+#: ui/pages/send.slint:658
+#, c-format
+msgid "To {}"
+msgstr "Đến {}"
+
+#: ui/pages/send.slint:658
+msgid "To the address in the payment link"
+msgstr "Đến địa chỉ trong liên kết thanh toán"
+
+#: ui/pages/send.slint:658
+msgid "To a pasted address"
+msgstr "Đến địa chỉ đã dán"
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request from {0}: \"{1}\""
+msgstr "Yêu cầu từ {0}: \"{1}\""
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request from {}"
+msgstr "Yêu cầu từ {}"
+
+#: ui/pages/send.slint:669
+#, c-format
+msgid "Request: \"{}\""
+msgstr "Yêu cầu: \"{}\""
+
+#: ui/pages/send.slint:669
+msgid "Request"
+msgstr "Yêu cầu"
+
+#: ui/pages/send.slint:679 ui/pages/stake.slint:182
+msgid "Amount"
+msgstr "Số tiền"
+
+#: ui/pages/send.slint:683
+msgid "Proof"
+msgstr "Bằng chứng"
+
+#: ui/pages/send.slint:683
+#, c-format
+msgid "Made on this computer, {}"
+msgstr "Tạo trên máy này, {}"
+
+#: ui/pages/send.slint:688
+msgid "Compare the fingerprint with the recipient"
+msgstr "Đối chiếu dấu vân tay với người nhận"
+
+#: ui/pages/send.slint:689
+msgid "They see the same start and end of their address on their Receive page. Payments cannot be reversed."
+msgstr "Họ thấy cùng phần đầu và cuối địa chỉ trên trang Nhận. Thanh toán không thể hoàn lại."
+
+#: ui/pages/send.slint:693
+msgid "Unlocks the spending key for this payment only."
+msgstr "Mở khóa khóa chi tiêu chỉ cho thanh toán này."
+
+#: ui/pages/send.slint:699
+msgid "Your wallet passphrase"
+msgstr "Cụm mật khẩu ví của bạn"
+
+#: ui/pages/send.slint:713 ui/pages/welcome.slint:128
+msgid "Back"
+msgstr "Quay lại"
+
+#: ui/pages/send.slint:722
+msgid "Prove and send"
+msgstr "Chứng minh và gửi"
+
+#: ui/pages/send.slint:744
+msgid "AVAILABLE TO SEND"
+msgstr "CÓ THỂ GỬI"
+
+#: ui/pages/send.slint:746
+#, c-format
+msgid "One payment can send up to {0} {1}. Its change comes back to you."
+msgstr "Một lần thanh toán gửi tối đa {0} {1}. Tiền thối quay về bạn."
+
+#: ui/pages/send.slint:748
+#, c-format
+msgid "{0} pending, {1} {2} locked"
+msgstr "{0} đang chờ, {1} {2} bị khóa"
+
+#: ui/pages/send.slint:757
+msgid "Only you and the recipient see the amount."
+msgstr "Chỉ bạn và người nhận thấy số tiền."
+
+#: ui/pages/send.slint:758
+msgid "No address appears on chain: only a commitment and an encrypted note."
+msgstr "Không có địa chỉ nào trên chuỗi: chỉ có cam kết và ghi chú mã hóa."
+
+#: ui/pages/send.slint:759
+msgid "Your computer proves the payment. No one else holds your keys."
+msgstr "Máy của bạn chứng minh thanh toán. Không ai khác giữ khóa của bạn."
+
+#: ui/pages/send.slint:85
+msgid "Preparing your payment"
+msgstr "Đang chuẩn bị thanh toán"
+
+#: ui/pages/send.slint:86
+msgid "Proving your payment"
+msgstr "Đang chứng minh thanh toán"
+
+#: ui/pages/send.slint:87
+msgid "Submitting to your node"
+msgstr "Đang gửi đến node của bạn"
+
+#: ui/pages/send.slint:88
+msgid "Payment submitted"
+msgstr "Đã nộp thanh toán"
+
+#: ui/pages/send.slint:89
+msgid "Payment cancelled"
+msgstr "Đã hủy thanh toán"
+
+#: ui/pages/send.slint:90
+msgid "Payment sent, not confirmed"
+msgstr "Đã gửi thanh toán, chưa xác nhận"
+
+#: ui/pages/send.slint:91
+msgid "Payment queued"
+msgstr "Thanh toán đang chờ"
+
+#: ui/pages/send.slint:91
+msgid "Payment failed"
+msgstr "Thanh toán thất bại"
+
+#: ui/pages/settings.slint:106
+msgid "Send and receive without a node on this computer. Your keys and the search for your payments stay here. Staking needs your own node."
+msgstr "Gửi và nhận không cần node trên máy này. Khóa và việc tìm thanh toán của bạn ở lại đây. Staking cần node riêng."
+
+#: ui/pages/settings.slint:108
+msgid "PUBLIC NODES"
+msgstr "NODE CÔNG CỘNG"
+
+#: ui/pages/settings.slint:109
+msgid "One or more, separated by commas. The next one is used when one is down."
+msgstr "Một hoặc nhiều, cách nhau bằng dấu phẩy. Node kế tiếp được dùng khi một node ngừng."
+
+#: ui/pages/settings.slint:110
+msgid "Public nodes"
+msgstr "Node công cộng"
+
+#: ui/pages/settings.slint:115
+msgid "Save and connect"
+msgstr "Lưu và kết nối"
+
+#: ui/pages/settings.slint:123
+msgid "The wallet reads the chain from a z0d you run, over its RPC. z0d writes rpc-token into its data directory."
+msgstr "Ví đọc chuỗi từ z0d bạn chạy, qua RPC của nó. z0d ghi rpc-token vào thư mục dữ liệu của nó."
+
+#: ui/pages/settings.slint:125 ui/pages/settings.slint:126
+msgid "RPC URL"
+msgstr "RPC URL"
+
+#: ui/pages/settings.slint:130
+msgid "RPC TOKEN FILE"
+msgstr "TỆP TOKEN RPC"
+
+#: ui/pages/settings.slint:131
+msgid "RPC token file"
+msgstr "Tệp token RPC"
+
+#: ui/pages/settings.slint:131
+msgid "<z0d data dir>/rpc-token"
+msgstr "<thư mục dữ liệu z0d>/rpc-token"
+
+#: ui/pages/settings.slint:136
+msgid "Save and reconnect"
+msgstr "Lưu và kết nối lại"
+
+#: ui/pages/settings.slint:149
+msgid "Security"
+msgstr "Bảo mật"
+
+#: ui/pages/settings.slint:151
+msgid "Auto-lock"
+msgstr "Tự khóa"
+
+#: ui/pages/settings.slint:152
+msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
+msgstr "Ví tự đăng xuất sau 15 phút không dùng (không bao giờ khi đang chứng minh thanh toán). Cụm mật khẩu được hỏi cho mỗi thanh toán, stake và sao lưu."
+
+#: ui/pages/settings.slint:153
+msgid "15 min"
+msgstr "15 phút"
+
+#: ui/pages/settings.slint:161
+msgid "Show this wallet's 24 words again. They restore it anywhere: never type them into a website or share them."
+msgstr "Hiện lại 24 từ của ví. Chúng khôi phục ví ở bất cứ đâu: đừng gõ vào trang web hay chia sẻ."
+
+#: ui/pages/settings.slint:162
+msgid "This wallet was made without a recovery phrase: its keys are random and cannot be shown as words. Keep its backup files instead."
+msgstr "Ví này được tạo không có cụm khôi phục: khóa ngẫu nhiên và không thể hiện dưới dạng từ. Hãy giữ tệp sao lưu."
+
+#: ui/pages/settings.slint:169
+msgid "Passphrase to show the recovery phrase"
+msgstr "Cụm mật khẩu để hiện cụm khôi phục"
+
+#: ui/pages/settings.slint:181
+msgid "Show words"
+msgstr "Hiện các từ"
+
+#: ui/pages/settings.slint:195
+msgid "Backup files"
+msgstr "Tệp sao lưu"
+
+#: ui/pages/settings.slint:196
+msgid "The sealed key backup and its recovery key, as two files. Either alone is useless. Together they restore the wallet with a new passphrase."
+msgstr "Bản sao lưu khóa được niêm phong và khóa khôi phục của nó, hai tệp. Riêng lẻ đều vô dụng. Cùng nhau khôi phục ví với cụm mật khẩu mới."
+
+#: ui/pages/settings.slint:199 ui/pages/welcome.slint:406 ui/pages/welcome.slint:591
+msgid "BACKUP FILE"
+msgstr "TỆP SAO LƯU"
+
+#: ui/pages/settings.slint:200 ui/pages/welcome.slint:407 ui/pages/welcome.slint:592
+msgid "Backup file"
+msgstr "Tệp sao lưu"
+
+#: ui/pages/settings.slint:203 ui/pages/welcome.slint:410 ui/pages/welcome.slint:595
+msgid "RECOVERY KEY FILE"
+msgstr "TỆP KHÓA KHÔI PHỤC"
+
+#: ui/pages/settings.slint:204 ui/pages/welcome.slint:411 ui/pages/welcome.slint:596
+msgid "Recovery key file"
+msgstr "Tệp khóa khôi phục"
+
+#: ui/pages/settings.slint:206
+msgid "Store both files offline (USB stick, paper) and in different places. Anyone holding both can take this wallet."
+msgstr "Cất cả hai tệp ngoại tuyến (USB, giấy) ở các nơi khác nhau. Ai giữ cả hai có thể lấy ví này."
+
+#: ui/pages/settings.slint:212
+msgid "Passphrase to export the backup"
+msgstr "Cụm mật khẩu để xuất sao lưu"
+
+#: ui/pages/settings.slint:218
+msgid "Export"
+msgstr "Xuất"
+
+#: ui/pages/settings.slint:237
+msgid "Payment prover"
+msgstr "Prover thanh toán"
+
+#: ui/pages/settings.slint:242 ui/pages/stake.slint:216 src/worker.rs:1344
+msgid "Ready"
+msgstr "Sẵn sàng"
+
+#: ui/pages/settings.slint:242
+msgid "Problem"
+msgstr "Có sự cố"
+
+#: ui/pages/settings.slint:242 src/model.rs:864
+msgid "Not set up"
+msgstr "Chưa thiết lập"
+
+#: ui/pages/settings.slint:242
+msgid "Checking"
+msgstr "Đang kiểm tra"
+
+#: ui/pages/settings.slint:248
+msgid "Every payment is proved on this computer before it is sent. The fast prover uses your graphics card when it can and the processor otherwise. The wallet checks its keys against your node."
+msgstr "Mỗi thanh toán được chứng minh trên máy này trước khi gửi. Prover nhanh dùng card đồ họa khi có thể, nếu không thì dùng bộ xử lý. Ví đối chiếu khóa của nó với node của bạn."
+
+#: ui/pages/settings.slint:267
+#, c-format
+msgid ", one payment takes {}"
+msgstr ", một thanh toán mất {}"
+
+#: ui/pages/settings.slint:272
+msgid "Check again"
+msgstr "Kiểm tra lại"
+
+#: ui/pages/settings.slint:276
+msgid "DEVELOPER SETUP: OPENVM PROVER"
+msgstr "THIẾT LẬP NHÀ PHÁT TRIỂN: PROVER OPENVM"
+
+#: ui/pages/settings.slint:278
+msgid "PROVER (z0-openvm-prover)"
+msgstr "PROVER (z0-openvm-prover)"
+
+#: ui/pages/settings.slint:279
+msgid "Prover"
+msgstr "Prover"
+
+#: ui/pages/settings.slint:282
+msgid "GUEST CONFIG (openvm.toml)"
+msgstr "CẤU HÌNH GUEST (openvm.toml)"
+
+#: ui/pages/settings.slint:283
+msgid "Guest config"
+msgstr "Cấu hình guest"
+
+#: ui/pages/settings.slint:286
+msgid "GUEST PROGRAM (.vmexe)"
+msgstr "CHƯƠNG TRÌNH GUEST (.vmexe)"
+
+#: ui/pages/settings.slint:287
+msgid "Guest program"
+msgstr "Chương trình guest"
+
+#: ui/pages/settings.slint:292
+msgid "Save prover"
+msgstr "Lưu prover"
+
+#: ui/pages/settings.slint:304
+msgid "Proofs and view keys"
+msgstr "Bằng chứng và view key"
+
+#: ui/pages/settings.slint:308
+msgid "Check a payment proof"
+msgstr "Kiểm tra bằng chứng thanh toán"
+
+#: ui/pages/settings.slint:309
+msgid "Someone says they paid you, or a shop wants to see that your payment arrived? Paste the payment proof (z0pay1) and your node checks it against the chain. Make one for a payment you received with the shield button on Balance."
+msgstr "Có người nói đã trả bạn, hoặc cửa hàng muốn thấy thanh toán của bạn đã đến? Dán bằng chứng thanh toán (z0pay1) và node của bạn đối chiếu với chuỗi. Tạo bằng chứng cho khoản đã nhận bằng nút khiên trong Số dư."
+
+#: ui/pages/settings.slint:313
+msgid "Payment proof"
+msgstr "Bằng chứng thanh toán"
+
+#: ui/pages/settings.slint:327
+msgid "Check proof"
+msgstr "Kiểm tra bằng chứng"
+
+#: ui/pages/settings.slint:339
+msgid "View key"
+msgstr "View key"
+
+#: ui/pages/settings.slint:340
+msgid "Lets an accountant, an auditor or a watch-only wallet see your payments without being able to spend. Incoming shows what arrives. Full also shows what you spend (the exact balance)."
+msgstr "Cho phép kế toán, kiểm toán viên hoặc ví chỉ xem thấy thanh toán của bạn mà không thể chi tiêu. Đến chỉ hiện tiền vào. Đầy đủ hiện cả tiền chi (số dư chính xác)."
+
+#: ui/pages/settings.slint:343
+msgid "View key level"
+msgstr "Mức view key"
+
+#: ui/pages/settings.slint:344
+msgid "Incoming only"
+msgstr "Chỉ tiền vào"
+
+#: ui/pages/settings.slint:344
+msgid "Full (incoming and spent)"
+msgstr "Đầy đủ (vào và chi)"
+
+#: ui/pages/settings.slint:349
+msgid "SAVE AS"
+msgstr "LƯU THÀNH"
+
+#: ui/pages/settings.slint:350
+msgid "View key file"
+msgstr "Tệp view key"
+
+#: ui/pages/settings.slint:352
+msgid "A view key reveals your whole payment history to whoever holds it. It can never spend, and it cannot be taken back: share it only with someone you trust."
+msgstr "View key để lộ toàn bộ lịch sử thanh toán của bạn cho người giữ nó. Nó không bao giờ chi tiêu được và không thể thu hồi: chỉ chia sẻ với người bạn tin."
+
+#: ui/pages/settings.slint:358
+msgid "Passphrase to export the view key"
+msgstr "Cụm mật khẩu để xuất view key"
+
+#: ui/pages/settings.slint:364
+msgid "Export view key"
+msgstr "Xuất view key"
+
+#: ui/pages/settings.slint:380
+msgid "Preferences"
+msgstr "Tùy chọn"
+
+#: ui/pages/settings.slint:383
+msgid "No contacts saved yet."
+msgstr "Chưa có liên hệ nào."
+
+#: ui/pages/settings.slint:383
+#, c-format
+msgid "{n} contact saved, encrypted next to the wallet file."
+msgid_plural "{n} contacts saved, encrypted next to the wallet file."
+msgstr[0] "Đã lưu {n} liên hệ, được mã hóa cạnh tệp ví."
+
+#: ui/pages/settings.slint:386
+msgid "Manage"
+msgstr "Quản lý"
+
+#: ui/pages/settings.slint:392
+msgid "Create it with your first Z0. This burns a small registration fee once."
+msgstr "Tạo cùng Z0 đầu tiên của bạn. Việc này đốt một khoản phí đăng ký nhỏ một lần."
+
+#: ui/pages/settings.slint:396
+msgid "Create the short address automatically"
+msgstr "Tự động tạo địa chỉ ngắn"
+
+#: ui/pages/settings.slint:405
+msgid "System follows your operating system's light or dark mode."
+msgstr "Hệ thống theo chế độ sáng hoặc tối của hệ điều hành."
+
+#: ui/pages/settings.slint:419 ui/pages/settings.slint:433
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+#: ui/pages/settings.slint:420 ui/pages/settings.slint:433
+msgid "The recovery words stay in English."
+msgstr "Các từ khôi phục luôn bằng tiếng Anh."
+
+#: ui/pages/settings.slint:442
+msgid "System follows your operating system."
+msgstr "Hệ thống theo ngôn ngữ của hệ điều hành."
+
+#: ui/pages/settings.slint:456 ui/pages/welcome.slint:378 ui/pages/welcome.slint:457
+msgid "Wallet file"
+msgstr "Tệp ví"
+
+#: ui/pages/settings.slint:471
+msgid "Only the passphrase-sealed keys are stored in it. Signing out closes the wallet. Open it again from Sign in."
+msgstr "Chỉ khóa niêm phong bằng cụm mật khẩu được lưu trong đó. Đăng xuất sẽ đóng ví. Mở lại từ Đăng nhập."
+
+#: ui/pages/settings.slint:58
+#, c-format
+msgid "Saved in {}"
+msgstr "Đã lưu trong {}"
+
+#: ui/pages/settings.slint:66
+msgid "Node"
+msgstr "Node"
+
+#: ui/pages/settings.slint:81
+msgid "Network"
+msgstr "Mạng"
+
+#: ui/pages/settings.slint:82
+msgid "The z0 main network."
+msgstr "Mạng chính z0."
+
+#: ui/pages/settings.slint:90
+msgid "How the wallet reaches the chain"
+msgstr "Cách ví kết nối với chuỗi"
+
+#: ui/pages/settings.slint:91 src/platform/node.rs:466
+msgid "Built-in node"
+msgstr "Node tích hợp"
+
+#: ui/pages/settings.slint:91
+msgid "Public nodes only"
+msgstr "Chỉ node công cộng"
+
+#: ui/pages/settings.slint:91
+msgid "Your own node"
+msgstr "Node của bạn"
+
+#: ui/pages/settings.slint:95
+msgid "The wallet runs its own z0 node in the background. Until it has synced, the public nodes serve you."
+msgstr "Ví chạy node z0 riêng ở nền. Khi chưa đồng bộ, node công cộng phục vụ bạn."
+
+#: ui/pages/settings.slint:99
+msgid "Use the built-in node"
+msgstr "Dùng node tích hợp"
+
+#: ui/pages/stake.slint:105
+msgid "Staking on this network is not private"
+msgstr "Staking trên mạng này không riêng tư"
+
+#: ui/pages/stake.slint:109
+msgid "Staking starts when your node has synced"
+msgstr "Staking bắt đầu khi node đã đồng bộ"
+
+#: ui/pages/stake.slint:113
+msgid "Staking needs your own node"
+msgstr "Staking cần node riêng"
+
+#: ui/pages/stake.slint:117
+msgid "Your node does not accept stakes"
+msgstr "Node của bạn không nhận stake"
+
+#: ui/pages/stake.slint:124 ui/pages/stake.slint:136
+msgid "STAKED"
+msgstr "ĐÃ STAKE"
+
+#: ui/pages/stake.slint:126 ui/pages/stake.slint:137
+msgid "UNBONDING"
+msgstr "UNBONDING"
+
+#: ui/pages/stake.slint:128 ui/pages/stake.slint:141
+msgid "CLAIMED"
+msgstr "ĐÃ CLAIM"
+
+#: ui/pages/stake.slint:130 ui/pages/stake.slint:142
+msgid "PER EPOCH"
+msgstr "MỖI EPOCH"
+
+#: ui/pages/stake.slint:151 src/model.rs:500
+#, c-format
+msgid "Epoch {}"
+msgstr "Epoch {}"
+
+#: ui/pages/stake.slint:163
+msgid "New stake"
+msgstr "Stake mới"
+
+#: ui/pages/stake.slint:247
+#, c-format
+msgid "Resume {n} bond"
+msgid_plural "Resume {n} bonds"
+msgstr[0] "Tiếp tục {n} bond"
+
+#: ui/pages/stake.slint:270 ui/pages/stake.slint:274
+msgid "Auto attest"
+msgstr "Tự chứng thực"
+
+#: ui/pages/stake.slint:28
+#, c-format
+msgid "Bond {0}, {1} {2}, {3}"
+msgstr "Bond {0}, {1} {2}, {3}"
+
+#: ui/pages/stake.slint:299
+msgid "Turn on"
+msgstr "Bật"
+
+#: ui/pages/stake.slint:317
+msgid "Your stakes"
+msgstr "Các stake của bạn"
+
+#: ui/pages/stake.slint:323
+msgid "No stakes yet"
+msgstr "Chưa có stake"
+
+#: ui/pages/stake.slint:344
+msgid "Withdraw bond #"
+msgstr "Rút bond #"
+
+#: ui/pages/stake.slint:344
+msgid "Unstake bond #"
+msgstr "Unstake bond #"
+
+#: ui/pages/stake.slint:375
+msgid "Claims"
+msgstr "Claim"
+
+#: ui/pages/stake.slint:382
+msgid "No claims yet"
+msgstr "Chưa có claim"
+
+#: ui/pages/stake.slint:391
+msgid "EPOCH"
+msgstr "EPOCH"
+
+#: ui/pages/stake.slint:392
+msgid "BOND"
+msgstr "BOND"
+
+#: ui/pages/stake.slint:394
+msgid "STATUS"
+msgstr "TRẠNG THÁI"
+
+#: ui/pages/stake.slint:412 src/format.rs:150
+msgid "Mature"
+msgstr "Đã chín"
+
+#: ui/pages/stake.slint:57 ui/pages/stake.slint:349
+msgid "Unstake"
+msgstr "Unstake"
+
+#: ui/pages/stake.slint:61 ui/pages/stake.slint:349
+msgid "Withdraw"
+msgstr "Rút"
+
+#: ui/pages/welcome.slint:160
+msgid "That did not work"
+msgstr "Không thành công"
+
+#: ui/pages/welcome.slint:198
+msgid "Private\npost-quantum cash."
+msgstr "Tiền mặt riêng tư\nhậu lượng tử."
+
+#: ui/pages/welcome.slint:207 ui/pages/welcome.slint:275
+msgid "Your keys stay on this computer, sealed with your passphrase."
+msgstr "Khóa của bạn ở lại máy này, được niêm phong bằng cụm mật khẩu."
+
+#: ui/pages/welcome.slint:213
+msgid "Private payments"
+msgstr "Thanh toán riêng tư"
+
+#: ui/pages/welcome.slint:213
+msgid "Payment amounts, senders and recipients are encrypted. The chain sees commitments and fees."
+msgstr "Số tiền, người gửi và người nhận được mã hóa. Chuỗi chỉ thấy cam kết và phí."
+
+#: ui/pages/welcome.slint:214
+msgid "Post-quantum keys"
+msgstr "Khóa hậu lượng tử"
+
+#: ui/pages/welcome.slint:214
+msgid "ML-KEM-1024 and ML-DSA-87: built for the era after quantum computers."
+msgstr "ML-KEM-1024 và ML-DSA-87: dành cho kỷ nguyên sau máy tính lượng tử."
+
+#: ui/pages/welcome.slint:215
+msgid "Your node, your keys"
+msgstr "Node của bạn, khóa của bạn"
+
+#: ui/pages/welcome.slint:215
+msgid "The wallet runs its own node. No server sees your balance."
+msgstr "Ví chạy node riêng. Không máy chủ nào thấy số dư của bạn."
+
+#: ui/pages/welcome.slint:222
+msgid "Get started"
+msgstr "Bắt đầu"
+
+#: ui/pages/welcome.slint:226 ui/pages/welcome.slint:282 ui/pages/welcome.slint:325
+msgid "Create a new wallet"
+msgstr "Tạo ví mới"
+
+#: ui/pages/welcome.slint:227 ui/pages/welcome.slint:283
+msgid "Fresh post-quantum keys and a 24-word recovery phrase."
+msgstr "Khóa hậu lượng tử mới và cụm khôi phục 24 từ."
+
+#: ui/pages/welcome.slint:232 ui/pages/welcome.slint:288 ui/pages/welcome.slint:484
+msgid "Sign in"
+msgstr "Đăng nhập"
+
+#: ui/pages/welcome.slint:233
+msgid "Open a wallet file on this computer with its passphrase."
+msgstr "Mở tệp ví trên máy này bằng cụm mật khẩu."
+
+#: ui/pages/welcome.slint:238 ui/pages/welcome.slint:294 ui/pages/welcome.slint:507
+msgid "Restore from 24 words"
+msgstr "Khôi phục từ 24 từ"
+
+#: ui/pages/welcome.slint:239 ui/pages/welcome.slint:295
+msgid "Your written recovery phrase."
+msgstr "Cụm khôi phục bạn đã ghi."
+
+#: ui/pages/welcome.slint:244 ui/pages/welcome.slint:300 ui/pages/welcome.slint:583
+msgid "Restore from backup files"
+msgstr "Khôi phục từ tệp sao lưu"
+
+#: ui/pages/welcome.slint:245
+msgid "A backup file plus its recovery key file."
+msgstr "Tệp sao lưu cùng tệp khóa khôi phục."
+
+#: ui/pages/welcome.slint:265
+msgid "Private post-quantum cash."
+msgstr "Tiền mặt riêng tư hậu lượng tử."
+
+#: ui/pages/welcome.slint:289
+msgid "Open a wallet file with its passphrase."
+msgstr "Mở tệp ví bằng cụm mật khẩu."
+
+#: ui/pages/welcome.slint:301
+msgid "Backup file plus recovery key file."
+msgstr "Tệp sao lưu cùng tệp khóa khôi phục."
+
+#: ui/pages/welcome.slint:326
+msgid "Two minutes. You will write down 24 words at the end."
+msgstr "Hai phút. Cuối cùng bạn sẽ ghi lại 24 từ."
+
+#: ui/pages/welcome.slint:347
+msgid "It seals the keys on this computer. At least 8 characters. A long phrase of several words is best."
+msgstr "Nó niêm phong khóa trên máy này. Ít nhất 8 ký tự. Tốt nhất là cụm dài gồm nhiều từ."
+
+#: ui/pages/welcome.slint:361 ui/pages/welcome.slint:543 ui/pages/welcome.slint:611
+msgid "CONFIRM PASSPHRASE"
+msgstr "XÁC NHẬN CỤM MẬT KHẨU"
+
+#: ui/pages/welcome.slint:362 ui/pages/welcome.slint:544 ui/pages/welcome.slint:612
+msgid "The passphrases do not match."
+msgstr "Cụm mật khẩu không khớp."
+
+#: ui/pages/welcome.slint:363
+msgid "Passphrases match."
+msgstr "Cụm mật khẩu khớp."
+
+#: ui/pages/welcome.slint:367 ui/pages/welcome.slint:545 ui/pages/welcome.slint:613
+msgid "Confirm passphrase"
+msgstr "Xác nhận cụm mật khẩu"
+
+#: ui/pages/welcome.slint:375 ui/pages/welcome.slint:456
+msgid "WALLET FILE"
+msgstr "TỆP VÍ"
+
+#: ui/pages/welcome.slint:383
+msgid "A forgotten passphrase cannot be recovered. The 24 words and the backup files restore the wallet with a new one."
+msgstr "Cụm mật khẩu đã quên không thể khôi phục. 24 từ và tệp sao lưu khôi phục ví với cụm mới."
+
+#: ui/pages/welcome.slint:388
+msgid "Continue"
+msgstr "Tiếp tục"
+
+#: ui/pages/welcome.slint:399
+msgid "Also write the backup and recovery key files now (recommended)"
+msgstr "Ghi luôn tệp sao lưu và tệp khóa khôi phục bây giờ (khuyến nghị)"
+
+#: ui/pages/welcome.slint:415
+msgid "Move both files offline (USB stick, paper) and keep them in different places. Anyone with both can take the wallet."
+msgstr "Chuyển cả hai tệp ra ngoại tuyến (USB, giấy) và cất ở các nơi khác nhau. Ai có cả hai có thể lấy ví."
+
+#: ui/pages/welcome.slint:418
+msgid "You can export the backup files later from Settings. The 24 words alone also restore the wallet."
+msgstr "Bạn có thể xuất tệp sao lưu sau trong Cài đặt. Riêng 24 từ cũng khôi phục được ví."
+
+#: ui/pages/welcome.slint:425
+msgid "Create wallet"
+msgstr "Tạo ví"
+
+#: ui/pages/welcome.slint:448
+msgid "Welcome back"
+msgstr "Chào mừng trở lại"
+
+#: ui/pages/welcome.slint:449
+msgid "Open your wallet file with its passphrase."
+msgstr "Mở tệp ví bằng cụm mật khẩu."
+
+#: ui/pages/welcome.slint:461
+msgid "Checked and then forgotten: balances and sync need no keys."
+msgstr "Kiểm tra rồi bỏ: số dư và đồng bộ không cần khóa."
+
+#: ui/pages/welcome.slint:481
+msgid "Forgot it? Restore from 24 words"
+msgstr "Quên? Khôi phục từ 24 từ"
+
+#: ui/pages/welcome.slint:508
+msgid "Type the recovery phrase you wrote down, then choose a new passphrase."
+msgstr "Gõ cụm khôi phục bạn đã ghi, rồi chọn cụm mật khẩu mới."
+
+#: ui/pages/welcome.slint:515
+msgid "RECOVERY PHRASE"
+msgstr "CỤM KHÔI PHỤC"
+
+#: ui/pages/welcome.slint:516
+msgid "The 24 words in order, separated by spaces. Anyone who sees them can spend the wallet: type them only here."
+msgstr "24 từ theo thứ tự, cách nhau bằng dấu cách. Ai thấy chúng đều có thể chi tiêu ví: chỉ gõ ở đây."
+
+#: ui/pages/welcome.slint:520
+msgid "word1 word2 word3"
+msgstr "từ1 từ2 từ3"
+
+#: ui/pages/welcome.slint:526
+msgid "START SCANNING AT HEIGHT (OPTIONAL)"
+msgstr "BẮT ĐẦU QUÉT TỪ ĐỘ CAO (TÙY CHỌN)"
+
+#: ui/pages/welcome.slint:527
+msgid "Empty or 0 scans the whole chain. A later height is faster if you know when the wallet was made."
+msgstr "Để trống hoặc 0 sẽ quét toàn chuỗi. Độ cao muộn hơn nhanh hơn nếu bạn biết thời điểm tạo ví."
+
+#: ui/pages/welcome.slint:528
+msgid "Start height"
+msgstr "Độ cao bắt đầu"
+
+#: ui/pages/welcome.slint:535 ui/pages/welcome.slint:603
+msgid "NEW PASSPHRASE"
+msgstr "CỤM MẬT KHẨU MỚI"
+
+#: ui/pages/welcome.slint:536 ui/pages/welcome.slint:604
+msgid "New passphrase"
+msgstr "Cụm mật khẩu mới"
+
+#: ui/pages/welcome.slint:548 ui/pages/welcome.slint:616
+msgid "NEW WALLET FILE"
+msgstr "TỆP VÍ MỚI"
+
+#: ui/pages/welcome.slint:549 ui/pages/welcome.slint:617 src/platform/dialogs.rs:42
+msgid "New wallet file"
+msgstr "Tệp ví mới"
+
+#: ui/pages/welcome.slint:557 ui/pages/welcome.slint:625
+msgid "Restore wallet"
+msgstr "Khôi phục ví"
+
+#: ui/pages/welcome.slint:584
+msgid "The backup file and its recovery key file, then a new passphrase."
+msgstr "Tệp sao lưu và tệp khóa khôi phục của nó, rồi cụm mật khẩu mới."
+
+#: ui/state.slint:156
+msgid "Z0"
+msgstr "Z0"
+
+#: ui/state.slint:182
+msgid "Preparing uses a 0.004 Z0 fee"
+msgstr "Chuẩn bị tốn phí 0.004 Z0"
+
+#: ui/state.slint:192
+msgid "about 20 minutes"
+msgstr "khoảng 20 phút"
+
+#: ui/state.slint:206 src/model.rs:1015
+msgid "Connecting"
+msgstr "Đang kết nối"
+
+#: ui/state.slint:208 src/model.rs:1038
+msgid "Not synced yet"
+msgstr "Chưa đồng bộ"
+
+#: ui/state.slint:216
+msgid "Waiting for the node"
+msgstr "Đang chờ node"

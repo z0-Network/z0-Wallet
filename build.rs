@@ -1,7 +1,12 @@
 fn main() {
     // The "fluent" style has light and dark variants on every platform and follows the system
     // color scheme; the app's own palette (ui/theme.slint) keys off the same setting.
-    let config = slint_build::CompilerConfiguration::new().with_style("fluent".into());
+    // Display languages: lang/<code>/LC_MESSAGES/z0-wallet-gui.po, one catalog shared with the
+    // text made in Rust (src/i18n.rs), so no translation context.
+    let config = slint_build::CompilerConfiguration::new()
+        .with_style("fluent".into())
+        .with_bundled_translations("lang")
+        .with_default_translation_context(slint_build::DefaultTranslationContext::None);
     slint_build::compile_with_config("ui/app.slint", config).expect("compile ui/app.slint");
     windows_icon();
 }

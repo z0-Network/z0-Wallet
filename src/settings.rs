@@ -91,6 +91,9 @@ pub struct Settings {
     /// Register the short address with the first funds the wallet holds the keys for (sign-in,
     /// or a payment), paying the registry burn and the fee floor.
     pub auto_register: bool,
+    /// Display language code (`de`, `zh`, ...); empty follows the operating system.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub language: String,
 }
 
 impl Default for Settings {
@@ -108,6 +111,7 @@ impl Default for Settings {
             prover: ProverConfig::default(),
             stake_prover: None,
             auto_register: true,
+            language: String::new(),
         }
     }
 }

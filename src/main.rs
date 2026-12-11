@@ -20,6 +20,7 @@ use std::time::{Duration, Instant};
 use slint::{ComponentHandle, ModelRc, SharedString, Timer, TimerMode, VecModel};
 use z0_wallet::KdfParams;
 use z0_wallet_gui::format;
+use z0_wallet_gui::i18n;
 use z0_wallet_gui::model::{self, NodeStatus, SendStatus, StakeView, SyncStatus, WalletView};
 use z0_wallet_gui::qr::QrMatrix;
 use z0_wallet_gui::bundle::Bundle;
@@ -88,7 +89,7 @@ fn toast(ui: &AppWindow, text: &str, error: bool) {
         l.toast_serial = l.toast_serial.wrapping_add(1);
         l.toast_serial
     });
-    s.set_toast(text.into());
+    s.set_toast(i18n::t(&text).into());
     s.set_toast_error(error);
     s.set_toast_serial(serial);
     let weak = ui.as_weak();
@@ -112,22 +113,22 @@ fn show_stake(s: &WalletState, v: &StakeView) {
     s.set_stake_enabled(v.enabled && !s.get_node_light());
     s.set_stake_height(v.height.as_str().into());
     s.set_stake_epoch(v.epoch);
-    s.set_stake_window(v.window.as_str().into());
+    s.set_stake_window(i18n::t(v.window.as_str()).into());
     s.set_stake_window_open(v.window_open);
     s.set_stake_bonded(v.bonded.as_str().into());
     s.set_stake_unbonding(v.unbonding.as_str().into());
     s.set_stake_claimed(v.claimed.as_str().into());
-    s.set_stake_estimate(v.estimate.as_str().into());
+    s.set_stake_estimate(i18n::t(v.estimate.as_str()).into());
     s.set_bonds(ModelRc::new(VecModel::from(
         v.bonds
             .iter()
             .map(|b| BondRow {
                 index: b.index as i32,
                 amount: b.amount.as_str().into(),
-                status: b.status.as_str().into(),
+                status: i18n::t(b.status.as_str()).into(),
                 tone: b.tone,
-                claims: b.claims.as_str().into(),
-                left: b.left.as_str().into(),
+                claims: i18n::t(b.claims.as_str()).into(),
+                left: i18n::t(b.left.as_str()).into(),
                 can_unstake: b.can_unstake,
                 can_withdraw: b.can_withdraw,
             })
@@ -136,13 +137,37 @@ fn show_stake(s: &WalletState, v: &StakeView) {
     s.set_claims(ModelRc::new(VecModel::from(
         v.claims
             .iter()
-            .map(|c| ClaimRow { epoch: c.epoch.as_str().into(), bond: c.bond.as_str().into(), amount: c.amount.as_str().into(), status: c.status.as_str().into(), mature: c.mature })
+            .map(|c| ClaimRow { epoch: i18n::t(c.epoch.as_str()).into(), bond: i18n::t(c.bond.as_str()).into(), amount: c.amount.as_str().into(), status: i18n::t(c.status.as_str()).into(), mature: c.mature })
             .collect::<Vec<_>>(),
     )));
     s.set_stake_queued(v.queued as i32);
     s.set_auto_attest(v.auto_attest);
-    s.set_daemon_text(v.daemon.text.as_str().into());
+    s.set_daemon_text(i18n::t(v.daemon.text.as_str()).into());
     s.set_daemon_problem(v.daemon.problem);
+}
+
+thread_local! {
+    /// How the built-in node is obtained, in English (translated when shown).
+    static PROVIDER: RefCell<String> = const { RefCell::new(String::new()) };
+}
+
+/// Select the display language (empty: the system's) and show the text set once at start in it.
+/// Text from the worker follows with its next update.
+fn apply_language(ui: &AppWindow, code: &str) {
+    let code = i18n::set_language(if code.is_empty() { i18n::system_language() } else { code });
+    // Fails only without bundled translations; the screens then stay in English.
+    let _ = slint::select_bundled_translation(if code == "en" { "" } else { code });
+    let s = ui.global::<WalletState>();
+    s.set_language_index(i18n::languages().iter().position(|(c, _)| *c == code).unwrap_or(0) as i32);
+    show_network(&s, z0_wallet_gui::network());
+    s.set_node_provider(PROVIDER.with(|p| i18n::t(&p.borrow())).into());
+    s.set_stake_prep_fee(i18n::t(&model::stake_prep_fee()).into());
+    s.set_fee_tiers(ModelRc::new(VecModel::from(
+        model::fee_tiers()
+            .into_iter()
+            .map(|t| FeeTier { label: i18n::t(&t.label).into(), amount: t.amount.into(), note: i18n::t(&t.note).into() })
+            .collect::<Vec<_>>(),
+    )));
 }
 
 /// Network-dependent text: badge, title, notices, address prefix (no badge and no network
@@ -151,13 +176,13 @@ fn show_network(s: &WalletState, network: &str) {
     let p = z0_wallet_gui::network::Profile::new(network);
     s.set_network(p.name.as_str().into());
     s.set_network_main(p.is_main());
-    s.set_network_badge(p.badge.as_str().into());
-    s.set_window_title(p.title.as_str().into());
-    s.set_network_notice_title(p.notice_title.as_str().into());
-    s.set_network_notice(p.notice.as_str().into());
+    s.set_network_badge(i18n::t(p.badge.as_str()).into());
+    s.set_window_title(i18n::t(p.title.as_str()).into());
+    s.set_network_notice_title(i18n::t(p.notice_title.as_str()).into());
+    s.set_network_notice(i18n::t(p.notice.as_str()).into());
     s.set_address_prefix(p.prefix.as_str().into());
-    s.set_prefix_note(p.prefix_note.as_str().into());
-    s.set_proof_notice(p.proof_notice.as_str().into());
+    s.set_prefix_note(i18n::t(p.prefix_note.as_str()).into());
+    s.set_proof_notice(i18n::t(p.proof_notice.as_str()).into());
     s.set_show_mainnet(p.kind == z0_wallet_gui::network::Kind::Test);
 }
 
@@ -166,16 +191,16 @@ fn show_mainnet(s: &WalletState, a: &model::MainnetAddress, error: &str) {
     s.set_mainnet_short(a.short.as_str().into());
     s.set_mainnet_hex(a.capability_hex.as_str().into());
     s.set_mainnet_fingerprint(a.fingerprint.as_str().into());
-    s.set_mainnet_error(error.into());
+    s.set_mainnet_error(i18n::t(&error).into());
 }
 
 /// The payment prover's status (Settings, Send).
 fn show_prover(s: &WalletState, p: &model::ProverStatus) {
     s.set_prover_state(p.state);
-    s.set_prover_kind(p.kind.as_str().into());
-    s.set_prover_text(p.text.as_str().into());
+    s.set_prover_kind(i18n::t(p.kind.as_str()).into());
+    s.set_prover_text(i18n::t(p.text.as_str()).into());
     if !p.estimate.is_empty() {
-        s.set_prove_estimate(p.estimate.as_str().into());
+        s.set_prove_estimate(i18n::t(p.estimate.as_str()).into());
     }
     s.set_prover_fast(p.fast);
 }
@@ -212,12 +237,12 @@ fn show_receive(s: &WalletState, index: u32) {
     let Some(row) = row else { return };
     s.set_receive_short(z0_wallet::address::short::is_short_address(&row.address));
     if s.get_receive_address().as_str() == row.address && s.get_receive_index() == row.index as i32 {
-        s.set_receive_label(row.label.as_str().into());
+        s.set_receive_label(i18n::t(row.label.as_str()).into());
         return;
     }
     let qr = z0_wallet_gui::qr::address_qr(&row.address).ok();
     s.set_receive_index(row.index as i32);
-    s.set_receive_label(row.label.as_str().into());
+    s.set_receive_label(i18n::t(row.label.as_str()).into());
     s.set_receive_address(row.address.as_str().into());
     s.set_receive_chunked(format::chunk(&row.address, 5).into());
     s.set_receive_fingerprint(format::chunk_fingerprint(&row.fingerprint).into());
@@ -305,7 +330,7 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
         s.set_primary_chunked(format::chunk(&v.address, 5).into());
     }
     s.set_addresses(ModelRc::new(VecModel::from(
-        v.addresses.iter().map(|a| AddressRow { index: a.index as i32, label: a.label.as_str().into(), fingerprint: a.fingerprint.as_str().into() }).collect::<Vec<_>>(),
+        v.addresses.iter().map(|a| AddressRow { index: a.index as i32, label: i18n::t(a.label.as_str()).into(), fingerprint: a.fingerprint.as_str().into() }).collect::<Vec<_>>(),
     )));
     let added = LOCAL.with(|l| {
         let mut l = l.borrow_mut();
@@ -328,7 +353,7 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
     let (stake_max, whole) = model::stake_max(v.spendable_atoms);
     s.set_stake_max(stake_max.into());
     s.set_stake_max_whole(i32::try_from(whole).unwrap_or(i32::MAX));
-    s.set_maturity_span(v.maturity_span.as_str().into());
+    s.set_maturity_span(i18n::t(v.maturity_span.as_str()).into());
     s.set_spendable_share(f32::from(v.spendable_share) / 1000.0);
     s.set_capability_hex(v.capability_hex.as_str().into());
     s.set_capability_bytes(v.capability_bytes as i32);
@@ -341,7 +366,7 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
     s.set_received(v.received.as_str().into());
     s.set_pending_out(v.pending_out.as_str().into());
     s.set_confirming(v.confirming.as_str().into());
-    s.set_confirming_text(v.confirming_text.as_str().into());
+    s.set_confirming_text(i18n::t(v.confirming_text.as_str()).into());
     s.set_pending_count(v.pending as i32);
     s.set_tip_height(v.tip.map_or_else(|| "".to_string(), format::count).into());
     let notes: Vec<NoteRow> = v
@@ -349,14 +374,14 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
         .iter()
         .map(|n| NoteRow {
             height: n.height.as_str().into(),
-            role: n.role.as_str().into(),
+            role: i18n::t(n.role.as_str()).into(),
             amount: n.amount.as_str().into(),
             mature: n.mature,
-            status: n.status.as_str().into(),
+            status: i18n::t(n.status.as_str()).into(),
             commitment: n.commitment.as_str().into(),
             kind: n.kind,
-            badge: n.badge.as_str().into(),
-            eta: n.eta.as_str().into(),
+            badge: i18n::t(n.badge.as_str()).into(),
+            eta: i18n::t(n.eta.as_str()).into(),
             progress: f32::from(n.progress) / 1000.0,
             id: n.id.as_str().into(),
         })
@@ -379,7 +404,7 @@ fn show_node_text(s: &WalletState) {
         (false, NodeState::Unknown) => local,
         (false, _) => format!("{label}. {local}"),
     };
-    s.set_node_text(text.into());
+    s.set_node_text(i18n::t(&text).into());
 }
 
 /// Whether the wallet uses the public nodes now (staking is off there).
@@ -395,7 +420,7 @@ fn show_node_mode(s: &WalletState) {
 
 fn refresh_age(ui: &AppWindow) {
     let age = LOCAL.with(|l| l.borrow().last_sync.map(|t| format::age(t.elapsed().as_secs())));
-    ui.global::<WalletState>().set_last_sync(age.unwrap_or_default().into());
+    ui.global::<WalletState>().set_last_sync(i18n::t(&age.unwrap_or_default()).into());
 }
 
 /// Apply one worker event on the UI thread.
@@ -435,7 +460,7 @@ fn apply(ui: &AppWindow, ev: Event) {
                 LOCAL.with(|l| l.borrow_mut().last_sync = Some(Instant::now()));
                 refresh_age(ui);
             }
-            s.set_sync_text(st.label().into());
+            s.set_sync_text(i18n::t(&st.label()).into());
         }
         Event::Settings(set) => {
             s.set_node_url(set.node.url.as_str().into());
@@ -455,7 +480,7 @@ fn apply(ui: &AppWindow, ev: Event) {
         }
         Event::Send(st) => {
             s.set_send_state(st.code());
-            s.set_send_text(st.label().into());
+            s.set_send_text(i18n::t(&st.label()).into());
             if let SendStatus::Proving { percent, .. } = st {
                 s.set_send_progress(f32::from(percent) / 100.0);
             }
@@ -487,10 +512,10 @@ fn apply(ui: &AppWindow, ev: Event) {
             s.set_phrase_words(ModelRc::new(VecModel::from(words)));
         }
         Event::Stake(v) => show_stake(&s, &v),
-        Event::StakePrep(t) => s.set_stake_prep(t.into()),
+        Event::StakePrep(t) => s.set_stake_prep(i18n::t(&t).into()),
         Event::StakeProgress(p) => {
             s.set_stake_running(p.is_some());
-            s.set_stake_progress(p.unwrap_or_default().into());
+            s.set_stake_progress(i18n::t(&p.unwrap_or_default()).into());
         }
         Event::Registration(v) => show_registration(&s, &v),
         Event::Prover(p) => show_prover(&s, &p),
@@ -504,7 +529,7 @@ fn apply(ui: &AppWindow, ev: Event) {
         Event::ProofCheck { ok, text } => {
             s.set_proof_checking(false);
             s.set_proof_check(if ok { 1 } else { 2 });
-            s.set_proof_check_text(text.into());
+            s.set_proof_check_text(i18n::t(&text).into());
         }
         Event::Done { op, result } => {
             s.set_busy(false);
@@ -514,13 +539,13 @@ fn apply(ui: &AppWindow, ev: Event) {
                     s.set_form_error(SharedString::new());
                     toast(ui, &m, false);
                 }
-                (Op::Create | Op::Restore | Op::SignIn, Err(e)) => s.set_form_error(capitalize(&e).into()),
+                (Op::Create | Op::Restore | Op::SignIn, Err(e)) => s.set_form_error(i18n::t(&capitalize(&e)).into()),
                 (Op::Contact, Ok(m)) => {
                     s.set_contact_error(SharedString::new());
                     s.set_contact_editor_open(false);
                     toast(ui, &m, false);
                 }
-                (Op::Contact, Err(e)) if s.get_contact_editor_open() => s.set_contact_error(capitalize(&e).into()),
+                (Op::Contact, Err(e)) if s.get_contact_editor_open() => s.set_contact_error(i18n::t(&capitalize(&e)).into()),
                 (_, Ok(m)) => toast(ui, &m, false),
                 (_, Err(e)) => toast(ui, &capitalize(&e), true),
             }
@@ -603,10 +628,12 @@ fn main() -> Result<(), slint::PlatformError> {
     s.set_app_version(env!("CARGO_PKG_VERSION").into());
     show_network(&s, z0_wallet_gui::network());
     s.set_settings_path(settings_path.display().to_string().into());
-    s.set_node_provider(provider.describe().into());
+    PROVIDER.with(|p| *p.borrow_mut() = provider.describe().to_string());
     s.set_new_wallet_path(platform::default_wallet_path().display().to_string().into());
     s.set_last_wallet_path(settings.wallet_path.clone().unwrap_or_else(platform::default_wallet_path).display().to_string().into());
     ui.invoke_apply_theme(settings.theme.index());
+    s.set_language_names(strings(i18n::languages().iter().map(|(_, name)| (*name).to_string())));
+    apply_language(&ui, &settings.language);
     LOCAL.with(|l| l.borrow_mut().settings = settings.clone());
 
     let core = Core::new(settings, Some(settings_path), Box::new(provider), KdfParams::default(), Duration::from_secs(z0_wallet_gui::AUTO_SYNC_SECS));
@@ -625,7 +652,7 @@ fn main() -> Result<(), slint::PlatformError> {
     // Pure helpers.
     s.on_strength(|p| {
         let st = format::strength(&p);
-        Strength { score: i32::from(st.score), label: st.label.into() }
+        Strength { score: i32::from(st.score), label: i18n::t(&st.label).into() }
     });
     s.on_backup_path_for(|p| platform::default_backup_paths(&path(&p)).0.display().to_string().into());
     s.on_key_path_for(|p| platform::default_backup_paths(&path(&p)).1.display().to_string().into());
@@ -633,16 +660,12 @@ fn main() -> Result<(), slint::PlatformError> {
     let sizes = model::stake_sizes();
     s.set_stake_sizes(ModelRc::new(VecModel::from(sizes.iter().map(|s| i32::try_from(s.0).unwrap_or(i32::MAX)).collect::<Vec<_>>())));
     s.set_stake_size_labels(strings(sizes.into_iter().map(|s| s.1)));
-    s.set_stake_prep_fee(model::stake_prep_fee().into());
-    s.set_fee_tiers(ModelRc::new(VecModel::from(
-        model::fee_tiers().into_iter().map(|t| FeeTier { label: t.label.into(), amount: t.amount.into(), note: t.note.into() }).collect::<Vec<_>>(),
-    )));
     s.on_check_amount(|a, f| {
         let c = LOCAL.with(|l| {
             let l = l.borrow();
             model::check_send_amount(&a, &f, l.largest, l.queue, l.mergeable, &l.maturity_span)
         });
-        RecipientCheck { ok: c.ok, text: c.text.into() }
+        RecipientCheck { ok: c.ok, contact: c.text.starts_with("Contact "), text: i18n::t(&c.text).into() }
     });
     s.on_max_amount(|f| model::max_amount(&f, LOCAL.with(|l| l.borrow().largest.max(l.borrow().mergeable))).into());
     s.on_filter_contacts(|q| contact_model(&LOCAL.with(|l| model::filter_contacts(&l.borrow().contacts, &q))));
@@ -659,11 +682,11 @@ fn main() -> Result<(), slint::PlatformError> {
             let network = if l.network.is_empty() { z0_wallet_gui::network() } else { l.network.as_str() };
             model::check_recipient(&t, network, &l.contacts)
         });
-        RecipientCheck { ok: c.ok, text: c.text.into() }
+        RecipientCheck { ok: c.ok, contact: c.text.starts_with("Contact "), text: i18n::t(&c.text).into() }
     });
     s.on_request_link(|address, amount, label, message| {
         let c = model::request_link(&address, &amount, &label, &message);
-        RecipientCheck { ok: c.ok, text: c.text.into() }
+        RecipientCheck { ok: c.ok, contact: c.text.starts_with("Contact "), text: i18n::t(&c.text).into() }
     });
     s.on_parse_request(|t| {
         let r = LOCAL.with(|l| {
@@ -674,7 +697,7 @@ fn main() -> Result<(), slint::PlatformError> {
         PaymentRequestView {
             is_link: r.is_link,
             ok: r.ok,
-            error: r.error.into(),
+            error: i18n::t(&r.error).into(),
             address: r.address.into(),
             amount: r.amount.into(),
             label: r.label.into(),
@@ -696,18 +719,18 @@ fn main() -> Result<(), slint::PlatformError> {
         let s = ui.global::<WalletState>();
         s.set_form_error(SharedString::new());
         s.set_busy(true);
-        s.set_busy_text(text.into());
+        s.set_busy_text(i18n::t(&text).into());
     };
     {
         let (weak, w) = (ui.as_weak(), worker.clone());
         s.on_create_wallet(move |p, pass, confirm, write_backup, b, k| {
             let Some(ui) = weak.upgrade() else { return };
             if let Err(e) = format::check_new_passphrase(&pass, &confirm) {
-                ui.global::<WalletState>().set_form_error(e.into());
+                ui.global::<WalletState>().set_form_error(i18n::t(&e).into());
                 return;
             }
             if p.trim().is_empty() {
-                ui.global::<WalletState>().set_form_error("Choose where to save the wallet file.".into());
+                ui.global::<WalletState>().set_form_error(i18n::t("Choose where to save the wallet file.").into());
                 return;
             }
             let backup = write_backup.then(|| (path(&b), path(&k)));
@@ -728,7 +751,7 @@ fn main() -> Result<(), slint::PlatformError> {
         s.on_restore_wallet(move |p, b, k, pass, confirm| {
             let Some(ui) = weak.upgrade() else { return };
             if let Err(e) = format::check_new_passphrase(&pass, &confirm) {
-                ui.global::<WalletState>().set_form_error(e.into());
+                ui.global::<WalletState>().set_form_error(i18n::t(&e).into());
                 return;
             }
             busy(&ui, "Restoring the wallet and sealing its keys (Argon2id)");
@@ -741,7 +764,7 @@ fn main() -> Result<(), slint::PlatformError> {
         s.on_restore_phrase(move |p, words, birthday, pass, confirm| {
             let Some(ui) = weak.upgrade() else { return };
             if let Err(e) = format::check_new_passphrase(&pass, &confirm) {
-                ui.global::<WalletState>().set_form_error(e.into());
+                ui.global::<WalletState>().set_form_error(i18n::t(&e).into());
                 return;
             }
             let birthday = match birthday.trim() {
@@ -749,7 +772,7 @@ fn main() -> Result<(), slint::PlatformError> {
                 b => match b.parse::<u64>() {
                     Ok(h) => h,
                     Err(_) => {
-                        ui.global::<WalletState>().set_form_error("The start height must be a whole number (or empty).".into());
+                        ui.global::<WalletState>().set_form_error(i18n::t("The start height must be a whole number (or empty).").into());
                         return;
                     }
                 },
@@ -769,7 +792,7 @@ fn main() -> Result<(), slint::PlatformError> {
         s.on_show_phrase(move |pass| {
             let Some(ui) = weak.upgrade() else { return };
             ui.global::<WalletState>().set_busy(true);
-            ui.global::<WalletState>().set_busy_text("Checking the passphrase".into());
+            ui.global::<WalletState>().set_busy_text(i18n::t("Checking the passphrase").into());
             w.send(Command::ShowPhrase { pass: Secret::new(&pass) });
         });
     }
@@ -830,7 +853,7 @@ fn main() -> Result<(), slint::PlatformError> {
         s.on_export_backup(move |pass, b, k| {
             let Some(ui) = weak.upgrade() else { return };
             ui.global::<WalletState>().set_busy(true);
-            ui.global::<WalletState>().set_busy_text("Exporting the backup".into());
+            ui.global::<WalletState>().set_busy_text(i18n::t("Exporting the backup").into());
             w.send(Command::ExportBackup { pass: Secret::new(&pass), backup: path(&b), recovery_key: path(&k) });
         });
     }
@@ -891,6 +914,17 @@ fn main() -> Result<(), slint::PlatformError> {
     }
     {
         let (weak, w) = (ui.as_weak(), worker.clone());
+        s.on_set_language(move |i| {
+            let Some(ui) = weak.upgrade() else { return };
+            let code = i18n::languages().get(usize::try_from(i).unwrap_or(0)).map_or("en", |(c, _)| *c);
+            apply_language(&ui, code);
+            LOCAL.with(|l| l.borrow_mut().settings.language = code.to_string());
+            w.send(Command::SetLanguage(code.to_string()));
+            w.send(Command::CheckProver);
+        });
+    }
+    {
+        let (weak, w) = (ui.as_weak(), worker.clone());
         s.on_set_auto_register(move |on| {
             let Some(ui) = weak.upgrade() else { return };
             ui.global::<WalletState>().set_auto_register(on);
@@ -938,7 +972,7 @@ fn main() -> Result<(), slint::PlatformError> {
         s.on_new_address(move |label, pass| {
             let Some(ui) = weak.upgrade() else { return };
             ui.global::<WalletState>().set_busy(true);
-            ui.global::<WalletState>().set_busy_text("Deriving a new address".into());
+            ui.global::<WalletState>().set_busy_text(i18n::t("Deriving a new address").into());
             w.send(Command::NewAddress { label: label.to_string(), pass: Secret::new(&pass) });
         });
     }
@@ -988,7 +1022,7 @@ fn main() -> Result<(), slint::PlatformError> {
     }
     s.on_check_stake(|a| {
         let c = model::check_stake(&a);
-        RecipientCheck { ok: c.ok, text: c.text.into() }
+        RecipientCheck { ok: c.ok, contact: c.text.starts_with("Contact "), text: i18n::t(&c.text).into() }
     });
     {
         let w = worker.clone();
@@ -1032,7 +1066,7 @@ fn main() -> Result<(), slint::PlatformError> {
         s.on_export_view_key(move |full, p, pass| {
             let Some(ui) = weak.upgrade() else { return };
             ui.global::<WalletState>().set_busy(true);
-            ui.global::<WalletState>().set_busy_text("Exporting the view key".into());
+            ui.global::<WalletState>().set_busy_text(i18n::t("Exporting the view key").into());
             w.send(Command::ExportViewKey { full, path: path(&p), pass: Secret::new(&pass) });
         });
     }

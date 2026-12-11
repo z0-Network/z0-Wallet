@@ -11,6 +11,7 @@
 //! * `sent` (Balance right after a payment: its change confirming), `nostake` (no bonds), `staking` (a stake in progress), `empty` (synced, no activity), `loading`
 //!   (first sync), `failed`;
 //! * `net=main|test|dev`: the network profile (default main): badge, title, notices;
+//! * `lang=CODE`: the display language (`de`, `zh`, ...);
 //! * Send: `compose` (a filled draft), `link` (a pasted z0: payment link), `picker` (contact
 //!   picker), `review`, `proving`, `submitted`, `sendfailed`, `noprover`;
 //! * Receive: `newaddr` (the new-address form), `sub` (a subaddress selected), `request` (a
@@ -78,6 +79,11 @@ fn strings(v: &[&str]) -> ModelRc<SharedString> {
     ModelRc::new(VecModel::from(v.iter().map(|s| SharedString::from(*s)).collect::<Vec<_>>()))
 }
 
+/// Text made in Rust, in the selected language, as the app shows it.
+fn tr(text: &str) -> String {
+    z0_wallet_gui::i18n::t(text)
+}
+
 fn main() -> Result<(), slint::PlatformError> {
     let args: Vec<String> = std::env::args().collect();
     let has = |flag: &str| args.iter().any(|a| a == flag);
@@ -105,6 +111,14 @@ fn main() -> Result<(), slint::PlatformError> {
     s.on_url_warning(|_| Default::default());
     s.on_browse(|_, c| c);
     s.set_app_version(env!("CARGO_PKG_VERSION").into());
+    // `lang=CODE`: the display language (de, zh, ...).
+    let code = args.iter().find_map(|a| a.strip_prefix("lang=")).unwrap_or("en");
+    let lang = z0_wallet_gui::i18n::set_language(code);
+    let _ = slint::select_bundled_translation(if lang == "en" { "" } else { lang });
+    s.set_language_names(ModelRc::new(VecModel::from(
+        z0_wallet_gui::i18n::languages().iter().map(|(_, n)| SharedString::from(*n)).collect::<Vec<_>>(),
+    )));
+    s.set_language_index(z0_wallet_gui::i18n::languages().iter().position(|(c, _)| *c == lang).unwrap_or(0) as i32);
     // `welcome`: show the welcome flow instead (no wallet).
     s.set_signed_in(!has("welcome"));
     s.set_quit_confirm(has("quit"));
@@ -132,17 +146,17 @@ fn main() -> Result<(), slint::PlatformError> {
     let profile = z0_wallet_gui::network::Profile::new(network);
     s.set_network(profile.name.as_str().into());
     s.set_network_main(profile.is_main());
-    s.set_network_badge(profile.badge.as_str().into());
+    s.set_network_badge(tr(profile.badge.as_str()).into());
     s.set_window_title(profile.title.as_str().into());
-    s.set_network_notice_title(profile.notice_title.as_str().into());
-    s.set_network_notice(profile.notice.as_str().into());
+    s.set_network_notice_title(tr(profile.notice_title.as_str()).into());
+    s.set_network_notice(tr(profile.notice.as_str()).into());
     s.set_proof_notice(profile.proof_notice.as_str().into());
     s.set_address_prefix(profile.prefix.as_str().into());
     s.set_prefix_note(profile.prefix_note.as_str().into());
     s.on_view_key_path_for(|p| z0_wallet_gui::platform::default_view_key_path(std::path::Path::new(p.as_str())).display().to_string().into());
     s.on_request_link(|address, amount, label, message| {
         let c = z0_wallet_gui::model::request_link(&address, &amount, &label, &message);
-        RecipientCheck { ok: c.ok, text: c.text.into() }
+        RecipientCheck { ok: c.ok, contact: c.text.starts_with("Contact "), text: c.text.into() }
     });
     s.on_parse_request(move |t| {
         let r = z0_wallet_gui::model::parse_request(&t, network);
@@ -157,8 +171,8 @@ fn main() -> Result<(), slint::PlatformError> {
         z0_wallet_gui::model::ProverStatus::fast(!has("provercpu"), true, "")
     };
     s.set_prover_state(prover.state);
-    s.set_prover_kind(prover.kind.as_str().into());
-    s.set_prover_text(prover.text.as_str().into());
+    s.set_prover_kind(tr(prover.kind.as_str()).into());
+    s.set_prover_text(tr(prover.text.as_str()).into());
     s.set_prove_estimate(if prover.estimate.is_empty() { "about 1 minute".into() } else { prover.estimate.as_str().into() });
     s.set_prover_fast(prover.fast);
     if has("proofok") {
@@ -257,19 +271,19 @@ fn main() -> Result<(), slint::PlatformError> {
         let rows2 = rows.clone();
         s.on_check_recipient(move |t| {
             let c = z0_wallet_gui::model::check_recipient(&t, &network, &rows2);
-            RecipientCheck { ok: c.ok, text: c.text.into() }
+            RecipientCheck { ok: c.ok, contact: c.text.starts_with("Contact "), text: c.text.into() }
         });
         let largest = 100_000_000_000;
         let span = format::maturity_span(z0_wallet::REWARD_MATURITY, 30);
-        s.set_maturity_span(span.as_str().into());
+        s.set_maturity_span(tr(span.as_str()).into());
         s.on_check_amount(move |a, f| {
             let c = z0_wallet_gui::model::check_amount(&a, &f, largest, &span);
-            RecipientCheck { ok: c.ok, text: c.text.into() }
+            RecipientCheck { ok: c.ok, contact: c.text.starts_with("Contact "), text: c.text.into() }
         });
         s.on_max_amount(move |f| z0_wallet_gui::model::max_amount(&f, largest).into());
         s.on_check_stake(|a| {
             let c = z0_wallet_gui::model::check_stake(&a);
-            RecipientCheck { ok: c.ok, text: c.text.into() }
+            RecipientCheck { ok: c.ok, contact: c.text.starts_with("Contact "), text: c.text.into() }
         });
         let (rows4, net2) = (rows.clone(), me.network().to_string());
         s.on_saved_contact(move |t| z0_wallet_gui::model::saved_contact(&t, &net2, &rows4).into());
@@ -285,7 +299,7 @@ fn main() -> Result<(), slint::PlatformError> {
         });
     }
     s.set_fee_tiers(ModelRc::new(VecModel::from(
-        z0_wallet_gui::model::fee_tiers().into_iter().map(|t| FeeTier { label: t.label.into(), amount: t.amount.into(), note: t.note.into() }).collect::<Vec<_>>(),
+        z0_wallet_gui::model::fee_tiers().into_iter().map(|t| FeeTier { label: tr(&t.label).into(), amount: t.amount.into(), note: tr(&t.note).into() }).collect::<Vec<_>>(),
     )));
     s.set_contact_labels(ModelRc::new(VecModel::from(contacts.iter().map(|c| format!("{}    {}", c.label, c.fingerprint).into()).collect::<Vec<SharedString>>())));
     s.set_all_contacts(ModelRc::new(VecModel::from(contacts.clone())));
@@ -305,23 +319,23 @@ fn main() -> Result<(), slint::PlatformError> {
     s.set_development("123.45677901".into());
     s.set_staking("0.00000000".into());
     s.set_tip_height(if loading { "" } else { "24,513" }.into());
-    s.set_last_sync(if loading { "" } else { "12 s ago" }.into());
+    s.set_last_sync(tr(&if loading { "" } else { "12 s ago" }).into());
     if has("failed") {
         s.set_node_state(NodeState::Offline);
-        s.set_node_text("Offline, cannot reach http://127.0.0.1:9930".into());
+        s.set_node_text(tr("Offline, cannot reach http://127.0.0.1:9930").into());
         s.set_sync_state(SyncState::Failed);
-        s.set_sync_text("Sync failed: the node did not answer".into());
+        s.set_sync_text(tr("Sync failed: the node did not answer").into());
         s.set_tip_height("".into());
     } else if loading {
         s.set_node_state(NodeState::Online);
-        s.set_node_text(format!("Online, {network}, height 24,513").into());
+        s.set_node_text(tr(&format!("Online, {network}, height 24,513")).into());
         s.set_sync_state(SyncState::Syncing);
-        s.set_sync_text("Syncing the first blocks".into());
+        s.set_sync_text(tr("Syncing the first blocks").into());
     } else {
         s.set_node_state(NodeState::Online);
-        s.set_node_text(format!("Online, {network}, height 24,513").into());
+        s.set_node_text(tr(&format!("Online, {network}, height 24,513")).into());
         s.set_sync_state(SyncState::Synced);
-        s.set_sync_text("Up to date at height 24,513".into());
+        s.set_sync_text(tr("Up to date at height 24,513").into());
     }
     s.set_prover_configured(!has("noprover"));
     let notes: Vec<NoteRow> = if empty {
@@ -339,18 +353,18 @@ fn main() -> Result<(), slint::PlatformError> {
                 let roles = ["Miner", "Development", "Staking", "Payment"];
                 NoteRow {
                     height: format::count(height as u64).into(),
-                    role: roles[kind as usize].into(),
+                    role: tr(&roles[kind as usize]).into(),
                     amount: if kind == 3 { "250.00000000" } else { "61.72839506" }.into(),
                     mature: m.mature || kind == 3,
-                    status: m.label().into(),
+                    status: tr(&m.label()).into(),
                     commitment: "9d0c41a2\u{2026}77e03b1f".into(),
                     kind,
-                    badge: if m.mature || kind == 3 { "Spendable" } else { "Maturing" }.into(),
-                    eta: if m.mature || kind == 3 {
+                    badge: tr(if m.mature || kind == 3 { "Spendable" } else { "Maturing" }).into(),
+                    eta: tr(&if m.mature || kind == 3 {
                         String::new()
                     } else {
                         format!("{} blocks, {}", format::count(m.blocks_left), z0_wallet_gui::model::blocks_duration(m.blocks_left, 60))
-                    }
+                    })
                     .into(),
                     progress: f32::from(format::maturity_permille(m.blocks_left, z0_wallet::REWARD_MATURITY)) / 1000.0,
                     id: "9d0c41a2".into(),
@@ -364,19 +378,19 @@ fn main() -> Result<(), slint::PlatformError> {
         s.set_spendable("0.00000000".into());
         s.set_spendable_share(0.0);
         s.set_confirming("749.99400000".into());
-        s.set_confirming_text("Confirming, spendable at block 24,534 (about 10 min)".into());
+        s.set_confirming_text(tr("Confirming, spendable at block 24,534 (about 10 min)").into());
         s.set_pending_out("1,000.00000000".into());
         s.set_pending_count(1);
         let row = |role: &str, amount: &str, kind: i32, badge: &str, eta: &str| NoteRow {
             height: "Pending".into(),
-            role: role.into(),
+            role: tr(&role).into(),
             amount: amount.into(),
             mature: false,
-            status: badge.into(),
+            status: tr(&badge).into(),
             commitment: "4be1907c\u{2026}c02d5e81".into(),
             kind,
-            badge: badge.into(),
-            eta: eta.into(),
+            badge: tr(&badge).into(),
+            eta: tr(&eta).into(),
             progress: if kind == 6 { 1.0 } else { 0.5 },
             id: "4be1907c".into(),
         };
@@ -393,21 +407,21 @@ fn main() -> Result<(), slint::PlatformError> {
     s.set_stake_height("24,513".into());
     s.set_stake_epoch(17);
     s.set_stake_window_open(true);
-    s.set_stake_window("Attestation window open, closes at height 25,919 (in 1,406 blocks, ~23 h 26 min)".into());
+    s.set_stake_window(tr("Attestation window open, closes at height 25,919 (in 1,406 blocks, ~23 h 26 min)").into());
     s.set_stake_bonded(if no_stake { "0.00000000" } else { "11,000.00000000" }.into());
     s.set_stake_unbonding(if no_stake { "0.00000000" } else { "1,100.00000000" }.into());
     s.set_stake_claimed(if no_stake { "0.00000000" } else { "1,975.31688888" }.into());
     s.set_stake_estimate(if no_stake { "0.00000000" } else { "246.91358024" }.into());
     s.set_stake_running(has("staking"));
     s.set_stake_progress(if has("staking") { "Bond 2 of 3, preparing its note" } else { "" }.into());
-    s.set_stake_prep(arg_str(&args, "prep").unwrap_or("").replace('_', " ").into());
+    s.set_stake_prep(tr(&arg_str(&args, "prep").unwrap_or("").replace('_', " ")).into());
     s.set_stake_max("1,000".into());
     s.set_auto_attest(!no_stake);
-    s.set_daemon_text(if no_stake { "" } else { "Checked at height 24,513, attested bond #0 for epoch 17 (claim 22.44669002 Z0), bond #1 attests at height 24,977 (random time in the window)" }.into());
+    s.set_daemon_text((if no_stake { "" } else { "Checked at height 24,513, attested bond #0 for epoch 17 (claim 22.44669002 Z0), bond #1 attests at height 24,977 (random time in the window)" }).split(", ").map(tr).collect::<Vec<_>>().join(", ").into());
     let bond = |index: i32, amount: &str, status: &str, tone: i32, claims: &str, left: &str, unstake: bool, withdraw: bool| BondRow {
         index,
         amount: amount.into(),
-        status: status.into(),
+        status: tr(&status).into(),
         tone,
         claims: claims.into(),
         left: left.into(),
@@ -465,13 +479,13 @@ fn main() -> Result<(), slint::PlatformError> {
     if has("proving") {
         s.set_send_state(2);
         s.set_send_progress(0.42);
-        s.set_send_text("Proving the payment: 8m24s elapsed (about 42%). Proving takes about 20 minutes and 4 GB of memory. You can keep using the wallet.".into());
+        s.set_send_text(tr("Proving the payment: 8m24s elapsed (about 42%). Proving takes about 20 minutes and 4 GB of memory. You can keep using the wallet.").into());
     } else if has("submitted") {
         s.set_send_state(4);
-        s.set_send_text("Payment 9d0c41\u{2026}77e03b submitted after 19m42s of proving. It can be mined until height 24,873. The sent note is locked until then.".into());
+        s.set_send_text(tr("Payment 9d0c41\u{2026}77e03b submitted after 19m42s of proving. It can be mined until height 24,873. The sent note is locked until then.").into());
     } else if has("sendfailed") {
         s.set_send_state(6);
-        s.set_send_text("Payment failed: no single spendable note covers 1,200.00000000 Z0 (largest 1,000.00000000 Z0, total 1,234.56789012 Z0)".into());
+        s.set_send_text(tr("Payment failed: no single spendable note covers 1,200.00000000 Z0 (largest 1,000.00000000 Z0, total 1,234.56789012 Z0)").into());
     }
 
     // Recovery phrase sheet.

@@ -64,6 +64,8 @@ export struct FeeTier {
 // total), or why it is refused. Empty text gives ok = false and an empty text.
 export struct RecipientCheck {
     ok: bool,
+    // The text names one of the saved contacts.
+    contact: bool,
     text: string,
 }
 
@@ -110,7 +112,7 @@ export global WalletState {
     // About (empty on main), and the address prefix for hints ("z01", "z0dev1", ...).
     in property <bool> network-main;
     in property <string> network-badge;
-    in property <string> window-title: "z0 Wallet";
+    in property <string> window-title: @tr("z0 Wallet");
     in property <string> network-notice-title;
     in property <string> network-notice;
     in property <string> address-prefix: "z01";
@@ -151,7 +153,7 @@ export global WalletState {
     // The raw capability (legacy hex, e.g. for getblocktemplate's payout).
     in property <string> capability-hex;
     in property <int> capability-bytes;
-    in property <string> ticker: "Z0";
+    in property <string> ticker: @tr("Z0");
     in property <string> total: "0.00000000";
     in property <string> spendable: "0.00000000";
     in property <string> immature: "0.00000000";
@@ -177,7 +179,7 @@ export global WalletState {
     in property <[string]> stake-size-labels: ["100", "1,000", "10,000", "100,000"];
     // When the bond notes for the amount typed are ready, and what preparing them costs.
     in property <string> stake-prep;
-    in property <string> stake-prep-fee: "Preparing uses a 0.004 Z0 fee";
+    in property <string> stake-prep-fee: @tr("Preparing uses a 0.004 Z0 fee");
 
     // Send: 0 idle, 1 preparing, 2 proving, 3 submitting, 4 submitted, 5 cancelled, 6 failed.
     in property <bool> prover-configured;
@@ -187,7 +189,7 @@ export global WalletState {
     in property <int> prover-state;
     in property <string> prover-kind;
     in property <string> prover-text;
-    in property <string> prove-estimate: "about 20 minutes";
+    in property <string> prove-estimate: @tr("about 20 minutes");
     in property <bool> prover-fast;
     in property <string> prover-path;
     in property <string> openvm-toml;
@@ -201,9 +203,9 @@ export global WalletState {
 
     // Node and sync
     in property <NodeState> node-state;
-    in property <string> node-text: "Connecting";
+    in property <string> node-text: @tr("Connecting");
     in property <SyncState> sync-state;
-    in property <string> sync-text: "Not synced yet";
+    in property <string> sync-text: @tr("Not synced yet");
     in property <string> last-sync;
 
     // Stake. stake-dev-native: the node verifies stake natively (dev networks only, NOT private).
@@ -211,7 +213,7 @@ export global WalletState {
     in property <bool> stake-enabled;
     in property <string> stake-height: "";
     in property <int> stake-epoch;
-    in property <string> stake-window: "Waiting for the node";
+    in property <string> stake-window: @tr("Waiting for the node");
     in property <bool> stake-window-open;
     in property <string> stake-bonded: "0.00000000";
     in property <string> stake-unbonding: "0.00000000";
@@ -246,6 +248,9 @@ export global WalletState {
     in property <string> public-urls;
     in property <string> node-provider;
     in property <int> theme-mode;
+    // Display languages by native name; the selected one.
+    in property <[string]> language-names;
+    in property <int> language-index;
     in property <bool> auto-register;
     in property <string> settings-path;
 
@@ -286,6 +291,7 @@ export global WalletState {
     callback save-builtin();
     callback save-public(/* public node URLs, one per line or comma separated */ string);
     callback set-theme(int);
+    callback set-language(int);
     callback set-auto-register(bool);
     pure callback url-warning(string) -> string;
 
