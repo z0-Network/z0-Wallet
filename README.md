@@ -8,9 +8,16 @@ Linux and macOS, with no web runtime inside.
 
 ## Downloads
 
-The releases page has the wallet for Windows and Linux. On Windows unpack the zip and start
-`z0 Wallet.exe`, on Linux unpack the tarball and start `bin/z0-wallet-gui`. Then create a wallet
-or restore one from its 24 words. Check the archive against `SHA256SUMS`.
+The releases page has the wallet for Windows, Linux and macOS. On Windows unpack the zip and
+start `z0 Wallet.exe`, on Linux unpack the tarball and start `bin/z0-wallet-gui`, on macOS unpack
+the zip and move `z0 Wallet.app` to Applications. Then create a wallet or restore one from its
+24 words. Check the archive against `SHA256SUMS`.
+
+The macOS app is a universal build (Apple silicon and Intel) without an Apple developer ID. On
+first start open it with right-click, Open, or run `xattr -dr com.apple.quarantine "/Applications/z0 Wallet.app"`.
+
+The interface follows the system language. Settings offers English and 14 other languages; the
+24 recovery words are always English.
 
 The wallet works right away through the public nodes. It also runs its own node, `z0d`, which
 ships in the archive: the node syncs in the background and the wallet switches to it once it has
@@ -35,7 +42,8 @@ cargo run --release --locked
 ```
 
 Rust 1.94.1 or newer, git and a C toolchain. Linux builds need the X11 or Wayland development
-libraries. Release archives: `packaging/desktop/build.sh linux` or `windows`, into `dist/`.
+libraries. Release archives: `packaging/desktop/build.sh linux`, `windows` or `macos`, into
+`dist/`.
 
 ## License
 
