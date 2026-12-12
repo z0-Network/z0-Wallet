@@ -1898,6 +1898,7 @@ impl Core {
         let pa2 = self.settings.prover.pa2.as_ref().map(|c| c.exe.clone());
         let held = self.held.as_ref().map(|h| h.keys.clone());
         let mut registration = None;
+        let mut new_chain = false;
         let ok = match self.open.as_mut() {
             None => {
                 let r = self.provider.connect(&self.settings.node).and_then(|mut rpc| node_info(rpc.as_mut()));
@@ -1927,7 +1928,8 @@ impl Core {
                 };
                 match r {
                     Ok(rep) => {
-                        let mut changed = rep.scanned_blocks > 0 || rep.rewound_blocks > 0;
+                        new_chain = rep.new_chain;
+                        let mut changed = rep.scanned_blocks > 0 || rep.rewound_blocks > 0 || rep.new_chain;
                         if let (Some(keys), Ok(rpc)) = (&keys, conn.as_mut()) {
                             let (w, path, rpc) = (&mut o.wallet, &o.path, rpc.as_mut());
                             bind_owner(w, rpc, pa2.as_deref());
@@ -1977,6 +1979,13 @@ impl Core {
                 }
             }
         };
+        if new_chain {
+            // The staking journals belong to the earlier chain too.
+            self.stop_daemon();
+            if let Some(o) = &self.open {
+                let _ = stake::set_aside_chain_files(&o.path);
+            }
+        }
         if let Some(prepared) = registration {
             if self.start_prove(prepared, &mut out).is_ok() {
                 if let Some(job) = self.job.as_mut() {

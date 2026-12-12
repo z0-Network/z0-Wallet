@@ -216,6 +216,25 @@ fn copy_dir(from: &Path, to: &Path) -> std::io::Result<()> {
     Ok(())
 }
 
+/// A node folder started from another genesis (an earlier chain of the network) is renamed to
+/// `<folder>-previous-<n>`, so the node starts the shipped chain from an empty folder.
+fn set_aside_other_chain(data: &Path, shipped: &Path) -> Result<(), String> {
+    let (Ok(ours), Ok(found)) = (std::fs::read(shipped), std::fs::read(data.join("genesis.json"))) else { return Ok(()) };
+    if ours == found {
+        return Ok(());
+    }
+    let old = (1..)
+        .map(|n| {
+            let mut p = data.as_os_str().to_owned();
+            p.push(format!("-previous-{n}"));
+            PathBuf::from(p)
+        })
+        .find(|p| !p.exists())
+        .expect("a free name");
+    std::fs::rename(data, &old).map_err(|e| format!("{} holds an earlier chain and cannot be moved aside ({e}); stop the z0d that uses it", data.display()))?;
+    std::fs::create_dir_all(data).map_err(|e| format!("{}: {e}", data.display()))
+}
+
 impl BuiltinNode {
     pub fn new(setup: BuiltinSetup) -> Self {
         let off = setup.exe.is_none().then(|| "this wallet has no built-in node".to_string());
@@ -291,6 +310,7 @@ impl BuiltinNode {
                 _ => crate::network::Kind::Dev,
             };
             let chain = if kind == crate::network::Kind::Test { b.join("test") } else { b.clone() };
+            set_aside_other_chain(data, &chain.join("genesis.json"))?;
             for name in ["genesis.json", "network.json"] {
                 if chain.join(name).is_file() && !data.join(name).exists() {
                     std::fs::copy(chain.join(name), data.join(name)).map_err(|e| format!("{name}: {e}"))?;
@@ -573,6 +593,30 @@ mod tests {
         node.stop();
         assert!(!d.join("z0d.pid").exists());
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn a_folder_of_an_earlier_chain_is_set_aside() {
+        let root = std::env::temp_dir().join(format!("z0-gui-aside-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let (bundle, data) = (root.join("bundle"), root.join("node"));
+        std::fs::create_dir_all(&bundle).unwrap();
+        std::fs::create_dir_all(&data).unwrap();
+        std::fs::write(bundle.join("genesis.json"), "new").unwrap();
+        std::fs::write(data.join("genesis.json"), "new").unwrap();
+        set_aside_other_chain(&data, &bundle.join("genesis.json")).unwrap();
+        assert!(data.join("genesis.json").is_file());
+
+        std::fs::write(data.join("genesis.json"), "old").unwrap();
+        std::fs::write(data.join("blocks.z0"), "old blocks").unwrap();
+        set_aside_other_chain(&data, &bundle.join("genesis.json")).unwrap();
+        assert!(!data.join("genesis.json").exists() && !data.join("blocks.z0").exists());
+        assert_eq!(std::fs::read_to_string(root.join("node-previous-1").join("blocks.z0")).unwrap(), "old blocks");
+
+        std::fs::write(data.join("genesis.json"), "older").unwrap();
+        set_aside_other_chain(&data, &bundle.join("genesis.json")).unwrap();
+        assert!(root.join("node-previous-2").join("genesis.json").is_file());
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     /// A z0d left by an earlier run is taken back by its recorded process id only.

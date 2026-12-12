@@ -118,16 +118,31 @@ impl Default for Settings {
 
 impl Settings {
     /// Use the provers shipped with the wallet where the settings name none that exists (a first
-    /// start, or a wallet moved to another folder). Proving keys are cached under `cache`.
+    /// start, or a wallet moved to another folder) or one with other proving keys (an earlier
+    /// release's). Proving keys are cached under `cache`.
     pub fn with_bundle(mut self, bundle: &Bundle, cache: &Path) -> Self {
         let kind = crate::network::Kind::of(crate::network());
-        if self.prover.check().is_err() {
-            if let Some(p) = bundle.payment_prover(kind, cache) {
+        if let Some(p) = bundle.payment_prover(kind, cache) {
+            let keys = |c: &ProverConfig| c.pa2.as_ref().map(|x| x.manifest_sha3_512.clone());
+            let (old, new) = (keys(&self.prover), keys(&p));
+            if old.is_some() && old != new {
+                // Proving keys cached for other key packages are only rebuilt work.
+                if let Some(x) = &p.pa2 {
+                    let _ = std::fs::remove_dir_all(&x.cache);
+                }
+            }
+            if self.prover.check().is_err() || old != new {
                 self.prover = p;
             }
         }
-        if self.stake_prover.as_ref().is_none_or(|s| s.check().is_err()) {
-            self.stake_prover = bundle.stake_prover(kind, cache).or(self.stake_prover);
+        if let Some(sp) = bundle.stake_prover(kind, cache) {
+            let other = self.stake_prover.as_ref().is_some_and(|s| s.manifest_sha3_512 != sp.manifest_sha3_512);
+            if other {
+                let _ = std::fs::remove_dir_all(&sp.cache);
+            }
+            if other || self.stake_prover.as_ref().is_none_or(|s| s.check().is_err()) {
+                self.stake_prover = Some(sp);
+            }
         }
         self
     }
@@ -214,6 +229,43 @@ pub fn node_url_warning(url: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A saved prover with an earlier release's keys gives way to the shipped one, and the
+    /// proving keys cached for it go; a first start just takes the shipped one.
+    #[test]
+    fn provers_of_other_keys_are_replaced_by_the_shipped_ones() {
+        use crate::bundle::{exe, PA2_KEYS, SA2_KEYS};
+        let d = std::env::temp_dir().join(format!("z0-gui-provers-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        let wallet = |name: &str, manifest: &str| {
+            let w = d.join(name);
+            for k in [PA2_KEYS, SA2_KEYS] {
+                std::fs::create_dir_all(w.join("network").join(k)).unwrap();
+                std::fs::write(w.join("network").join(k).join("manifest.txt"), manifest).unwrap();
+            }
+            for t in ["z0d", "pa2-prover", "sa2-prover"] {
+                std::fs::write(w.join(exe(t)), b"").unwrap();
+            }
+            Bundle::at(&w)
+        };
+        let (old, new, cache) = (wallet("old", "old keys\n"), wallet("new", "new keys\n"), d.join("cache"));
+        let first = Settings::default().with_bundle(&new, &cache);
+        assert!(first.prover.pa2.as_ref().unwrap().exe.starts_with(d.join("new")));
+
+        let s = Settings::default().with_bundle(&old, &cache);
+        std::fs::create_dir_all(cache.join("pa2-cache")).unwrap();
+        std::fs::write(cache.join("pa2-cache").join("pk2_1x2.bin"), "old").unwrap();
+        let s = s.with_bundle(&new, &cache);
+        assert!(s.prover.pa2.as_ref().unwrap().keys.starts_with(d.join("new")));
+        assert!(s.stake_prover.as_ref().unwrap().keys.starts_with(d.join("new")));
+        assert!(!cache.join("pa2-cache").exists());
+
+        std::fs::create_dir_all(cache.join("pa2-cache")).unwrap();
+        let again = s.clone().with_bundle(&new, &cache);
+        assert!(cache.join("pa2-cache").exists(), "same keys: the cache stays");
+        assert_eq!(again.prover.pa2.unwrap().exe, s.prover.pa2.unwrap().exe);
+        let _ = std::fs::remove_dir_all(&d);
+    }
 
     #[test]
     fn url_normalisation() {

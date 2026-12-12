@@ -6654,7 +6654,7 @@ dependencies = [
 [[package]]
 name = "z0-address"
 version = "1.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
+source = "git+https://github.com/z0-Network/z0?rev=9266c7a4098951c2ddc99f70e08f808b5bd0afdb#9266c7a4098951c2ddc99f70e08f808b5bd0afdb"
 dependencies = [
  "blake2b_simd",
  "z0-relation",
@@ -6663,12 +6663,12 @@ dependencies = [
 [[package]]
 name = "z0-core"
 version = "1.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
+source = "git+https://github.com/z0-Network/z0?rev=9266c7a4098951c2ddc99f70e08f808b5bd0afdb#9266c7a4098951c2ddc99f70e08f808b5bd0afdb"
 
 [[package]]
 name = "z0-crypto"
 version = "1.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
+source = "git+https://github.com/z0-Network/z0?rev=9266c7a4098951c2ddc99f70e08f808b5bd0afdb#9266c7a4098951c2ddc99f70e08f808b5bd0afdb"
 dependencies = [
  "aes-gcm",
  "getrandom 0.4.3",
@@ -6682,7 +6682,7 @@ dependencies = [
 [[package]]
 name = "z0-ledger"
 version = "1.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
+source = "git+https://github.com/z0-Network/z0?rev=9266c7a4098951c2ddc99f70e08f808b5bd0afdb#9266c7a4098951c2ddc99f70e08f808b5bd0afdb"
 dependencies = [
  "getrandom 0.4.3",
  "ml-dsa",
@@ -6697,7 +6697,7 @@ dependencies = [
 [[package]]
 name = "z0-mining"
 version = "1.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
+source = "git+https://github.com/z0-Network/z0?rev=9266c7a4098951c2ddc99f70e08f808b5bd0afdb#9266c7a4098951c2ddc99f70e08f808b5bd0afdb"
 dependencies = [
  "scrypt",
  "sha2",
@@ -6710,7 +6710,7 @@ dependencies = [
 [[package]]
 name = "z0-node"
 version = "1.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
+source = "git+https://github.com/z0-Network/z0?rev=9266c7a4098951c2ddc99f70e08f808b5bd0afdb#9266c7a4098951c2ddc99f70e08f808b5bd0afdb"
 dependencies = [
  "aes-gcm",
  "getrandom 0.4.3",
@@ -6736,7 +6736,7 @@ dependencies = [
 [[package]]
 name = "z0-qpow"
 version = "1.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
+source = "git+https://github.com/z0-Network/z0?rev=9266c7a4098951c2ddc99f70e08f808b5bd0afdb#9266c7a4098951c2ddc99f70e08f808b5bd0afdb"
 dependencies = [
  "primitive-types",
  "qp-poseidon-core",
@@ -6745,7 +6745,7 @@ dependencies = [
 [[package]]
 name = "z0-relation"
 version = "1.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
+source = "git+https://github.com/z0-Network/z0?rev=9266c7a4098951c2ddc99f70e08f808b5bd0afdb#9266c7a4098951c2ddc99f70e08f808b5bd0afdb"
 dependencies = [
  "getrandom 0.4.3",
  "sha3",
@@ -6757,7 +6757,7 @@ dependencies = [
 [[package]]
 name = "z0-stake"
 version = "1.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
+source = "git+https://github.com/z0-Network/z0?rev=9266c7a4098951c2ddc99f70e08f808b5bd0afdb#9266c7a4098951c2ddc99f70e08f808b5bd0afdb"
 dependencies = [
  "getrandom 0.4.3",
  "sha3",
@@ -6770,7 +6770,7 @@ dependencies = [
 [[package]]
 name = "z0-wallet"
 version = "1.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v1.0.0#e326b9194357a71f3eb8d8b2c036646b9dfb6b80"
+source = "git+https://github.com/z0-Network/z0?rev=9266c7a4098951c2ddc99f70e08f808b5bd0afdb#9266c7a4098951c2ddc99f70e08f808b5bd0afdb"
 dependencies = [
  "aes-gcm",
  "argon2",
@@ -6798,7 +6798,7 @@ dependencies = [
 
 [[package]]
 name = "z0-wallet-gui"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "arboard",
  "hex",
