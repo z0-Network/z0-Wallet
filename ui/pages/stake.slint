@@ -76,20 +76,6 @@ export component StakePage inherits Rectangle {
     property <bool> withdrawing;
     property <string> pick-pass;
 
-    // Bond notes are prepared shortly after the amount stops changing.
-    prep-timer := Timer {
-        interval: 800ms;
-        running: false;
-        triggered => {
-            self.running = false;
-            WalletState.prepare-stake(root.amount);
-        }
-    }
-    changed amount => {
-        prep-timer.running = false;
-        prep-timer.running = true;
-    }
-
     ScrollView {
         VerticalLayout {
             padding: root.narrow ? Theme.page-padding-narrow : Theme.page-padding;
@@ -204,8 +190,6 @@ export component StakePage inherits Rectangle {
                         enabled: root.can-edit && q <= WalletState.stake-max-whole;
                         clicked => {
                             root.amount = q;
-                            prep-timer.running = false;
-                            WalletState.prepare-stake(root.amount);
                         }
                     }
                 }

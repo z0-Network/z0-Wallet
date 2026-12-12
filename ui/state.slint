@@ -170,6 +170,10 @@ export global WalletState {
     in property <string> received: "0.00000000";
     in property <string> pending-out: "0.00000000";
     in property <int> pending-count;
+    // Payments queued behind confirming notes, what they take, and what is left after them.
+    in property <int> queued-count;
+    in property <string> queued-out: "0.00000000";
+    in property <string> after-queue: "0.00000000";
     in property <string> largest-note: "0.00000000";
     // Stake: the most a new stake can take (empty below the smallest bond), in whole Z0 too.
     in property <string> stake-max;

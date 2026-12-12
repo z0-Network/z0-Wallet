@@ -749,6 +749,14 @@ export component SendPage inherits Rectangle {
                             tone: 2;
                             dot: true;
                         }
+                        if WalletState.queued-count > 0 : Pill {
+                            text: @tr("{0} queued, {1} {2}", WalletState.queued-count, WalletState.queued-out, WalletState.ticker);
+                            tone: 2;
+                            dot: true;
+                        }
+                        if WalletState.queued-count > 0 : Caption {
+                            text: @tr("Left after the queue: {0} {1}. Queued payments go out one after another as their notes confirm.", WalletState.after-queue, WalletState.ticker);
+                        }
                         Rectangle { vertical-stretch: 1; }
                     }
                     Card {

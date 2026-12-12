@@ -368,6 +368,9 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
     s.set_confirming(v.confirming.as_str().into());
     s.set_confirming_text(i18n::t(v.confirming_text.as_str()).into());
     s.set_pending_count(v.pending as i32);
+    s.set_queued_count(v.queued_sends as i32);
+    s.set_queued_out(v.queued_out.as_str().into());
+    s.set_after_queue(v.after_queue.as_str().into());
     s.set_tip_height(v.tip.map_or_else(|| "".to_string(), format::count).into());
     let notes: Vec<NoteRow> = v
         .notes

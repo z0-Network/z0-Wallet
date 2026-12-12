@@ -95,6 +95,11 @@ pub struct WalletView {
     /// payment it covers is queued until then.
     pub queue_largest: u64,
     pub queue_at: u64,
+    /// Payments waiting for confirming notes, sent in order, and what they take in all.
+    pub queued_sends: usize,
+    pub queued_out: String,
+    /// Spendable and confirming together, less the queued payments.
+    pub after_queue: String,
     /// Submitted payments not mined yet (their inputs are locked).
     pub pending: usize,
     /// Synced tip height (`None` before the first sync).
@@ -170,6 +175,10 @@ impl WalletView {
         }
         let waiting = scan.notes.iter().filter(|n| n.spent_height.is_none() && !n.is_reward() && !scan.is_pending(n) && !scan.is_spendable(n)).map(|n| (n.amount, n.height + lag));
         let (queue_largest, queue_at) = unfound.iter().copied().chain(waiting).max_by_key(|(a, at)| (*a, std::cmp::Reverse(*at))).unwrap_or((0, 0));
+        // Each queued payment spends the change of the one before it, so the next one in line
+        // can take what the largest confirming note has left after them.
+        let queued_out = queued_total(scan);
+        let queue_largest = queue_largest.saturating_sub(queued_out + scan.queued_sends.len() as u64 * QUEUE_MARGIN);
         let heights: Vec<u64> = notes.iter().map(|n| n.height).collect();
         let notes = notes
             .into_iter()
@@ -247,6 +256,9 @@ impl WalletView {
             confirming_text: if b.confirming == 0 { String::new() } else { format!("Confirming, {}", spendable_at(b.confirming_at)) },
             queue_largest,
             queue_at,
+            queued_sends: scan.queued_sends.len(),
+            queued_out: format::amount(queued_out),
+            after_queue: format::amount(b.spendable.saturating_add(b.confirming).saturating_sub(queued_out)),
             has_phrase: wallet.has_phrase(),
             pending: scan.pending.iter().filter(|p| p.mined_height.is_none()).count(),
             tip: synced.then_some(b.tip),
@@ -799,6 +811,17 @@ pub fn check_amount_queued(amount: &str, fee: &str, largest: u64, queue: (u64, u
         _ if largest == 0 => RecipientCheck { ok: false, text: format!("Nothing is spendable yet: rewards mature {maturity_span} after their block.") },
         _ => RecipientCheck { ok: false, text: format!("Above what one payment can spend now ({} {}).", format::amount(largest), z0_wallet::TICKER) },
     }
+}
+
+/// Fee room kept per queued payment: its own fee floor and three inputs.
+pub const QUEUE_MARGIN: u64 = z0_wallet::FEE_FLOOR.0 + 3 * z0_wallet::FEE_FLOOR.1;
+
+/// What the queued payments take: their amounts and fees.
+pub fn queued_total(scan: &z0_wallet::ScanState) -> u64 {
+    scan.queued_sends
+        .iter()
+        .map(|q| z0_wallet::send::parse_amount(&q.amount).unwrap_or(0).saturating_add(z0_wallet::send::parse_fee(&q.fee).unwrap_or(0)))
+        .fold(0u64, u64::saturating_add)
 }
 
 /// The most one payment of up to [`SEND_INPUTS`] notes can spend: the largest note alone, or

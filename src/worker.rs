@@ -943,9 +943,10 @@ impl Core {
     /// spendable covers it and a confirming note or change will (keys held, so it can run).
     fn queue_covers(&self, total: u64) -> bool {
         let (Some(o), Some(_)) = (self.open.as_ref(), self.held.as_ref()) else { return false };
-        let need = total.saturating_add(z0_wallet::FEE_FLOOR.0 + 3 * z0_wallet::FEE_FLOOR.1);
+        let need = total.saturating_add(crate::model::QUEUE_MARGIN);
         let v = WalletView::new(&o.wallet, &o.path);
-        v.largest_spendable < need && v.queue_largest >= need
+        // Behind payments already queued, a new one waits its turn even if a note covers it.
+        (v.largest_spendable < need || v.queued_sends > 0) && v.queue_largest >= need
     }
 
     /// Keep a confirmed payment until a note covers it ([`Self::run_queued`]).
