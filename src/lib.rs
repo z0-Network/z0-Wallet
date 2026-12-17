@@ -14,6 +14,7 @@
 //! * [`tray`]: the tray icon and what closing the window does;
 //! * [`model`]: the view model: snapshots of the wallet and node/sync status for the UI;
 //! * [`qr`]: the QR code of the wallet's z0 address (Receive page);
+//! * [`updater`]: verified automatic updates from GitHub Releases (the About page);
 //! * [`worker`]: the background thread that owns the wallet and talks to z0d;
 //! * [`platform`]: small OS seams (default paths, file dialogs, how the node is obtained).
 //!
@@ -34,6 +35,7 @@ pub mod schedule;
 pub mod secret;
 pub mod settings;
 pub mod tray;
+pub mod updater;
 pub mod worker;
 
 /// Held by tests that start processes and by tests of file locks: a process being started

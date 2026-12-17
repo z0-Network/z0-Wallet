@@ -28,6 +28,10 @@ zeroize = { version = "=1.9.1", features = ["alloc"] }
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = "=1.0.145"
 hex = "=0.4.3"
+# About-page updates: HTTPS downloads from GitHub Releases, SemVer ordering and SHA-256 checks.
+ureq = { version = "=2.12.1", default-features = false, features = ["tls", "json", "proxy-from-env"] }
+semver = "=1.0.26"
+sha2 = "=0.10.9"
 # Key manifest digests of the bundled provers' key packages.
 sha3 = { version = "=0.12.0", default-features = false }
 # The operating system language, for the default display language (already used by Slint).

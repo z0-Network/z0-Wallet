@@ -112,6 +112,8 @@ pub struct Settings {
     /// settings without that choice; cleared once the user closes it.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub peers_notice: bool,
+    /// Check GitHub Releases for a newer wallet on start and every six hours.
+    pub auto_update: bool,
 }
 
 impl Default for Settings {
@@ -134,6 +136,7 @@ impl Default for Settings {
             language: String::new(),
             auto_lock_minutes: crate::AUTO_LOCK_MINUTES,
             peers_notice: false,
+            auto_update: true,
         }
     }
 }

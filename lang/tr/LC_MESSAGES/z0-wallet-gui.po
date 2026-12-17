@@ -2671,3 +2671,109 @@ msgstr "Gönder"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "Tamam"
+
+#: ui/pages/about.slint
+msgid "Checking for updates"
+msgstr "Güncellemeler denetleniyor"
+
+#: ui/pages/about.slint
+msgid "z0 Wallet is up to date"
+msgstr "z0 Wallet güncel"
+
+#: ui/pages/about.slint
+#, c-format
+msgid "Version {} is available"
+msgstr "{} sürümü kullanılabilir"
+
+#: ui/pages/about.slint
+msgid "Downloading update"
+msgstr "Güncelleme indiriliyor"
+
+#: ui/pages/about.slint
+#, c-format
+msgid "z0 Wallet {} is ready to install"
+msgstr "z0 Wallet {} yüklemeye hazır"
+
+#: ui/pages/about.slint
+msgid "Update failed"
+msgstr "Güncelleme başarısız"
+
+#: ui/pages/about.slint
+msgid "Restarting to update"
+msgstr "Güncellemek için yeniden başlatılıyor"
+
+#: ui/pages/about.slint
+msgid "Software updates"
+msgstr "Yazılım güncellemeleri"
+
+#: ui/pages/about.slint
+msgid "Download update"
+msgstr "Güncellemeyi indir"
+
+#: ui/pages/about.slint
+msgid "Restart & update"
+msgstr "Yeniden başlat ve güncelle"
+
+#: ui/pages/about.slint
+msgid "Check for updates"
+msgstr "Güncellemeleri denetle"
+
+#: ui/pages/about.slint
+msgid "Automatic updates"
+msgstr "Otomatik güncellemeler"
+
+#: ui/pages/about.slint
+msgid "Check GitHub for new releases when z0 Wallet starts and every 6 hours. Updates are verified with SHA-256 before installation."
+msgstr "z0 Wallet başladığında ve her 6 saatte bir GitHub'daki yeni sürümleri denetler. Güncellemeler yüklenmeden önce SHA-256 ile doğrulanır."
+
+#: src/main.rs
+msgid "Checking GitHub Releases for a newer version."
+msgstr "GitHub Releases üzerinde daha yeni bir sürüm denetleniyor."
+
+#: src/main.rs
+msgid "You are using the latest release."
+msgstr "En son sürümü kullanıyorsunuz."
+
+#: src/main.rs
+msgid "A newer version is available from GitHub Releases."
+msgstr "GitHub Releases üzerinde daha yeni bir sürüm var."
+
+#: src/main.rs
+msgid "Downloading and verifying the update."
+msgstr "Güncelleme indiriliyor ve doğrulanıyor."
+
+#: src/main.rs
+msgid "Downloaded and verified. Restart to install the new version."
+msgstr "İndirildi ve doğrulandı. Yeni sürümü yüklemek için yeniden başlatın."
+
+#: src/main.rs
+msgid "Closing z0 Wallet and reopening the new version."
+msgstr "z0 Wallet kapatılıyor ve yeni sürüm açılıyor."
+
+#: src/updater.rs
+msgid "Could not check for updates. Check your internet connection and try again."
+msgstr "Güncellemeler denetlenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin."
+
+#: src/updater.rs
+msgid "Could not download or prepare the update. Check your internet connection and try again."
+msgstr "Güncellemeler indirilemedi veya hazırlanamadı. İnternet bağlantınızı kontrol edip yeniden deneyin."
+
+#: src/updater.rs
+msgid "The downloaded update failed its SHA-256 verification and was removed."
+msgstr "İndirilen güncelleme SHA-256 doğrulamasını geçemedi ve kaldırıldı."
+
+#: src/updater.rs
+msgid "Automatic updates are not available for this platform."
+msgstr "Otomatik güncellemeler bu platform için kullanılamıyor."
+
+#: src/updater.rs
+msgid "Automatic updates are only available for packaged z0 Wallet releases."
+msgstr "Otomatik güncellemeler yalnızca paketlenmiş z0 Wallet sürümleri için kullanılabilir."
+
+#: src/updater.rs
+msgid "Could not start the update installer."
+msgstr "Güncelleme yükleyicisi başlatılamadı."
+
+#: src/main.rs
+msgid "The update could not be installed. z0 Wallet reopened without changes."
+msgstr "Güncelleme yüklenemedi. z0 Wallet değişiklik yapılmadan yeniden açıldı."

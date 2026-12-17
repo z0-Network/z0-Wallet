@@ -12,9 +12,12 @@
 slint::include_modules!();
 
 use std::cell::RefCell;
+use std::ffi::OsStr;
 use std::path::PathBuf;
 use std::rc::Rc;
-use std::sync::atomic::Ordering;
+use std::sync::mpsc::Sender;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use slint::{ComponentHandle, ModelRc, SharedString, Timer, TimerMode, VecModel};
@@ -28,6 +31,7 @@ use z0_wallet_gui::platform::{self, dialogs, node::BuiltinNode, node::BuiltinSet
 use z0_wallet_gui::secret::Secret;
 use z0_wallet_gui::settings::{normalize_url, node_url_warning, NodeConfig, NodeMode, Settings, ThemeMode};
 use z0_wallet_gui::tray::{self, CloseAction, TrayAction};
+use z0_wallet_gui::updater::{self, StagedUpdate, UpdateCommand, UpdateEvent, UpdateInfo};
 use z0_wallet_gui::worker::{self, Command, Core, Event, Op};
 
 /// The recovery words on the Windows clipboard, kept out of clipboard history, cloud sync and
@@ -76,6 +80,14 @@ struct Local {
     /// The node status line and the built-in node's progress, shown together.
     node_label: String,
     local: z0_wallet_gui::platform::node::LocalNode,
+    /// The release offered by the last successful update check.
+    latest_update: Option<UpdateInfo>,
+    /// The unpacked update ready to install on restart.
+    staged_update: Option<StagedUpdate>,
+    /// Created after the event loop and built-in node have stopped, so the new copy can install.
+    update_restart_marker: Option<PathBuf>,
+    /// The About page's update status in English, so it can be translated again on a language change.
+    update_status: String,
 }
 
 thread_local! {
@@ -101,6 +113,117 @@ fn toast(ui: &AppWindow, text: &str, error: bool) {
             }
         }
     });
+}
+
+fn show_update_status(s: &WalletState, status: &str) {
+    LOCAL.with(|l| l.borrow_mut().update_status = status.to_string());
+    s.set_update_status(i18n::t(status).into());
+}
+
+/// Whether an automatic check should start from this update state (idle, up to date, or a
+/// previous check failure). Downloads, staged updates and an install in progress are left alone.
+fn can_auto_check(state: i32) -> bool {
+    matches!(state, 0 | 2 | 6)
+}
+
+/// Put the About page into its checking state and ask the update service for the latest release.
+fn request_update_check(ui: &AppWindow, tx: &Sender<UpdateCommand>, automatic: bool) {
+    let s = ui.global::<WalletState>();
+    if automatic && (!can_auto_check(s.get_update_state()) || s.get_update_retry() != 0) {
+        return;
+    }
+    s.set_update_state(1);
+    s.set_update_retry(0);
+    s.set_update_progress(0.0);
+    s.set_update_progress_indeterminate(false);
+    show_update_status(&s, "Checking GitHub Releases for a newer version.");
+    let _ = tx.send(UpdateCommand::Check { current: env!("CARGO_PKG_VERSION").to_string(), automatic });
+}
+
+/// Apply one result from the update service on the UI thread.
+fn apply_update(ui: &AppWindow, ev: UpdateEvent) {
+    let s = ui.global::<WalletState>();
+    match ev {
+        UpdateEvent::UpToDate => {
+            LOCAL.with(|l| {
+                let mut l = l.borrow_mut();
+                l.latest_update = None;
+                l.staged_update = None;
+            });
+            s.set_update_state(2);
+            s.set_update_retry(0);
+            s.set_update_version(SharedString::new());
+            s.set_update_progress(0.0);
+            s.set_update_progress_indeterminate(false);
+            show_update_status(&s, "You are using the latest release.");
+        }
+        UpdateEvent::Available(info) => {
+            s.set_update_version(info.version.as_str().into());
+            s.set_update_state(3);
+            s.set_update_retry(0);
+            s.set_update_progress(0.0);
+            s.set_update_progress_indeterminate(false);
+            show_update_status(&s, "A newer version is available from GitHub Releases.");
+            LOCAL.with(|l| {
+                let mut l = l.borrow_mut();
+                l.latest_update = Some(info);
+                l.staged_update = None;
+            });
+        }
+        UpdateEvent::Downloading { downloaded, total } => {
+            let progress = total.filter(|t| *t > 0).map_or(0.0, |t| (downloaded as f64 / t as f64).clamp(0.0, 1.0) as f32);
+            s.set_update_state(4);
+            s.set_update_retry(0);
+            s.set_update_progress(progress);
+            s.set_update_progress_indeterminate(total.is_none());
+            show_update_status(&s, "Downloading and verifying the update.");
+        }
+        UpdateEvent::Ready(staged) => {
+            s.set_update_version(staged.version.as_str().into());
+            s.set_update_state(5);
+            s.set_update_retry(0);
+            s.set_update_progress(1.0);
+            s.set_update_progress_indeterminate(false);
+            show_update_status(&s, "Downloaded and verified. Restart to install the new version.");
+            LOCAL.with(|l| l.borrow_mut().staged_update = Some(staged));
+        }
+        UpdateEvent::InstallStarted(wait_file) => {
+            s.set_update_state(7);
+            s.set_update_retry(0);
+            show_update_status(&s, "Closing z0 Wallet and reopening the new version.");
+            LOCAL.with(|l| l.borrow_mut().update_restart_marker = Some(wait_file));
+            // Let the restarting state paint once, then close. The helper waits for the marker
+            // written after the event loop and the built-in node have both stopped.
+            let weak = ui.as_weak();
+            Timer::single_shot(Duration::from_millis(250), move || {
+                if let Some(ui) = weak.upgrade() {
+                    let _ = ui.hide();
+                }
+                let _ = slint::quit_event_loop();
+            });
+        }
+        UpdateEvent::CheckFailed { automatic: _, message } => {
+            LOCAL.with(|l| l.borrow_mut().latest_update = None);
+            s.set_update_state(6);
+            s.set_update_retry(0);
+            s.set_update_version(SharedString::new());
+            s.set_update_progress(0.0);
+            s.set_update_progress_indeterminate(false);
+            show_update_status(&s, &message);
+        }
+        UpdateEvent::DownloadFailed(message) => {
+            s.set_update_state(6);
+            s.set_update_retry(1);
+            s.set_update_progress(0.0);
+            s.set_update_progress_indeterminate(false);
+            show_update_status(&s, &message);
+        }
+        UpdateEvent::InstallFailed(message) => {
+            s.set_update_state(6);
+            s.set_update_retry(2);
+            show_update_status(&s, &message);
+        }
+    }
 }
 
 fn strings(v: impl IntoIterator<Item = String>) -> ModelRc<SharedString> {
@@ -161,6 +284,10 @@ fn apply_language(ui: &AppWindow, code: &str) {
     s.set_language_index(i18n::languages().iter().position(|(c, _)| *c == code).unwrap_or(0) as i32);
     show_network(&s, z0_wallet_gui::network());
     s.set_node_provider(PROVIDER.with(|p| i18n::t(&p.borrow())).into());
+    let update_status = LOCAL.with(|l| l.borrow().update_status.clone());
+    if !update_status.is_empty() {
+        s.set_update_status(i18n::t(&update_status).into());
+    }
     s.set_stake_prep_fee(i18n::t(&model::stake_prep_fee()).into());
     s.set_fee_tiers(ModelRc::new(VecModel::from(
         model::fee_tiers()
@@ -473,6 +600,7 @@ fn apply(ui: &AppWindow, ev: Event) {
             s.set_auto_register(set.auto_register);
             s.set_auto_lock_index(z0_wallet_gui::AUTO_LOCK_CHOICES.iter().position(|m| *m == set.auto_lock_minutes).unwrap_or(1) as i32);
             s.set_accept_peers(set.node.accept_peers);
+            s.set_update_auto(set.auto_update);
             s.set_peers_notice(set.peers_notice);
             if let Some(p) = &set.wallet_path {
                 s.set_last_wallet_path(p.display().to_string().into());
@@ -607,7 +735,23 @@ fn show_window() {
     });
 }
 
+/// A new executable started by the update helper waits for this wallet to close, installs the
+/// unpacked files and starts the wallet again. It never opens a window or claims the single
+/// instance lock.
+fn update_plan_arg() -> Option<PathBuf> {
+    let mut args = std::env::args_os().skip(1);
+    if args.next().as_deref() == Some(OsStr::new("--apply-update")) {
+        args.next().map(PathBuf::from)
+    } else {
+        None
+    }
+}
+
 fn main() -> Result<(), slint::PlatformError> {
+    if let Some(plan) = update_plan_arg() {
+        let _ = updater::apply_staged_update(&plan);
+        return Ok(());
+    }
     #[cfg(windows)]
     allow_foreground();
     let mut instance = match z0_wallet_gui::instance::claim(&platform::data_dir()) {
@@ -622,6 +766,12 @@ fn main() -> Result<(), slint::PlatformError> {
     let settings_path = platform::settings_path();
     z0_wallet_gui::log::open(settings_path.with_file_name("wallet.log"));
     z0_wallet_gui::log::line(&format!("wallet {} started", env!("CARGO_PKG_VERSION")));
+    let update_cache = platform::cache_dir();
+    let last_update_error = updater::take_last_error(&update_cache);
+    updater::cleanup_cache(&update_cache);
+    if let Some(detail) = &last_update_error {
+        z0_wallet_gui::log::line(&format!("update install failed: {detail}"));
+    }
     let (settings, settings_warning) = Settings::load(&settings_path);
     let bundle = Bundle::find();
     let settings = settings.with_bundle(&bundle, &platform::cache_dir());
@@ -635,6 +785,7 @@ fn main() -> Result<(), slint::PlatformError> {
         p2p_port: z0_wallet_gui::BUILTIN_P2P_PORT + z0_wallet_gui::port_offset(),
     });
     s.set_app_version(env!("CARGO_PKG_VERSION").into());
+    s.set_update_auto(settings.auto_update);
     show_network(&s, z0_wallet_gui::network());
     s.set_settings_path(settings_path.display().to_string().into());
     PROVIDER.with(|p| *p.borrow_mut() = provider.describe().to_string());
@@ -657,6 +808,18 @@ fn main() -> Result<(), slint::PlatformError> {
             }
         });
     }));
+    let update_cancel = Arc::new(AtomicBool::new(false));
+    let (update_tx, update_thread) = updater::spawn_service(update_cache, update_cancel.clone(), {
+        let weak = ui.as_weak();
+        move |ev| {
+            let weak = weak.clone();
+            let _ = slint::invoke_from_event_loop(move || {
+                if let Some(ui) = weak.upgrade() {
+                    apply_update(&ui, ev);
+                }
+            });
+        }
+    });
 
     // Pure helpers.
     s.on_strength(|p| {
@@ -955,6 +1118,78 @@ fn main() -> Result<(), slint::PlatformError> {
             w.send(Command::SetAcceptPeers(on));
         });
     }
+    {
+        let (weak, w, tx) = (ui.as_weak(), worker.clone(), update_tx.clone());
+        s.on_set_auto_update(move |on| {
+            let Some(ui) = weak.upgrade() else { return };
+            ui.global::<WalletState>().set_update_auto(on);
+            LOCAL.with(|l| l.borrow_mut().settings.auto_update = on);
+            w.send(Command::SetAutoUpdate(on));
+            if on {
+                request_update_check(&ui, &tx, true);
+            }
+        });
+    }
+    {
+        let (weak, tx) = (ui.as_weak(), update_tx.clone());
+        s.on_check_update(move || {
+            let Some(ui) = weak.upgrade() else { return };
+            let state = ui.global::<WalletState>().get_update_state();
+            if matches!(state, 1 | 4 | 5 | 7) {
+                return;
+            }
+            request_update_check(&ui, &tx, false);
+        });
+    }
+    {
+        let (weak, tx) = (ui.as_weak(), update_tx.clone());
+        s.on_download_update(move || {
+            let Some(ui) = weak.upgrade() else { return };
+            let Some(info) = LOCAL.with(|l| l.borrow().latest_update.clone()) else {
+                let s = ui.global::<WalletState>();
+                s.set_update_state(6);
+                s.set_update_retry(0);
+                show_update_status(&s, "Could not start the update installer.");
+                return;
+            };
+            let s = ui.global::<WalletState>();
+            if matches!(s.get_update_state(), 1 | 4 | 5 | 7) {
+                return;
+            }
+            s.set_update_state(4);
+            s.set_update_retry(0);
+            s.set_update_progress(0.0);
+            s.set_update_progress_indeterminate(true);
+            show_update_status(&s, "Downloading and verifying the update.");
+            if tx.send(UpdateCommand::Download(info)).is_err() {
+                s.set_update_state(6);
+                s.set_update_retry(1);
+                show_update_status(&s, "Could not download or prepare the update. Check your internet connection and try again.");
+            }
+        });
+    }
+    {
+        let (weak, tx) = (ui.as_weak(), update_tx.clone());
+        s.on_restart_update(move || {
+            let Some(ui) = weak.upgrade() else { return };
+            let Some(staged) = LOCAL.with(|l| l.borrow().staged_update.clone()) else {
+                let s = ui.global::<WalletState>();
+                s.set_update_state(6);
+                s.set_update_retry(0);
+                show_update_status(&s, "Could not start the update installer.");
+                return;
+            };
+            let s = ui.global::<WalletState>();
+            s.set_update_state(7);
+            s.set_update_retry(0);
+            show_update_status(&s, "Closing z0 Wallet and reopening the new version.");
+            if tx.send(UpdateCommand::Install(staged)).is_err() {
+                s.set_update_state(6);
+                s.set_update_retry(2);
+                show_update_status(&s, "Could not start the update installer.");
+            }
+        });
+    }
 
     {
         let w = worker.clone();
@@ -1147,6 +1382,9 @@ fn main() -> Result<(), slint::PlatformError> {
     if let Some(w) = settings_warning {
         toast(&ui, &w, true);
     }
+    if last_update_error.is_some() {
+        toast(&ui, "The update could not be installed. z0 Wallet reopened without changes.", true);
+    }
 
     // "Last sync 12 s ago" ticks on the UI thread.
     let age_timer = Timer::default();
@@ -1155,6 +1393,30 @@ fn main() -> Result<(), slint::PlatformError> {
         age_timer.start(TimerMode::Repeated, Duration::from_secs(1), move || {
             if let Some(ui) = weak.upgrade() {
                 refresh_age(&ui);
+            }
+        });
+    }
+    // Update checks: once shortly after start, then every six hours while the setting is on.
+    // The service runs off the UI thread and the timers only enqueue a check when the About page
+    // is not already downloading or waiting to restart.
+    let auto_update_timer = Timer::default();
+    {
+        let (weak, tx) = (ui.as_weak(), update_tx.clone());
+        auto_update_timer.start(TimerMode::Repeated, Duration::from_secs(updater::UPDATE_CHECK_INTERVAL_SECS), move || {
+            if let Some(ui) = weak.upgrade() {
+                if ui.global::<WalletState>().get_update_auto() {
+                    request_update_check(&ui, &tx, true);
+                }
+            }
+        });
+    }
+    {
+        let (weak, tx) = (ui.as_weak(), update_tx.clone());
+        Timer::single_shot(Duration::from_secs(8), move || {
+            if let Some(ui) = weak.upgrade() {
+                if ui.global::<WalletState>().get_update_auto() {
+                    request_update_check(&ui, &tx, true);
+                }
             }
         });
     }
@@ -1195,12 +1457,26 @@ fn main() -> Result<(), slint::PlatformError> {
     let _ = ui.hide();
     drop(tray);
     drop(age_timer);
+    drop(auto_update_timer);
     // The UI callbacks hold the other handles: once the window is gone the worker can be
     // stopped and waited for (it stops the built-in node).
     drop(ui);
+    // Stop any in-flight download. A check already waiting on the network is left to exit with
+    // the process instead of delaying a quit. An install helper has already been spawned before
+    // the UI enters the restarting state.
+    update_cancel.store(true, Ordering::Relaxed);
+    let _ = update_tx.send(UpdateCommand::Shutdown);
+    drop(update_tx);
+    drop(update_thread);
     match Rc::try_unwrap(worker) {
         Ok(w) => w.shutdown(Duration::from_secs(20)),
         Err(w) => w.send(Command::Shutdown),
+    }
+    // The helper started by "Restart & update" waits for this marker. It is written only after
+    // the event loop is gone and the worker has stopped z0d, so replacing files cannot hit a
+    // running executable or a still-open built-in node.
+    if let Some(marker) = LOCAL.with(|l| l.borrow_mut().update_restart_marker.take()) {
+        let _ = updater::signal_ready(&marker);
     }
     r
 }

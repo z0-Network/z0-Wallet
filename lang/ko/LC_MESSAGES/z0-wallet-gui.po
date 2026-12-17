@@ -2669,3 +2669,109 @@ msgstr "보내기"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "확인"
+
+#: ui/pages/about.slint
+msgid "Checking for updates"
+msgstr "업데이트 확인 중"
+
+#: ui/pages/about.slint
+msgid "z0 Wallet is up to date"
+msgstr "z0 Wallet이(가) 최신 버전입니다"
+
+#: ui/pages/about.slint
+#, c-format
+msgid "Version {} is available"
+msgstr "버전 {}을(를) 사용할 수 있습니다"
+
+#: ui/pages/about.slint
+msgid "Downloading update"
+msgstr "업데이트 다운로드 중"
+
+#: ui/pages/about.slint
+#, c-format
+msgid "z0 Wallet {} is ready to install"
+msgstr "z0 Wallet {}을(를) 설치할 준비가 되었습니다"
+
+#: ui/pages/about.slint
+msgid "Update failed"
+msgstr "업데이트 실패"
+
+#: ui/pages/about.slint
+msgid "Restarting to update"
+msgstr "업데이트를 위해 다시 시작하는 중"
+
+#: ui/pages/about.slint
+msgid "Software updates"
+msgstr "소프트웨어 업데이트"
+
+#: ui/pages/about.slint
+msgid "Download update"
+msgstr "업데이트 다운로드"
+
+#: ui/pages/about.slint
+msgid "Restart & update"
+msgstr "다시 시작 및 업데이트"
+
+#: ui/pages/about.slint
+msgid "Check for updates"
+msgstr "업데이트 확인"
+
+#: ui/pages/about.slint
+msgid "Automatic updates"
+msgstr "자동 업데이트"
+
+#: ui/pages/about.slint
+msgid "Check GitHub for new releases when z0 Wallet starts and every 6 hours. Updates are verified with SHA-256 before installation."
+msgstr "z0 Wallet이 시작될 때와 6시간마다 GitHub에서 새 릴리스를 확인합니다. 업데이트는 설치 전에 SHA-256으로 검증됩니다."
+
+#: src/main.rs
+msgid "Checking GitHub Releases for a newer version."
+msgstr "GitHub Releases에서 더 새로운 버전을 확인하는 중입니다."
+
+#: src/main.rs
+msgid "You are using the latest release."
+msgstr "최신 릴리스를 사용하고 있습니다."
+
+#: src/main.rs
+msgid "A newer version is available from GitHub Releases."
+msgstr "GitHub Releases에서 더 새로운 버전을 사용할 수 있습니다."
+
+#: src/main.rs
+msgid "Downloading and verifying the update."
+msgstr "업데이트를 다운로드하고 검증하는 중입니다."
+
+#: src/main.rs
+msgid "Downloaded and verified. Restart to install the new version."
+msgstr "다운로드 및 검증이 완료되었습니다. 다시 시작하여 새 버전을 설치하세요."
+
+#: src/main.rs
+msgid "Closing z0 Wallet and reopening the new version."
+msgstr "z0 Wallet을 닫고 새 버전을 다시 여는 중입니다."
+
+#: src/updater.rs
+msgid "Could not check for updates. Check your internet connection and try again."
+msgstr "업데이트를 확인할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도하세요."
+
+#: src/updater.rs
+msgid "Could not download or prepare the update. Check your internet connection and try again."
+msgstr "업데이트를 다운로드하거나 준비할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도하세요."
+
+#: src/updater.rs
+msgid "The downloaded update failed its SHA-256 verification and was removed."
+msgstr "다운로드한 업데이트가 SHA-256 검증에 실패하여 삭제되었습니다."
+
+#: src/updater.rs
+msgid "Automatic updates are not available for this platform."
+msgstr "이 플랫폼에서는 자동 업데이트를 사용할 수 없습니다."
+
+#: src/updater.rs
+msgid "Automatic updates are only available for packaged z0 Wallet releases."
+msgstr "자동 업데이트는 패키지된 z0 Wallet 릴리스에서만 사용할 수 있습니다."
+
+#: src/updater.rs
+msgid "Could not start the update installer."
+msgstr "업데이트 설치 프로그램을 시작할 수 없습니다."
+
+#: src/main.rs
+msgid "The update could not be installed. z0 Wallet reopened without changes."
+msgstr "업데이트를 설치할 수 없습니다. z0 Wallet이 변경 없이 다시 열렸습니다."

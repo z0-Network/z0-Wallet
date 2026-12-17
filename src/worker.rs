@@ -90,6 +90,8 @@ pub enum Command {
     SetAutoLock(u32),
     /// Let other nodes connect to the built-in node (it restarts with the new setting).
     SetAcceptPeers(bool),
+    /// Check GitHub Releases for automatic updates (the About page).
+    SetAutoUpdate(bool),
     /// Display language code, empty for the system's.
     SetLanguage(String),
     /// The user closed the incoming peers note.
@@ -1705,6 +1707,12 @@ impl Core {
                 out.push(Event::Done { op: Op::Settings, result: r.map_err(|e| e.to_string()) });
                 self.sched.request_now(now);
             }
+            Command::SetAutoUpdate(on) => {
+                self.settings.auto_update = on;
+                let r = self.persist().map(|()| "Settings saved.".to_string());
+                out.push(Event::Settings(self.settings.clone()));
+                out.push(Event::Done { op: Op::Settings, result: r.map_err(|e| e.to_string()) });
+            }
             Command::DismissPeersNotice => {
                 self.settings.peers_notice = false;
                 if let Err(e) = self.persist() {
@@ -2849,6 +2857,20 @@ mod tests {
         c.handle(Command::SetAutoLock(0), t0);
         assert_eq!(c.idle_lock, None);
         assert!(crate::AUTO_LOCK_CHOICES.contains(&crate::AUTO_LOCK_MINUTES));
+    }
+
+    #[test]
+    fn automatic_update_checks_are_on_by_default_and_follow_the_setting() {
+        assert!(Settings::default().auto_update);
+        assert!(serde_json::from_str::<Settings>("{}").unwrap().auto_update);
+        let t0 = Instant::now();
+        let mut c = core(Box::new(Offline));
+        let ev = c.handle(Command::SetAutoUpdate(false), t0);
+        assert!(ev.iter().any(|e| matches!(e, Event::Settings(s) if !s.auto_update)), "{ev:?}");
+        assert!(!c.settings().auto_update);
+        let ev = c.handle(Command::SetAutoUpdate(true), t0);
+        assert!(ev.iter().any(|e| matches!(e, Event::Settings(s) if s.auto_update)), "{ev:?}");
+        assert!(c.settings().auto_update);
     }
 
     #[test]

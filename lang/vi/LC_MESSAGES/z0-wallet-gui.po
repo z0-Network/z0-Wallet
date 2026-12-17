@@ -2669,3 +2669,109 @@ msgstr "Gửi"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "OK"
+
+#: ui/pages/about.slint
+msgid "Checking for updates"
+msgstr "Đang kiểm tra cập nhật"
+
+#: ui/pages/about.slint
+msgid "z0 Wallet is up to date"
+msgstr "z0 Wallet đã là bản mới nhất"
+
+#: ui/pages/about.slint
+#, c-format
+msgid "Version {} is available"
+msgstr "Phiên bản {} đã có sẵn"
+
+#: ui/pages/about.slint
+msgid "Downloading update"
+msgstr "Đang tải bản cập nhật"
+
+#: ui/pages/about.slint
+#, c-format
+msgid "z0 Wallet {} is ready to install"
+msgstr "z0 Wallet {} đã sẵn sàng để cài đặt"
+
+#: ui/pages/about.slint
+msgid "Update failed"
+msgstr "Cập nhật thất bại"
+
+#: ui/pages/about.slint
+msgid "Restarting to update"
+msgstr "Đang khởi động lại để cập nhật"
+
+#: ui/pages/about.slint
+msgid "Software updates"
+msgstr "Cập nhật phần mềm"
+
+#: ui/pages/about.slint
+msgid "Download update"
+msgstr "Tải bản cập nhật"
+
+#: ui/pages/about.slint
+msgid "Restart & update"
+msgstr "Khởi động lại & cập nhật"
+
+#: ui/pages/about.slint
+msgid "Check for updates"
+msgstr "Kiểm tra cập nhật"
+
+#: ui/pages/about.slint
+msgid "Automatic updates"
+msgstr "Cập nhật tự động"
+
+#: ui/pages/about.slint
+msgid "Check GitHub for new releases when z0 Wallet starts and every 6 hours. Updates are verified with SHA-256 before installation."
+msgstr "Kiểm tra bản phát hành mới trên GitHub khi z0 Wallet khởi động và mỗi 6 giờ. Các bản cập nhật được xác minh bằng SHA-256 trước khi cài đặt."
+
+#: src/main.rs
+msgid "Checking GitHub Releases for a newer version."
+msgstr "Đang kiểm tra phiên bản mới hơn trên GitHub Releases."
+
+#: src/main.rs
+msgid "You are using the latest release."
+msgstr "Bạn đang dùng bản phát hành mới nhất."
+
+#: src/main.rs
+msgid "A newer version is available from GitHub Releases."
+msgstr "Có phiên bản mới hơn trên GitHub Releases."
+
+#: src/main.rs
+msgid "Downloading and verifying the update."
+msgstr "Đang tải và xác minh bản cập nhật."
+
+#: src/main.rs
+msgid "Downloaded and verified. Restart to install the new version."
+msgstr "Đã tải và xác minh. Khởi động lại để cài đặt phiên bản mới."
+
+#: src/main.rs
+msgid "Closing z0 Wallet and reopening the new version."
+msgstr "Đang đóng z0 Wallet và mở lại phiên bản mới."
+
+#: src/updater.rs
+msgid "Could not check for updates. Check your internet connection and try again."
+msgstr "Không thể kiểm tra cập nhật. Hãy kiểm tra kết nối Internet và thử lại."
+
+#: src/updater.rs
+msgid "Could not download or prepare the update. Check your internet connection and try again."
+msgstr "Không thể tải hoặc chuẩn bị bản cập nhật. Hãy kiểm tra kết nối Internet và thử lại."
+
+#: src/updater.rs
+msgid "The downloaded update failed its SHA-256 verification and was removed."
+msgstr "Bản cập nhật đã tải không vượt qua xác minh SHA-256 và đã bị xóa."
+
+#: src/updater.rs
+msgid "Automatic updates are not available for this platform."
+msgstr "Cập nhật tự động không khả dụng cho nền tảng này."
+
+#: src/updater.rs
+msgid "Automatic updates are only available for packaged z0 Wallet releases."
+msgstr "Cập nhật tự động chỉ khả dụng cho các bản phát hành z0 Wallet đã được đóng gói."
+
+#: src/updater.rs
+msgid "Could not start the update installer."
+msgstr "Không thể khởi chạy trình cài đặt cập nhật."
+
+#: src/main.rs
+msgid "The update could not be installed. z0 Wallet reopened without changes."
+msgstr "Không thể cài đặt bản cập nhật. z0 Wallet đã được mở lại mà không có thay đổi."

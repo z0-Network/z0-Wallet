@@ -2669,3 +2669,109 @@ msgstr "发送"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "确定"
+
+#: ui/pages/about.slint
+msgid "Checking for updates"
+msgstr "正在检查更新"
+
+#: ui/pages/about.slint
+msgid "z0 Wallet is up to date"
+msgstr "z0 Wallet 已是最新版本"
+
+#: ui/pages/about.slint
+#, c-format
+msgid "Version {} is available"
+msgstr "版本 {} 可用"
+
+#: ui/pages/about.slint
+msgid "Downloading update"
+msgstr "正在下载更新"
+
+#: ui/pages/about.slint
+#, c-format
+msgid "z0 Wallet {} is ready to install"
+msgstr "z0 Wallet {} 已准备好安装"
+
+#: ui/pages/about.slint
+msgid "Update failed"
+msgstr "更新失败"
+
+#: ui/pages/about.slint
+msgid "Restarting to update"
+msgstr "正在重启以更新"
+
+#: ui/pages/about.slint
+msgid "Software updates"
+msgstr "软件更新"
+
+#: ui/pages/about.slint
+msgid "Download update"
+msgstr "下载更新"
+
+#: ui/pages/about.slint
+msgid "Restart & update"
+msgstr "重启并更新"
+
+#: ui/pages/about.slint
+msgid "Check for updates"
+msgstr "检查更新"
+
+#: ui/pages/about.slint
+msgid "Automatic updates"
+msgstr "自动更新"
+
+#: ui/pages/about.slint
+msgid "Check GitHub for new releases when z0 Wallet starts and every 6 hours. Updates are verified with SHA-256 before installation."
+msgstr "启动 z0 Wallet 时及每 6 小时检查 GitHub 上的新版本。更新在安装前会使用 SHA-256 验证。"
+
+#: src/main.rs
+msgid "Checking GitHub Releases for a newer version."
+msgstr "正在 GitHub Releases 上检查较新的版本。"
+
+#: src/main.rs
+msgid "You are using the latest release."
+msgstr "您正在使用最新版本。"
+
+#: src/main.rs
+msgid "A newer version is available from GitHub Releases."
+msgstr "GitHub Releases 上有较新的版本可用。"
+
+#: src/main.rs
+msgid "Downloading and verifying the update."
+msgstr "正在下载并验证更新。"
+
+#: src/main.rs
+msgid "Downloaded and verified. Restart to install the new version."
+msgstr "已下载并验证。请重启以安装新版本。"
+
+#: src/main.rs
+msgid "Closing z0 Wallet and reopening the new version."
+msgstr "正在关闭 z0 Wallet 并重新打开新版本。"
+
+#: src/updater.rs
+msgid "Could not check for updates. Check your internet connection and try again."
+msgstr "无法检查更新。请检查网络连接后重试。"
+
+#: src/updater.rs
+msgid "Could not download or prepare the update. Check your internet connection and try again."
+msgstr "无法下载或准备更新。请检查网络连接后重试。"
+
+#: src/updater.rs
+msgid "The downloaded update failed its SHA-256 verification and was removed."
+msgstr "下载的更新未通过 SHA-256 验证，已被删除。"
+
+#: src/updater.rs
+msgid "Automatic updates are not available for this platform."
+msgstr "此平台不支持自动更新。"
+
+#: src/updater.rs
+msgid "Automatic updates are only available for packaged z0 Wallet releases."
+msgstr "自动更新仅适用于打包发布的 z0 Wallet。"
+
+#: src/updater.rs
+msgid "Could not start the update installer."
+msgstr "无法启动更新安装程序。"
+
+#: src/main.rs
+msgid "The update could not be installed. z0 Wallet reopened without changes."
+msgstr "无法安装更新。z0 Wallet 已在不做更改的情况下重新打开。"

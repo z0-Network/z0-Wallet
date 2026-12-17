@@ -19,6 +19,14 @@ first start open it with right-click, Open, or run `xattr -dr com.apple.quaranti
 The interface follows the system language. Settings offers English and 14 other languages; the
 24 recovery words are always English.
 
+## Updates
+
+About checks GitHub Releases when the wallet starts and every six hours; automatic checks can be
+turned off there. An offered update is downloaded over HTTPS, verified against the release's
+`SHA256SUMS`, unpacked, and installed after you choose **Restart & update**. The wallet stops its
+built-in node and reopens as the new version without changing wallet files. Packaged Windows,
+Linux and macOS releases can update themselves; development builds cannot.
+
 The wallet works right away through the public nodes. It also runs its own node, `z0d`, which
 ships in the archive: the node syncs in the background and the wallet switches to it once it has
 caught up. Closing the window keeps the wallet in the tray, so the node stays in sync.

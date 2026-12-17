@@ -103,6 +103,19 @@ export global WalletState {
     in property <string> toast;
     in property <bool> toast-error;
     in property <int> toast-serial;
+    // Software updates (About): 0 idle, 1 checking, 2 up to date, 3 available, 4 downloading,
+    // 5 ready to install, 6 failed, 7 restarting. update-retry: 0 check, 1 download, 2 restart.
+    in property <string> update-version;
+    in property <int> update-state: 0;
+    in property <string> update-status;
+    in property <float> update-progress;
+    in property <bool> update-progress-indeterminate: false;
+    in property <bool> update-auto: true;
+    in property <int> update-retry: 0;
+    callback check-update();
+    callback download-update();
+    callback restart-update();
+    callback set-auto-update(bool);
 
     // Wallet (public data only)
     in property <bool> signed-in;

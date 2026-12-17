@@ -19,6 +19,7 @@
 //!   `short` (registered short address);
 //! * Settings: `provercpu`, `proverbad`, `noprover` (prover status), `proofok`, `proofbad`;
 //! * Contacts: `editor` (the add-contact form), `nocontacts`;
+//! * About: `update=off|checking|uptodate|available|downloading|ready|failed|retry|restarting`;
 //! * `toast`, `toasterr`, `quit` (Quit asks while auto attest runs).
 //!
 //! With `--png` nothing is shown: the window is rendered offscreen with Slint's software
@@ -498,6 +499,52 @@ fn main() -> Result<(), slint::PlatformError> {
     if has("toast") || has("toasterr") {
         s.set_toast(if has("toasterr") { "Wrong passphrase: the wallet file could not be opened." } else { "Contact added." }.into());
         s.set_toast_error(has("toasterr"));
+    }
+    if let Some(kind) = arg_str(&args, "update") {
+        s.set_update_auto(kind != "off");
+        match kind {
+            "checking" => {
+                s.set_update_state(1);
+                s.set_update_status(tr("Checking GitHub Releases for a newer version.").into());
+            }
+            "uptodate" => {
+                s.set_update_state(2);
+                s.set_update_status(tr("You are using the latest release.").into());
+            }
+            "available" => {
+                s.set_update_version("1.2.0".into());
+                s.set_update_state(3);
+                s.set_update_status(tr("A newer version is available from GitHub Releases.").into());
+            }
+            "downloading" => {
+                s.set_update_version("1.2.0".into());
+                s.set_update_state(4);
+                s.set_update_progress(0.42);
+                s.set_update_status(tr("Downloading and verifying the update.").into());
+            }
+            "ready" => {
+                s.set_update_version("1.2.0".into());
+                s.set_update_state(5);
+                s.set_update_progress(1.0);
+                s.set_update_status(tr("Downloaded and verified. Restart to install the new version.").into());
+            }
+            "failed" => {
+                s.set_update_state(6);
+                s.set_update_status(tr("Could not check for updates. Check your internet connection and try again.").into());
+            }
+            "retry" => {
+                s.set_update_version("1.2.0".into());
+                s.set_update_state(6);
+                s.set_update_retry(1);
+                s.set_update_status(tr("Could not download or prepare the update. Check your internet connection and try again.").into());
+            }
+            "restarting" => {
+                s.set_update_version("1.2.0".into());
+                s.set_update_state(7);
+                s.set_update_status(tr("Closing z0 Wallet and reopening the new version.").into());
+            }
+            _ => {}
+        }
     }
     ui.set_page(page);
 

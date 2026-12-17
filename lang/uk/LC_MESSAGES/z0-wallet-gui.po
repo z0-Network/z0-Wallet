@@ -2673,3 +2673,109 @@ msgstr "Надіслати їх"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "OK"
+
+#: ui/pages/about.slint
+msgid "Checking for updates"
+msgstr "Перевірка оновлень"
+
+#: ui/pages/about.slint
+msgid "z0 Wallet is up to date"
+msgstr "z0 Wallet оновлено до останньої версії"
+
+#: ui/pages/about.slint
+#, c-format
+msgid "Version {} is available"
+msgstr "Доступна версія {}"
+
+#: ui/pages/about.slint
+msgid "Downloading update"
+msgstr "Завантаження оновлення"
+
+#: ui/pages/about.slint
+#, c-format
+msgid "z0 Wallet {} is ready to install"
+msgstr "z0 Wallet {} готовий до встановлення"
+
+#: ui/pages/about.slint
+msgid "Update failed"
+msgstr "Помилка оновлення"
+
+#: ui/pages/about.slint
+msgid "Restarting to update"
+msgstr "Перезапуск для оновлення"
+
+#: ui/pages/about.slint
+msgid "Software updates"
+msgstr "Оновлення програмного забезпечення"
+
+#: ui/pages/about.slint
+msgid "Download update"
+msgstr "Завантажити оновлення"
+
+#: ui/pages/about.slint
+msgid "Restart & update"
+msgstr "Перезапустити й оновити"
+
+#: ui/pages/about.slint
+msgid "Check for updates"
+msgstr "Перевірити оновлення"
+
+#: ui/pages/about.slint
+msgid "Automatic updates"
+msgstr "Автоматичні оновлення"
+
+#: ui/pages/about.slint
+msgid "Check GitHub for new releases when z0 Wallet starts and every 6 hours. Updates are verified with SHA-256 before installation."
+msgstr "Перевіряє нові випуски на GitHub під час запуску z0 Wallet і кожні 6 годин. Оновлення перевіряються за допомогою SHA-256 перед встановленням."
+
+#: src/main.rs
+msgid "Checking GitHub Releases for a newer version."
+msgstr "Перевірка новішої версії на GitHub Releases."
+
+#: src/main.rs
+msgid "You are using the latest release."
+msgstr "Ви використовуєте останню версію."
+
+#: src/main.rs
+msgid "A newer version is available from GitHub Releases."
+msgstr "На GitHub Releases доступна новіша версія."
+
+#: src/main.rs
+msgid "Downloading and verifying the update."
+msgstr "Завантаження та перевірка оновлення."
+
+#: src/main.rs
+msgid "Downloaded and verified. Restart to install the new version."
+msgstr "Завантажено та перевірено. Перезапустіть z0 Wallet, щоб встановити нову версію."
+
+#: src/main.rs
+msgid "Closing z0 Wallet and reopening the new version."
+msgstr "Закриття z0 Wallet і відкриття нової версії."
+
+#: src/updater.rs
+msgid "Could not check for updates. Check your internet connection and try again."
+msgstr "Не вдалося перевірити оновлення. Перевірте підключення до Інтернету та спробуйте ще раз."
+
+#: src/updater.rs
+msgid "Could not download or prepare the update. Check your internet connection and try again."
+msgstr "Не вдалося завантажити або підготувати оновлення. Перевірте підключення до Інтернету та спробуйте ще раз."
+
+#: src/updater.rs
+msgid "The downloaded update failed its SHA-256 verification and was removed."
+msgstr "Завантажене оновлення не пройшло перевірку SHA-256 і було видалено."
+
+#: src/updater.rs
+msgid "Automatic updates are not available for this platform."
+msgstr "Автоматичні оновлення недоступні для цієї платформи."
+
+#: src/updater.rs
+msgid "Automatic updates are only available for packaged z0 Wallet releases."
+msgstr "Автоматичні оновлення доступні лише для пакетованих випусків z0 Wallet."
+
+#: src/updater.rs
+msgid "Could not start the update installer."
+msgstr "Не вдалося запустити інсталятор оновлення."
+
+#: src/main.rs
+msgid "The update could not be installed. z0 Wallet reopened without changes."
+msgstr "Не вдалося встановити оновлення. z0 Wallet знову відкрито без змін."

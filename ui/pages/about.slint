@@ -1,11 +1,21 @@
-// About: version, licence, the network notice (none on main) and the proof notice of this build.
+// About: version, automatic updates, licence, the network notice (none on main) and the proof
+// notice of this build.
 import { ScrollView, AboutSlint } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { WalletState } from "../state.slint";
-import { Card, Heading, Muted, Caption, FieldLabel, PageHeader, Banner, Pill, SectionTitle } from "../components.slint";
+import { Card, Heading, Muted, Caption, FieldLabel, PageHeader, Banner, Pill, SectionTitle, ZButton, ButtonKind, Toggle, ProgressBar, Divider } from "../components.slint";
 
 export component AboutPage inherits Rectangle {
     property <bool> narrow: root.width < 760px;
+    property <string> update-title:
+        WalletState.update-state == 1 ? @tr("Checking for updates")
+        : WalletState.update-state == 2 ? @tr("z0 Wallet is up to date")
+        : WalletState.update-state == 3 ? @tr("Version {} is available", WalletState.update-version)
+        : WalletState.update-state == 4 ? @tr("Downloading update")
+        : WalletState.update-state == 5 ? @tr("z0 Wallet {} is ready to install", WalletState.update-version)
+        : WalletState.update-state == 6 ? @tr("Update failed")
+        : WalletState.update-state == 7 ? @tr("Restarting to update")
+        : "";
     ScrollView {
         HorizontalLayout {
             alignment: center;
@@ -39,6 +49,86 @@ export component AboutPage inherits Rectangle {
                                 alignment: start;
                                 Pill { text: @tr("v{}", WalletState.app-version); tone: 4; }
                                 Pill { text: WalletState.network; tone: WalletState.network-main ? 1 : 2; dot: true; }
+                            }
+                        }
+                    }
+                }
+
+                Card {
+                    pad: 22px;
+                    space: 14px;
+                    SectionTitle { title: @tr("Software updates"); icon: @image-url("../icons/sync.svg"); }
+                    VerticalLayout {
+                        spacing: 6px;
+                        if WalletState.update-state != 0 : Text {
+                            text: root.update-title;
+                            font-size: Theme.size-h2;
+                            font-weight: 700;
+                            color: WalletState.update-state == 6 ? Theme.danger : Theme.text;
+                            wrap: word-wrap;
+                            accessible-role: AccessibleRole.text;
+                        }
+                        if WalletState.update-state != 0 : Muted {
+                            text: WalletState.update-status;
+                        }
+                    }
+                    if WalletState.update-state == 4 : VerticalLayout {
+                        spacing: 8px;
+                        ProgressBar {
+                            progress: WalletState.update-progress;
+                            indeterminate: WalletState.update-progress-indeterminate;
+                        }
+                        HorizontalLayout {
+                            spacing: 12px;
+                            Rectangle { horizontal-stretch: 1; }
+                            if !WalletState.update-progress-indeterminate : Text {
+                                text: round(WalletState.update-progress * 100) + "%";
+                                color: Theme.muted;
+                                font-size: Theme.size-small;
+                                font-family: Theme.mono;
+                                vertical-alignment: center;
+                            }
+                        }
+                    }
+                    if WalletState.update-state != 4 && WalletState.update-state != 7 : HorizontalLayout {
+                        alignment: end;
+                        ZButton {
+                            text: WalletState.update-state == 3 ? @tr("Download update")
+                                : WalletState.update-state == 5 ? @tr("Restart & update")
+                                : (WalletState.update-state == 6 && WalletState.update-retry > 0) ? @tr("Try again")
+                                : @tr("Check for updates");
+                            kind: WalletState.update-state == 3 || WalletState.update-state == 5 ? ButtonKind.primary : ButtonKind.secondary;
+                            icon: @image-url("../icons/sync.svg");
+                            loading: WalletState.update-state == 1;
+                            enabled: WalletState.update-state != 1;
+                            clicked => {
+                                if WalletState.update-state == 3 {
+                                    WalletState.download-update();
+                                } else if WalletState.update-state == 5 || (WalletState.update-state == 6 && WalletState.update-retry == 2) {
+                                    WalletState.restart-update();
+                                } else if WalletState.update-state == 6 && WalletState.update-retry == 1 {
+                                    WalletState.download-update();
+                                } else {
+                                    WalletState.check-update();
+                                }
+                            }
+                        }
+                    }
+                    Divider { }
+                    HorizontalLayout {
+                        spacing: 18px;
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            spacing: 4px;
+                            Text { text: @tr("Automatic updates"); font-weight: 650; color: Theme.text; font-size: Theme.size-body; }
+                            Caption { text: @tr("Check GitHub for new releases when z0 Wallet starts and every 6 hours. Updates are verified with SHA-256 before installation."); }
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            Toggle {
+                                checked: WalletState.update-auto;
+                                label: @tr("Automatic updates");
+                                toggled => { WalletState.set-auto-update(!WalletState.update-auto); }
                             }
                         }
                     }

@@ -372,4 +372,43 @@ msgstr "Node offline: z0d ist nicht erreichbar"
             }
         }
     }
+
+    #[test]
+    fn update_text_is_translated_everywhere() {
+        let texts: [String; 26] = [
+            "Checking for updates".into(),
+            "z0 Wallet is up to date".into(),
+            "Version {} is available".into(),
+            "Downloading update".into(),
+            "z0 Wallet {} is ready to install".into(),
+            "Update failed".into(),
+            "Restarting to update".into(),
+            "Software updates".into(),
+            "Download update".into(),
+            "Restart & update".into(),
+            "Check for updates".into(),
+            "Automatic updates".into(),
+            "Check GitHub for new releases when z0 Wallet starts and every 6 hours. Updates are verified with SHA-256 before installation.".into(),
+            "Checking GitHub Releases for a newer version.".into(),
+            "You are using the latest release.".into(),
+            "A newer version is available from GitHub Releases.".into(),
+            "Downloading and verifying the update.".into(),
+            "Downloaded and verified. Restart to install the new version.".into(),
+            "Closing z0 Wallet and reopening the new version.".into(),
+            "Could not check for updates. Check your internet connection and try again.".into(),
+            "Could not download or prepare the update. Check your internet connection and try again.".into(),
+            "The downloaded update failed its SHA-256 verification and was removed.".into(),
+            "Automatic updates are not available for this platform.".into(),
+            "Automatic updates are only available for packaged z0 Wallet releases.".into(),
+            "Could not start the update installer.".into(),
+            "The update could not be installed. z0 Wallet reopened without changes.".into(),
+        ];
+        for (code, po) in CATALOGS {
+            let all = entries(po);
+            for text in &texts {
+                let found = all.iter().find(|(id, _)| id == text);
+                assert!(found.is_some_and(|(_, t)| !t.is_empty() && t != text), "{code}: {text:?} is not translated");
+            }
+        }
+    }
 }

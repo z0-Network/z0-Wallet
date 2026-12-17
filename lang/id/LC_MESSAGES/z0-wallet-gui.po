@@ -2669,3 +2669,109 @@ msgstr "Kirim"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "OK"
+
+#: ui/pages/about.slint
+msgid "Checking for updates"
+msgstr "Memeriksa pembaruan"
+
+#: ui/pages/about.slint
+msgid "z0 Wallet is up to date"
+msgstr "z0 Wallet sudah yang terbaru"
+
+#: ui/pages/about.slint
+#, c-format
+msgid "Version {} is available"
+msgstr "Versi {} tersedia"
+
+#: ui/pages/about.slint
+msgid "Downloading update"
+msgstr "Mengunduh pembaruan"
+
+#: ui/pages/about.slint
+#, c-format
+msgid "z0 Wallet {} is ready to install"
+msgstr "z0 Wallet {} siap dipasang"
+
+#: ui/pages/about.slint
+msgid "Update failed"
+msgstr "Pembaruan gagal"
+
+#: ui/pages/about.slint
+msgid "Restarting to update"
+msgstr "Memulai ulang untuk memperbarui"
+
+#: ui/pages/about.slint
+msgid "Software updates"
+msgstr "Pembaruan perangkat lunak"
+
+#: ui/pages/about.slint
+msgid "Download update"
+msgstr "Unduh pembaruan"
+
+#: ui/pages/about.slint
+msgid "Restart & update"
+msgstr "Mulai ulang & perbarui"
+
+#: ui/pages/about.slint
+msgid "Check for updates"
+msgstr "Periksa pembaruan"
+
+#: ui/pages/about.slint
+msgid "Automatic updates"
+msgstr "Pembaruan otomatis"
+
+#: ui/pages/about.slint
+msgid "Check GitHub for new releases when z0 Wallet starts and every 6 hours. Updates are verified with SHA-256 before installation."
+msgstr "Periksa rilis baru di GitHub saat z0 Wallet dimulai dan setiap 6 jam. Pembaruan diverifikasi dengan SHA-256 sebelum dipasang."
+
+#: src/main.rs
+msgid "Checking GitHub Releases for a newer version."
+msgstr "Memeriksa GitHub Releases untuk versi yang lebih baru."
+
+#: src/main.rs
+msgid "You are using the latest release."
+msgstr "Anda menggunakan rilis terbaru."
+
+#: src/main.rs
+msgid "A newer version is available from GitHub Releases."
+msgstr "Versi yang lebih baru tersedia di GitHub Releases."
+
+#: src/main.rs
+msgid "Downloading and verifying the update."
+msgstr "Mengunduh dan memverifikasi pembaruan."
+
+#: src/main.rs
+msgid "Downloaded and verified. Restart to install the new version."
+msgstr "Sudah diunduh dan diverifikasi. Mulai ulang untuk memasang versi baru."
+
+#: src/main.rs
+msgid "Closing z0 Wallet and reopening the new version."
+msgstr "Menutup z0 Wallet dan membuka kembali versi baru."
+
+#: src/updater.rs
+msgid "Could not check for updates. Check your internet connection and try again."
+msgstr "Tidak dapat memeriksa pembaruan. Periksa koneksi Internet Anda dan coba lagi."
+
+#: src/updater.rs
+msgid "Could not download or prepare the update. Check your internet connection and try again."
+msgstr "Tidak dapat mengunduh atau menyiapkan pembaruan. Periksa koneksi Internet Anda dan coba lagi."
+
+#: src/updater.rs
+msgid "The downloaded update failed its SHA-256 verification and was removed."
+msgstr "Pembaruan yang diunduh gagal verifikasi SHA-256 dan telah dihapus."
+
+#: src/updater.rs
+msgid "Automatic updates are not available for this platform."
+msgstr "Pembaruan otomatis tidak tersedia untuk platform ini."
+
+#: src/updater.rs
+msgid "Automatic updates are only available for packaged z0 Wallet releases."
+msgstr "Pembaruan otomatis hanya tersedia untuk rilis z0 Wallet yang dipaketkan."
+
+#: src/updater.rs
+msgid "Could not start the update installer."
+msgstr "Tidak dapat memulai penginstal pembaruan."
+
+#: src/main.rs
+msgid "The update could not be installed. z0 Wallet reopened without changes."
+msgstr "Pembaruan tidak dapat dipasang. z0 Wallet dibuka kembali tanpa perubahan."
