@@ -680,9 +680,17 @@ msgid "Fast prover"
 msgstr "Prover cepat"
 
 #: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. Syncing to find its payments."
+msgstr "Dompet dipulihkan dari frasa pemulihannya. Menyinkronkan untuk menemukan pembayarannya."
+
+#: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. 1 bond recovered. Syncing to find its payments."
+msgstr "Dompet dipulihkan dari frasa pemulihannya. 1 bond dipulihkan. Menyinkronkan untuk menemukan pembayarannya."
+
+#: src/worker.rs:1510
 #, c-format
-msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
-msgstr "Dompet dipulihkan dari frasa pemulihannya.{} Masuk lagi akan menemukan pembayarannya."
+msgid "Wallet restored from its recovery phrase. {} bonds recovered. Syncing to find its payments."
+msgstr "Dompet dipulihkan dari frasa pemulihannya. {} bond dipulihkan. Menyinkronkan untuk menemukan pembayarannya."
 
 #: src/worker.rs:1541
 msgid "Signed in."
@@ -1417,6 +1425,10 @@ msgstr "Hex mentah"
 msgid "Copy raw hex"
 msgstr "Salin hex mentah"
 
+#: ui/pages/receive.slint:143
+msgid "Copy full address"
+msgstr "Salin alamat lengkap"
+
 #: ui/pages/receive.slint:127
 msgid "Hide full address"
 msgstr "Sembunyikan alamat lengkap"
@@ -1439,8 +1451,8 @@ msgid "Full z0 address"
 msgstr "Alamat z0 lengkap"
 
 #: ui/pages/receive.slint:162
-msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
-msgstr "Panjang secara desain: memuat kunci publik pasca-kuantum (ML-KEM-1024) Anda, dan tidak ada yang menghubungkan pembayaran ke Anda dipublikasikan di rantai. Dikelompokkan per lima agar mudah dibaca. Salin memberikannya tanpa spasi."
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain."
+msgstr "Panjang secara desain: memuat kunci publik pasca-kuantum (ML-KEM-1024) Anda, dan tidak ada yang menghubungkan pembayaran ke Anda dipublikasikan di rantai."
 
 #: ui/pages/receive.slint:180
 msgid "Request a payment"
@@ -2025,9 +2037,9 @@ msgstr "Keamanan"
 msgid "Auto-lock"
 msgstr "Kunci otomatis"
 
-#: ui/pages/settings.slint:152
-msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
-msgstr "Dompet keluar sendiri setelah 15 menit tanpa dipakai (tidak pernah saat pembayaran sedang dibuktikan). Frasa sandi diminta untuk setiap pembayaran, stake, dan cadangan."
+#: ui/pages/settings.slint
+msgid "The wallet signs itself out after this long without use, also while it runs in the tray (never while a payment is being proved, and for at most 48 hours while queued payments wait to be sent). The passphrase is asked for each payment, stake and backup."
+msgstr "Dompet keluar sendiri setelah selama ini tanpa dipakai, juga saat berjalan di baki sistem (tidak pernah saat pembayaran sedang dibuktikan, dan paling lama 48 jam selama pembayaran dalam antrean menunggu dikirim). Frasa sandi diminta untuk setiap pembayaran, stake, dan cadangan."
 
 #: ui/pages/settings.slint:153
 msgid "15 min"
@@ -2669,3 +2681,77 @@ msgstr "Kirim"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "OK"
+
+#: ui/pages/balance.slint
+msgid "Queued"
+msgstr "Antre"
+
+#: ui/pages/balance.slint
+msgid "Waits for your passphrase on Send"
+msgstr "Menunggu frasa sandi Anda di Kirim"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "Payment queued, {0} {1} to {2}, {3} of {4} in the queue"
+msgstr "Pembayaran antre, {0} {1} ke {2}, {3} dari {4} dalam antrean"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "{0} of {1} in the queue, to {2}"
+msgstr "{0} dari {1} dalam antrean, ke {2}"
+
+#: src/model.rs
+#, c-format
+msgid "Sends at block {}"
+msgstr "Dikirim di blok {}"
+
+#: src/model.rs
+msgid "After the payment before it"
+msgstr "Setelah pembayaran sebelumnya"
+
+#: ui/pages/balance.slint ui/pages/send.slint
+msgid "The wallet stays signed in until the queued payments are sent, for at most 48 hours."
+msgstr "Dompet tetap masuk sampai pembayaran yang mengantre terkirim, paling lama 48 jam."
+
+#: src/worker.rs
+msgid "Signed out. The queued payments wait for the next sign-in."
+msgstr "Keluar akun. Pembayaran yang mengantre menunggu sampai Anda masuk lagi."
+
+#: ui/pages/send.slint
+msgid "{0} queued, {1} {2}"
+msgstr "{0} dalam antrean, {1} {2}"
+
+#: src/tidy.rs:127
+#, c-format
+msgid "Combining {} payments into {} notes (about {} min)"
+msgstr "Menggabungkan {} pembayaran menjadi {} catatan (sekitar {} mnt)"
+
+#: src/tidy.rs:126
+#, c-format
+msgid "Combining {} payments into one note (about {} min)"
+msgstr "Menggabungkan {} pembayaran menjadi satu catatan (sekitar {} mnt)"
+
+#: src/model.rs
+#, c-format
+msgid "Another computer also attests bond {}. Keep auto attest on one computer only."
+msgstr "Komputer lain juga mengatestasi bond {}. Aktifkan atestasi otomatis di satu komputer saja."
+
+#: src/model.rs
+#, c-format
+msgid "{} blocks with payments not checked yet: sign in to see incoming payments"
+msgstr "{} blok berisi pembayaran belum diperiksa: masuk untuk melihat pembayaran masuk"
+
+#: src/model.rs
+#, c-format
+msgid "Up to date at height {}, incoming payments not checked: {}"
+msgstr "Terbaru di tinggi {}, pembayaran masuk belum diperiksa: {}"
+
+#: src/worker.rs
+#, c-format
+msgid "Another wallet with this recovery phrase took bond #{} while this one was proving; sync and stake again"
+msgstr "Dompet lain dengan frasa pemulihan ini mengambil bond #{} saat dompet ini sedang membuktikan; sinkronkan lalu stake lagi"
+
+#: src/model.rs
+#, c-format
+msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
+msgstr "Bond {} dibuat dua kali dari frasa pemulihan ini. Keduanya berbagi satu suara, dan hanya satu yang dapat ditarik."

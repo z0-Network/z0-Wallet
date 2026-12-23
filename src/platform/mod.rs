@@ -8,6 +8,7 @@
 
 pub mod dialogs;
 pub mod node;
+pub mod snapshot;
 
 use std::path::PathBuf;
 

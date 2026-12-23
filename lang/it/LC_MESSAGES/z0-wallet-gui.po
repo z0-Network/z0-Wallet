@@ -680,9 +680,17 @@ msgid "Fast prover"
 msgstr "Prover veloce"
 
 #: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. Syncing to find its payments."
+msgstr "Portafoglio ripristinato dalla frase di recupero. Sincronizzazione per trovare i suoi pagamenti."
+
+#: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. 1 bond recovered. Syncing to find its payments."
+msgstr "Portafoglio ripristinato dalla frase di recupero. 1 bond recuperato. Sincronizzazione per trovare i suoi pagamenti."
+
+#: src/worker.rs:1510
 #, c-format
-msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
-msgstr "Portafoglio ripristinato dalla frase di recupero.{} Accedere di nuovo ritrova i suoi pagamenti."
+msgid "Wallet restored from its recovery phrase. {} bonds recovered. Syncing to find its payments."
+msgstr "Portafoglio ripristinato dalla frase di recupero. {} bond recuperati. Sincronizzazione per trovare i suoi pagamenti."
 
 #: src/worker.rs:1541
 msgid "Signed in."
@@ -1417,6 +1425,10 @@ msgstr "Hex grezzo"
 msgid "Copy raw hex"
 msgstr "Copia hex grezzo"
 
+#: ui/pages/receive.slint:143
+msgid "Copy full address"
+msgstr "Copia indirizzo completo"
+
 #: ui/pages/receive.slint:127
 msgid "Hide full address"
 msgstr "Nascondi indirizzo completo"
@@ -1439,8 +1451,8 @@ msgid "Full z0 address"
 msgstr "Indirizzo z0 completo"
 
 #: ui/pages/receive.slint:162
-msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
-msgstr "Lungo per scelta: contiene la sua chiave pubblica post-quantistica (ML-KEM-1024), e nulla che colleghi i pagamenti a lei è pubblicato sulla catena. Raggruppato a cinque per la lettura. Copia lo dà senza spazi."
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain."
+msgstr "Lungo per scelta: contiene la sua chiave pubblica post-quantistica (ML-KEM-1024), e nulla che colleghi i pagamenti a lei è pubblicato sulla catena."
 
 #: ui/pages/receive.slint:180
 msgid "Request a payment"
@@ -2025,9 +2037,9 @@ msgstr "Sicurezza"
 msgid "Auto-lock"
 msgstr "Blocco automatico"
 
-#: ui/pages/settings.slint:152
-msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
-msgstr "Il portafoglio esce da solo dopo 15 minuti di inattività (mai mentre si prova un pagamento). La passphrase è richiesta a ogni pagamento, stake e backup."
+#: ui/pages/settings.slint
+msgid "The wallet signs itself out after this long without use, also while it runs in the tray (never while a payment is being proved, and for at most 48 hours while queued payments wait to be sent). The passphrase is asked for each payment, stake and backup."
+msgstr "Il portafoglio esce da solo dopo questo tempo di inattività, anche mentre è nell'area di notifica (mai mentre si prova un pagamento, né per un massimo di 48 ore finché ci sono pagamenti in coda da inviare). La passphrase è richiesta a ogni pagamento, stake e backup."
 
 #: ui/pages/settings.slint:153
 msgid "15 min"
@@ -2671,3 +2683,77 @@ msgstr "Inviali"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "OK"
+
+#: ui/pages/balance.slint
+msgid "Queued"
+msgstr "In coda"
+
+#: ui/pages/balance.slint
+msgid "Waits for your passphrase on Send"
+msgstr "Attende la sua passphrase in Invia"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "Payment queued, {0} {1} to {2}, {3} of {4} in the queue"
+msgstr "Pagamento in coda, {0} {1} a {2}, {3} di {4} in coda"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "{0} of {1} in the queue, to {2}"
+msgstr "{0} di {1} in coda, a {2}"
+
+#: src/model.rs
+#, c-format
+msgid "Sends at block {}"
+msgstr "Invio al blocco {}"
+
+#: src/model.rs
+msgid "After the payment before it"
+msgstr "Dopo il pagamento precedente"
+
+#: ui/pages/balance.slint ui/pages/send.slint
+msgid "The wallet stays signed in until the queued payments are sent, for at most 48 hours."
+msgstr "Il portafoglio resta connesso finché i pagamenti in coda non sono inviati, per al massimo 48 ore."
+
+#: src/worker.rs
+msgid "Signed out. The queued payments wait for the next sign-in."
+msgstr "Uscita effettuata. I pagamenti in coda attendono il prossimo accesso."
+
+#: ui/pages/send.slint
+msgid "{0} queued, {1} {2}"
+msgstr "{0} in coda, {1} {2}"
+
+#: src/tidy.rs:127
+#, c-format
+msgid "Combining {} payments into {} notes (about {} min)"
+msgstr "Unione di {} pagamenti in {} note (circa {} min)"
+
+#: src/tidy.rs:126
+#, c-format
+msgid "Combining {} payments into one note (about {} min)"
+msgstr "Unione di {} pagamenti in una nota (circa {} min)"
+
+#: src/model.rs
+#, c-format
+msgid "Another computer also attests bond {}. Keep auto attest on one computer only."
+msgstr "Un altro computer attesta anche il bond {}. Tieni l'attestazione auto attiva su un solo computer."
+
+#: src/model.rs
+#, c-format
+msgid "{} blocks with payments not checked yet: sign in to see incoming payments"
+msgstr "{} blocchi con pagamenti non ancora controllati: accedi per vedere i pagamenti in arrivo"
+
+#: src/model.rs
+#, c-format
+msgid "Up to date at height {}, incoming payments not checked: {}"
+msgstr "Aggiornato all'altezza {}, pagamenti in arrivo non controllati: {}"
+
+#: src/worker.rs
+#, c-format
+msgid "Another wallet with this recovery phrase took bond #{} while this one was proving; sync and stake again"
+msgstr "Un altro portafoglio con questa frase di recupero ha preso il bond #{} mentre questo stava provando; sincronizza e rifai lo stake"
+
+#: src/model.rs
+#, c-format
+msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
+msgstr "Il bond {} è stato creato due volte da questa frase di recupero. Entrambi condividono un voto e solo uno di essi può essere prelevato."

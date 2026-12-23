@@ -99,7 +99,7 @@ pub struct Settings {
     /// The payment prover of the suite a fork adds (from the bundle; [`z0_wallet::follow_node`]
     /// swaps it with the configured one once the node accepts it).
     #[serde(skip)]
-    pub fork_pa2: Option<z0_wallet::Pa2Config>,
+    pub fork_pa2: Vec<z0_wallet::Pa2Config>,
     /// Register the short address with the first funds the wallet holds the keys for (sign-in,
     /// or a payment), paying the registry burn and the fee floor.
     pub auto_register: bool,
@@ -108,6 +108,8 @@ pub struct Settings {
     pub language: String,
     /// Minutes without use before the open wallet signs itself out; 0 never.
     pub auto_lock_minutes: u32,
+    /// Merging small received payments in the background ([`crate::tidy`]).
+    pub tidy: crate::tidy::TidySettings,
     /// The one-time note that the built-in node now accepts peers, for a wallet upgraded from
     /// settings without that choice; cleared once the user closes it.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -129,10 +131,11 @@ impl Default for Settings {
             theme: ThemeMode::System,
             prover: ProverConfig::default(),
             stake_prover: None,
-            fork_pa2: None,
+            fork_pa2: Vec::new(),
             auto_register: true,
             language: String::new(),
             auto_lock_minutes: crate::AUTO_LOCK_MINUTES,
+            tidy: crate::tidy::TidySettings::default(),
             peers_notice: false,
         }
     }
@@ -149,18 +152,22 @@ impl Settings {
     /// release's). Proving keys are cached under `cache`.
     pub fn with_bundle(mut self, bundle: &Bundle, cache: &Path) -> Self {
         let kind = crate::network::Kind::of(crate::network());
-        self.fork_pa2 = bundle.fork_payment_prover(kind, cache);
+        self.fork_pa2 = bundle.fork_payment_provers(kind, cache);
         if let Some(p) = bundle.payment_prover(kind, cache) {
             let keys = |c: &ProverConfig| c.pa2.as_ref().map(|x| x.manifest_sha3_512.clone());
             let (old, new) = (keys(&self.prover), keys(&p));
-            let fork = self.fork_pa2.as_ref().map(|x| x.manifest_sha3_512.clone());
-            if old.is_some() && old != new && old != fork {
+            let fork = self.fork_pa2.iter().any(|x| Some(&x.manifest_sha3_512) == old.as_ref());
+            if old.is_some() && old != new && !fork {
                 // Proving keys cached for other key packages are only rebuilt work.
                 if let Some(x) = &p.pa2 {
                     let _ = std::fs::remove_dir_all(&x.cache);
                 }
             }
-            if self.prover.check().is_err() || old != new {
+            let moved = match (&self.prover.pa2, &p.pa2) {
+                (Some(a), Some(b)) => in_other_wallet(&a.exe, &b.exe),
+                _ => false,
+            };
+            if self.prover.check().is_err() || old != new || moved {
                 self.prover = p;
             }
         }
@@ -169,7 +176,8 @@ impl Settings {
             if other {
                 let _ = std::fs::remove_dir_all(&sp.cache);
             }
-            if other || self.stake_prover.as_ref().is_none_or(|s| s.check().is_err()) {
+            let moved = self.stake_prover.as_ref().is_some_and(|s| in_other_wallet(&s.exe, &sp.exe));
+            if other || moved || self.stake_prover.as_ref().is_none_or(|s| s.check().is_err()) {
                 self.stake_prover = Some(sp);
             }
         }
@@ -259,6 +267,15 @@ pub fn node_url_warning(url: &str) -> Option<String> {
     }
 }
 
+/// Whether `exe` is a prover shipped in another wallet's folder than `ours` (an earlier release
+/// still unpacked next to this one). A prover the user keeps elsewhere is left alone.
+fn in_other_wallet(exe: &Path, ours: &Path) -> bool {
+    match (exe.parent(), ours.parent()) {
+        (Some(dir), Some(own)) => dir != own && Bundle::at(dir).z0d.is_some(),
+        _ => false,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -296,7 +313,22 @@ mod tests {
         std::fs::create_dir_all(cache.join("pa2-cache")).unwrap();
         let again = s.clone().with_bundle(&new, &cache);
         assert!(cache.join("pa2-cache").exists(), "same keys: the cache stays");
-        assert_eq!(again.prover.pa2.unwrap().exe, s.prover.pa2.unwrap().exe);
+        assert_eq!(again.prover.pa2.unwrap().exe, s.prover.pa2.as_ref().unwrap().exe);
+
+        // The same keys unpacked again as the next release: the provers follow the new folder.
+        let next = wallet("next", "new keys\n");
+        let moved = s.clone().with_bundle(&next, &cache);
+        assert!(moved.prover.pa2.as_ref().unwrap().exe.starts_with(d.join("next")));
+        assert!(moved.stake_prover.as_ref().unwrap().keys.starts_with(d.join("next")));
+        assert!(cache.join("pa2-cache").exists(), "same keys: the cache stays");
+
+        // A prover kept outside any wallet folder stays.
+        std::fs::create_dir_all(d.join("mine")).unwrap();
+        std::fs::write(d.join("mine").join(exe("pa2-prover")), b"").unwrap();
+        let mut own = moved.clone();
+        own.prover.pa2.as_mut().unwrap().exe = d.join("mine").join(exe("pa2-prover"));
+        let kept = own.with_bundle(&next, &cache);
+        assert!(kept.prover.pa2.unwrap().exe.starts_with(d.join("mine")));
         let _ = std::fs::remove_dir_all(&d);
     }
 

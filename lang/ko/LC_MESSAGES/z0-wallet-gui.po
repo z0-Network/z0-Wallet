@@ -680,9 +680,17 @@ msgid "Fast prover"
 msgstr "빠른 증명기"
 
 #: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. Syncing to find its payments."
+msgstr "복구 문구로 지갑을 복원했습니다. 결제를 찾기 위해 동기화 중입니다."
+
+#: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. 1 bond recovered. Syncing to find its payments."
+msgstr "복구 문구로 지갑을 복원했습니다. 본드 1개를 복구했습니다. 결제를 찾기 위해 동기화 중입니다."
+
+#: src/worker.rs:1510
 #, c-format
-msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
-msgstr "복구 문구로 지갑을 복원했습니다.{} 다시 로그인하면 결제를 찾습니다."
+msgid "Wallet restored from its recovery phrase. {} bonds recovered. Syncing to find its payments."
+msgstr "복구 문구로 지갑을 복원했습니다. 본드 {}개를 복구했습니다. 결제를 찾기 위해 동기화 중입니다."
 
 #: src/worker.rs:1541
 msgid "Signed in."
@@ -1417,6 +1425,10 @@ msgstr "원시 hex"
 msgid "Copy raw hex"
 msgstr "원시 hex 복사"
 
+#: ui/pages/receive.slint:143
+msgid "Copy full address"
+msgstr "전체 주소 복사"
+
 #: ui/pages/receive.slint:127
 msgid "Hide full address"
 msgstr "전체 주소 숨기기"
@@ -1439,8 +1451,8 @@ msgid "Full z0 address"
 msgstr "전체 z0 주소"
 
 #: ui/pages/receive.slint:162
-msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
-msgstr "설계상 깁니다. 양자내성 (ML-KEM-1024) 공개 키를 담고 있고, 결제를 나와 연결하는 정보는 체인에 게시되지 않습니다. 읽기 쉽게 5자씩 묶었습니다. 복사하면 공백이 없습니다."
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain."
+msgstr "설계상 깁니다. 양자내성 (ML-KEM-1024) 공개 키를 담고 있고, 결제를 나와 연결하는 정보는 체인에 게시되지 않습니다."
 
 #: ui/pages/receive.slint:180
 msgid "Request a payment"
@@ -2025,9 +2037,9 @@ msgstr "보안"
 msgid "Auto-lock"
 msgstr "자동 잠금"
 
-#: ui/pages/settings.slint:152
-msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
-msgstr "15분간 사용하지 않으면 지갑이 자동 로그아웃됩니다(결제 증명 중에는 제외). 결제, 스테이킹, 백업마다 암호문을 묻습니다."
+#: ui/pages/settings.slint
+msgid "The wallet signs itself out after this long without use, also while it runs in the tray (never while a payment is being proved, and for at most 48 hours while queued payments wait to be sent). The passphrase is asked for each payment, stake and backup."
+msgstr "이 시간 동안 사용하지 않으면 트레이에서 실행 중일 때도 지갑이 자동 로그아웃됩니다(결제 증명 중에는 제외하며, 대기 중인 결제가 전송을 기다리는 동안은 최대 48시간까지 제외). 결제, 스테이킹, 백업마다 암호문을 묻습니다."
 
 #: ui/pages/settings.slint:153
 msgid "15 min"
@@ -2669,3 +2681,77 @@ msgstr "보내기"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "확인"
+
+#: ui/pages/balance.slint
+msgid "Queued"
+msgstr "대기 중"
+
+#: ui/pages/balance.slint
+msgid "Waits for your passphrase on Send"
+msgstr "보내기에서 암호문 입력을 기다립니다"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "Payment queued, {0} {1} to {2}, {3} of {4} in the queue"
+msgstr "결제 대기 중, {2}에게 {0} {1}, 대기열 {4}건 중 {3}번째"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "{0} of {1} in the queue, to {2}"
+msgstr "대기열 {1}건 중 {0}번째, {2}에게"
+
+#: src/model.rs
+#, c-format
+msgid "Sends at block {}"
+msgstr "블록 {}에서 전송"
+
+#: src/model.rs
+msgid "After the payment before it"
+msgstr "앞선 결제 다음"
+
+#: ui/pages/balance.slint ui/pages/send.slint
+msgid "The wallet stays signed in until the queued payments are sent, for at most 48 hours."
+msgstr "대기 중인 결제가 전송될 때까지 최대 48시간 동안 지갑은 로그인 상태로 유지됩니다."
+
+#: src/worker.rs
+msgid "Signed out. The queued payments wait for the next sign-in."
+msgstr "로그아웃되었습니다. 대기 중인 결제는 다음 로그인까지 기다립니다."
+
+#: ui/pages/send.slint
+msgid "{0} queued, {1} {2}"
+msgstr "대기 중 {0}건, {1} {2}"
+
+#: src/tidy.rs:127
+#, c-format
+msgid "Combining {} payments into {} notes (about {} min)"
+msgstr "{}건의 결제를 {}개의 노트로 병합 중 (약 {}분)"
+
+#: src/tidy.rs:126
+#, c-format
+msgid "Combining {} payments into one note (about {} min)"
+msgstr "{}건의 결제를 하나의 노트로 병합 중 (약 {}분)"
+
+#: src/model.rs
+#, c-format
+msgid "Another computer also attests bond {}. Keep auto attest on one computer only."
+msgstr "다른 컴퓨터도 본드 {}을(를) 증명하고 있습니다. 자동 증명은 한 컴퓨터에서만 켜 두세요."
+
+#: src/model.rs
+#, c-format
+msgid "{} blocks with payments not checked yet: sign in to see incoming payments"
+msgstr "결제가 있는 블록 {}개를 아직 확인하지 않았습니다: 로그인하면 받은 결제가 표시됩니다"
+
+#: src/model.rs
+#, c-format
+msgid "Up to date at height {}, incoming payments not checked: {}"
+msgstr "높이 {}까지 최신, 받은 결제를 확인하지 못했습니다: {}"
+
+#: src/worker.rs
+#, c-format
+msgid "Another wallet with this recovery phrase took bond #{} while this one was proving; sync and stake again"
+msgstr "이 지갑이 증명하는 동안 같은 복구 문구의 다른 지갑이 본드 #{}을(를) 사용했습니다. 동기화한 뒤 다시 스테이킹하세요"
+
+#: src/model.rs
+#, c-format
+msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
+msgstr "본드 {}이(가) 이 복구 문구로 두 번 만들어졌습니다. 둘은 한 표를 공유하며, 그중 하나만 출금할 수 있습니다."

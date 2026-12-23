@@ -680,9 +680,17 @@ msgid "Fast prover"
 msgstr "Hızlı kanıtlayıcı"
 
 #: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. Syncing to find its payments."
+msgstr "Cüzdan kurtarma ifadesinden geri yüklendi. Ödemelerini bulmak için senkronize ediliyor."
+
+#: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. 1 bond recovered. Syncing to find its payments."
+msgstr "Cüzdan kurtarma ifadesinden geri yüklendi. 1 bond kurtarıldı. Ödemelerini bulmak için senkronize ediliyor."
+
+#: src/worker.rs:1510
 #, c-format
-msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
-msgstr "Cüzdan kurtarma ifadesinden geri yüklendi.{} Yeniden oturum açmak ödemelerini bulur."
+msgid "Wallet restored from its recovery phrase. {} bonds recovered. Syncing to find its payments."
+msgstr "Cüzdan kurtarma ifadesinden geri yüklendi. {} bond kurtarıldı. Ödemelerini bulmak için senkronize ediliyor."
 
 #: src/worker.rs:1541
 msgid "Signed in."
@@ -1417,6 +1425,10 @@ msgstr "Ham hex"
 msgid "Copy raw hex"
 msgstr "Ham hex'i kopyala"
 
+#: ui/pages/receive.slint:143
+msgid "Copy full address"
+msgstr "Tam adresi kopyala"
+
 #: ui/pages/receive.slint:127
 msgid "Hide full address"
 msgstr "Tam adresi gizle"
@@ -1439,8 +1451,8 @@ msgid "Full z0 address"
 msgstr "Tam z0 adresi"
 
 #: ui/pages/receive.slint:162
-msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
-msgstr "Tasarım gereği uzundur: kuantum sonrası (ML-KEM-1024) açık anahtarınızı taşır ve ödemeleri size bağlayan hiçbir şey zincirde yayımlanmaz. Okumak için beşerli gruplanmıştır. Kopyala boşluksuz verir."
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain."
+msgstr "Tasarım gereği uzundur: kuantum sonrası (ML-KEM-1024) açık anahtarınızı taşır ve ödemeleri size bağlayan hiçbir şey zincirde yayımlanmaz."
 
 #: ui/pages/receive.slint:180
 msgid "Request a payment"
@@ -2025,9 +2037,9 @@ msgstr "Güvenlik"
 msgid "Auto-lock"
 msgstr "Otomatik kilit"
 
-#: ui/pages/settings.slint:152
-msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
-msgstr "Cüzdan, 15 dakika kullanılmazsa oturumu kapatır (ödeme kanıtlanırken asla). Parola her ödeme, stake ve yedekte sorulur."
+#: ui/pages/settings.slint
+msgid "The wallet signs itself out after this long without use, also while it runs in the tray (never while a payment is being proved, and for at most 48 hours while queued payments wait to be sent). The passphrase is asked for each payment, stake and backup."
+msgstr "Cüzdan bu süre boyunca kullanılmazsa, sistem tepsisinde çalışırken de oturumu kapatır (ödeme kanıtlanırken asla, sıradaki ödemeler gönderilmeyi beklerken ise en fazla 48 saat boyunca kapatmaz). Parola her ödeme, stake ve yedekte sorulur."
 
 #: ui/pages/settings.slint:153
 msgid "15 min"
@@ -2671,3 +2683,77 @@ msgstr "Gönder"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "Tamam"
+
+#: ui/pages/balance.slint
+msgid "Queued"
+msgstr "Sırada"
+
+#: ui/pages/balance.slint
+msgid "Waits for your passphrase on Send"
+msgstr "Gönder sayfasında parolanızı bekliyor"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "Payment queued, {0} {1} to {2}, {3} of {4} in the queue"
+msgstr "Ödeme sıraya alındı, {2} adresine {0} {1}, sırada {3}/{4}"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "{0} of {1} in the queue, to {2}"
+msgstr "Sırada {0}/{1}, alıcı {2}"
+
+#: src/model.rs
+#, c-format
+msgid "Sends at block {}"
+msgstr "{}. blokta gönderilir"
+
+#: src/model.rs
+msgid "After the payment before it"
+msgstr "Önceki ödemeden sonra"
+
+#: ui/pages/balance.slint ui/pages/send.slint
+msgid "The wallet stays signed in until the queued payments are sent, for at most 48 hours."
+msgstr "Sıradaki ödemeler gönderilene kadar cüzdanın oturumu en fazla 48 saat açık kalır."
+
+#: src/worker.rs
+msgid "Signed out. The queued payments wait for the next sign-in."
+msgstr "Oturum kapatıldı. Sıradaki ödemeler bir sonraki oturum açmayı bekliyor."
+
+#: ui/pages/send.slint
+msgid "{0} queued, {1} {2}"
+msgstr "{0} sırada, {1} {2}"
+
+#: src/tidy.rs:127
+#, c-format
+msgid "Combining {} payments into {} notes (about {} min)"
+msgstr "{} ödeme {} nota birleştiriliyor (yaklaşık {} dk)"
+
+#: src/tidy.rs:126
+#, c-format
+msgid "Combining {} payments into one note (about {} min)"
+msgstr "{} ödeme tek nota birleştiriliyor (yaklaşık {} dk)"
+
+#: src/model.rs
+#, c-format
+msgid "Another computer also attests bond {}. Keep auto attest on one computer only."
+msgstr "Başka bir bilgisayar da bond {} için tasdik yapıyor. Otomatik tasdiki yalnızca bir bilgisayarda açık tutun."
+
+#: src/model.rs
+#, c-format
+msgid "{} blocks with payments not checked yet: sign in to see incoming payments"
+msgstr "Ödeme içeren {} blok henüz kontrol edilmedi: gelen ödemeleri görmek için oturum açın"
+
+#: src/model.rs
+#, c-format
+msgid "Up to date at height {}, incoming payments not checked: {}"
+msgstr "{} yüksekliğinde güncel, gelen ödemeler kontrol edilemedi: {}"
+
+#: src/worker.rs
+#, c-format
+msgid "Another wallet with this recovery phrase took bond #{} while this one was proving; sync and stake again"
+msgstr "Bu cüzdan kanıtlarken aynı kurtarma ifadesine sahip başka bir cüzdan bond #{} numarasını aldı; senkronize edip yeniden stake yapın"
+
+#: src/model.rs
+#, c-format
+msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
+msgstr "Bond {} bu kurtarma ifadesinden iki kez oluşturuldu. İkisi tek bir oyu paylaşır ve yalnızca biri çekilebilir."

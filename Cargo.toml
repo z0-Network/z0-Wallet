@@ -1,9 +1,9 @@
 [package]
 name = "z0-wallet-gui"
 description = "z0 desktop wallet: a Slint GUI shell over the z0-wallet core"
-version = "1.1.1"
+version = "2.0.0"
 edition = "2021"
-rust-version = "1.94.1"
+rust-version = "1.96.0"
 publish = false
 # Third-party notices ship with the release (packaging/desktop/THIRD-PARTY.txt).
 license = "MIT"
@@ -19,7 +19,7 @@ name = "z0-wallet-gui"
 path = "src/main.rs"
 
 [dependencies]
-z0-wallet = { git = "https://github.com/z0-Network/z0", rev = "a627e96049ba9dbea8f6f91d280758108ad50047" }
+z0-wallet = { git = "https://github.com/z0-Network/z0", tag = "v2.0.0" }
 # Desktop backend (winit) with the OpenGL (femtovg) and software renderers. No Qt, no Skia
 # download. Android/iOS later add their backend features here. The winit accessor raises the
 # window when the tray icon or a second launch asks for it.
@@ -57,7 +57,8 @@ zbus = { version = "=5.19.0", default-features = false, features = ["blocking-ap
 [target.'cfg(windows)'.dependencies]
 arboard = { version = "=3.7.0", default-features = false }
 # A second launch lets the running wallet take the foreground.
-windows-sys = { version = "=0.61.2", features = ["Win32_UI_WindowsAndMessaging"] }
+ureq = { version = "=2.12.1", default-features = false, features = ["tls"] }
+windows-sys = { version = "=0.61.2", features = ["Win32_UI_WindowsAndMessaging", "Win32_System_SystemInformation"] }
 
 # Linux/BSD: Slint's font stack loads fontconfig at run time instead of linking it, so building
 # needs no libfontconfig development package. (A feature of Slint's internal i-slint-common,
@@ -70,10 +71,10 @@ i-slint-common = { version = "=1.18.1", features = ["fontconfig-dlopen"] }
 rqrr = { version = "=0.10.1", default-features = false }
 # tests/exact_note.rs, stake_prep.rs: an embedded z0d with the test-double payment verifier (z0-node's
 # tests/wallet_flow helpers).
-z0-node = { git = "https://github.com/z0-Network/z0", rev = "a627e96049ba9dbea8f6f91d280758108ad50047", features = ["dev-stake-native"] }
-z0-mining = { git = "https://github.com/z0-Network/z0", rev = "a627e96049ba9dbea8f6f91d280758108ad50047" }
-z0-ledger = { git = "https://github.com/z0-Network/z0", rev = "a627e96049ba9dbea8f6f91d280758108ad50047" }
-z0-relation = { git = "https://github.com/z0-Network/z0", rev = "a627e96049ba9dbea8f6f91d280758108ad50047" }
+z0-node = { git = "https://github.com/z0-Network/z0", tag = "v2.0.0", features = ["dev-stake-native"] }
+z0-mining = { git = "https://github.com/z0-Network/z0", tag = "v2.0.0" }
+z0-ledger = { git = "https://github.com/z0-Network/z0", tag = "v2.0.0" }
+z0-relation = { git = "https://github.com/z0-Network/z0", tag = "v2.0.0" }
 
 [build-dependencies]
 slint-build = "=1.18.1"

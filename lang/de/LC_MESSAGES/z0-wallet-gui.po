@@ -680,9 +680,17 @@ msgid "Fast prover"
 msgstr "Schneller Prover"
 
 #: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. Syncing to find its payments."
+msgstr "Wallet aus der Wiederherstellungsphrase wiederhergestellt. Sync sucht ihre Zahlungen."
+
+#: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. 1 bond recovered. Syncing to find its payments."
+msgstr "Wallet aus der Wiederherstellungsphrase wiederhergestellt. 1 Bond wiederhergestellt. Sync sucht ihre Zahlungen."
+
+#: src/worker.rs:1510
 #, c-format
-msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
-msgstr "Wallet aus der Wiederherstellungsphrase wiederhergestellt.{} Erneutes Anmelden findet ihre Zahlungen."
+msgid "Wallet restored from its recovery phrase. {} bonds recovered. Syncing to find its payments."
+msgstr "Wallet aus der Wiederherstellungsphrase wiederhergestellt. {} Bonds wiederhergestellt. Sync sucht ihre Zahlungen."
 
 #: src/worker.rs:1541
 msgid "Signed in."
@@ -1417,6 +1425,10 @@ msgstr "Rohes Hex"
 msgid "Copy raw hex"
 msgstr "Rohes Hex kopieren"
 
+#: ui/pages/receive.slint:143
+msgid "Copy full address"
+msgstr "Vollständige Adresse kopieren"
+
 #: ui/pages/receive.slint:127
 msgid "Hide full address"
 msgstr "Volle Adresse verbergen"
@@ -1439,8 +1451,8 @@ msgid "Full z0 address"
 msgstr "Volle z0-Adresse"
 
 #: ui/pages/receive.slint:162
-msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
-msgstr "Absichtlich lang: Sie enthält Ihren Post-Quanten-Schlüssel (ML-KEM-1024), und nichts, was Zahlungen mit Ihnen verknüpft, wird on-chain veröffentlicht. Zum Lesen in Fünfergruppen. Kopieren liefert sie ohne Leerzeichen."
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain."
+msgstr "Absichtlich lang: Sie enthält Ihren Post-Quanten-Schlüssel (ML-KEM-1024), und nichts, was Zahlungen mit Ihnen verknüpft, wird on-chain veröffentlicht."
 
 #: ui/pages/receive.slint:180
 msgid "Request a payment"
@@ -2025,9 +2037,9 @@ msgstr "Sicherheit"
 msgid "Auto-lock"
 msgstr "Automatische Sperre"
 
-#: ui/pages/settings.slint:152
-msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
-msgstr "Die Wallet meldet sich nach 15 Minuten ohne Nutzung ab (nie, während eine Zahlung bewiesen wird). Die Passphrase wird bei jeder Zahlung, jedem Stake und jedem Backup verlangt."
+#: ui/pages/settings.slint
+msgid "The wallet signs itself out after this long without use, also while it runs in the tray (never while a payment is being proved, and for at most 48 hours while queued payments wait to be sent). The passphrase is asked for each payment, stake and backup."
+msgstr "Die Wallet meldet sich nach dieser Zeit ohne Nutzung ab, auch während sie im Infobereich läuft (nie, während eine Zahlung bewiesen wird, und höchstens 48 Stunden lang nicht, solange eingereihte Zahlungen auf das Senden warten). Die Passphrase wird bei jeder Zahlung, jedem Stake und jedem Backup verlangt."
 
 #: ui/pages/settings.slint:153
 msgid "15 min"
@@ -2671,3 +2683,77 @@ msgstr "Senden"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "OK"
+
+#: ui/pages/balance.slint
+msgid "Queued"
+msgstr "Eingereiht"
+
+#: ui/pages/balance.slint
+msgid "Waits for your passphrase on Send"
+msgstr "Wartet auf Ihre Passphrase unter Senden"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "Payment queued, {0} {1} to {2}, {3} of {4} in the queue"
+msgstr "Zahlung eingereiht, {0} {1} an {2}, {3} von {4} in der Warteschlange"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "{0} of {1} in the queue, to {2}"
+msgstr "{0} von {1} in der Warteschlange, an {2}"
+
+#: src/model.rs
+#, c-format
+msgid "Sends at block {}"
+msgstr "Wird bei Block {} gesendet"
+
+#: src/model.rs
+msgid "After the payment before it"
+msgstr "Nach der Zahlung davor"
+
+#: ui/pages/balance.slint ui/pages/send.slint
+msgid "The wallet stays signed in until the queued payments are sent, for at most 48 hours."
+msgstr "Die Wallet bleibt angemeldet, bis die eingereihten Zahlungen gesendet sind, höchstens 48 Stunden lang."
+
+#: src/worker.rs
+msgid "Signed out. The queued payments wait for the next sign-in."
+msgstr "Abgemeldet. Die eingereihten Zahlungen warten auf die nächste Anmeldung."
+
+#: ui/pages/send.slint
+msgid "{0} queued, {1} {2}"
+msgstr "{0} eingereiht, {1} {2}"
+
+#: src/tidy.rs:127
+#, c-format
+msgid "Combining {} payments into {} notes (about {} min)"
+msgstr "{} Zahlungen werden zu {} Notes zusammengeführt (etwa {} Min.)"
+
+#: src/tidy.rs:126
+#, c-format
+msgid "Combining {} payments into one note (about {} min)"
+msgstr "{} Zahlungen werden zu einer Note zusammengeführt (etwa {} Min.)"
+
+#: src/model.rs
+#, c-format
+msgid "Another computer also attests bond {}. Keep auto attest on one computer only."
+msgstr "Ein anderer Computer attestiert Bond {} ebenfalls. Lassen Sie Auto-Attest nur auf einem Computer an."
+
+#: src/model.rs
+#, c-format
+msgid "{} blocks with payments not checked yet: sign in to see incoming payments"
+msgstr "{} Blöcke mit Zahlungen noch nicht geprüft: melden Sie sich an, um eingehende Zahlungen zu sehen"
+
+#: src/model.rs
+#, c-format
+msgid "Up to date at height {}, incoming payments not checked: {}"
+msgstr "Aktuell bei Höhe {}, eingehende Zahlungen nicht geprüft: {}"
+
+#: src/worker.rs
+#, c-format
+msgid "Another wallet with this recovery phrase took bond #{} while this one was proving; sync and stake again"
+msgstr "Eine andere Wallet mit dieser Wiederherstellungsphrase hat Bond #{} belegt, während diese hier bewiesen hat; synchronisieren Sie und staken Sie erneut"
+
+#: src/model.rs
+#, c-format
+msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
+msgstr "Bond {} wurde aus dieser Wiederherstellungsphrase zweimal erstellt. Beide teilen sich eine Stimme, und nur einer davon kann abgehoben werden."

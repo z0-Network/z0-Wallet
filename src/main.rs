@@ -144,6 +144,8 @@ fn show_stake(s: &WalletState, v: &StakeView) {
     s.set_auto_attest(v.auto_attest);
     s.set_daemon_text(i18n::t(v.daemon.text.as_str()).into());
     s.set_daemon_problem(v.daemon.problem);
+    s.set_voter_address(v.voter.as_str().into());
+    s.set_stake_reused(i18n::t(v.reused.as_str()).into());
 }
 
 thread_local! {
@@ -244,7 +246,6 @@ fn show_receive(s: &WalletState, index: u32) {
     s.set_receive_index(row.index as i32);
     s.set_receive_label(i18n::t(row.label.as_str()).into());
     s.set_receive_address(row.address.as_str().into());
-    s.set_receive_chunked(format::chunk(&row.address, 5).into());
     s.set_receive_fingerprint(format::chunk_fingerprint(&row.fingerprint).into());
     s.set_address_qr(qr.as_ref().map(qr_image).unwrap_or_default());
     s.set_address_qr_info(qr.as_ref().map(QrMatrix::describe).unwrap_or_default().into());
@@ -297,7 +298,6 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
         s.set_receive_index(0);
         s.set_receive_label(SharedString::new());
         s.set_receive_address(SharedString::new());
-        s.set_receive_chunked(SharedString::new());
         s.set_receive_fingerprint(SharedString::new());
         LOCAL.with(|l| {
             let mut l = l.borrow_mut();
@@ -327,7 +327,6 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
     if new_wallet {
         s.set_address(v.address.as_str().into());
         s.set_address_chars(v.address.len() as i32);
-        s.set_primary_chunked(format::chunk(&v.address, 5).into());
     }
     s.set_addresses(ModelRc::new(VecModel::from(
         v.addresses.iter().map(|a| AddressRow { index: a.index as i32, label: i18n::t(a.label.as_str()).into(), fingerprint: a.fingerprint.as_str().into() }).collect::<Vec<_>>(),
@@ -349,7 +348,7 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
     // A new address was just derived: show it.
     let index = if added { v.addresses.last().map_or(0, |a| a.index) } else { LOCAL.with(|l| l.borrow().receive_index) };
     show_receive(&s, index);
-    s.set_largest_note(format::amount(v.largest_spendable).into());
+    s.set_largest_note(format::amount(v.largest_spendable.max(v.mergeable)).into());
     let (stake_max, whole) = model::stake_max(v.spendable_atoms);
     s.set_stake_max(stake_max.into());
     s.set_stake_max_whole(i32::try_from(whole).unwrap_or(i32::MAX));
@@ -456,10 +455,10 @@ fn apply(ui: &AppWindow, ev: Event) {
             s.set_sync_state(match st {
                 SyncStatus::Idle => SyncState::Idle,
                 SyncStatus::Syncing => SyncState::Syncing,
-                SyncStatus::Synced { .. } => SyncState::Synced,
-                SyncStatus::Failed(_) => SyncState::Failed,
+                SyncStatus::Synced { .. } | SyncStatus::Unchecked { .. } => SyncState::Synced,
+                SyncStatus::Failed(_) | SyncStatus::ReceiveFailed { .. } => SyncState::Failed,
             });
-            if matches!(st, SyncStatus::Synced { .. }) {
+            if matches!(st, SyncStatus::Synced { .. } | SyncStatus::Unchecked { .. } | SyncStatus::ReceiveFailed { .. }) {
                 LOCAL.with(|l| l.borrow_mut().last_sync = Some(Instant::now()));
                 refresh_age(ui);
             }
@@ -471,6 +470,7 @@ fn apply(ui: &AppWindow, ev: Event) {
             s.set_public_urls(set.node.public_urls.join(", ").into());
             s.set_theme_mode(set.theme.index());
             s.set_auto_register(set.auto_register);
+            s.set_tidy_enabled(set.tidy.enabled);
             s.set_auto_lock_index(z0_wallet_gui::AUTO_LOCK_CHOICES.iter().position(|m| *m == set.auto_lock_minutes).unwrap_or(1) as i32);
             s.set_accept_peers(set.node.accept_peers);
             s.set_peers_notice(set.peers_notice);
@@ -518,6 +518,7 @@ fn apply(ui: &AppWindow, ev: Event) {
             s.set_phrase_words(ModelRc::new(VecModel::from(words)));
         }
         Event::QueueHeld(h) => s.set_queued_held(h),
+        Event::Tidy(t) => s.set_tidy_status(i18n::t(&t).into()),
         Event::Stake(v) => show_stake(&s, &v),
         Event::StakePrep(t) => s.set_stake_prep(i18n::t(&t).into()),
         Event::StakeProgress(p) => {
@@ -578,6 +579,17 @@ fn allow_foreground() {
     unsafe {
         AllowSetForegroundWindow(ASFW_ANY);
     }
+}
+
+/// Physical memory free now: the background merges prove as many side by side as it holds.
+#[cfg(windows)]
+#[allow(unsafe_code)]
+fn free_memory() -> Option<u64> {
+    use windows_sys::Win32::System::SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX};
+    // A plain struct the call fills in; only its size has to be set first.
+    let mut status: MEMORYSTATUSEX = unsafe { std::mem::zeroed() };
+    status.dwLength = std::mem::size_of::<MEMORYSTATUSEX>() as u32;
+    (unsafe { GlobalMemoryStatusEx(&mut status) } != 0).then_some(status.ullAvailPhys)
 }
 
 thread_local! {
@@ -646,6 +658,8 @@ fn main() -> Result<(), slint::PlatformError> {
     LOCAL.with(|l| l.borrow_mut().settings = settings.clone());
 
     let core = Core::new(settings, Some(settings_path), Box::new(provider), KdfParams::default(), Duration::from_secs(z0_wallet_gui::AUTO_SYNC_SECS));
+    #[cfg(windows)]
+    let core = core.with_free_memory(free_memory);
     let attesting = core.attesting();
     let weak = ui.as_weak();
     let worker = Rc::new(worker::spawn(core, move |ev| {
@@ -939,6 +953,15 @@ fn main() -> Result<(), slint::PlatformError> {
     }
     {
         let (weak, w) = (ui.as_weak(), worker.clone());
+        s.on_set_tidy(move |on| {
+            let Some(ui) = weak.upgrade() else { return };
+            ui.global::<WalletState>().set_tidy_enabled(on);
+            LOCAL.with(|l| l.borrow_mut().settings.tidy.enabled = on);
+            w.send(Command::SetTidy(on));
+        });
+    }
+    {
+        let (weak, w) = (ui.as_weak(), worker.clone());
         s.on_set_auto_register(move |on| {
             let Some(ui) = weak.upgrade() else { return };
             ui.global::<WalletState>().set_auto_register(on);
@@ -981,8 +1004,15 @@ fn main() -> Result<(), slint::PlatformError> {
         s.on_resume_queue(move |pass| w.send(Command::ResumeQueue { pass: Secret::new(&pass) }));
     }
     {
+        // Hidden at once, the worker saves it when it is free.
         let w = worker.clone();
-        s.on_dismiss_peers_notice(move || w.send(Command::DismissPeersNotice));
+        let weak = ui.as_weak();
+        s.on_dismiss_peers_notice(move || {
+            if let Some(ui) = weak.upgrade() {
+                ui.global::<WalletState>().set_peers_notice(false);
+            }
+            w.send(Command::DismissPeersNotice);
+        });
     }
     {
         // Back to an idle Send page once a payment is done (UI state only).
@@ -1059,6 +1089,18 @@ fn main() -> Result<(), slint::PlatformError> {
     {
         let w = worker.clone();
         s.on_set_auto_attest(move |on, pass| w.send(Command::SetAutoAttest { on, pass: (on && !pass.is_empty()).then(|| Secret::new(&pass)) }));
+    }
+    {
+        let w = worker.clone();
+        s.on_pair_voter(move |code, pass| w.send(Command::PairVoter { code: code.trim().to_string(), pass: Secret::new(&pass) }));
+    }
+    {
+        let w = worker.clone();
+        s.on_unpair_voter(move |pass| w.send(Command::UnpairVoter { pass: Secret::new(&pass) }));
+    }
+    {
+        let w = worker.clone();
+        s.on_create_voter_setup(move |address, p, pass| w.send(Command::CreateVoterSetup { address: address.trim().to_string(), path: path(&p), pass: Secret::new(&pass) }));
     }
     s.on_check_stake(|a| {
         let c = model::check_stake(&a);

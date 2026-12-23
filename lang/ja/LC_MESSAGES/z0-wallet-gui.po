@@ -680,9 +680,17 @@ msgid "Fast prover"
 msgstr "高速プルーバー"
 
 #: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. Syncing to find its payments."
+msgstr "リカバリーフレーズからウォレットを復元しました。支払いを探すため同期中です。"
+
+#: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. 1 bond recovered. Syncing to find its payments."
+msgstr "リカバリーフレーズからウォレットを復元しました。1 ボンドを復元しました。支払いを探すため同期中です。"
+
+#: src/worker.rs:1510
 #, c-format
-msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
-msgstr "リカバリーフレーズからウォレットを復元しました。{}再度サインインすると支払いが見つかります。"
+msgid "Wallet restored from its recovery phrase. {} bonds recovered. Syncing to find its payments."
+msgstr "リカバリーフレーズからウォレットを復元しました。{} ボンドを復元しました。支払いを探すため同期中です。"
 
 #: src/worker.rs:1541
 msgid "Signed in."
@@ -1417,6 +1425,10 @@ msgstr "生の hex"
 msgid "Copy raw hex"
 msgstr "生の hex をコピー"
 
+#: ui/pages/receive.slint:143
+msgid "Copy full address"
+msgstr "完全なアドレスをコピー"
+
 #: ui/pages/receive.slint:127
 msgid "Hide full address"
 msgstr "完全なアドレスを隠す"
@@ -1439,8 +1451,8 @@ msgid "Full z0 address"
 msgstr "完全な z0 アドレス"
 
 #: ui/pages/receive.slint:162
-msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
-msgstr "設計上長くなります:耐量子 (ML-KEM-1024) 公開鍵を含み、支払いをあなたに結び付ける情報はチェーン上に公開されません。読みやすく5文字ごとに区切っています。コピーすると空白なしになります。"
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain."
+msgstr "設計上長くなります:耐量子 (ML-KEM-1024) 公開鍵を含み、支払いをあなたに結び付ける情報はチェーン上に公開されません。"
 
 #: ui/pages/receive.slint:180
 msgid "Request a payment"
@@ -2025,9 +2037,9 @@ msgstr "セキュリティ"
 msgid "Auto-lock"
 msgstr "自動ロック"
 
-#: ui/pages/settings.slint:152
-msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
-msgstr "15分間操作がないとウォレットは自動でサインアウトします(支払いの証明中は除く)。支払い、ステーク、バックアップのたびにパスフレーズを求めます。"
+#: ui/pages/settings.slint
+msgid "The wallet signs itself out after this long without use, also while it runs in the tray (never while a payment is being proved, and for at most 48 hours while queued payments wait to be sent). The passphrase is asked for each payment, stake and backup."
+msgstr "この時間操作がないと、トレイで動作中でもウォレットは自動でサインアウトします(支払いの証明中は除き、待機中の支払いが送信を待つ間は最大48時間まで除く)。支払い、ステーク、バックアップのたびにパスフレーズを求めます。"
 
 #: ui/pages/settings.slint:153
 msgid "15 min"
@@ -2669,3 +2681,77 @@ msgstr "送信"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "OK"
+
+#: ui/pages/balance.slint
+msgid "Queued"
+msgstr "待機中"
+
+#: ui/pages/balance.slint
+msgid "Waits for your passphrase on Send"
+msgstr "送金画面でパスフレーズの入力を待っています"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "Payment queued, {0} {1} to {2}, {3} of {4} in the queue"
+msgstr "支払いを待機中、{2} へ {0} {1}、待機列の {4} 件中 {3} 番目"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "{0} of {1} in the queue, to {2}"
+msgstr "待機列の {1} 件中 {0} 番目、{2} へ"
+
+#: src/model.rs
+#, c-format
+msgid "Sends at block {}"
+msgstr "ブロック {} で送信"
+
+#: src/model.rs
+msgid "After the payment before it"
+msgstr "前の支払いの後"
+
+#: ui/pages/balance.slint ui/pages/send.slint
+msgid "The wallet stays signed in until the queued payments are sent, for at most 48 hours."
+msgstr "待機中の支払いが送信されるまで、最大48時間、ウォレットはサインインしたままです。"
+
+#: src/worker.rs
+msgid "Signed out. The queued payments wait for the next sign-in."
+msgstr "サインアウトしました。待機中の支払いは次回のサインインまで待機します。"
+
+#: ui/pages/send.slint
+msgid "{0} queued, {1} {2}"
+msgstr "待機中 {0} 件、{1} {2}"
+
+#: src/tidy.rs:127
+#, c-format
+msgid "Combining {} payments into {} notes (about {} min)"
+msgstr "{} 件の支払いを {} 個のノートに統合中 (約 {} 分)"
+
+#: src/tidy.rs:126
+#, c-format
+msgid "Combining {} payments into one note (about {} min)"
+msgstr "{} 件の支払いを 1 つのノートに統合中 (約 {} 分)"
+
+#: src/model.rs
+#, c-format
+msgid "Another computer also attests bond {}. Keep auto attest on one computer only."
+msgstr "別のコンピューターもボンド {} を証明しています。自動証明は1台のコンピューターだけでオンにしてください。"
+
+#: src/model.rs
+#, c-format
+msgid "{} blocks with payments not checked yet: sign in to see incoming payments"
+msgstr "支払いを含む {} 個のブロックがまだ確認されていません: サインインすると受け取った支払いが表示されます"
+
+#: src/model.rs
+#, c-format
+msgid "Up to date at height {}, incoming payments not checked: {}"
+msgstr "高さ {} まで最新、受け取った支払いは未確認: {}"
+
+#: src/worker.rs
+#, c-format
+msgid "Another wallet with this recovery phrase took bond #{} while this one was proving; sync and stake again"
+msgstr "このウォレットが証明している間に、同じリカバリーフレーズの別のウォレットがボンド #{} を使用しました。同期してからもう一度ステークしてください"
+
+#: src/model.rs
+#, c-format
+msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
+msgstr "ボンド {} はこのリカバリーフレーズから2回作成されました。両方で1票を共有し、引き出せるのは一方だけです。"

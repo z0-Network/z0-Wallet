@@ -334,6 +334,7 @@ msgstr "Node offline: z0d ist nicht erreichbar"
             "Your wallet now helps the network by accepting connections from other wallets. Payments stay private. You can turn this off in Settings.",
             "Confirm your queued payments",
             "They were confirmed more than two days ago. Enter your passphrase to send them, or cancel them.",
+            "Copy full address",
         ];
         for (code, po) in CATALOGS {
             let all = entries(po);
@@ -345,11 +346,60 @@ msgstr "Node offline: z0d ist nicht erreichbar"
     }
 
     #[test]
+    fn queued_payment_text_is_translated_everywhere() {
+        let ids = [
+            "Queued",
+            "Waits for your passphrase on Send",
+            "Payment queued, {0} {1} to {2}, {3} of {4} in the queue",
+            "{0} of {1} in the queue, to {2}",
+            "After the payment before it",
+            "The wallet stays signed in until the queued payments are sent, for at most 48 hours.",
+            "Signed out. The queued payments wait for the next sign-in.",
+            "The wallet signs itself out after this long without use, also while it runs in the tray (never while a payment is being proved, and for at most 48 hours while queued payments wait to be sent). The passphrase is asked for each payment, stake and backup.",
+            "{0} queued, {1} {2}",
+        ];
+        for (code, po) in CATALOGS {
+            let all = entries(po);
+            for id in ids {
+                let found = all.iter().find(|(i, _)| i == id);
+                assert!(found.is_some_and(|(_, t)| !t.is_empty() && t != id), "{code}: {id:?} is not translated");
+            }
+        }
+        for (i, (code, _)) in languages().iter().enumerate().skip(1) {
+            assert!(catalogs()[i].lookup("Sends at block 24,534").is_some_and(|t| t.contains("24,534")), "{code}");
+            assert!(catalogs()[i].lookup("2 queued, 4.5 Z0").is_some_and(|t| t.contains("2") && t.contains("4.5 Z0")), "{code}");
+        }
+    }
+
+    #[test]
+    fn background_merge_text_is_translated_everywhere() {
+        let ids = ["Combining {} payments into {} notes (about {} min)", "Combining {} payments into one note (about {} min)"];
+        for (code, po) in CATALOGS {
+            let all = entries(po);
+            for id in ids {
+                let found = all.iter().find(|(i, _)| i == id);
+                assert!(found.is_some_and(|(_, t)| !t.is_empty() && t != id), "{code}: {id:?} is not translated");
+            }
+        }
+        let many = crate::tidy::status(Some(crate::tidy::Outlook { payments: 41, notes: 6, secs: 1020 }));
+        let one = crate::tidy::status(Some(crate::tidy::Outlook { payments: 9, notes: 1, secs: 61 }));
+        for (i, (code, _)) in languages().iter().enumerate().skip(1) {
+            assert!(catalogs()[i].lookup(&many).is_some_and(|t| t.contains("41") && t.contains('6') && t.contains("17")), "{code}: {many:?}");
+            assert!(catalogs()[i].lookup(&one).is_some_and(|t| t.contains('9') && t.contains('2')), "{code}: {one:?}");
+        }
+    }
+
+    #[test]
     fn app_text_reaches_every_catalog() {
         use crate::model::{NodeStatus, SendStatus, SyncStatus};
         let texts = [
             SendStatus::Proving { elapsed_secs: 504, percent: 42 }.label(),
             SyncStatus::Synced { tip: 24_513, new_notes: 0, rewound: 0 }.label(),
+            SyncStatus::Unchecked { tip: 24_513, blocks: 99 }.label(),
+            SyncStatus::ReceiveFailed { tip: 24_513, error: "node offline".into() }.label(),
+            "Wallet restored from its recovery phrase. Syncing to find its payments.".into(),
+            "Wallet restored from its recovery phrase. 1 bond recovered. Syncing to find its payments.".into(),
+            "Wallet restored from its recovery phrase. 3 bonds recovered. Syncing to find its payments.".into(),
             NodeStatus::Online { network: "z0-main".into(), height: 24_513 }.label(),
             crate::format::age(12),
             crate::platform::node::connecting(3),
@@ -362,6 +412,9 @@ msgstr "Node offline: z0d ist nicht erreichbar"
             "Address #3".into(),
             "Epoch 16".into(),
             "Bond #0".into(),
+            "Another computer also attests bond #0, #2. Keep auto attest on one computer only.".into(),
+            crate::model::reused_warning(&[0, 2]),
+            "Another wallet with this recovery phrase took bond #3 while this one was proving; sync and stake again".into(),
             "8 claims, 179.57352016 Z0".into(),
             "Earns from epoch 19".into(),
             "Low".into(),

@@ -19,10 +19,12 @@ pub struct NoteRow {
     pub mature: bool,
     pub status: String,
     pub commitment: String,
-    /// 0 miner reward, 1 development reward, 2 staking claim, 3 payment received.
+    /// 0 miner reward, 1 development reward, 2 staking claim, 3 payment received, 6 payment
+    /// sent, 7 change, 8 queued payment (`height` is then its place in the queue and
+    /// `commitment` its recipient).
     pub kind: i32,
     /// Short status for the activity list: `Spendable`, `Maturing`, `Confirming`, `Sending`,
-    /// `Spent`.
+    /// `Spent`, `Queued`.
     pub badge: String,
     /// What is left until spendable (`10,077 blocks, ~7 days`), empty when nothing is.
     pub eta: String,
@@ -108,13 +110,13 @@ pub struct WalletView {
     pub notes: Vec<NoteRow>,
     /// Whether the wallet has a 24-word recovery phrase (Settings can show it).
     pub has_phrase: bool,
-    /// The most one payment can spend in atoms: the largest spendable note, or the two largest
-    /// less the fee of the second input (the Send page's "Max" and its check).
+    /// The most one payment can spend in atoms: the largest spendable note, or the largest notes
+    /// together less the fee of each further input (the Send page's "Max" and its check).
     pub largest_spendable: u64,
     /// The spendable balance in atoms (Stake: Max and the quick amounts).
     pub spendable_atoms: u64,
-    /// What one payment can spend once small notes are merged first: the spendable notes less a
-    /// fee allowance for each (the Send page's "Max" and its check above `largest_spendable`).
+    /// What one payment can spend once small notes are merged first ([`mergeable`]; the Send
+    /// page's "Max" and its check above `largest_spendable`).
     pub mergeable: u64,
     /// Spendable share of the total in thousandths (the Balance bar; 0 when the total is 0).
     pub spendable_share: u16,
@@ -223,10 +225,11 @@ impl WalletView {
             });
         rows.extend(heights.into_iter().zip(notes));
         rows.sort_by(|a, b| b.0.cmp(&a.0));
-        let notes: Vec<NoteRow> = rows.into_iter().map(|r| r.1).collect();
+        // Queued payments lead the list, so nobody sends one again unaware.
+        let notes: Vec<NoteRow> = queued_rows(scan, queue_at).into_iter().chain(rows.into_iter().map(|r| r.1)).collect();
         let address = wallet.address();
-        let largest_spendable = payable(scan);
-        let mergeable = mergeable(scan);
+        let largest_spendable = payable(scan, merge_inputs_for(wallet.network()));
+        let mergeable = mergeable(scan, wallet.network(), merge_inputs_for(wallet.network()));
         let mut addresses = vec![AddressRow { index: 0, label: "Primary address".into(), address: address.clone(), fingerprint: wallet.fingerprint() }];
         for a in wallet.addresses() {
             if let Some(addr) = wallet.address_of(a.index) {
@@ -318,11 +321,16 @@ impl DaemonStatus {
             Err(e) => Self { running: true, text: format!("Auto attest: {}", NodeStatus::from_error(e).label()), problem: true },
             Ok(s) => {
                 // One short line; the per-bond votes are counted, only failures are named.
-                let mut voted = 0;
+                let (mut voted, mut short_keys) = (0, false);
                 let mut issues = Vec::new();
                 for m in &s.messages {
-                    if m.ends_with(" vote: voted") {
+                    // `pending`: the node already holds this epoch's vote of the bond.
+                    if m.ends_with(" vote: voted") || m.ends_with(" vote: pending") {
                         voted += 1;
+                    } else if m.ends_with(z0_wallet::stake_daemon::ATTESTED_ELSEWHERE) {
+                        continue;
+                    } else if m.contains("per-period keys") {
+                        short_keys = true;
                     } else {
                         issues.push(m.replacen(" vote: ", " did not vote: ", 1));
                     }
@@ -341,8 +349,15 @@ impl DaemonStatus {
                 if votes > 0 {
                     parts.push(format!("{voted} of {votes} bonds voted this epoch."));
                 }
+                if short_keys {
+                    parts.push("Voting with 3-hour keys until next week's key.".into());
+                }
                 if let Some(b) = barrier.filter(|b| *b >= s.epoch) {
                     parts.push(format!("Epoch {b} is skipped after a restore."));
+                }
+                if !s.elsewhere.is_empty() {
+                    let bonds = s.elsewhere.iter().map(|b| format!("#{b}")).collect::<Vec<_>>().join(", ");
+                    parts.push(format!("Another computer also attests bond {bonds}. Keep auto attest on one computer only."));
                 }
                 if let Some(first) = issues.first() {
                     crate::log::line(&format!("auto attest: {}", issues.join("; ")));
@@ -350,7 +365,7 @@ impl DaemonStatus {
                     parts.push(format!("Warning: {first}{more}."));
                 }
                 let text = parts.iter().map(|p| crate::i18n::t(p)).collect::<Vec<_>>().join(" ");
-                Self { running: true, text, problem: !issues.is_empty() }
+                Self { running: true, text, problem: !issues.is_empty() || !s.elsewhere.is_empty() }
             }
         }
     }
@@ -426,6 +441,20 @@ pub struct StakeView {
     pub queued: usize,
     pub auto_attest: bool,
     pub daemon: DaemonStatus,
+    /// The paired voter's address (empty: none).
+    pub voter: String,
+    /// Bond numbers this phrase used twice ([`reused_warning`]; empty: none).
+    pub reused: String,
+}
+
+/// The Stake page's warning for bond numbers with two bonds in the registry, made by wallet
+/// files of one phrase that did not see each other's bonds.
+pub fn reused_warning(indices: &[u32]) -> String {
+    if indices.is_empty() {
+        return String::new();
+    }
+    let bonds = indices.iter().map(|i| format!("#{i}")).collect::<Vec<_>>().join(", ");
+    format!("Bond {bonds} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn.")
 }
 
 /// About how long `blocks` take at `block_seconds` per block (60 s dev, 30 s main and test).
@@ -553,6 +582,8 @@ impl StakeView {
             queued: wallet.staking().stake_queue.len(),
             auto_attest: wallet.staking().auto_attest && daemon.running,
             daemon: daemon.clone(),
+            voter: String::new(),
+            reused: String::new(),
         }
     }
 }
@@ -617,8 +648,8 @@ pub enum SendStatus {
     Idle,
     /// Building and checking the witness with the node.
     Preparing,
-    /// Merging small notes (rounds of payments to this wallet) before an exact note: the
-    /// current round or step.
+    /// Combining small notes (rounds of payments to this wallet) before a payment or an exact
+    /// note: the current round or step, in plain words ([`merge_step`]).
     Consolidating(String),
     /// The external prover runs; `percent` is a time-based estimate.
     Proving { elapsed_secs: u64, percent: u8 },
@@ -658,7 +689,7 @@ impl SendStatus {
         match self {
             Self::Idle => String::new(),
             Self::Preparing => "Building the payment and checking it with your node".into(),
-            Self::Consolidating(step) => format!("Merging notes for the exact note. {step}"),
+            Self::Consolidating(step) => step.clone(),
             Self::Proving { elapsed_secs, percent } => format!(
                 "Proving the payment: {}m{:02}s elapsed (about {percent}%). You can keep using the wallet.",
                 elapsed_secs / 60,
@@ -830,6 +861,39 @@ pub fn check_amount_queued(amount: &str, fee: &str, largest: u64, queue: (u64, u
     }
 }
 
+/// The Activity rows of the queued payments, in the order they go out: the first once the
+/// confirming note spendable at `queue_at` is, each later one after the one before it.
+fn queued_rows(scan: &z0_wallet::ScanState, queue_at: u64) -> Vec<NoteRow> {
+    scan.queued_sends
+        .iter()
+        .enumerate()
+        .map(|(i, q)| {
+            let to = match q.label.as_str() {
+                "" => hex::decode(&q.to).map(|c| z0_wallet::fingerprint(&c)).unwrap_or_default(),
+                label => label.to_string(),
+            };
+            let eta = match i {
+                0 if queue_at > 0 => format!("Sends at block {}", format::count(queue_at)),
+                0 => String::new(),
+                _ => "After the payment before it".to_string(),
+            };
+            NoteRow {
+                height: (i + 1).to_string(),
+                role: "Payment queued".into(),
+                amount: z0_wallet::send::parse_amount(&q.amount).map_or_else(|_| q.amount.clone(), format::amount),
+                mature: false,
+                status: "Queued".into(),
+                commitment: to,
+                kind: 8,
+                badge: "Queued".into(),
+                eta,
+                progress: 0,
+                id: String::new(),
+            }
+        })
+        .collect()
+}
+
 /// Fee room kept per queued payment: its own fee floor and three inputs.
 pub const QUEUE_MARGIN: u64 = z0_wallet::FEE_FLOOR.0 + 3 * z0_wallet::FEE_FLOOR.1;
 
@@ -841,24 +905,33 @@ pub fn queued_total(scan: &z0_wallet::ScanState) -> u64 {
         .fold(0u64, u64::saturating_add)
 }
 
-/// The most one payment of up to [`SEND_INPUTS`] notes can spend: the largest note alone, or
-/// the largest notes together less the fee of each further input.
-pub fn payable(scan: &z0_wallet::ScanState) -> u64 {
+/// The most one payment of up to `inputs` notes can spend: the largest note alone, or the
+/// largest notes at the largest pinned input count less the fee of each further input.
+pub fn payable(scan: &z0_wallet::ScanState, inputs: usize) -> u64 {
     let mut notes: Vec<u64> = scan.notes.iter().filter(|n| scan.is_spendable(n)).map(|n| n.amount).collect();
     notes.sort_unstable_by(|a, b| b.cmp(a));
     let one = notes.first().copied().unwrap_or(0);
-    let more = notes.iter().take(SEND_INPUTS).sum::<u64>().saturating_sub((notes.len().min(SEND_INPUTS) as u64).saturating_sub(1) * z0_wallet::FEE_FLOOR.1);
+    let k = z0_wallet::send::INPUT_SHAPES.iter().rev().copied().find(|&s| s <= inputs.max(1) && s <= notes.len()).unwrap_or(0);
+    let more = notes[..k].iter().sum::<u64>().saturating_sub((k as u64).saturating_sub(1) * z0_wallet::FEE_FLOOR.1);
     one.max(more)
 }
 
-/// Notes one payment from the Send page may spend: two when no single note covers it.
-pub const SEND_INPUTS: usize = 2;
+/// What one payment from the Send page can send once small notes are merged first, in merges
+/// of `merge_inputs` notes and a payment of as many: the spendable notes less the fee floor of
+/// every merge and of the payment ([`z0_wallet::consolidate::sendable_after_merges`]).
+pub fn mergeable(scan: &z0_wallet::ScanState, network: &str, merge_inputs: usize) -> u64 {
+    let floor = z0_wallet::send::profile_fee_floor(network).unwrap_or(z0_wallet::FEE_FLOOR);
+    z0_wallet::consolidate::sendable_after_merges(scan, merge_inputs, merge_inputs, floor)
+}
 
-/// The spendable notes together, less the fee floor of a merge for each (the floor is 0.001 Z0
-/// per payment and per input). A note worth less than its share of the fees is left out.
-pub fn mergeable(scan: &z0_wallet::ScanState) -> u64 {
-    let each = z0_wallet::FEE_FLOOR.0 + 2 * z0_wallet::FEE_FLOOR.1;
-    scan.notes.iter().filter(|n| scan.is_spendable(n) && n.amount > each).map(|n| n.amount - each).sum()
+/// Notes per payment and per merge on `network` when the prover has the memory: 8 on main and
+/// test, 4 on dev. A payment spends up to this many notes before it needs merges.
+pub fn merge_inputs_for(network: &str) -> usize {
+    if network == "z0-dev" {
+        crate::worker::EXACT_MERGE_INPUTS
+    } else {
+        crate::worker::MAIN_MERGE_INPUTS
+    }
 }
 
 /// [`check_amount_queued`] on the Send page: an amount above what the largest notes pay, within
@@ -870,9 +943,28 @@ pub fn check_send_amount(amount: &str, fee: &str, largest: u64, queue: (u64, u64
     }
     let (Ok(a), f) = (z0_wallet::send::parse_amount(amount), z0_wallet::send::parse_fee(fee).unwrap_or(0)) else { return c };
     match a.checked_add(f) {
-        Some(total) if a > 0 && total <= mergeable => RecipientCheck { ok: true, text: format!("{} {}. Small notes are merged first, which takes a few blocks", format::amount(total), z0_wallet::TICKER) },
+        Some(total) if a > 0 && total <= mergeable => RecipientCheck {
+            ok: true,
+            text: format!("{} {}. No single payment you received covers it, so the wallet combines smaller ones first. This takes a few minutes", format::amount(total), z0_wallet::TICKER),
+        },
         _ if mergeable > largest => RecipientCheck { ok: false, text: format!("Above what this wallet can send now ({} {}).", format::amount(mergeable), z0_wallet::TICKER) },
         _ => c,
+    }
+}
+
+/// A step of the merges before a payment ([`z0_wallet::consolidate::MergeEvent`]) in plain
+/// words. `notes` keeps the notes of the current round from its `Round` event.
+pub fn merge_step(e: &z0_wallet::consolidate::MergeEvent, notes: &mut usize) -> String {
+    use z0_wallet::consolidate::MergeEvent;
+    match e {
+        MergeEvent::Round { round, merges, notes: n, .. } => {
+            *notes = *n;
+            format!("Round {round}: combining {n} small payments into {merges} larger {}.", if *merges == 1 { "one" } else { "ones" })
+        }
+        MergeEvent::Merge { step, steps, notes: k, .. } => format!("Combining {} small payments, step {step} of {steps}.", (*notes).max(*k)),
+        MergeEvent::SlotBusy => "Waiting for another proof on this computer to finish.".into(),
+        MergeEvent::Rebuild(_) => "A step took longer than the payment window allows, proving it again.".into(),
+        MergeEvent::Waiting => "Waiting for the combined payments to confirm. The payment follows on its own.".into(),
     }
 }
 
@@ -1087,6 +1179,10 @@ pub enum SyncStatus {
     Idle,
     Syncing,
     Synced { tip: u64, new_notes: usize, rewound: u64 },
+    /// Synced without the keys: `blocks` blocks with payments wait for a sign-in.
+    Unchecked { tip: u64, blocks: usize },
+    /// Synced, but the search for incoming payments failed.
+    ReceiveFailed { tip: u64, error: String },
     Failed(String),
 }
 
@@ -1106,6 +1202,8 @@ impl SyncStatus {
                 }
                 s
             }
+            Self::Unchecked { blocks, .. } => format!("{} blocks with payments not checked yet: sign in to see incoming payments", format::count(*blocks as u64)),
+            Self::ReceiveFailed { tip, error } => format!("Up to date at height {}, incoming payments not checked: {error}", format::count(*tip)),
             Self::Failed(m) => format!("Sync failed: {m}"),
         }
     }
@@ -1196,6 +1294,29 @@ mod tests {
     }
 
     #[test]
+    fn activity_shows_each_queued_payment_first_in_queue_order() {
+        let mut w = Wallet::create("z0-dev", b"view model test", KdfParams::insecure_for_tests()).unwrap();
+        let friend = Wallet::create("z0-dev", b"view model test", KdfParams::insecure_for_tests()).unwrap();
+        let queued = |label: &str, amount: &str| z0_wallet::scan::QueuedSend {
+            to: friend.capability_hex().into(),
+            tag: String::new(),
+            label: label.into(),
+            amount: amount.into(),
+            fee: String::new(),
+            created_unix: 0,
+        };
+        w.scan_mut().queued_sends = vec![queued("Payee", "2"), queued("", "3.5")];
+        let v = WalletView::new(&w, Path::new("w.json"));
+        assert_eq!(v.queued_sends, 2);
+        assert_eq!(v.notes.len(), 2);
+        let row = |n: &NoteRow| (n.kind, n.height.clone(), n.commitment.clone(), n.amount.clone(), n.badge.clone(), n.eta.clone());
+        assert_eq!(row(&v.notes[0]), (8, "1".into(), "Payee".into(), "2.00000000".into(), "Queued".into(), String::new()));
+        assert_eq!(row(&v.notes[1]), (8, "2".into(), friend.fingerprint(), "3.50000000".into(), "Queued".into(), "After the payment before it".into()));
+        assert_eq!(v.notes[0].role, "Payment queued");
+        assert!(queued_rows(w.scan(), 24_534)[0].eta == "Sends at block 24,534");
+    }
+
+    #[test]
     fn fresh_wallet_view() {
         let w = Wallet::create("z0-dev", b"view model test", KdfParams::insecure_for_tests()).unwrap();
         let v = WalletView::new(&w, Path::new("w.json"));
@@ -1275,11 +1396,26 @@ mod tests {
         assert_eq!(max_amount("0", largest), "1000");
         let coin = z0_wallet::ATOMS_PER_COIN;
         let merge = check_send_amount("150", "0", 63 * coin, (0, 0), 200 * coin, "a day");
-        assert!(merge.ok && merge.text.contains("merged first"), "{merge:?}");
+        assert!(merge.ok && merge.text.contains("combines smaller ones first"), "{merge:?}");
         assert!(check_send_amount("50", "0", 63 * coin, (0, 0), 200 * coin, "a day").text.ends_with("Z0"));
         let over = check_send_amount("250", "0", 63 * coin, (0, 0), 200 * coin, "a day");
         assert!(!over.ok && over.text.contains("can send now"), "{over:?}");
         assert_eq!(max_amount("0", 0), "");
+    }
+
+    #[test]
+    fn merge_steps_read_as_plain_words() {
+        use z0_wallet::consolidate::MergeEvent;
+        let mut notes = 0;
+        let round = MergeEvent::Round { round: 1, merges: 6, notes: 43, need: 1, max_inputs: 2, merge_inputs: 8, more: true };
+        assert_eq!(merge_step(&round, &mut notes), "Round 1: combining 43 small payments into 6 larger ones.");
+        assert_eq!(notes, 43);
+        assert_eq!(merge_step(&MergeEvent::Merge { step: 2, steps: 6, notes: 8, amount: 1 }, &mut notes), "Combining 43 small payments, step 2 of 6.");
+        let one = MergeEvent::Round { round: 2, merges: 1, notes: 6, need: 1, max_inputs: 2, merge_inputs: 8, more: false };
+        assert_eq!(merge_step(&one, &mut notes), "Round 2: combining 6 small payments into 1 larger one.");
+        assert!(merge_step(&MergeEvent::Waiting, &mut notes).contains("confirm"));
+        assert!(merge_step(&MergeEvent::SlotBusy, &mut notes).contains("another proof"));
+        assert_eq!(SendStatus::Consolidating("Combining 3 small payments, step 1 of 1.".into()).label(), "Combining 3 small payments, step 1 of 1.");
     }
 
     #[test]
@@ -1326,6 +1462,13 @@ mod tests {
         assert!(!v.auto_attest);
         let fixed = StakingInfo { open_bonds: false, ..info };
         assert!(!StakeView::new(&w, Some(&fixed), &DaemonStatus::default()).enabled, "fixed term chains are not staked from here");
+    }
+
+    #[test]
+    fn bond_numbers_used_twice_are_named_in_one_warning() {
+        assert_eq!(reused_warning(&[]), "");
+        assert_eq!(reused_warning(&[3]), "Bond #3 was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn.");
+        assert_eq!(reused_warning(&[0, 2]), "Bond #0, #2 was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn.");
     }
 
     #[test]
@@ -1441,12 +1584,39 @@ mod tests {
         let ok = DaemonStatus::from_step(&Ok(votes(&["bond #18 vote: voted", "bond #19 vote: voted"])), None);
         assert_eq!(ok.text, "Auto attest on. Next attestation around height 12,268. 2 of 2 bonds voted this epoch.");
         assert!(!ok.problem);
+        let held = DaemonStatus::from_step(&Ok(votes(&["bond #18 vote: voted", "bond #19 vote: pending"])), None);
+        assert_eq!(held.text, ok.text);
+        assert!(!held.problem);
         let bad = DaemonStatus::from_step(&Ok(votes(&["bond #18 vote: voted", "bond #19 vote: not accepted: late"])), None);
         assert_eq!(
             bad.text,
             "Auto attest on. Next attestation around height 12,268. 1 of 2 bonds voted this epoch. Warning: bond #19 did not vote: not accepted: late."
         );
         assert!(bad.problem);
+        let fallback = DaemonStatus::from_step(
+            &Ok(votes(&[
+                "bond #18: its weekly key for week 3 was ejected; it votes with per-period keys until the week ends, and with a new weekly key from week 4",
+                "bond #18: still votes with per-period keys; weekly keys take over from its next weekly registration",
+                "bond #18 vote: voted",
+            ])),
+            None,
+        );
+        assert_eq!(
+            fallback.text,
+            "Auto attest on. Next attestation around height 12,268. 1 of 1 bonds voted this epoch. Voting with 3-hour keys until next week's key."
+        );
+        assert!(!fallback.problem);
+        let twice = StepReport {
+            elsewhere: vec![18],
+            messages: vec![format!("bond #18 epoch 9: {}", z0_wallet::stake_daemon::ATTESTED_ELSEWHERE), "bond #18 vote: voted".into()],
+            ..votes(&[])
+        };
+        let twice = DaemonStatus::from_step(&Ok(twice), None);
+        assert_eq!(
+            twice.text,
+            "Auto attest on. Next attestation around height 12,268. 1 of 1 bonds voted this epoch. Another computer also attests bond #18. Keep auto attest on one computer only."
+        );
+        assert!(twice.problem);
         let off = DaemonStatus::from_step(&Err(WalletError::Node("cannot reach x".into())), None);
         assert!(off.problem && off.text.contains("offline"), "{}", off.text);
         assert_eq!(blocks_duration(30, 60), "~30 min");
@@ -1462,5 +1632,13 @@ mod tests {
         assert_eq!(SyncStatus::Synced { tip: 1000, new_notes: 0, rewound: 0 }.label(), "Up to date at height 1,000");
         assert_eq!(SyncStatus::Synced { tip: 7, new_notes: 1, rewound: 2 }.label(), "Synced to height 7, 1 new note, 2 blocks rewound (reorg)");
         assert!(SyncStatus::Failed("x".into()).label().starts_with("Sync failed"));
+        assert_eq!(
+            SyncStatus::Unchecked { tip: 7, blocks: 1_204 }.label(),
+            "1,204 blocks with payments not checked yet: sign in to see incoming payments"
+        );
+        assert_eq!(
+            SyncStatus::ReceiveFailed { tip: 7, error: "node offline".into() }.label(),
+            "Up to date at height 7, incoming payments not checked: node offline"
+        );
     }
 }

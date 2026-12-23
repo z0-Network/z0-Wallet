@@ -205,7 +205,6 @@ fn main() -> Result<(), slint::PlatformError> {
     s.set_receive_index(index);
     s.set_receive_label(label.into());
     s.set_receive_address(shown.as_str().into());
-    s.set_receive_chunked(format::chunk(&shown, 5).into());
     s.set_receive_fingerprint(format::chunk_fingerprint(&z0_wallet::address::short_form(&shown)).into());
     if let Ok(qr) = address_qr(&shown) {
         s.set_address_qr(qr_image(&qr));
@@ -233,9 +232,7 @@ fn main() -> Result<(), slint::PlatformError> {
         s.set_reg_state(2);
         s.set_short_address(short.as_str().into());
         s.set_receive_short(true);
-        s.set_primary_chunked(format::chunk(&address, 5).into());
         s.set_receive_address(short.as_str().into());
-        s.set_receive_chunked(format::chunk(&short, 5).into());
         s.set_receive_fingerprint(format::chunk_fingerprint(&z0_wallet::address::short_form(&short)).into());
         if let Ok(qr) = address_qr(&short) {
             s.set_address_qr(qr_image(&qr));

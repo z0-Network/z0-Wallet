@@ -680,9 +680,17 @@ msgid "Fast prover"
 msgstr "Prover nhanh"
 
 #: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. Syncing to find its payments."
+msgstr "Đã khôi phục ví từ cụm khôi phục. Đang đồng bộ để tìm thanh toán của nó."
+
+#: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. 1 bond recovered. Syncing to find its payments."
+msgstr "Đã khôi phục ví từ cụm khôi phục. Đã khôi phục 1 bond. Đang đồng bộ để tìm thanh toán của nó."
+
+#: src/worker.rs:1510
 #, c-format
-msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
-msgstr "Đã khôi phục ví từ cụm khôi phục.{} Đăng nhập lại sẽ tìm thấy thanh toán của nó."
+msgid "Wallet restored from its recovery phrase. {} bonds recovered. Syncing to find its payments."
+msgstr "Đã khôi phục ví từ cụm khôi phục. Đã khôi phục {} bond. Đang đồng bộ để tìm thanh toán của nó."
 
 #: src/worker.rs:1541
 msgid "Signed in."
@@ -1417,6 +1425,10 @@ msgstr "Hex thô"
 msgid "Copy raw hex"
 msgstr "Sao chép hex thô"
 
+#: ui/pages/receive.slint:143
+msgid "Copy full address"
+msgstr "Sao chép địa chỉ đầy đủ"
+
 #: ui/pages/receive.slint:127
 msgid "Hide full address"
 msgstr "Ẩn địa chỉ đầy đủ"
@@ -1439,8 +1451,8 @@ msgid "Full z0 address"
 msgstr "Địa chỉ z0 đầy đủ"
 
 #: ui/pages/receive.slint:162
-msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
-msgstr "Dài có chủ đích: nó chứa khóa công khai hậu lượng tử (ML-KEM-1024) của bạn, và không có gì liên kết thanh toán với bạn được công bố trên chuỗi. Nhóm theo năm để dễ đọc. Sao chép sẽ không có dấu cách."
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain."
+msgstr "Dài có chủ đích: nó chứa khóa công khai hậu lượng tử (ML-KEM-1024) của bạn, và không có gì liên kết thanh toán với bạn được công bố trên chuỗi."
 
 #: ui/pages/receive.slint:180
 msgid "Request a payment"
@@ -2025,9 +2037,9 @@ msgstr "Bảo mật"
 msgid "Auto-lock"
 msgstr "Tự khóa"
 
-#: ui/pages/settings.slint:152
-msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
-msgstr "Ví tự đăng xuất sau 15 phút không dùng (không bao giờ khi đang chứng minh thanh toán). Cụm mật khẩu được hỏi cho mỗi thanh toán, stake và sao lưu."
+#: ui/pages/settings.slint
+msgid "The wallet signs itself out after this long without use, also while it runs in the tray (never while a payment is being proved, and for at most 48 hours while queued payments wait to be sent). The passphrase is asked for each payment, stake and backup."
+msgstr "Ví tự đăng xuất sau khoảng thời gian này không dùng, kể cả khi chạy trong khay hệ thống (không bao giờ khi đang chứng minh thanh toán, và tối đa 48 giờ khi các khoản thanh toán đang chờ chưa được gửi). Cụm mật khẩu được hỏi cho mỗi thanh toán, stake và sao lưu."
 
 #: ui/pages/settings.slint:153
 msgid "15 min"
@@ -2669,3 +2681,77 @@ msgstr "Gửi"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "OK"
+
+#: ui/pages/balance.slint
+msgid "Queued"
+msgstr "Đang chờ"
+
+#: ui/pages/balance.slint
+msgid "Waits for your passphrase on Send"
+msgstr "Đang chờ cụm mật khẩu của bạn ở trang Gửi"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "Payment queued, {0} {1} to {2}, {3} of {4} in the queue"
+msgstr "Thanh toán đang chờ, {0} {1} đến {2}, thứ {3}/{4} trong hàng đợi"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "{0} of {1} in the queue, to {2}"
+msgstr "Thứ {0}/{1} trong hàng đợi, đến {2}"
+
+#: src/model.rs
+#, c-format
+msgid "Sends at block {}"
+msgstr "Gửi ở khối {}"
+
+#: src/model.rs
+msgid "After the payment before it"
+msgstr "Sau khoản thanh toán trước"
+
+#: ui/pages/balance.slint ui/pages/send.slint
+msgid "The wallet stays signed in until the queued payments are sent, for at most 48 hours."
+msgstr "Ví vẫn đăng nhập cho đến khi các khoản thanh toán đang chờ được gửi, tối đa 48 giờ."
+
+#: src/worker.rs
+msgid "Signed out. The queued payments wait for the next sign-in."
+msgstr "Đã đăng xuất. Các khoản thanh toán đang chờ sẽ đợi lần đăng nhập tới."
+
+#: ui/pages/send.slint
+msgid "{0} queued, {1} {2}"
+msgstr "{0} đang chờ, {1} {2}"
+
+#: src/tidy.rs:127
+#, c-format
+msgid "Combining {} payments into {} notes (about {} min)"
+msgstr "Đang gộp {} khoản thanh toán thành {} note (khoảng {} phút)"
+
+#: src/tidy.rs:126
+#, c-format
+msgid "Combining {} payments into one note (about {} min)"
+msgstr "Đang gộp {} khoản thanh toán thành một note (khoảng {} phút)"
+
+#: src/model.rs
+#, c-format
+msgid "Another computer also attests bond {}. Keep auto attest on one computer only."
+msgstr "Một máy tính khác cũng đang chứng thực bond {}. Chỉ bật tự chứng thực trên một máy tính."
+
+#: src/model.rs
+#, c-format
+msgid "{} blocks with payments not checked yet: sign in to see incoming payments"
+msgstr "{} khối có thanh toán chưa được kiểm tra: đăng nhập để xem các khoản thanh toán đến"
+
+#: src/model.rs
+#, c-format
+msgid "Up to date at height {}, incoming payments not checked: {}"
+msgstr "Đã cập nhật ở độ cao {}, chưa kiểm tra được thanh toán đến: {}"
+
+#: src/worker.rs
+#, c-format
+msgid "Another wallet with this recovery phrase took bond #{} while this one was proving; sync and stake again"
+msgstr "Một ví khác dùng cụm khôi phục này đã lấy bond #{} trong khi ví này đang chứng minh; hãy đồng bộ rồi stake lại"
+
+#: src/model.rs
+#, c-format
+msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
+msgstr "Bond {} đã được tạo hai lần từ cụm khôi phục này. Cả hai dùng chung một phiếu và chỉ rút được một trong hai."

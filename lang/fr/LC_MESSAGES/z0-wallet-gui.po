@@ -680,9 +680,17 @@ msgid "Fast prover"
 msgstr "Prouveur rapide"
 
 #: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. Syncing to find its payments."
+msgstr "Portefeuille restauré depuis sa phrase de récupération. Synchronisation pour trouver ses paiements."
+
+#: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. 1 bond recovered. Syncing to find its payments."
+msgstr "Portefeuille restauré depuis sa phrase de récupération. 1 bond récupéré. Synchronisation pour trouver ses paiements."
+
+#: src/worker.rs:1510
 #, c-format
-msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
-msgstr "Portefeuille restauré depuis sa phrase de récupération.{} Se reconnecter retrouve ses paiements."
+msgid "Wallet restored from its recovery phrase. {} bonds recovered. Syncing to find its payments."
+msgstr "Portefeuille restauré depuis sa phrase de récupération. {} bonds récupérés. Synchronisation pour trouver ses paiements."
 
 #: src/worker.rs:1541
 msgid "Signed in."
@@ -1417,6 +1425,10 @@ msgstr "Hex brut"
 msgid "Copy raw hex"
 msgstr "Copier l'hex brut"
 
+#: ui/pages/receive.slint:143
+msgid "Copy full address"
+msgstr "Copier l'adresse complète"
+
 #: ui/pages/receive.slint:127
 msgid "Hide full address"
 msgstr "Masquer l'adresse complète"
@@ -1439,8 +1451,8 @@ msgid "Full z0 address"
 msgstr "Adresse z0 complète"
 
 #: ui/pages/receive.slint:162
-msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
-msgstr "Longue par conception : elle contient votre clé publique post-quantique (ML-KEM-1024), et rien qui relie les paiements à vous n'est publié sur la chaîne. Groupée par cinq pour la lecture. Copier la donne sans espaces."
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain."
+msgstr "Longue par conception : elle contient votre clé publique post-quantique (ML-KEM-1024), et rien qui relie les paiements à vous n'est publié sur la chaîne."
 
 #: ui/pages/receive.slint:180
 msgid "Request a payment"
@@ -2025,9 +2037,9 @@ msgstr "Sécurité"
 msgid "Auto-lock"
 msgstr "Verrouillage auto"
 
-#: ui/pages/settings.slint:152
-msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
-msgstr "Le portefeuille se déconnecte après 15 minutes d'inactivité (jamais pendant qu'un paiement est prouvé). La phrase secrète est demandée pour chaque paiement, stake et sauvegarde."
+#: ui/pages/settings.slint
+msgid "The wallet signs itself out after this long without use, also while it runs in the tray (never while a payment is being proved, and for at most 48 hours while queued payments wait to be sent). The passphrase is asked for each payment, stake and backup."
+msgstr "Le portefeuille se déconnecte après cette durée d'inactivité, même lorsqu'il tourne dans la zone de notification (jamais pendant qu'un paiement est prouvé, ni pendant 48 heures au plus tant que des paiements en file attendent d'être envoyés). La phrase secrète est demandée pour chaque paiement, stake et sauvegarde."
 
 #: ui/pages/settings.slint:153
 msgid "15 min"
@@ -2671,3 +2683,77 @@ msgstr "Les envoyer"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "OK"
+
+#: ui/pages/balance.slint
+msgid "Queued"
+msgstr "En file"
+
+#: ui/pages/balance.slint
+msgid "Waits for your passphrase on Send"
+msgstr "Attend votre phrase secrète dans Envoyer"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "Payment queued, {0} {1} to {2}, {3} of {4} in the queue"
+msgstr "Paiement en file, {0} {1} à {2}, {3} sur {4} dans la file"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "{0} of {1} in the queue, to {2}"
+msgstr "{0} sur {1} dans la file, à {2}"
+
+#: src/model.rs
+#, c-format
+msgid "Sends at block {}"
+msgstr "Envoi au bloc {}"
+
+#: src/model.rs
+msgid "After the payment before it"
+msgstr "Après le paiement précédent"
+
+#: ui/pages/balance.slint ui/pages/send.slint
+msgid "The wallet stays signed in until the queued payments are sent, for at most 48 hours."
+msgstr "Le portefeuille reste connecté jusqu'à l'envoi des paiements en file, pendant 48 heures au plus."
+
+#: src/worker.rs
+msgid "Signed out. The queued payments wait for the next sign-in."
+msgstr "Déconnecté. Les paiements en file attendent la prochaine connexion."
+
+#: ui/pages/send.slint
+msgid "{0} queued, {1} {2}"
+msgstr "{0} en file, {1} {2}"
+
+#: src/tidy.rs:127
+#, c-format
+msgid "Combining {} payments into {} notes (about {} min)"
+msgstr "Fusion de {} paiements en {} notes (environ {} min)"
+
+#: src/tidy.rs:126
+#, c-format
+msgid "Combining {} payments into one note (about {} min)"
+msgstr "Fusion de {} paiements en une note (environ {} min)"
+
+#: src/model.rs
+#, c-format
+msgid "Another computer also attests bond {}. Keep auto attest on one computer only."
+msgstr "Un autre ordinateur atteste aussi le bond {}. Laissez l'attestation auto activée sur un seul ordinateur."
+
+#: src/model.rs
+#, c-format
+msgid "{} blocks with payments not checked yet: sign in to see incoming payments"
+msgstr "{} blocs avec des paiements pas encore vérifiés : connectez-vous pour voir les paiements entrants"
+
+#: src/model.rs
+#, c-format
+msgid "Up to date at height {}, incoming payments not checked: {}"
+msgstr "À jour à la hauteur {}, paiements entrants non vérifiés : {}"
+
+#: src/worker.rs
+#, c-format
+msgid "Another wallet with this recovery phrase took bond #{} while this one was proving; sync and stake again"
+msgstr "Un autre portefeuille avec cette phrase de récupération a pris le bond #{} pendant que celui-ci prouvait ; synchronisez et stakez à nouveau"
+
+#: src/model.rs
+#, c-format
+msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
+msgstr "Le bond {} a été créé deux fois depuis cette phrase de récupération. Les deux partagent un vote, et un seul peut être retiré."

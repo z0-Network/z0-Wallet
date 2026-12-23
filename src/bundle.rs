@@ -12,7 +12,7 @@ use sha3::{Digest, Sha3_512};
 use z0_wallet::sa2_prover::Sa2Config;
 use z0_wallet::{Pa2Config, ProverConfig};
 
-use crate::network::{Kind, FORK_PAYMENT_SUITE, MAIN_PAYMENT_SUITE, MAIN_STAKE_SUITE};
+use crate::network::{Kind, BATCH_PAYMENT_SUITE, FORK_PAYMENT_SUITE, MAIN_PAYMENT_SUITE, MAIN_STAKE_SUITE};
 
 /// Key packages inside the network bundle, where z0d's genesis pins them.
 pub const PA2_KEYS: &str = "payment-suites/pa2-main";
@@ -22,6 +22,9 @@ pub const SA2_TEST_KEYS: &str = "stake-suites/sa2-test";
 /// The keys of the payment suite a fork adds.
 pub const PA2_FORK_KEYS: &str = "payment-suites/pa2-main-d2g";
 pub const PA2_TEST_FORK_KEYS: &str = "payment-suites/pa2-test-d2g";
+/// The keys of the payment suite the next fork adds.
+pub const PA2_BATCH_KEYS: &str = "payment-suites/pa2-main-d2g8";
+pub const PA2_TEST_BATCH_KEYS: &str = "payment-suites/pa2-test-d2g8";
 
 /// The payment and stake key packages of a network, `None` on dev networks.
 pub fn key_packages(kind: Kind) -> Option<(&'static str, &'static str)> {
@@ -37,6 +40,15 @@ pub fn fork_key_package(kind: Kind) -> Option<&'static str> {
     match kind {
         Kind::Main => Some(PA2_FORK_KEYS),
         Kind::Test => Some(PA2_TEST_FORK_KEYS),
+        Kind::Dev => None,
+    }
+}
+
+/// The payment key package of the suite the next fork adds, `None` on dev networks.
+pub fn batch_key_package(kind: Kind) -> Option<&'static str> {
+    match kind {
+        Kind::Main => Some(PA2_BATCH_KEYS),
+        Kind::Test => Some(PA2_TEST_BATCH_KEYS),
         Kind::Dev => None,
     }
 }
@@ -102,6 +114,18 @@ impl Bundle {
         Some(Pa2Config { exe, suite, kind: kind.into(), keys, manifest_sha3_512, cache: cache.join("pa2-cache-fork") })
     }
 
+    /// The provers of the suites forks add whose keys the bundle holds, oldest first
+    /// ([`z0_wallet::follow_node_among`] picks the one the node accepts).
+    pub fn fork_payment_provers(&self, kind: Kind, cache: &Path) -> Vec<Pa2Config> {
+        let batch = || {
+            let (exe, keys) = (self.pa2.clone()?, self.keys(batch_key_package(kind)?)?);
+            let manifest_sha3_512 = manifest_digest(&keys)?;
+            let (suite, kind) = BATCH_PAYMENT_SUITE;
+            Some(Pa2Config { exe, suite, kind: kind.into(), keys, manifest_sha3_512, cache: cache.join("pa2-cache-batch") })
+        };
+        self.fork_payment_prover(kind, cache).into_iter().chain(batch()).collect()
+    }
+
     /// The stake prover for the stake suite of `kind`.
     pub fn stake_prover(&self, kind: Kind, cache: &Path) -> Option<Sa2Config> {
         let (exe, keys) = (self.sa2.clone()?, self.keys(key_packages(kind)?.1)?);
@@ -152,6 +176,13 @@ mod tests {
         assert_eq!((fork.suite, fork.kind.as_str()), (3, "pa2-d2g-pqzk"));
         assert_eq!(fork.manifest_sha3_512, hex::encode(Sha3_512::digest(b"fork\n")));
         assert_ne!(fork.cache, b.payment_prover(Kind::Main, &d).unwrap().pa2.unwrap().cache);
+        assert_eq!(b.fork_payment_provers(Kind::Main, &d).len(), 1, "no keys of the next fork yet");
+        std::fs::create_dir_all(win.join("network").join(PA2_BATCH_KEYS)).unwrap();
+        std::fs::write(win.join("network").join(PA2_BATCH_KEYS).join("manifest.txt"), b"batch\n").unwrap();
+        let forks = b.fork_payment_provers(Kind::Main, &d);
+        assert_eq!(forks.iter().map(|f| (f.suite, f.kind.as_str())).collect::<Vec<_>>(), [(3, "pa2-d2g-pqzk"), (4, "pa2-d2g-pqzk")]);
+        assert_ne!(forks[0].cache, forks[1].cache);
+        assert!(b.fork_payment_provers(Kind::Test, &d).is_empty());
 
         let linux = d.join("linux");
         std::fs::create_dir_all(linux.join("bin")).unwrap();

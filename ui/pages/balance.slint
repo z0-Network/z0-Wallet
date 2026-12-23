@@ -175,6 +175,7 @@ component Hero inherits Rectangle {
             Legend { dot: #ffffff; label: @tr("Spendable"); value: WalletState.spendable; }
             if WalletState.confirming-text != "" : Legend { dot: #ffffffaa; label: @tr("Confirming"); value: WalletState.confirming; }
             Legend { dot: #ffffff66; label: @tr("Maturing"); value: WalletState.immature; }
+            if WalletState.queued-count > 0 : Legend { dot: #ffffff40; label: @tr("Queued"); value: WalletState.queued-out; }
             Rectangle { horizontal-stretch: 1; }
             if WalletState.network-notice-title != "" : Text {
                 text: @tr("{}, coins have no value", WalletState.network-notice-title);
@@ -188,6 +189,7 @@ component Hero inherits Rectangle {
             Legend { dot: #ffffff; label: @tr("Spendable"); value: WalletState.spendable; }
             if WalletState.confirming-text != "" : Legend { dot: #ffffffaa; label: @tr("Confirming"); value: WalletState.confirming; }
             Legend { dot: #ffffff66; label: @tr("Maturing"); value: WalletState.immature; }
+            if WalletState.queued-count > 0 : Legend { dot: #ffffff40; label: @tr("Queued"); value: WalletState.queued-out; }
         }
         if root.narrow : HorizontalLayout {
             spacing: 8px;
@@ -240,12 +242,16 @@ component ActivityRow inherits Rectangle {
     in property <NoteRow> note;
     in property <bool> narrow;
     in property <bool> last;
-    property <color> tone: note.kind == 0 ? Theme.data-miner : note.kind == 1 ? Theme.data-dev : note.kind == 2 ? Theme.data-stake : Theme.data-received;
+    property <color> tone: note.kind == 0 ? Theme.data-miner : note.kind == 1 ? Theme.data-dev : note.kind == 2 ? Theme.data-stake : note.kind == 8 ? Theme.warning : Theme.data-received;
     property <int> badge-tone: note.badge == @tr("Spendable") ? 1 : note.badge == @tr("Spent") ? 4 : note.badge == @tr("Sending") ? 0 : 2;
+    property <bool> queued: note.kind == 8;
+    property <string> eta: root.queued && WalletState.queued-held ? @tr("Waits for your passphrase on Send") : root.note.eta;
     height: root.narrow ? 76px : 68px;
     background: touch.has-hover ? Theme.hover.with-alpha(0.6) : transparent;
     accessible-role: list-item;
-    accessible-label: @tr("{0} {1} {2}, block {3}, {4}", root.note.role, root.note.amount, WalletState.ticker, root.note.height, root.note.status);
+    accessible-label: root.queued
+        ? @tr("Payment queued, {0} {1} to {2}, {3} of {4} in the queue", root.note.amount, WalletState.ticker, root.note.commitment, root.note.height, WalletState.queued-count)
+        : @tr("{0} {1} {2}, block {3}, {4}", root.note.role, root.note.amount, WalletState.ticker, root.note.height, root.note.status);
     touch := TouchArea { }
     HorizontalLayout {
         padding-left: 18px;
@@ -256,7 +262,8 @@ component ActivityRow inherits Rectangle {
             Tile {
                 tone: root.tone;
                 icon: root.note.kind == 0 ? @image-url("../icons/pickaxe.svg") : root.note.kind == 1 ? @image-url("../icons/code.svg")
-                    : root.note.kind == 2 ? @image-url("../icons/layers.svg") : root.note.kind == 6 ? @image-url("../icons/arrow-out.svg") : @image-url("../icons/arrow-in.svg");
+                    : root.note.kind == 2 ? @image-url("../icons/layers.svg") : root.note.kind == 6 ? @image-url("../icons/arrow-out.svg")
+                    : root.queued ? @image-url("../icons/clock.svg") : @image-url("../icons/arrow-in.svg");
             }
         }
         VerticalLayout {
@@ -265,36 +272,37 @@ component ActivityRow inherits Rectangle {
             horizontal-stretch: 1;
             Text {
                 text: root.note.kind == 0 ? @tr("Mining reward") : root.note.kind == 1 ? @tr("Development reward") : root.note.kind == 2 ? @tr("Staking claim")
-                    : root.note.kind == 6 ? @tr("Payment sent") : root.note.kind == 7 ? @tr("Change") : @tr("Payment received");
+                    : root.note.kind == 6 ? @tr("Payment sent") : root.note.kind == 7 ? @tr("Change") : root.queued ? @tr("Payment queued") : @tr("Payment received");
                 color: Theme.text;
                 font-weight: 600;
                 overflow: elide;
             }
             Text {
-                text: (root.note.height == "Pending" ? @tr("Pending") : @tr("Block {}", root.note.height)) + (root.narrow ? "" : "    " + root.note.commitment);
+                text: root.queued ? @tr("{0} of {1} in the queue, to {2}", root.note.height, WalletState.queued-count, root.note.commitment)
+                    : (root.note.height == "Pending" ? @tr("Pending") : @tr("Block {}", root.note.height)) + (root.narrow ? "" : "    " + root.note.commitment);
                 color: Theme.muted;
                 font-size: Theme.size-small;
                 overflow: elide;
             }
-            if root.narrow && root.note.eta != "" : Text {
-                text: root.note.eta;
+            if root.narrow && root.eta != "" : Text {
+                text: root.eta;
                 color: Theme.faint;
                 font-size: Theme.size-small;
                 overflow: elide;
             }
         }
-        if !root.narrow && root.note.eta != "" : VerticalLayout {
+        if !root.narrow && root.eta != "" : VerticalLayout {
             alignment: center;
             spacing: 6px;
             width: 190px;
             Text {
-                text: root.note.eta;
+                text: root.eta;
                 color: Theme.muted;
                 font-size: Theme.size-small;
                 horizontal-alignment: right;
                 overflow: elide;
             }
-            Rectangle {
+            if !root.queued : Rectangle {
                 height: 4px;
                 border-radius: 2px;
                 background: Theme.surface-alt;
@@ -314,7 +322,7 @@ component ActivityRow inherits Rectangle {
                 alignment: end;
                 spacing: 4px;
                 Text {
-                    text: (root.note.kind == 6 ? "-" : "+") + root.note.amount;
+                    text: (root.note.kind == 6 || root.queued ? "-" : "+") + root.note.amount;
                     color: root.note.badge == @tr("Spent") ? Theme.muted : Theme.text;
                     font-weight: 700;
                     font-size: Theme.size-body;
@@ -474,6 +482,9 @@ export component BalancePage inherits Rectangle {
             }
             Caption { text: @tr("Maturing rewards unlock {} after their block.", WalletState.maturity-span); }
         }
+
+        if WalletState.tidy-status != "" : Caption { text: WalletState.tidy-status; }
+        if WalletState.queued-count > 0 && !WalletState.queued-held : Caption { text: @tr("The wallet stays signed in until the queued payments are sent, for at most 48 hours."); }
 
         // Activity
         Card {

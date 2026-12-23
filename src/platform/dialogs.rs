@@ -16,6 +16,8 @@ pub enum Purpose {
     TokenFile,
     /// Where to write a view key file.
     SaveViewKey,
+    /// Where to write a voter setup file.
+    SaveVoterSetup,
     /// Any existing file (prover executable, openvm.toml, guest program).
     OpenFile,
 }
@@ -31,6 +33,7 @@ impl Purpose {
             "save-recovery-key" => Self::SaveRecoveryKey,
             "token-file" => Self::TokenFile,
             "save-view-key" => Self::SaveViewKey,
+            "save-voter-setup" => Self::SaveVoterSetup,
             "open-file" => Self::OpenFile,
             _ => return None,
         })
@@ -46,16 +49,17 @@ impl Purpose {
             Self::SaveRecoveryKey => "Save recovery key file",
             Self::TokenFile => "z0d RPC token file (rpc-token)",
             Self::SaveViewKey => "Save view key file",
+            Self::SaveVoterSetup => "Save voter setup file",
             Self::OpenFile => "Choose a file",
         }
     }
 
     fn saves(self) -> bool {
-        matches!(self, Self::NewWallet | Self::SaveBackup | Self::SaveRecoveryKey | Self::SaveViewKey)
+        matches!(self, Self::NewWallet | Self::SaveBackup | Self::SaveRecoveryKey | Self::SaveViewKey | Self::SaveVoterSetup)
     }
 
     fn json(self) -> bool {
-        matches!(self, Self::OpenWallet | Self::NewWallet | Self::OpenBackup | Self::SaveBackup | Self::SaveViewKey)
+        matches!(self, Self::OpenWallet | Self::NewWallet | Self::OpenBackup | Self::SaveBackup | Self::SaveViewKey | Self::SaveVoterSetup)
     }
 }
 

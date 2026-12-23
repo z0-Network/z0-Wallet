@@ -173,7 +173,7 @@ export component SettingsPage inherits Rectangle {
                     SectionTitle { title: @tr("Security"); icon: @image-url("../icons/shield.svg"); }
                     SettingRow {
                         title: @tr("Auto-lock");
-                        text: @tr("The wallet signs itself out after this long without use, also while it runs in the tray (never while a payment is being proved). The passphrase is asked for each payment, stake and backup.");
+                        text: @tr("The wallet signs itself out after this long without use, also while it runs in the tray (never while a payment is being proved, and for at most 48 hours while queued payments wait to be sent). The passphrase is asked for each payment, stake and backup.");
                         VerticalLayout {
                             alignment: center;
                             ComboBox {
@@ -428,6 +428,19 @@ export component SettingsPage inherits Rectangle {
                                 label: @tr("Create the short address automatically");
                                 checked: WalletState.auto-register;
                                 toggled => { WalletState.set-auto-register(!WalletState.auto-register); }
+                            }
+                        }
+                    }
+                    Divider { }
+                    SettingRow {
+                        title: @tr("Small payments");
+                        text: @tr("While the wallet is open and idle, many small payments are combined into a few larger ones, so a large payment can be sent at once.");
+                        VerticalLayout {
+                            alignment: center;
+                            Toggle {
+                                label: @tr("Combine small payments in the background");
+                                checked: WalletState.tidy-enabled;
+                                toggled => { WalletState.set-tidy(!WalletState.tidy-enabled); }
                             }
                         }
                     }

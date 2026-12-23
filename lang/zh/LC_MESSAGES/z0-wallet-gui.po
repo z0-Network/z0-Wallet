@@ -680,9 +680,17 @@ msgid "Fast prover"
 msgstr "快速证明器"
 
 #: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. Syncing to find its payments."
+msgstr "钱包已从恢复短语恢复。正在同步以查找其付款。"
+
+#: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. 1 bond recovered. Syncing to find its payments."
+msgstr "钱包已从恢复短语恢复。已恢复 1 个质押单。正在同步以查找其付款。"
+
+#: src/worker.rs:1510
 #, c-format
-msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
-msgstr "钱包已从恢复短语恢复。{}再次登录即可找到其付款。"
+msgid "Wallet restored from its recovery phrase. {} bonds recovered. Syncing to find its payments."
+msgstr "钱包已从恢复短语恢复。已恢复 {} 个质押单。正在同步以查找其付款。"
 
 #: src/worker.rs:1541
 msgid "Signed in."
@@ -1417,6 +1425,10 @@ msgstr "原始 hex"
 msgid "Copy raw hex"
 msgstr "复制原始 hex"
 
+#: ui/pages/receive.slint:143
+msgid "Copy full address"
+msgstr "复制完整地址"
+
 #: ui/pages/receive.slint:127
 msgid "Hide full address"
 msgstr "隐藏完整地址"
@@ -1439,8 +1451,8 @@ msgid "Full z0 address"
 msgstr "完整 z0 地址"
 
 #: ui/pages/receive.slint:162
-msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
-msgstr "设计上较长:它包含您的抗量子 (ML-KEM-1024) 公钥,链上不公布任何可将付款与您关联的信息。按五位分组便于阅读。复制时不含空格。"
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain."
+msgstr "设计上较长:它包含您的抗量子 (ML-KEM-1024) 公钥,链上不公布任何可将付款与您关联的信息。"
 
 #: ui/pages/receive.slint:180
 msgid "Request a payment"
@@ -2025,9 +2037,9 @@ msgstr "安全"
 msgid "Auto-lock"
 msgstr "自动锁定"
 
-#: ui/pages/settings.slint:152
-msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
-msgstr "钱包在无操作 15 分钟后自动退出(付款证明期间不会)。每次付款、质押和备份都会要求输入口令。"
+#: ui/pages/settings.slint
+msgid "The wallet signs itself out after this long without use, also while it runs in the tray (never while a payment is being proved, and for at most 48 hours while queued payments wait to be sent). The passphrase is asked for each payment, stake and backup."
+msgstr "无操作达到此时长后，钱包会自动退出，在托盘中运行时也是如此(付款证明期间不会；排队的付款等待发送时，最多 48 小时内不会)。每次付款、质押和备份都会要求输入口令。"
 
 #: ui/pages/settings.slint:153
 msgid "15 min"
@@ -2669,3 +2681,77 @@ msgstr "发送"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "确定"
+
+#: ui/pages/balance.slint
+msgid "Queued"
+msgstr "已排队"
+
+#: ui/pages/balance.slint
+msgid "Waits for your passphrase on Send"
+msgstr "等待您在发送页输入口令"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "Payment queued, {0} {1} to {2}, {3} of {4} in the queue"
+msgstr "付款已排队，{0} {1} 至 {2}，队列中第 {3} 笔，共 {4} 笔"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "{0} of {1} in the queue, to {2}"
+msgstr "队列中第 {0} 笔，共 {1} 笔，至 {2}"
+
+#: src/model.rs
+#, c-format
+msgid "Sends at block {}"
+msgstr "于区块 {} 发送"
+
+#: src/model.rs
+msgid "After the payment before it"
+msgstr "在前一笔付款之后"
+
+#: ui/pages/balance.slint ui/pages/send.slint
+msgid "The wallet stays signed in until the queued payments are sent, for at most 48 hours."
+msgstr "在排队的付款发送完成前，钱包保持登录，最长 48 小时。"
+
+#: src/worker.rs
+msgid "Signed out. The queued payments wait for the next sign-in."
+msgstr "已退出登录。排队的付款将等待下次登录。"
+
+#: ui/pages/send.slint
+msgid "{0} queued, {1} {2}"
+msgstr "已排队 {0} 笔，{1} {2}"
+
+#: src/tidy.rs:127
+#, c-format
+msgid "Combining {} payments into {} notes (about {} min)"
+msgstr "正在将 {} 笔付款合并为 {} 张票据(约 {} 分钟)"
+
+#: src/tidy.rs:126
+#, c-format
+msgid "Combining {} payments into one note (about {} min)"
+msgstr "正在将 {} 笔付款合并为一张票据(约 {} 分钟)"
+
+#: src/model.rs
+#, c-format
+msgid "Another computer also attests bond {}. Keep auto attest on one computer only."
+msgstr "另一台计算机也在为质押单 {} 见证。请只在一台计算机上开启自动见证。"
+
+#: src/model.rs
+#, c-format
+msgid "{} blocks with payments not checked yet: sign in to see incoming payments"
+msgstr "{} 个含付款的区块尚未检查：登录后即可看到收到的付款"
+
+#: src/model.rs
+#, c-format
+msgid "Up to date at height {}, incoming payments not checked: {}"
+msgstr "已同步到高度 {}，未能检查收到的付款：{}"
+
+#: src/worker.rs
+#, c-format
+msgid "Another wallet with this recovery phrase took bond #{} while this one was proving; sync and stake again"
+msgstr "在本钱包证明期间，使用同一恢复短语的另一个钱包占用了质押单 #{}；请同步后重新质押"
+
+#: src/model.rs
+#, c-format
+msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
+msgstr "质押单 {} 由此恢复短语创建了两次。两者共享一票，且只有其中一个可以提取。"

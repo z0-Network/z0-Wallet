@@ -679,8 +679,16 @@ msgid "Fast prover"
 msgstr ""
 
 #: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. Syncing to find its payments."
+msgstr ""
+
+#: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. 1 bond recovered. Syncing to find its payments."
+msgstr ""
+
+#: src/worker.rs:1510
 #, c-format
-msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
+msgid "Wallet restored from its recovery phrase. {} bonds recovered. Syncing to find its payments."
 msgstr ""
 
 #: src/worker.rs:1541
@@ -1416,6 +1424,10 @@ msgstr ""
 msgid "Copy raw hex"
 msgstr ""
 
+#: ui/pages/receive.slint:143
+msgid "Copy full address"
+msgstr ""
+
 #: ui/pages/receive.slint:127
 msgid "Hide full address"
 msgstr ""
@@ -1438,7 +1450,7 @@ msgid "Full z0 address"
 msgstr ""
 
 #: ui/pages/receive.slint:162
-msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain."
 msgstr ""
 
 #: ui/pages/receive.slint:180
@@ -2024,8 +2036,8 @@ msgstr ""
 msgid "Auto-lock"
 msgstr ""
 
-#: ui/pages/settings.slint:152
-msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
+#: ui/pages/settings.slint
+msgid "The wallet signs itself out after this long without use, also while it runs in the tray (never while a payment is being proved, and for at most 48 hours while queued payments wait to be sent). The passphrase is asked for each payment, stake and backup."
 msgstr ""
 
 #: ui/pages/settings.slint:153
@@ -2669,4 +2681,78 @@ msgstr ""
 
 #: ui/pages/balance.slint
 msgid "OK"
+msgstr ""
+
+#: ui/pages/balance.slint
+msgid "Queued"
+msgstr ""
+
+#: ui/pages/balance.slint
+msgid "Waits for your passphrase on Send"
+msgstr ""
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "Payment queued, {0} {1} to {2}, {3} of {4} in the queue"
+msgstr ""
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "{0} of {1} in the queue, to {2}"
+msgstr ""
+
+#: src/model.rs
+#, c-format
+msgid "Sends at block {}"
+msgstr ""
+
+#: src/model.rs
+msgid "After the payment before it"
+msgstr ""
+
+#: ui/pages/balance.slint ui/pages/send.slint
+msgid "The wallet stays signed in until the queued payments are sent, for at most 48 hours."
+msgstr ""
+
+#: src/worker.rs
+msgid "Signed out. The queued payments wait for the next sign-in."
+msgstr ""
+
+#: ui/pages/send.slint
+msgid "{0} queued, {1} {2}"
+msgstr ""
+
+#: src/tidy.rs:127
+#, c-format
+msgid "Combining {} payments into {} notes (about {} min)"
+msgstr ""
+
+#: src/tidy.rs:126
+#, c-format
+msgid "Combining {} payments into one note (about {} min)"
+msgstr ""
+
+#: src/model.rs
+#, c-format
+msgid "Another computer also attests bond {}. Keep auto attest on one computer only."
+msgstr ""
+
+#: src/model.rs
+#, c-format
+msgid "{} blocks with payments not checked yet: sign in to see incoming payments"
+msgstr ""
+
+#: src/model.rs
+#, c-format
+msgid "Up to date at height {}, incoming payments not checked: {}"
+msgstr ""
+
+#: src/worker.rs
+#, c-format
+msgid "Another wallet with this recovery phrase took bond #{} while this one was proving; sync and stake again"
+msgstr ""
+
+#: src/model.rs
+#, c-format
+msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr ""

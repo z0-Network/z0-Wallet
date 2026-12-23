@@ -804,6 +804,9 @@ export component SendPage inherits Rectangle {
                         if WalletState.queued-count > 0 : Caption {
                             text: @tr("Left after the queue: {0} {1}. Queued payments go out one after another as their notes confirm.", WalletState.after-queue, WalletState.ticker);
                         }
+                        if WalletState.queued-count > 0 && !WalletState.queued-held : Caption {
+                            text: @tr("The wallet stays signed in until the queued payments are sent, for at most 48 hours.");
+                        }
                         Rectangle { vertical-stretch: 1; }
                     }
                     Card {

@@ -680,9 +680,17 @@ msgid "Fast prover"
 msgstr "Швидкий prover"
 
 #: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. Syncing to find its payments."
+msgstr "Гаманець відновлено за фразою відновлення. Синхронізація для пошуку його платежів."
+
+#: src/worker.rs:1510
+msgid "Wallet restored from its recovery phrase. 1 bond recovered. Syncing to find its payments."
+msgstr "Гаманець відновлено за фразою відновлення. Відновлено 1 бонд. Синхронізація для пошуку його платежів."
+
+#: src/worker.rs:1510
 #, c-format
-msgid "Wallet restored from its recovery phrase.{} Signing in again finds its payments."
-msgstr "Гаманець відновлено за фразою відновлення.{} Повторний вхід знайде його платежі."
+msgid "Wallet restored from its recovery phrase. {} bonds recovered. Syncing to find its payments."
+msgstr "Гаманець відновлено за фразою відновлення. Відновлено бондів: {}. Синхронізація для пошуку його платежів."
 
 #: src/worker.rs:1541
 msgid "Signed in."
@@ -1417,6 +1425,10 @@ msgstr "Сирий hex"
 msgid "Copy raw hex"
 msgstr "Копіювати hex"
 
+#: ui/pages/receive.slint:143
+msgid "Copy full address"
+msgstr "Копіювати повну адресу"
+
 #: ui/pages/receive.slint:127
 msgid "Hide full address"
 msgstr "Сховати повну адресу"
@@ -1439,8 +1451,8 @@ msgid "Full z0 address"
 msgstr "Повна адреса z0"
 
 #: ui/pages/receive.slint:162
-msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain. Grouped in fives for reading. Copy gives it without spaces."
-msgstr "Вона довга за задумом: містить ваш постквантовий (ML-KEM-1024) відкритий ключ, а в ланцюгу не публікується нічого, що пов'язувало б платежі з вами. Розбита на групи по п'ять для читання. Копіюється без пробілів."
+msgid "Long by design: it carries your post-quantum (ML-KEM-1024) public key, and nothing that links payments to you is published on chain."
+msgstr "Вона довга за задумом: містить ваш постквантовий (ML-KEM-1024) відкритий ключ, а в ланцюгу не публікується нічого, що пов'язувало б платежі з вами."
 
 #: ui/pages/receive.slint:180
 msgid "Request a payment"
@@ -2025,9 +2037,9 @@ msgstr "Безпека"
 msgid "Auto-lock"
 msgstr "Автоблокування"
 
-#: ui/pages/settings.slint:152
-msgid "The wallet signs itself out after 15 minutes without use (never while a payment is being proved). The passphrase is asked for each payment, stake and backup."
-msgstr "Гаманець виходить сам через 15 хвилин без використання (але не під час доказу платежу). Пароль запитується при кожному платежі, стейку та резервній копії."
+#: ui/pages/settings.slint
+msgid "The wallet signs itself out after this long without use, also while it runs in the tray (never while a payment is being proved, and for at most 48 hours while queued payments wait to be sent). The passphrase is asked for each payment, stake and backup."
+msgstr "Гаманець виходить сам через цей час без використання, навіть коли працює в треї (але не під час доказу платежу, а поки платежі з черги чекають на надсилання, не довше 48 годин). Пароль запитується при кожному платежі, стейку та резервній копії."
 
 #: ui/pages/settings.slint:153
 msgid "15 min"
@@ -2673,3 +2685,77 @@ msgstr "Надіслати їх"
 #: ui/pages/balance.slint
 msgid "OK"
 msgstr "OK"
+
+#: ui/pages/balance.slint
+msgid "Queued"
+msgstr "У черзі"
+
+#: ui/pages/balance.slint
+msgid "Waits for your passphrase on Send"
+msgstr "Чекає на ваш пароль на сторінці «Надіслати»"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "Payment queued, {0} {1} to {2}, {3} of {4} in the queue"
+msgstr "Платіж у черзі, {0} {1} для {2}, {3} з {4} у черзі"
+
+#: ui/pages/balance.slint
+#, c-format
+msgid "{0} of {1} in the queue, to {2}"
+msgstr "{0} з {1} у черзі, для {2}"
+
+#: src/model.rs
+#, c-format
+msgid "Sends at block {}"
+msgstr "Надсилання в блоці {}"
+
+#: src/model.rs
+msgid "After the payment before it"
+msgstr "Після попереднього платежу"
+
+#: ui/pages/balance.slint ui/pages/send.slint
+msgid "The wallet stays signed in until the queued payments are sent, for at most 48 hours."
+msgstr "Гаманець залишається в системі, доки платежі з черги не буде надіслано, але не довше 48 годин."
+
+#: src/worker.rs
+msgid "Signed out. The queued payments wait for the next sign-in."
+msgstr "Вихід виконано. Платежі в черзі чекають наступного входу."
+
+#: ui/pages/send.slint
+msgid "{0} queued, {1} {2}"
+msgstr "У черзі: {0}, {1} {2}"
+
+#: src/tidy.rs:127
+#, c-format
+msgid "Combining {} payments into {} notes (about {} min)"
+msgstr "Об'єднання платежів ({}) у ноти ({}), приблизно {} хв"
+
+#: src/tidy.rs:126
+#, c-format
+msgid "Combining {} payments into one note (about {} min)"
+msgstr "Об'єднання платежів ({}) в одну ноту, приблизно {} хв"
+
+#: src/model.rs
+#, c-format
+msgid "Another computer also attests bond {}. Keep auto attest on one computer only."
+msgstr "Інший комп'ютер також атестує бонд {}. Залиште автоатестацію ввімкненою лише на одному комп'ютері."
+
+#: src/model.rs
+#, c-format
+msgid "{} blocks with payments not checked yet: sign in to see incoming payments"
+msgstr "{} блоків із платежами ще не перевірено: увійдіть, щоб побачити вхідні платежі"
+
+#: src/model.rs
+#, c-format
+msgid "Up to date at height {}, incoming payments not checked: {}"
+msgstr "Актуально на висоті {}, вхідні платежі не перевірено: {}"
+
+#: src/worker.rs
+#, c-format
+msgid "Another wallet with this recovery phrase took bond #{} while this one was proving; sync and stake again"
+msgstr "Інший гаманець із цією фразою відновлення зайняв бонд #{}, поки цей будував доказ; синхронізуйтеся і застейкайте знову"
+
+#: src/model.rs
+#, c-format
+msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
+msgstr "Бонд {} створено двічі з цією фразою відновлення. Обидва ділять один голос, і вивести можна лише один із них."

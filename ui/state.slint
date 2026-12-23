@@ -12,9 +12,10 @@ export struct NoteRow {
     status: string,
     commitment: string,
     // 0 miner reward, 1 development reward, 2 staking claim, 3 payment received, 4 founder
-    // reward, 5 launch reserve (emission v2).
+    // reward, 5 launch reserve (emission v2), 6 payment sent, 7 change, 8 queued payment
+    // (height: its place in the queue, commitment: its recipient).
     kind: int,
-    // Spendable, Maturing, Confirming, Sending or Spent.
+    // Spendable, Maturing, Confirming, Sending, Spent or Queued.
     badge: string,
     // "10,077 blocks, ~7 days" until spendable; empty when nothing is left.
     eta: string,
@@ -128,17 +129,14 @@ export global WalletState {
     in property <string> address;
     in property <int> address-chars;
     // The address shown on Receive (the primary one or a subaddress): its label, address,
-    // grouped address, fingerprint and QR code (alphanumeric mode, upper case).
+    // fingerprint and QR code (alphanumeric mode, upper case).
     in property <[AddressRow]> addresses;
     in property <int> receive-index;
     in property <string> receive-label;
     in property <string> receive-address;
-    in property <string> receive-chunked;
     in property <string> receive-fingerprint;
     // Receive shows a short address (the primary once registered, or a tagged subaddress).
     in property <bool> receive-short;
-    // The primary (long) address in groups of five, for Advanced.
-    in property <string> primary-chunked;
     // Short address registry (note version 3 chains): supported, 0 not registered,
     // 1 confirming, 2 final; the burn it costs.
     in property <bool> reg-supported;
@@ -234,6 +232,8 @@ export global WalletState {
     in property <bool> auto-attest;
     in property <string> daemon-text;
     in property <bool> daemon-problem;
+    // Bond numbers made twice from this phrase (empty: none).
+    in property <string> stake-reused;
 
     // Contacts (the address book)
     in property <[ContactRow]> contacts;
@@ -264,6 +264,9 @@ export global WalletState {
     in property <[string]> language-names;
     in property <int> language-index;
     in property <bool> auto-register;
+    // Background merges of small received payments: the setting, and the Balance page's line.
+    in property <bool> tidy-enabled: true;
+    in property <string> tidy-status;
     in property <int> auto-lock-index;
     in property <bool> accept-peers;
     in property <string> settings-path;
@@ -307,6 +310,7 @@ export global WalletState {
     callback set-theme(int);
     callback set-language(int);
     callback set-auto-register(bool);
+    callback set-tidy(bool);
     callback set-auto-lock(int);
     callback set-accept-peers(bool);
     pure callback url-warning(string) -> string;
@@ -352,6 +356,11 @@ export global WalletState {
     callback unstake(/* bond */ int, /* pass */ string);
     callback withdraw(/* bond */ int, /* pass */ string);
     callback set-auto-attest(/* on */ bool, /* pass */ string);
+    // The paired voter (empty: none): pair by code or pairing file, or make its key here.
+    in property <string> voter-address;
+    callback pair-voter(/* code or pairing file */ string, /* passphrase */ string);
+    callback unpair-voter(/* passphrase */ string);
+    callback create-voter-setup(/* host:port */ string, /* file */ string, /* passphrase */ string);
     pure callback check-stake(string) -> RecipientCheck;
 
     // Contacts
