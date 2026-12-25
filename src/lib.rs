@@ -72,6 +72,24 @@ pub fn network() -> &'static str {
     })
 }
 
+/// The block explorer payments link to, unless Settings name another.
+pub const EXPLORER_URL: &str = "https://explorer.z0.network";
+
+/// The explorer page of a payment id or note commitment (hex). None for a key that is not
+/// hex or a base that is not a plain http(s) URL.
+pub fn explorer_link(base: &str, key: &str) -> Option<String> {
+    let base = base.trim().trim_end_matches('/');
+    let base = if base.is_empty() { EXPLORER_URL } else { base };
+    let scheme = base.strip_prefix("https://").or_else(|| base.strip_prefix("http://"))?;
+    if scheme.is_empty() || !scheme.chars().all(|c| c.is_ascii_graphic() && !"\"'<>\\^`{|}".contains(c)) {
+        return None;
+    }
+    if key.len() < 64 || !key.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return None;
+    }
+    Some(format!("{base}/tx/{}", key.to_ascii_lowercase()))
+}
+
 /// Added to the local ports on the test network.
 pub fn port_offset() -> u16 {
     match network::Kind::of(network()) {

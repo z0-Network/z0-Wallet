@@ -2755,3 +2755,31 @@ msgstr "Dompet lain dengan frasa pemulihan ini mengambil bond #{} saat dompet in
 #, c-format
 msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr "Bond {} dibuat dua kali dari frasa pemulihan ini. Keduanya berbagi satu suara, dan hanya satu yang dapat ditarik."
+
+#: ui/pages/balance.slint
+msgid "Open in the explorer"
+msgstr "Buka di explorer"
+
+#: ui/pages/balance.slint
+msgid "Copy the payment ID"
+msgstr "Salin ID pembayaran"
+
+#: ui/pages/balance.slint
+msgid "Copy the note commitment"
+msgstr "Salin komitmen catatan"
+
+#: ui/pages/settings.slint
+msgid "Block explorer"
+msgstr "Block explorer"
+
+#: ui/pages/settings.slint
+msgid "Payment IDs open here from Balance and Send."
+msgstr "ID pembayaran dibuka di sini dari Saldo dan Kirim."
+
+#: src/main.rs
+msgid "Could not open the explorer."
+msgstr "Explorer tidak dapat dibuka."
+
+#: src/worker.rs
+msgid "The explorer address must start with https:// or http://"
+msgstr "Alamat explorer harus diawali https:// atau http://"

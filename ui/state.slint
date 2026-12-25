@@ -200,6 +200,10 @@ export global WalletState {
     in property <string> vmexe;
     in property <int> send-state;
     in property <string> send-text;
+    // The payment id of the submitted payment (full hex), and send-text with its short form
+    // as a link.
+    in property <string> send-id;
+    in property <styled-text> send-styled;
     in property <float> send-progress;
     in property <[FeeTier]> fee-tiers;
     in property <string> tip-height: "";
@@ -252,6 +256,7 @@ export global WalletState {
     in property <bool> node-builtin;
     in property <bool> node-light;
     in property <string> public-urls;
+    in property <string> explorer-url;
     // Unsaved node choices of Settings, kept while the page is closed.
     in-out property <bool> node-edit;
     in-out property <int> node-mode-draft;
@@ -301,6 +306,9 @@ export global WalletState {
     callback sign-out();
     callback sync-now();
     callback copy-text(string);
+    // Open a payment id or note commitment in the block explorer.
+    callback open-explorer(string);
+    callback set-explorer(string);
     // Copy the 24 words; the clipboard is cleared again a minute later.
     callback copy-phrase();
     callback export-backup(/* pass */ string, /* backup */ string, /* key */ string);

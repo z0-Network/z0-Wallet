@@ -2755,3 +2755,31 @@ msgstr "在本钱包证明期间，使用同一恢复短语的另一个钱包占
 #, c-format
 msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr "质押单 {} 由此恢复短语创建了两次。两者共享一票，且只有其中一个可以提取。"
+
+#: ui/pages/balance.slint
+msgid "Open in the explorer"
+msgstr "在浏览器中打开"
+
+#: ui/pages/balance.slint
+msgid "Copy the payment ID"
+msgstr "复制付款 ID"
+
+#: ui/pages/balance.slint
+msgid "Copy the note commitment"
+msgstr "复制票据承诺"
+
+#: ui/pages/settings.slint
+msgid "Block explorer"
+msgstr "区块浏览器"
+
+#: ui/pages/settings.slint
+msgid "Payment IDs open here from Balance and Send."
+msgstr "余额和发送页面中的付款 ID 会在这里打开。"
+
+#: src/main.rs
+msgid "Could not open the explorer."
+msgstr "无法打开区块浏览器。"
+
+#: src/worker.rs
+msgid "The explorer address must start with https:// or http://"
+msgstr "区块浏览器地址必须以 https:// 或 http:// 开头"

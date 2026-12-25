@@ -106,6 +106,8 @@ pub enum Command {
     SetAcceptPeers(bool),
     /// Display language code, empty for the system's.
     SetLanguage(String),
+    /// The block explorer's address, empty for the default.
+    SetExplorer(String),
     /// The user closed the incoming peers note.
     DismissPeersNotice,
     AddContact { label: String, capability: String },
@@ -2176,6 +2178,17 @@ impl Core {
                 out.push(Event::Settings(self.settings.clone()));
                 out.push(Event::Done { op: Op::Settings, result: r.map_err(|e| e.to_string()) });
             }
+            Command::SetExplorer(url) => {
+                let url = url.trim().trim_end_matches('/');
+                let r = if crate::explorer_link(url, &"0".repeat(64)).is_none() {
+                    Err("The explorer address must start with https:// or http://".to_string())
+                } else {
+                    self.settings.explorer = if url.is_empty() { crate::EXPLORER_URL.into() } else { url.into() };
+                    self.persist().map(|()| "Settings saved.".to_string()).map_err(|e| e.to_string())
+                };
+                out.push(Event::Settings(self.settings.clone()));
+                out.push(Event::Done { op: Op::Settings, result: r });
+            }
             Command::SetAutoLock(minutes) => {
                 self.settings.auto_lock_minutes = minutes;
                 self.idle_lock = self.settings.idle_lock();
@@ -3674,6 +3687,19 @@ mod tests {
         c.handle(Command::SetAutoLock(0), t0);
         assert_eq!(c.idle_lock, None);
         assert!(crate::AUTO_LOCK_CHOICES.contains(&crate::AUTO_LOCK_MINUTES));
+    }
+
+    #[test]
+    fn the_explorer_address_is_checked_before_it_is_saved() {
+        let t0 = Instant::now();
+        let mut c = core(Box::new(Offline));
+        let ev = c.handle(Command::SetExplorer("http://127.0.0.1:8080/ ".into()), t0);
+        assert!(ev.iter().any(|e| matches!(e, Event::Settings(s) if s.explorer == "http://127.0.0.1:8080")), "{ev:?}");
+        let ev = c.handle(Command::SetExplorer("explorer.example".into()), t0);
+        assert!(done(&ev, Op::Settings).is_err(), "{ev:?}");
+        assert_eq!(c.settings.explorer, "http://127.0.0.1:8080");
+        c.handle(Command::SetExplorer(String::new()), t0);
+        assert_eq!(c.settings.explorer, crate::EXPLORER_URL);
     }
 
     #[test]

@@ -2755,3 +2755,31 @@ msgstr "이 지갑이 증명하는 동안 같은 복구 문구의 다른 지갑�
 #, c-format
 msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr "본드 {}이(가) 이 복구 문구로 두 번 만들어졌습니다. 둘은 한 표를 공유하며, 그중 하나만 출금할 수 있습니다."
+
+#: ui/pages/balance.slint
+msgid "Open in the explorer"
+msgstr "탐색기에서 열기"
+
+#: ui/pages/balance.slint
+msgid "Copy the payment ID"
+msgstr "결제 ID 복사"
+
+#: ui/pages/balance.slint
+msgid "Copy the note commitment"
+msgstr "노트 커밋먼트 복사"
+
+#: ui/pages/settings.slint
+msgid "Block explorer"
+msgstr "블록 탐색기"
+
+#: ui/pages/settings.slint
+msgid "Payment IDs open here from Balance and Send."
+msgstr "잔액과 보내기의 결제 ID가 여기에서 열립니다."
+
+#: src/main.rs
+msgid "Could not open the explorer."
+msgstr "탐색기를 열 수 없습니다."
+
+#: src/worker.rs
+msgid "The explorer address must start with https:// or http://"
+msgstr "탐색기 주소는 https:// 또는 http://로 시작해야 합니다"

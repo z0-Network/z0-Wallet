@@ -31,7 +31,8 @@ pub struct NoteRow {
     /// How far along maturity (or confirmation) is, in thousandths (1,000 once spendable or
     /// spent).
     pub progress: u16,
-    /// The full note commitment (hex): what a payment proof is made for.
+    /// The full note commitment (hex): what a payment proof is made for. A sent payment
+    /// carries its payment id instead.
     pub id: String,
 }
 
@@ -145,18 +146,19 @@ impl WalletView {
             let spent = scan.notes.iter().filter(|n| s.inputs.contains(&n.commitment)).find_map(|n| n.spent_height);
             let at = mined.or(spent).filter(|_| !unmined);
             let badge = if unmined { "Sending" } else { "Sent" };
+            let id = if s.id.is_empty() { &s.commitment } else { &s.id };
             rows.push((if unmined { u64::MAX } else { at.unwrap_or(0) }, NoteRow {
                 height: if unmined { "Pending".into() } else { at.map_or_else(String::new, format::count) },
                 role: "Payment sent".into(),
                 amount: format::amount(s.amount),
                 mature: !unmined,
                 status: badge.into(),
-                commitment: format::short_hex(&s.commitment, 8),
+                commitment: format::short_hex(id, 8),
                 kind: 6,
                 badge: badge.into(),
                 eta: String::new(),
                 progress: 1000,
-                id: s.commitment.clone(),
+                id: id.clone(),
             }));
         }
         let unfound = scan.unfound_outputs(own);
@@ -681,6 +683,14 @@ impl SendStatus {
         }
     }
 
+    /// The payment id once the payment has gone to the node.
+    pub fn payment_id(&self) -> &str {
+        match self {
+            Self::Submitted { id, .. } | Self::Unconfirmed { id, .. } => id,
+            _ => "",
+        }
+    }
+
     pub fn is_busy(&self) -> bool {
         matches!(self, Self::Preparing | Self::Consolidating(_) | Self::Proving { .. } | Self::Submitting)
     }
@@ -716,6 +726,31 @@ impl SendStatus {
             Self::Failed(m) => format!("Payment failed: {m}"),
         }
     }
+}
+
+/// `text` as markdown, with its first `short` turned into a link to `target`.
+pub fn linked_markdown(text: &str, short: &str, target: &str) -> String {
+    let esc = |s: &str| {
+        s.chars().fold(String::new(), |mut out, c| {
+            if c.is_ascii_punctuation() {
+                out.push('\\');
+            }
+            out.push(c);
+            out
+        })
+    };
+    match text.split_once(short) {
+        Some((head, tail)) if !short.is_empty() => format!("{}[{}]({target}){}", esc(head), esc(short), esc(tail)),
+        _ => esc(text),
+    }
+}
+
+/// The Send result line as markdown: the payment's short id links to it.
+pub fn send_markdown(text: &str, payment_id: &str) -> String {
+    if payment_id.is_empty() {
+        return linked_markdown(text, "", "");
+    }
+    linked_markdown(text, &format::short_hex(payment_id, 6), "payment")
 }
 
 /// Address book rows matching `query`, in label order.
@@ -1291,6 +1326,38 @@ mod tests {
         let other = parse_request(&link.text, "z0-main");
         assert!(other.is_link && !other.ok && !other.error.is_empty());
         assert!(!parse_request(&w.address(), "z0-dev").is_link);
+    }
+
+    #[test]
+    fn sent_payment_row_carries_its_payment_id() {
+        let mut w = Wallet::create("z0-dev", b"view model test", KdfParams::insecure_for_tests()).unwrap();
+        let friend = Wallet::create("z0-dev", b"view model test", KdfParams::insecure_for_tests()).unwrap();
+        let sent = |id: &str| z0_wallet::scan::SentPayment {
+            id: id.into(),
+            commitment: "cd".repeat(64),
+            opening: String::new(),
+            recipient: friend.capability_hex().into(),
+            to: "Exchange".into(),
+            amount: 150_000_000,
+            fee: 401_000,
+            inputs: Vec::new(),
+            change_outputs: Vec::new(),
+            created_unix: 0,
+        };
+        w.scan_mut().sent = vec![sent(&"e5".repeat(64)), sent("")];
+        let v = WalletView::new(&w, Path::new("w.json"));
+        assert_eq!(v.notes.len(), 2);
+        assert_eq!(v.notes[0].kind, 6);
+        assert_eq!(v.notes[0].id, "e5".repeat(64));
+        assert_eq!(v.notes[0].commitment, format::short_hex(&"e5".repeat(64), 8));
+        assert_eq!(v.notes[1].id, "cd".repeat(64));
+        let st = SendStatus::Submitted { id: "ab".repeat(64), valid_until: 36_250, prove_secs: 12 };
+        assert_eq!(st.payment_id(), "ab".repeat(64));
+        assert_eq!(SendStatus::Queued { at: 9 }.payment_id(), "");
+        let md = send_markdown(&st.label(), st.payment_id());
+        assert!(md.starts_with("Payment [ababab\u{2026}ababab](payment) submitted after 0m12s"), "{md}");
+        assert!(md.contains("height 36\\,250\\."), "{md}");
+        assert_eq!(linked_markdown("a_b *c* [d]", "", ""), "a\\_b \\*c\\* \\[d\\]");
     }
 
     #[test]

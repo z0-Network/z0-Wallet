@@ -6798,7 +6798,7 @@ dependencies = [
 
 [[package]]
 name = "z0-wallet-gui"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "arboard",
  "hex",

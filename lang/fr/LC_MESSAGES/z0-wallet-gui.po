@@ -2757,3 +2757,31 @@ msgstr "Un autre portefeuille avec cette phrase de récupération a pris le bond
 #, c-format
 msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr "Le bond {} a été créé deux fois depuis cette phrase de récupération. Les deux partagent un vote, et un seul peut être retiré."
+
+#: ui/pages/balance.slint
+msgid "Open in the explorer"
+msgstr "Ouvrir dans l'explorateur"
+
+#: ui/pages/balance.slint
+msgid "Copy the payment ID"
+msgstr "Copier l'ID du paiement"
+
+#: ui/pages/balance.slint
+msgid "Copy the note commitment"
+msgstr "Copier l'engagement de la note"
+
+#: ui/pages/settings.slint
+msgid "Block explorer"
+msgstr "Explorateur de blocs"
+
+#: ui/pages/settings.slint
+msgid "Payment IDs open here from Balance and Send."
+msgstr "Les ID de paiement s'ouvrent ici depuis Solde et Envoyer."
+
+#: src/main.rs
+msgid "Could not open the explorer."
+msgstr "Impossible d'ouvrir l'explorateur."
+
+#: src/worker.rs
+msgid "The explorer address must start with https:// or http://"
+msgstr "L'adresse de l'explorateur doit commencer par https:// ou http://"

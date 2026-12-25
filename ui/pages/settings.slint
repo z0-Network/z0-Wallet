@@ -33,6 +33,7 @@ export component SettingsPage inherits Rectangle {
     property <string> prover: WalletState.prover-path;
     property <string> toml: WalletState.openvm-toml;
     property <string> vmexe: WalletState.vmexe;
+    property <string> explorer: WalletState.explorer-url;
     property <string> backup-pass;
     property <string> phrase-pass;
     // 0 the built-in node, 1 public nodes only (light wallet), 2 your own node.
@@ -441,6 +442,20 @@ export component SettingsPage inherits Rectangle {
                                 label: @tr("Combine small payments in the background");
                                 checked: WalletState.tidy-enabled;
                                 toggled => { WalletState.set-tidy(!WalletState.tidy-enabled); }
+                            }
+                        }
+                    }
+                    Divider { }
+                    VerticalLayout {
+                        spacing: 10px;
+                        SettingRow { title: @tr("Block explorer"); text: @tr("Payment IDs open here from Balance and Send."); }
+                        HorizontalLayout {
+                            spacing: 8px;
+                            TextField { text <=> root.explorer; label: @tr("Block explorer"); placeholder: "https://explorer.z0.network"; mono: true; }
+                            ZButton {
+                                text: @tr("Save");
+                                enabled: root.explorer != WalletState.explorer-url;
+                                clicked => { WalletState.set-explorer(root.explorer); }
                             }
                         }
                     }

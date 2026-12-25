@@ -245,6 +245,7 @@ component ActivityRow inherits Rectangle {
     property <color> tone: note.kind == 0 ? Theme.data-miner : note.kind == 1 ? Theme.data-dev : note.kind == 2 ? Theme.data-stake : note.kind == 8 ? Theme.warning : Theme.data-received;
     property <int> badge-tone: note.badge == @tr("Spendable") ? 1 : note.badge == @tr("Spent") ? 4 : note.badge == @tr("Sending") ? 0 : 2;
     property <bool> queued: note.kind == 8;
+    property <bool> linked: !root.queued && note.id != "";
     property <string> eta: root.queued && WalletState.queued-held ? @tr("Waits for your passphrase on Send") : root.note.eta;
     height: root.narrow ? 76px : 68px;
     background: touch.has-hover ? Theme.hover.with-alpha(0.6) : transparent;
@@ -277,12 +278,31 @@ component ActivityRow inherits Rectangle {
                 font-weight: 600;
                 overflow: elide;
             }
-            Text {
+            if !root.linked || root.narrow : Text {
                 text: root.queued ? @tr("{0} of {1} in the queue, to {2}", root.note.height, WalletState.queued-count, root.note.commitment)
                     : (root.note.height == "Pending" ? @tr("Pending") : @tr("Block {}", root.note.height)) + (root.narrow ? "" : "    " + root.note.commitment);
                 color: Theme.muted;
                 font-size: Theme.size-small;
                 overflow: elide;
+            }
+            if root.linked && !root.narrow : HorizontalLayout {
+                spacing: 16px;
+                Text {
+                    text: root.note.height == "Pending" ? @tr("Pending") : @tr("Block {}", root.note.height);
+                    color: Theme.muted;
+                    font-size: Theme.size-small;
+                }
+                StyledText {
+                    text: @markdown("[\{root.note.commitment}](explorer)");
+                    default-color: Theme.text;
+                    default-font-size: Theme.size-small;
+                    link-color: Theme.text;
+                    accessible-role: button;
+                    accessible-label: @tr("Open in the explorer");
+                    accessible-action-default => { WalletState.open-explorer(root.note.id); }
+                    link-clicked(link) => { WalletState.open-explorer(root.note.id); }
+                }
+                Rectangle { horizontal-stretch: 1; }
             }
             if root.narrow && root.eta != "" : Text {
                 text: root.eta;
@@ -341,16 +361,27 @@ component ActivityRow inherits Rectangle {
                 Pill { text: root.note.badge; tone: root.badge-tone; dot: true; height: 22px; }
             }
         }
-        // A payment proof shows a payer, a shop or an exchange that this payment arrived.
-        if root.note.kind == 3 : VerticalLayout {
-            alignment: center;
-            IconButton {
-                icon: @image-url("../icons/shield.svg");
-                label: @tr("Copy a payment proof for this payment");
-                clicked => { WalletState.prove-payment(root.note.id); }
+        if root.linked || !root.narrow : HorizontalLayout {
+            alignment: end;
+            width: root.narrow && root.note.kind != 3 ? 34px : 68px;
+            // A payment proof shows a payer, a shop or an exchange that this payment arrived.
+            if root.note.kind == 3 : VerticalLayout {
+                alignment: center;
+                IconButton {
+                    icon: @image-url("../icons/shield.svg");
+                    label: @tr("Copy a payment proof for this payment");
+                    clicked => { WalletState.prove-payment(root.note.id); }
+                }
+            }
+            if root.linked : VerticalLayout {
+                alignment: center;
+                IconButton {
+                    icon: @image-url("../icons/copy.svg");
+                    label: root.note.kind == 6 ? @tr("Copy the payment ID") : @tr("Copy the note commitment");
+                    clicked => { WalletState.copy-text(root.note.id); }
+                }
             }
         }
-        if root.note.kind != 3 && !root.narrow : Rectangle { width: 34px; }
     }
     if !root.last : Rectangle {
         x: 70px;

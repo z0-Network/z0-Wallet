@@ -468,6 +468,7 @@ fn apply(ui: &AppWindow, ev: Event) {
             s.set_node_url(set.node.url.as_str().into());
             s.set_token_file(set.node.token_file.display().to_string().into());
             s.set_public_urls(set.node.public_urls.join(", ").into());
+            s.set_explorer_url(set.explorer.as_str().into());
             s.set_theme_mode(set.theme.index());
             s.set_auto_register(set.auto_register);
             s.set_tidy_enabled(set.tidy.enabled);
@@ -486,7 +487,11 @@ fn apply(ui: &AppWindow, ev: Event) {
         }
         Event::Send(st) => {
             s.set_send_state(st.code());
-            s.set_send_text(i18n::t(&st.label()).into());
+            let label = i18n::t(&st.label());
+            let styled = slint::StyledText::from_markdown(&model::send_markdown(&label, st.payment_id()));
+            s.set_send_styled(styled.unwrap_or_else(|_| slint::StyledText::from_plain_text(&label)));
+            s.set_send_text(label.into());
+            s.set_send_id(st.payment_id().into());
             if let SendStatus::Proving { percent, .. } = st {
                 s.set_send_progress(f32::from(percent) / 100.0);
             }
@@ -870,6 +875,20 @@ fn main() -> Result<(), slint::PlatformError> {
                 toast(&ui, "Copied to the clipboard.", false);
             }
         });
+    }
+    {
+        let weak = ui.as_weak();
+        s.on_open_explorer(move |key| {
+            let base = LOCAL.with(|l| l.borrow().settings.explorer.clone());
+            let opened = z0_wallet_gui::explorer_link(&base, &key).is_some_and(|url| platform::open_url(&url).is_ok());
+            if let (false, Some(ui)) = (opened, weak.upgrade()) {
+                toast(&ui, "Could not open the explorer.", true);
+            }
+        });
+    }
+    {
+        let w = worker.clone();
+        s.on_set_explorer(move |url| w.send(Command::SetExplorer(url.to_string())));
     }
     {
         let (weak, w) = (ui.as_weak(), worker.clone());

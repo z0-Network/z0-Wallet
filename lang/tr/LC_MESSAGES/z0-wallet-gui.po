@@ -2757,3 +2757,31 @@ msgstr "Bu cüzdan kanıtlarken aynı kurtarma ifadesine sahip başka bir cüzda
 #, c-format
 msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr "Bond {} bu kurtarma ifadesinden iki kez oluşturuldu. İkisi tek bir oyu paylaşır ve yalnızca biri çekilebilir."
+
+#: ui/pages/balance.slint
+msgid "Open in the explorer"
+msgstr "Gezginde aç"
+
+#: ui/pages/balance.slint
+msgid "Copy the payment ID"
+msgstr "Ödeme kimliğini kopyala"
+
+#: ui/pages/balance.slint
+msgid "Copy the note commitment"
+msgstr "Not taahhüdünü kopyala"
+
+#: ui/pages/settings.slint
+msgid "Block explorer"
+msgstr "Blok gezgini"
+
+#: ui/pages/settings.slint
+msgid "Payment IDs open here from Balance and Send."
+msgstr "Ödeme kimlikleri Bakiye ve Gönder sayfalarından burada açılır."
+
+#: src/main.rs
+msgid "Could not open the explorer."
+msgstr "Gezgin açılamadı."
+
+#: src/worker.rs
+msgid "The explorer address must start with https:// or http://"
+msgstr "Gezgin adresi https:// veya http:// ile başlamalıdır"

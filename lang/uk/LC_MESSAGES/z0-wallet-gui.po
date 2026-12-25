@@ -2759,3 +2759,31 @@ msgstr "Інший гаманець із цією фразою відновле�
 #, c-format
 msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr "Бонд {} створено двічі з цією фразою відновлення. Обидва ділять один голос, і вивести можна лише один із них."
+
+#: ui/pages/balance.slint
+msgid "Open in the explorer"
+msgstr "Відкрити в оглядачі"
+
+#: ui/pages/balance.slint
+msgid "Copy the payment ID"
+msgstr "Копіювати ID платежу"
+
+#: ui/pages/balance.slint
+msgid "Copy the note commitment"
+msgstr "Копіювати зобов'язання ноти"
+
+#: ui/pages/settings.slint
+msgid "Block explorer"
+msgstr "Оглядач блоків"
+
+#: ui/pages/settings.slint
+msgid "Payment IDs open here from Balance and Send."
+msgstr "ID платежів відкриваються тут із розділів Баланс і Надіслати."
+
+#: src/main.rs
+msgid "Could not open the explorer."
+msgstr "Не вдалося відкрити оглядач."
+
+#: src/worker.rs
+msgid "The explorer address must start with https:// or http://"
+msgstr "Адреса оглядача має починатися з https:// або http://"

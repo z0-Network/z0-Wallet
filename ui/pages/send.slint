@@ -69,6 +69,7 @@ component ProgressView inherits Card {
     callback retry;
     in property <bool> narrow;
     property <int> st: WalletState.send-state;
+    property <bool> linked: (st == 4 || st == 7) && WalletState.send-id != "";
     // Stage for the stepper: 0 build, 1 prove, 2 submit, 3 done.
     property <int> stage: st == 1 ? 0 : st == 2 ? 1 : st == 3 ? 2 : 3;
     pad: 32px;
@@ -121,12 +122,21 @@ component ProgressView inherits Card {
         padding: 6px;
         Dots { dot: 8px; }
     }
-    Text {
+    if !root.linked : Text {
         text: WalletState.send-text;
         color: root.st == 6 ? Theme.danger : Theme.muted;
         font-size: Theme.size-body;
         horizontal-alignment: center;
         wrap: word-wrap;
+    }
+    // The short payment id opens the payment in the explorer.
+    if root.linked : StyledText {
+        text: WalletState.send-styled;
+        default-color: Theme.muted;
+        default-font-size: Theme.size-body;
+        link-color: Theme.text;
+        horizontal-alignment: center;
+        link-clicked(link) => { WalletState.open-explorer(WalletState.send-id); }
     }
     HorizontalLayout {
         alignment: center;

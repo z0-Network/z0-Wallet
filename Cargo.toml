@@ -1,7 +1,7 @@
 [package]
 name = "z0-wallet-gui"
 description = "z0 desktop wallet: a Slint GUI shell over the z0-wallet core"
-version = "2.0.0"
+version = "2.1.0"
 edition = "2021"
 rust-version = "1.96.0"
 publish = false

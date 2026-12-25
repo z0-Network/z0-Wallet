@@ -2759,3 +2759,31 @@ msgstr "Другой кошелёк с этой фразой восстанов�
 #, c-format
 msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr "Бонд {} создан дважды с этой фразой восстановления. Оба делят один голос, и вывести можно только один из них."
+
+#: ui/pages/balance.slint
+msgid "Open in the explorer"
+msgstr "Открыть в обозревателе"
+
+#: ui/pages/balance.slint
+msgid "Copy the payment ID"
+msgstr "Копировать ID платежа"
+
+#: ui/pages/balance.slint
+msgid "Copy the note commitment"
+msgstr "Копировать обязательство ноты"
+
+#: ui/pages/settings.slint
+msgid "Block explorer"
+msgstr "Обозреватель блоков"
+
+#: ui/pages/settings.slint
+msgid "Payment IDs open here from Balance and Send."
+msgstr "ID платежей открываются здесь из разделов Баланс и Отправить."
+
+#: src/main.rs
+msgid "Could not open the explorer."
+msgstr "Не удалось открыть обозреватель."
+
+#: src/worker.rs
+msgid "The explorer address must start with https:// or http://"
+msgstr "Адрес обозревателя должен начинаться с https:// или http://"

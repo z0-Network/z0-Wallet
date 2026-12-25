@@ -364,7 +364,7 @@ fn main() -> Result<(), slint::PlatformError> {
                     })
                     .into(),
                     progress: f32::from(format::maturity_permille(m.blocks_left, z0_wallet::REWARD_MATURITY)) / 1000.0,
-                    id: "9d0c41a2".into(),
+                    id: format!("9d0c41a2{}77e03b1f", "5c".repeat(56)).into(),
                 }
             })
             .collect()
@@ -389,12 +389,13 @@ fn main() -> Result<(), slint::PlatformError> {
             badge: tr(&badge).into(),
             eta: tr(&eta).into(),
             progress: if kind == 6 { 1.0 } else { 0.5 },
-            id: "4be1907c".into(),
+            id: if kind == 6 { format!("4be1907c{}c02d5e81", "a7".repeat(56)) } else { String::new() }.into(),
         };
         notes.insert(0, row("Change", "749.99400000", 7, "Confirming", "Spendable at block 24,534"));
         notes.insert(0, row("Payment sent", "250.00000000", 6, "Sending", ""));
     }
     s.set_notes(ModelRc::new(VecModel::from(notes)));
+    s.set_explorer_url(z0_wallet_gui::EXPLORER_URL.into());
 
     // Stake: a dev node (dev-native verifier), four bonds, auto-attest on.
     // `nostake`: a fresh wallet with no bonds and auto-attest off.
@@ -479,7 +480,11 @@ fn main() -> Result<(), slint::PlatformError> {
         s.set_send_text(tr("Proving the payment: 8m24s elapsed (about 42%). Proving takes about 20 minutes and 4 GB of memory. You can keep using the wallet.").into());
     } else if has("submitted") {
         s.set_send_state(4);
-        s.set_send_text(tr("Payment 9d0c41\u{2026}77e03b submitted after 19m42s of proving. It can be mined until height 24,873. The sent note is locked until then.").into());
+        let id = format!("9d0c41a2{}77e03b1f", "5c".repeat(56));
+        let text = tr(&format!("Payment {} submitted after 19m42s of proving. It can be mined until height 24,873. The sent note is locked until then.", format::short_hex(&id, 6)));
+        s.set_send_styled(slint::StyledText::from_markdown(&z0_wallet_gui::model::send_markdown(&text, &id)).unwrap());
+        s.set_send_id(id.into());
+        s.set_send_text(text.into());
     } else if has("sendfailed") {
         s.set_send_state(6);
         s.set_send_text(tr("Payment failed: no single spendable note covers 1,200.00000000 Z0 (largest 1,000.00000000 Z0, total 1,234.56789012 Z0)").into());
