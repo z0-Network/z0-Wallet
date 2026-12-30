@@ -64,6 +64,16 @@ msgstr "이번 에포크에 활성 본드 없음"
 msgid "restore barrier: epoch {} is skipped"
 msgstr "복원 경계: 에포크 {} 건너뜀"
 
+#: src/model.rs
+#, c-format
+msgid "Restore barrier: epoch {} is skipped."
+msgstr "복원 경계: 에포크 {} 건너뜀."
+
+#: src/model.rs
+#, c-format
+msgid "Restore check on epoch {}: attested late in its window unless it is already on chain."
+msgstr "에포크 {} 복원 확인: 이미 체인에 있지 않으면 창의 후반에 증명합니다."
+
 #: src/format.rs:123
 msgid "Miner"
 msgstr "채굴자"
@@ -633,6 +643,11 @@ msgstr "노드 동기화 중"
 msgid "Node syncing {}%"
 msgstr "노드 동기화 중 {}%"
 
+#: src/platform/node.rs
+#, c-format
+msgid "Loading chain {}%"
+msgstr "체인 불러오는 중 {}%"
+
 #: src/settings.rs:140
 #, c-format
 msgid "Could not read settings ({}). Using defaults."
@@ -817,6 +832,10 @@ msgstr "자동 증명을 켰습니다. {}."
 #, c-format
 msgid "Auto attest is on. {}."
 msgstr "자동 증명이 켜져 있습니다. {}."
+
+#: src/worker.rs
+msgid "Auto attest is on. Don't run this wallet on two computers at the same time."
+msgstr "자동 증명이 켜져 있습니다. 이 지갑을 두 대의 컴퓨터에서 동시에 실행하지 마세요."
 
 #: src/worker.rs:669
 msgid "Preparing its note"
@@ -1064,6 +1083,10 @@ msgstr "확인 중"
 #: ui/pages/balance.slint:177 ui/pages/balance.slint:190 ui/pages/stake.slint:412
 msgid "Maturing"
 msgstr "성숙 중"
+
+#: ui/pages/balance.slint
+msgid "Staked"
+msgstr "스테이킹됨"
 
 #: ui/pages/balance.slint:180
 #, c-format
@@ -2756,6 +2779,33 @@ msgstr "이 지갑이 증명하는 동안 같은 복구 문구의 다른 지갑�
 msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr "본드 {}이(가) 이 복구 문구로 두 번 만들어졌습니다. 둘은 한 표를 공유하며, 그중 하나만 출금할 수 있습니다."
 
+#: src/model.rs
+#, c-format
+msgid "Checking payments, {} blocks left"
+msgstr "결제 확인 중, {}블록 남음"
+
+#: src/worker.rs
+msgid "Still checking earlier payments. Try again when the sync is done"
+msgstr "이전 결제를 아직 확인하고 있습니다. 동기화가 끝난 뒤 다시 시도하세요"
+
+#: src/worker.rs
+msgid "pa2-prover is missing from the wallet's folder. Restore it from your antivirus's quarantine or unpack the wallet again"
+msgstr "지갑 폴더에 pa2-prover가 없습니다. 백신 격리 보관소에서 복원하거나 지갑 압축을 다시 푸세요"
+
+#: src/worker.rs
+msgid "the wallet stopped on an internal error. Close and open it again"
+msgstr "내부 오류로 지갑이 멈췄습니다. 닫고 다시 여세요"
+
+#: src/platform/node.rs
+#, c-format
+msgid "Port {} is used by another program"
+msgstr "다른 프로그램이 포트 {}을(를) 사용 중입니다"
+
+#: src/platform/node.rs
+#, c-format
+msgid "z0d is already running (process {})"
+msgstr "z0d가 이미 실행 중입니다 (프로세스 {})"
+
 #: ui/pages/balance.slint
 msgid "Open in the explorer"
 msgstr "탐색기에서 열기"
@@ -2783,3 +2833,11 @@ msgstr "탐색기를 열 수 없습니다."
 #: src/worker.rs
 msgid "The explorer address must start with https:// or http://"
 msgstr "탐색기 주소는 https:// 또는 http://로 시작해야 합니다"
+
+#: src/worker.rs
+msgid "Another computer attests for this wallet. Turn auto attest on here only if it is off there."
+msgstr "다른 컴퓨터가 이 지갑을 위해 증명하고 있습니다. 그쪽에서 꺼져 있을 때만 여기서 자동 증명을 켜세요."
+
+#: src/model.rs
+msgid "Auto attest goes on when the wallet has synced."
+msgstr "지갑 동기화가 끝나면 자동 증명이 계속됩니다."

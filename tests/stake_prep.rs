@@ -244,7 +244,8 @@ fn a_prepared_note_pays_only_this_wallet_and_stakes_at_once() {
     c.handle(Command::PrepareStake { amount: None }, Instant::now());
     let (_, blocks, r) = until_staked(&mut c, &node);
     let secs = t.elapsed().as_secs_f64();
-    assert_eq!(r.as_deref(), Ok("1 bond submitted. Turn on auto attest to earn rewards."));
+    assert_eq!(r.as_deref(), Ok("1 bond submitted."));
+    assert!(c.is_staking(), "a wallet with a stake attests by itself");
     eprintln!("{}", json!({"case": "prepared", "press_to_submitted_s": secs, "blocks_waited": blocks, "load": wallet_load()}));
     assert!(blocks < 20, "the prepared note was used without waiting for it to be final ({blocks} blocks)");
 
@@ -252,7 +253,7 @@ fn a_prepared_note_pays_only_this_wallet_and_stakes_at_once() {
     let t = Instant::now();
     c.handle(Command::Stake { amount: Some(100 * COIN), pass: pass(pw) }, Instant::now());
     let (_, blocks, r) = until_staked(&mut c, &node);
-    assert_eq!(r.as_deref(), Ok("1 bond submitted. Turn on auto attest to earn rewards."));
+    assert_eq!(r.as_deref(), Ok("1 bond submitted."));
     eprintln!("{}", json!({"case": "not prepared", "press_to_submitted_s": t.elapsed().as_secs_f64(), "blocks_waited": blocks, "load": wallet_load()}));
     assert!(blocks >= 20, "the note waited for finality ({blocks} blocks)");
     drop(c);
@@ -509,7 +510,7 @@ fn stake_merges_small_notes_first() {
     let ev = c.handle(Command::Stake { amount: Some(100 * COIN), pass: pass(pw) }, Instant::now());
     assert!(!ev.iter().any(|e| matches!(e, Event::Done { op: Op::Stake, result: Err(_) })), "{ev:?}");
     let (_, _, r) = until_staked(&mut c, &node);
-    assert_eq!(r.as_deref(), Ok("1 bond submitted. Turn on auto attest to earn rewards."));
+    assert_eq!(r.as_deref(), Ok("1 bond submitted."));
     drop(c);
     let _ = std::fs::remove_dir_all(&d);
 }
@@ -568,7 +569,7 @@ fn stake_and_send_merge_mixed_amounts() {
     c.tick(Instant::now());
     c.handle(Command::Stake { amount: Some(100 * COIN), pass: pass(pw) }, Instant::now());
     let (_, _, r) = until_staked(&mut c, &node);
-    assert_eq!(r.as_deref(), Ok("1 bond submitted. Turn on auto attest to earn rewards."));
+    assert_eq!(r.as_deref(), Ok("1 bond submitted."));
     for _ in 0..30 {
         mine(&node, "someone-else");
     }

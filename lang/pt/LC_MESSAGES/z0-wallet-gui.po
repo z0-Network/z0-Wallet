@@ -64,6 +64,16 @@ msgstr "nenhum bond ativo nesta época"
 msgid "restore barrier: epoch {} is skipped"
 msgstr "barreira de restauração: a época {} é ignorada"
 
+#: src/model.rs
+#, c-format
+msgid "Restore barrier: epoch {} is skipped."
+msgstr "Barreira de restauração: a época {} é ignorada."
+
+#: src/model.rs
+#, c-format
+msgid "Restore check on epoch {}: attested late in its window unless it is already on chain."
+msgstr "Verificação de restauração na época {}: atestada tarde na sua janela, a menos que já esteja na cadeia."
+
 #: src/format.rs:123
 msgid "Miner"
 msgstr "Mineiro"
@@ -633,6 +643,11 @@ msgstr "Nó a sincronizar"
 msgid "Node syncing {}%"
 msgstr "Nó a sincronizar {}%"
 
+#: src/platform/node.rs
+#, c-format
+msgid "Loading chain {}%"
+msgstr "A carregar a cadeia {}%"
+
 #: src/settings.rs:140
 #, c-format
 msgid "Could not read settings ({}). Using defaults."
@@ -817,6 +832,10 @@ msgstr "Atestação automática ativa. {}."
 #, c-format
 msgid "Auto attest is on. {}."
 msgstr "A atestação automática está ativa. {}."
+
+#: src/worker.rs
+msgid "Auto attest is on. Don't run this wallet on two computers at the same time."
+msgstr "A atestação automática está ativa. Não use esta carteira em dois computadores ao mesmo tempo."
 
 #: src/worker.rs:669
 msgid "Preparing its note"
@@ -1064,6 +1083,10 @@ msgstr "A confirmar"
 #: ui/pages/balance.slint:177 ui/pages/balance.slint:190 ui/pages/stake.slint:412
 msgid "Maturing"
 msgstr "Em maturação"
+
+#: ui/pages/balance.slint
+msgid "Staked"
+msgstr "Em stake"
 
 #: ui/pages/balance.slint:180
 #, c-format
@@ -2758,6 +2781,33 @@ msgstr "Outra carteira com esta frase de recuperação usou o bond #{} enquanto 
 msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr "O bond {} foi criado duas vezes a partir desta frase de recuperação. Ambos partilham um voto e só um deles pode ser sacado."
 
+#: src/model.rs
+#, c-format
+msgid "Checking payments, {} blocks left"
+msgstr "Verificando pagamentos, faltam {} blocos"
+
+#: src/worker.rs
+msgid "Still checking earlier payments. Try again when the sync is done"
+msgstr "Pagamentos anteriores ainda estão sendo verificados. Tente novamente quando a sincronização terminar"
+
+#: src/worker.rs
+msgid "pa2-prover is missing from the wallet's folder. Restore it from your antivirus's quarantine or unpack the wallet again"
+msgstr "pa2-prover não está na pasta da carteira. Restaure-o da quarentena do antivírus ou descompacte a carteira novamente"
+
+#: src/worker.rs
+msgid "the wallet stopped on an internal error. Close and open it again"
+msgstr "a carteira parou por um erro interno. Feche-a e abra-a novamente"
+
+#: src/platform/node.rs
+#, c-format
+msgid "Port {} is used by another program"
+msgstr "A porta {} está sendo usada por outro programa"
+
+#: src/platform/node.rs
+#, c-format
+msgid "z0d is already running (process {})"
+msgstr "z0d já está em execução (processo {})"
+
 #: ui/pages/balance.slint
 msgid "Open in the explorer"
 msgstr "Abrir no explorador"
@@ -2785,3 +2835,11 @@ msgstr "Não foi possível abrir o explorador."
 #: src/worker.rs
 msgid "The explorer address must start with https:// or http://"
 msgstr "O endereço do explorador tem de começar por https:// ou http://"
+
+#: src/worker.rs
+msgid "Another computer attests for this wallet. Turn auto attest on here only if it is off there."
+msgstr "Outro computador atesta por esta carteira. Ative a atestação automática aqui só se lá estiver desativada."
+
+#: src/model.rs
+msgid "Auto attest goes on when the wallet has synced."
+msgstr "A atestação automática continua quando a carteira estiver sincronizada."

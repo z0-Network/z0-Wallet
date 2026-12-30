@@ -22,7 +22,10 @@
 #   network/payment-suites/pa2-test-d2g/  the same for the test network (with --pa2-fork-test-keys)
 #   network/payment-suites/pa2-main-d2g8/ the key package of the next fork's suite (with --pa2-batch-keys)
 #   network/payment-suites/pa2-test-d2g8/ the same for the test network (with --pa2-batch-test-keys)
+#   network/payment-suites/pa2-main-d2w/ the key package of the 2027 upgrade's suite (with --pa2-rows-keys)
+#   network/payment-suites/pa2-test-d2w/ the same for the test network (with --pa2-rows-test-keys)
 #   network/genesis.json               once the chain is launched
+#   network/headers.start              checked header states to start from (z0-wallet header-start)
 #   network/test/genesis.json          the test network's
 #
 # Windows keeps everything beside "z0 Wallet.exe"; Linux has bin/ and share/z0-wallet/network/;
@@ -32,7 +35,7 @@
 # On a CPU with AVX2, pa2-prover (either build) hands its proofs to pa2-prover-cuda when that
 # build finds a usable NVIDIA GPU, and proves on the CPU otherwise (no card, no driver,
 # --device cpu). The Linux CUDA build is made here when nvcc is on PATH; the Windows one needs
-# MSVC, so it is built on Windows with payment-air/gpu/pqzk/build-windows.cmd and given with
+# MSVC, so it is built on Windows with circuits/payment-air/gpu/pqzk/build-windows.cmd and given with
 # --pa2-cuda. CUDA_ARCH lists the GPU generations it runs on (default 75,86,89,120: RTX 20, 30,
 # 40 and 50 series).
 #
@@ -48,6 +51,9 @@
 #   --pa2-batch-test-keys <dir>  the same for the test network [Z0_PA2_BATCH_TEST_KEYS] (optional)
 #                           Suite 4 has suite 3's circuit: the fork cache, made from the suite 4
 #                           package, serves both.
+#   --pa2-rows-keys <dir>   key package of the 2027 upgrade's payment suite (suite 5), main [Z0_PA2_ROWS_KEYS] (optional)
+#   --pa2-rows-test-keys <dir>  the same for the test network [Z0_PA2_ROWS_TEST_KEYS] (optional)
+#   --pa2-rows-cache <dir>  proving keys of suite 5, made by pa2-cache.sh with Z0_PA2_KIND=pa2-d2w-pqzk [Z0_PA2_ROWS_CACHE]
 #   --pa2-cache <dir>       proving keys of the payment shapes, made by pa2-cache.sh [Z0_PA2_CACHE]
 #   --sa2-cache <dir>       proving keys of the stake programs, made by sa2-cache.sh [Z0_SA2_CACHE]
 #   --prep "<shapes>"       payment shapes whose verifier tree (prep_<shape>.bin, 47-113 MB each)
@@ -59,7 +65,7 @@
 #   --target-dir <dir>      cargo target directory for all three workspaces [CARGO_TARGET_DIR]
 #   --pa2-cuda <file>       a prebuilt pa2-prover-cuda for the target [Z0_PA2_CUDA]
 #   --no-gpu                ship without pa2-prover-cuda [Z0_NO_GPU=1]
-# The sibling sources payment-air, stake-air and zk-backend-m5 sit next to project.
+# The circuits build from circuits/ and the proof engine from stark-backend/.
 #
 # Release gate: before building, cargo must resolve z0d with pqzk and the Keccak GKR suite and
 # pa2-prover with keccak-gkr, and neither them nor the GUI with one-day, test-hooks or the
@@ -68,8 +74,7 @@
 # and on Linux `z0d capabilities` must name the pqzk build. Any mismatch stops the build.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-root=$(cd "$here/../.." && pwd)
-sib=$(cd "$root/.." && pwd)
+root=$(cd "$here/../.." && pwd -P)
 cd "$root"
 
 os="${1:-}"
@@ -83,6 +88,9 @@ pa2_fork_test_keys="${Z0_PA2_FORK_TEST_KEYS:-}"
 pa2_fork_cache="${Z0_PA2_FORK_CACHE:-}"
 pa2_batch_keys="${Z0_PA2_BATCH_KEYS:-}"
 pa2_batch_test_keys="${Z0_PA2_BATCH_TEST_KEYS:-}"
+pa2_rows_keys="${Z0_PA2_ROWS_KEYS:-}"
+pa2_rows_test_keys="${Z0_PA2_ROWS_TEST_KEYS:-}"
+pa2_rows_cache="${Z0_PA2_ROWS_CACHE:-}"
 pa2_cache="${Z0_PA2_CACHE:-}"
 sa2_cache="${Z0_SA2_CACHE:-}"
 network="${Z0_NETWORK:-}"
@@ -103,6 +111,9 @@ while [ $# -gt 0 ]; do
         --pa2-fork-cache) pa2_fork_cache="$2"; shift 2 ;;
         --pa2-batch-keys) pa2_batch_keys="$2"; shift 2 ;;
         --pa2-batch-test-keys) pa2_batch_test_keys="$2"; shift 2 ;;
+        --pa2-rows-keys) pa2_rows_keys="$2"; shift 2 ;;
+        --pa2-rows-test-keys) pa2_rows_test_keys="$2"; shift 2 ;;
+        --pa2-rows-cache) pa2_rows_cache="$2"; shift 2 ;;
         --pa2-cache) pa2_cache="$2"; shift 2 ;;
         --sa2-cache) sa2_cache="$2"; shift 2 ;;
         --network) network="$2"; shift 2 ;;
@@ -121,12 +132,7 @@ SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-$(git -C "$root" log -1 --format=%ct 2>/
 export SOURCE_DATE_EPOCH
 
 # Build-host paths stay out of the binaries. The last matching prefix wins, widest first.
-remap="$HOME=/build ${RUSTUP_HOME:-$HOME/.rustup}=/rustup ${CARGO_HOME:-$HOME/.cargo}=/cargo $sib=/z0"
-for s in "$sib"/*; do
-    real="$(realpath "$s")"
-    [ "$real" = "$s" ] || remap="$remap $real=/z0/${s#$sib/}"
-done
-remap="$remap $tdir=/target"
+remap="$HOME=/build ${RUSTUP_HOME:-$HOME/.rustup}=/rustup ${CARGO_HOME:-$HOME/.cargo}=/cargo $root=/z0/project $tdir=/target"
 rf= cf=
 for m in $remap; do rf="$rf --remap-path-prefix=$m" cf="$cf -ffile-prefix-map=$m"; done
 export RUSTFLAGS="${RUSTFLAGS:-}$rf" CFLAGS="${CFLAGS:-}$cf" CXXFLAGS="${CXXFLAGS:-}$cf"
@@ -177,10 +183,10 @@ check_features() {
     refuse_features "$tree" z0d
     tree=$(cargo tree --locked -e no-dev --target "$1" -p z0-wallet-gui --prefix none -f '{p}|{f}')
     refuse_features "$tree" z0-wallet-gui
-    tree=$(cd "$sib/payment-air/pqzk" && cargo tree --locked -e no-dev --target "$1" -p payment-air --prefix none -f '{p}|{f}')
+    tree=$(cd "$root/circuits/payment-air/pqzk" && cargo tree --locked -e no-dev --target "$1" -p payment-air --prefix none -f '{p}|{f}')
     want_feature "$tree" payment-air keccak-gkr pa2-prover
     refuse_features "$tree" pa2-prover
-    tree=$(cd "$sib/stake-air/pqzk" && cargo tree --locked -e no-dev --target "$1" -p stake-air --prefix none -f '{p}|{f}')
+    tree=$(cd "$root/circuits/stake-air/pqzk" && cargo tree --locked -e no-dev --target "$1" -p stake-air --prefix none -f '{p}|{f}')
     refuse_features "$tree" sa2-prover
 }
 want_feature() {
@@ -249,19 +255,19 @@ archive_sums() {
 # z0d and the two provers for target $1.
 build_tools() {
     cargo build --release --locked -p z0-node --features "$zfeat" --bin z0d --target "$1"
-    (cd "$sib/payment-air/pqzk" && cargo build --release --locked -p payment-air --bin pa2-prover --target "$1")
-    (cd "$sib/stake-air/pqzk" && cargo build --release --locked -p stake-air --bin sa2-prover --target "$1")
+    (cd "$root/circuits/payment-air/pqzk" && cargo build --release --locked -p payment-air --bin pa2-prover --target "$1")
+    (cd "$root/circuits/stake-air/pqzk" && cargo build --release --locked -p stake-air --bin sa2-prover --target "$1")
     case "$1" in x86_64-*) ;; *) return ;; esac
     # Same source with AVX2 field arithmetic, in its own target directory: about twice as fast.
-    (cd "$sib/payment-air/pqzk" && RUSTFLAGS="$RUSTFLAGS -C target-feature=+avx2" CARGO_TARGET_DIR="$tdir/avx2" cargo build --release --locked -p payment-air --bin pa2-prover --target "$1")
-    (cd "$sib/stake-air/pqzk" && RUSTFLAGS="$RUSTFLAGS -C target-feature=+avx2" CARGO_TARGET_DIR="$tdir/avx2" cargo build --release --locked -p stake-air --bin sa2-prover --target "$1")
+    (cd "$root/circuits/payment-air/pqzk" && RUSTFLAGS="$RUSTFLAGS -C target-feature=+avx2" CARGO_TARGET_DIR="$tdir/avx2" cargo build --release --locked -p payment-air --bin pa2-prover --target "$1")
+    (cd "$root/circuits/stake-air/pqzk" && RUSTFLAGS="$RUSTFLAGS -C target-feature=+avx2" CARGO_TARGET_DIR="$tdir/avx2" cargo build --release --locked -p stake-air --bin sa2-prover --target "$1")
     # And for x86-64-v4 (AVX-512) on the CPUs that have it, not on Intel Macs.
     if [ "$os" != macos ]; then
-        (cd "$sib/payment-air/pqzk" && RUSTFLAGS="$RUSTFLAGS -C target-cpu=x86-64-v4" CARGO_TARGET_DIR="$tdir/avx512" cargo build --release --locked -p payment-air --bin pa2-prover --target "$1")
-        (cd "$sib/stake-air/pqzk" && RUSTFLAGS="$RUSTFLAGS -C target-cpu=x86-64-v4" CARGO_TARGET_DIR="$tdir/avx512" cargo build --release --locked -p stake-air --bin sa2-prover --target "$1")
+        (cd "$root/circuits/payment-air/pqzk" && RUSTFLAGS="$RUSTFLAGS -C target-cpu=x86-64-v4" CARGO_TARGET_DIR="$tdir/avx512" cargo build --release --locked -p payment-air --bin pa2-prover --target "$1")
+        (cd "$root/circuits/stake-air/pqzk" && RUSTFLAGS="$RUSTFLAGS -C target-cpu=x86-64-v4" CARGO_TARGET_DIR="$tdir/avx512" cargo build --release --locked -p stake-air --bin sa2-prover --target "$1")
     fi
     if [ "$no_gpu" = 1 ] || [ -n "$pa2_cuda" ] || [ "$os" = macos ]; then return; fi
-    (cd "$sib/payment-air/gpu/pqzk" && CUDA_ARCH="${CUDA_ARCH:-75,86,89,120}" RUSTFLAGS="$RUSTFLAGS -C target-feature=+avx2" CARGO_TARGET_DIR="$tdir/avx2" cargo build --release --locked --bin pa2-prover-cuda --target "$1")
+    (cd "$root/circuits/payment-air/gpu/pqzk" && CUDA_ARCH="${CUDA_ARCH:-75,86,89,120}" RUSTFLAGS="$RUSTFLAGS -C target-feature=+avx2" CARGO_TARGET_DIR="$tdir/avx2" cargo build --release --locked --bin pa2-prover-cuda --target "$1")
     pa2_cuda="$tdir/avx2/$1/release/pa2-prover-cuda"
 }
 
@@ -280,7 +286,7 @@ ship_cache() {
     local k s
     for k in "$2"/*/; do
         # the proving keys of the fork suite differ and are made on first use
-        case "$k" in *-d2g/|*-d2g8/) continue ;; esac
+        case "$k" in *-d2g/|*-d2g8/|*-d2w/) continue ;; esac
         mkdir -p "$k/cache"
         cp "$1"/pk2_*.bin "$1"/pk2_*.sha3 "$k/cache/"
     done
@@ -291,7 +297,7 @@ ship_cache() {
 
 # The network bundle in $1.
 stage_network() {
-    for k in "$pa2_keys" "$sa2_keys" $pa2_test_keys $sa2_test_keys $pa2_fork_keys $pa2_fork_test_keys $pa2_batch_keys $pa2_batch_test_keys; do
+    for k in "$pa2_keys" "$sa2_keys" $pa2_test_keys $sa2_test_keys $pa2_fork_keys $pa2_fork_test_keys $pa2_batch_keys $pa2_batch_test_keys $pa2_rows_keys $pa2_rows_test_keys; do
         [ -f "$k/manifest.txt" ] || { echo "build.sh: no manifest.txt in key package $k" >&2; exit 2; }
     done
     mkdir -p "$1/payment-suites" "$1/stake-suites"
@@ -313,6 +319,22 @@ stage_network() {
     if [ -n "$pa2_batch_test_keys" ]; then
         cp -rL "$pa2_batch_test_keys" "$1/payment-suites/pa2-test-d2g8"
     fi
+    if [ -n "$pa2_rows_keys" ]; then
+        cp -rL "$pa2_rows_keys" "$1/payment-suites/pa2-main-d2w"
+    fi
+    if [ -n "$pa2_rows_test_keys" ]; then
+        cp -rL "$pa2_rows_test_keys" "$1/payment-suites/pa2-test-d2w"
+    fi
+    if [ -n "$pa2_rows_cache" ] && [ "$no_cache" != 1 ]; then
+        for k in "$1"/payment-suites/*-d2w; do
+            [ -d "$k" ] || continue
+            mkdir -p "$k/cache"
+            cp "$pa2_rows_cache"/pk2_*.bin "$pa2_rows_cache"/pk2_*.sha3 "$k/cache/"
+        done
+        for s in $prep; do
+            [ -d "$1/payment-suites/pa2-main-d2w" ] && [ -s "$pa2_rows_cache/prep_$s.bin" ] && cp "$pa2_rows_cache/prep_$s.bin" "$1/payment-suites/pa2-main-d2w/cache/"
+        done
+    fi
     if [ -n "$pa2_fork_cache" ] && [ "$no_cache" != 1 ]; then
         for k in "$1"/payment-suites/*-d2g "$1"/payment-suites/*-d2g8; do
             [ -d "$k" ] || continue
@@ -330,6 +352,7 @@ stage_network() {
     if [ -n "$network" ]; then
         [ -s "$network/genesis.json" ] || { echo "build.sh: $network has no genesis.json" >&2; exit 2; }
         cp "$network/genesis.json" "$1/"
+        if [ -f "$network/headers.start" ]; then cp "$network/headers.start" "$1/"; fi
     fi
     if [ -n "$test_network" ]; then
         [ -s "$test_network/genesis.json" ] || { echo "build.sh: $test_network has no genesis.json" >&2; exit 2; }
@@ -366,9 +389,9 @@ EOF
 
 # The archive $1 holds the key packages under the prefix $2.
 check_archive() {
-    python3 - "$1" "$2" "${pa2_test_keys:+test}" "${pa2_fork_keys:+fork}" "${pa2_batch_keys:+batch}" <<'EOF'
+    python3 - "$1" "$2" "${pa2_test_keys:+test}" "${pa2_fork_keys:+fork}" "${pa2_batch_keys:+batch}" "${pa2_rows_keys:+rows}" <<'EOF'
 import sys, tarfile, zipfile
-path, prefix, test, fork, batch = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
+path, prefix, test, fork, batch, rows = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6]
 names = zipfile.ZipFile(path).namelist() if path.endswith(".zip") else tarfile.open(path).getnames()
 packages = ["payment-suites/pa2-main", "stake-suites/sa2-main"]
 if test:
@@ -377,6 +400,8 @@ if fork:
     packages += ["payment-suites/pa2-main-d2g"]
 if batch:
     packages += ["payment-suites/pa2-main-d2g8"]
+if rows:
+    packages += ["payment-suites/pa2-main-d2w"]
 for k in packages:
     files = [n for n in names if n.startswith(f"{prefix}/{k}/") and n.endswith(".bin")]
     if f"{prefix}/{k}/manifest.txt" not in names or not files:
@@ -475,5 +500,5 @@ macos)
     archive_sums
     echo "$dist/$z.zip";;
 *)
-    echo "usage: $0 linux|windows|macos [--pa2-keys DIR] [--sa2-keys DIR] [--pa2-test-keys DIR] [--sa2-test-keys DIR] [--pa2-fork-keys DIR] [--pa2-fork-test-keys DIR] [--pa2-fork-cache DIR] [--pa2-batch-keys DIR] [--pa2-batch-test-keys DIR] [--pa2-cache DIR] [--sa2-cache DIR] [--network DIR] [--test-network DIR] [--target-dir DIR] [--pa2-cuda FILE | --no-gpu] [--prep SHAPES] [--no-cache]" >&2; exit 2;;
+    echo "usage: $0 linux|windows|macos [--pa2-keys DIR] [--sa2-keys DIR] [--pa2-test-keys DIR] [--sa2-test-keys DIR] [--pa2-fork-keys DIR] [--pa2-fork-test-keys DIR] [--pa2-fork-cache DIR] [--pa2-batch-keys DIR] [--pa2-batch-test-keys DIR] [--pa2-rows-keys DIR] [--pa2-rows-test-keys DIR] [--pa2-rows-cache DIR] [--pa2-cache DIR] [--sa2-cache DIR] [--network DIR] [--test-network DIR] [--target-dir DIR] [--pa2-cuda FILE | --no-gpu] [--prep SHAPES] [--no-cache]" >&2; exit 2;;
 esac

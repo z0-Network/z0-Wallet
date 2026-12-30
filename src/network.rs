@@ -45,6 +45,8 @@ pub const MAIN_PAYMENT_SUITE: (u16, &str) = (2, z0_wallet::node::MAIN_PAYMENT_KI
 pub const FORK_PAYMENT_SUITE: (u16, &str) = (3, "pa2-d2g-pqzk");
 /// The payment suite of the next fork: the same circuit with payments to several recipients.
 pub const BATCH_PAYMENT_SUITE: (u16, &str) = (4, "pa2-d2g-pqzk");
+/// The payment suite of the 2027 upgrade: the same shapes with smaller proofs.
+pub const ROWS_PAYMENT_SUITE: (u16, &str) = (5, "pa2-d2w-pqzk");
 pub const MAIN_STAKE_SUITE: (u16, &str) = (2, "sa2-pqzk");
 
 /// The About page's proof parameters.

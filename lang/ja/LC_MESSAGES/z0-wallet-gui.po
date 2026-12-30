@@ -64,6 +64,16 @@ msgstr "このエポックに有効なボンドなし"
 msgid "restore barrier: epoch {} is skipped"
 msgstr "復元バリア：エポック {} はスキップ"
 
+#: src/model.rs
+#, c-format
+msgid "Restore barrier: epoch {} is skipped."
+msgstr "復元バリア：エポック {} はスキップされます。"
+
+#: src/model.rs
+#, c-format
+msgid "Restore check on epoch {}: attested late in its window unless it is already on chain."
+msgstr "エポック {} の復元チェック：すでにチェーン上にない限り、ウィンドウの終盤に証明します。"
+
 #: src/format.rs:123
 msgid "Miner"
 msgstr "マイナー"
@@ -633,6 +643,11 @@ msgstr "ノード同期中"
 msgid "Node syncing {}%"
 msgstr "ノード同期中 {}%"
 
+#: src/platform/node.rs
+#, c-format
+msgid "Loading chain {}%"
+msgstr "チェーンを読み込み中 {}%"
+
 #: src/settings.rs:140
 #, c-format
 msgid "Could not read settings ({}). Using defaults."
@@ -817,6 +832,10 @@ msgstr "自動証明をオンにしました。{}。"
 #, c-format
 msgid "Auto attest is on. {}."
 msgstr "自動証明はオンです。{}。"
+
+#: src/worker.rs
+msgid "Auto attest is on. Don't run this wallet on two computers at the same time."
+msgstr "自動証明はオンです。このウォレットを2台のコンピューターで同時に実行しないでください。"
 
 #: src/worker.rs:669
 msgid "Preparing its note"
@@ -1064,6 +1083,10 @@ msgstr "承認待ち"
 #: ui/pages/balance.slint:177 ui/pages/balance.slint:190 ui/pages/stake.slint:412
 msgid "Maturing"
 msgstr "成熟中"
+
+#: ui/pages/balance.slint
+msgid "Staked"
+msgstr "ステーク済み"
 
 #: ui/pages/balance.slint:180
 #, c-format
@@ -2756,6 +2779,33 @@ msgstr "このウォレットが証明している間に、同じリカバリー
 msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr "ボンド {} はこのリカバリーフレーズから2回作成されました。両方で1票を共有し、引き出せるのは一方だけです。"
 
+#: src/model.rs
+#, c-format
+msgid "Checking payments, {} blocks left"
+msgstr "支払いを確認中、残り {} ブロック"
+
+#: src/worker.rs
+msgid "Still checking earlier payments. Try again when the sync is done"
+msgstr "以前の支払いを確認中です。同期が終わってからもう一度お試しください"
+
+#: src/worker.rs
+msgid "pa2-prover is missing from the wallet's folder. Restore it from your antivirus's quarantine or unpack the wallet again"
+msgstr "ウォレットのフォルダーに pa2-prover がありません。ウイルス対策ソフトの隔離から復元するか、ウォレットをもう一度展開してください"
+
+#: src/worker.rs
+msgid "the wallet stopped on an internal error. Close and open it again"
+msgstr "内部エラーでウォレットが停止しました。閉じてから開き直してください"
+
+#: src/platform/node.rs
+#, c-format
+msgid "Port {} is used by another program"
+msgstr "ポート {} は別のプログラムが使用中です"
+
+#: src/platform/node.rs
+#, c-format
+msgid "z0d is already running (process {})"
+msgstr "z0d はすでに実行中です (プロセス {})"
+
 #: ui/pages/balance.slint
 msgid "Open in the explorer"
 msgstr "エクスプローラーで開く"
@@ -2783,3 +2833,11 @@ msgstr "エクスプローラーを開けませんでした。"
 #: src/worker.rs
 msgid "The explorer address must start with https:// or http://"
 msgstr "エクスプローラーのアドレスは https:// または http:// で始める必要があります"
+
+#: src/worker.rs
+msgid "Another computer attests for this wallet. Turn auto attest on here only if it is off there."
+msgstr "別のコンピューターがこのウォレットの証明を行っています。そちらでオフになっている場合にのみ、ここで自動証明をオンにしてください。"
+
+#: src/model.rs
+msgid "Auto attest goes on when the wallet has synced."
+msgstr "ウォレットの同期が終わると自動証明を続けます。"

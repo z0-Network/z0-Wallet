@@ -64,6 +64,16 @@ msgstr "本周期无有效质押"
 msgid "restore barrier: epoch {} is skipped"
 msgstr "恢复屏障：跳过周期 {}"
 
+#: src/model.rs
+#, c-format
+msgid "Restore barrier: epoch {} is skipped."
+msgstr "恢复屏障：跳过周期 {}。"
+
+#: src/model.rs
+#, c-format
+msgid "Restore check on epoch {}: attested late in its window unless it is already on chain."
+msgstr "周期 {} 的恢复检查：除非已在链上，否则将在其窗口后段进行见证。"
+
 #: src/format.rs:123
 msgid "Miner"
 msgstr "矿工"
@@ -633,6 +643,11 @@ msgstr "节点同步中"
 msgid "Node syncing {}%"
 msgstr "节点同步中 {}%"
 
+#: src/platform/node.rs
+#, c-format
+msgid "Loading chain {}%"
+msgstr "正在加载链 {}%"
+
 #: src/settings.rs:140
 #, c-format
 msgid "Could not read settings ({}). Using defaults."
@@ -817,6 +832,10 @@ msgstr "自动见证已开启。{}。"
 #, c-format
 msgid "Auto attest is on. {}."
 msgstr "自动见证已开启。{}。"
+
+#: src/worker.rs
+msgid "Auto attest is on. Don't run this wallet on two computers at the same time."
+msgstr "自动见证已开启。请勿在两台电脑上同时运行此钱包。"
 
 #: src/worker.rs:669
 msgid "Preparing its note"
@@ -1064,6 +1083,10 @@ msgstr "确认中"
 #: ui/pages/balance.slint:177 ui/pages/balance.slint:190 ui/pages/stake.slint:412
 msgid "Maturing"
 msgstr "成熟中"
+
+#: ui/pages/balance.slint
+msgid "Staked"
+msgstr "已质押"
 
 #: ui/pages/balance.slint:180
 #, c-format
@@ -2756,6 +2779,33 @@ msgstr "在本钱包证明期间，使用同一恢复短语的另一个钱包占
 msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr "质押单 {} 由此恢复短语创建了两次。两者共享一票，且只有其中一个可以提取。"
 
+#: src/model.rs
+#, c-format
+msgid "Checking payments, {} blocks left"
+msgstr "正在检查付款，剩余 {} 个区块"
+
+#: src/worker.rs
+msgid "Still checking earlier payments. Try again when the sync is done"
+msgstr "仍在检查之前的付款。请在同步完成后重试"
+
+#: src/worker.rs
+msgid "pa2-prover is missing from the wallet's folder. Restore it from your antivirus's quarantine or unpack the wallet again"
+msgstr "钱包文件夹中缺少 pa2-prover。请从杀毒软件的隔离区恢复，或重新解压钱包"
+
+#: src/worker.rs
+msgid "the wallet stopped on an internal error. Close and open it again"
+msgstr "钱包因内部错误而停止。请关闭后重新打开"
+
+#: src/platform/node.rs
+#, c-format
+msgid "Port {} is used by another program"
+msgstr "端口 {} 正被其他程序占用"
+
+#: src/platform/node.rs
+#, c-format
+msgid "z0d is already running (process {})"
+msgstr "z0d 已在运行（进程 {}）"
+
 #: ui/pages/balance.slint
 msgid "Open in the explorer"
 msgstr "在浏览器中打开"
@@ -2783,3 +2833,11 @@ msgstr "无法打开区块浏览器。"
 #: src/worker.rs
 msgid "The explorer address must start with https:// or http://"
 msgstr "区块浏览器地址必须以 https:// 或 http:// 开头"
+
+#: src/worker.rs
+msgid "Another computer attests for this wallet. Turn auto attest on here only if it is off there."
+msgstr "另一台计算机正在为此钱包见证。仅当那里已关闭时，才在这里开启自动见证。"
+
+#: src/model.rs
+msgid "Auto attest goes on when the wallet has synced."
+msgstr "钱包同步完成后，自动见证会继续。"

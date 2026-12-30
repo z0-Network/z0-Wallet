@@ -80,9 +80,12 @@ pub struct WalletView {
     pub qr: Option<QrMatrix>,
     pub capability_hex: String,
     pub capability_bytes: usize,
+    /// The notes and the stakes together.
     pub total: String,
     pub spendable: String,
     pub immature: String,
+    /// In stakes, until they are withdrawn (empty: none).
+    pub staked: String,
     pub miner: String,
     pub development: String,
     pub staking: String,
@@ -130,6 +133,8 @@ pub struct WalletView {
 impl WalletView {
     pub fn new(wallet: &Wallet, path: &Path) -> Self {
         let b = wallet.balance();
+        let staked = stake::staked(wallet);
+        let total = b.total.saturating_add(staked);
         let synced = wallet.scan().cursor().is_some();
         let mut notes: Vec<_> = wallet.scan().notes.iter().collect();
         notes.sort_by(|a, b| b.height.cmp(&a.height).then(a.index.cmp(&b.index)));
@@ -247,9 +252,10 @@ impl WalletView {
             address,
             capability_hex: wallet.capability_hex().into(),
             capability_bytes: wallet.capability().len(),
-            total: format::amount(b.total),
+            total: format::amount(total),
             spendable: format::amount(b.spendable),
             immature: format::amount(b.immature),
+            staked: if staked == 0 { String::new() } else { format::amount(staked) },
             miner: format::amount(b.miner),
             development: format::amount(b.development),
             staking: format::amount(b.staking),
@@ -271,7 +277,7 @@ impl WalletView {
             largest_spendable,
             mergeable,
             spendable_atoms: b.spendable,
-            spendable_share: if b.total == 0 { 0 } else { (u128::from(b.spendable) * 1000 / u128::from(b.total)) as u16 },
+            spendable_share: if total == 0 { 0 } else { (u128::from(b.spendable) * 1000 / u128::from(total)) as u16 },
             addresses,
             maturity_span: {
                 let t = wallet.chain_timing();
@@ -329,13 +335,16 @@ impl DaemonStatus {
                     // `pending`: the node already holds this epoch's vote of the bond.
                     if m.ends_with(" vote: voted") || m.ends_with(" vote: pending") {
                         voted += 1;
-                    } else if m.ends_with(z0_wallet::stake_daemon::ATTESTED_ELSEWHERE) {
+                    } else if m.ends_with(z0_wallet::stake_daemon::ATTESTED_ELSEWHERE) || m.ends_with(z0_wallet::stake_daemon::ATTESTED_BEFORE_RESTORE) {
                         continue;
                     } else if m.contains("per-period keys") {
                         short_keys = true;
                     } else {
                         issues.push(m.replacen(" vote: ", " did not vote: ", 1));
                     }
+                }
+                if s.messages.iter().any(|m| m == z0_wallet::stake_daemon::AHEAD_OF_WALLET) {
+                    return Self { running: true, text: "Auto attest goes on when the wallet has synced.".into(), problem: false };
                 }
                 let mut parts = vec!["Auto attest on.".to_string()];
                 if !s.submitted.is_empty() {
@@ -354,8 +363,10 @@ impl DaemonStatus {
                 if short_keys {
                     parts.push("Voting with 3-hour keys until next week's key.".into());
                 }
-                if let Some(b) = barrier.filter(|b| *b >= s.epoch) {
-                    parts.push(format!("Epoch {b} is skipped after a restore."));
+                if s.skipped.iter().any(|(_, e)| *e == s.epoch) {
+                    parts.push(format!("Restore barrier: epoch {} is skipped.", s.epoch));
+                } else if let Some(b) = barrier.filter(|b| *b >= s.epoch) {
+                    parts.push(format!("Restore check on epoch {b}: attested late in its window unless it is already on chain."));
                 }
                 if !s.elsewhere.is_empty() {
                     let bonds = s.elsewhere.iter().map(|b| format!("#{b}")).collect::<Vec<_>>().join(", ");
@@ -443,6 +454,8 @@ pub struct StakeView {
     pub queued: usize,
     pub auto_attest: bool,
     pub daemon: DaemonStatus,
+    /// Auto attest turned itself on and the user has not closed the note yet.
+    pub notice: bool,
     /// The paired voter's address (empty: none).
     pub voter: String,
     /// Bond numbers this phrase used twice ([`reused_warning`]; empty: none).
@@ -584,6 +597,7 @@ impl StakeView {
             queued: wallet.staking().stake_queue.len(),
             auto_attest: wallet.staking().auto_attest && daemon.running,
             daemon: daemon.clone(),
+            notice: false,
             voter: String::new(),
             reused: String::new(),
         }
@@ -1214,6 +1228,8 @@ pub enum SyncStatus {
     Idle,
     Syncing,
     Synced { tip: u64, new_notes: usize, rewound: u64 },
+    /// At the tip, with `blocks` blocks still to search for this wallet's payments.
+    Checking { blocks: u64 },
     /// Synced without the keys: `blocks` blocks with payments wait for a sign-in.
     Unchecked { tip: u64, blocks: usize },
     /// Synced, but the search for incoming payments failed.
@@ -1237,6 +1253,7 @@ impl SyncStatus {
                 }
                 s
             }
+            Self::Checking { blocks } => format!("Checking payments, {} blocks left", format::count(*blocks)),
             Self::Unchecked { blocks, .. } => format!("{} blocks with payments not checked yet: sign in to see incoming payments", format::count(*blocks as u64)),
             Self::ReceiveFailed { tip, error } => format!("Up to date at height {}, incoming payments not checked: {error}", format::count(*tip)),
             Self::Failed(m) => format!("Sync failed: {m}"),
@@ -1390,6 +1407,7 @@ mod tests {
         assert_eq!(v.network, "z0-dev");
         assert_eq!(v.total, "0.00000000");
         assert_eq!(v.spendable, "0.00000000");
+        assert!(v.staked.is_empty());
         assert_eq!(v.tip, None);
         assert!(v.notes.is_empty());
         assert_eq!(v.fingerprint, w.fingerprint());
@@ -1631,6 +1649,47 @@ mod tests {
         assert_eq!(v.bonded, "2,000.00000000", "slashed and unbonding stakes are not counted as staked");
         assert_eq!(v.unbonding, "2,000.00000000");
         assert!(v.auto_attest);
+        // The Balance page counts what is starting, staked or unbonding. A creation that never
+        // was mined has its coins back in the notes, a forfeited bond has none.
+        let b = WalletView::new(&w, Path::new("w.json"));
+        assert_eq!((b.staked.as_str(), b.total.as_str(), b.spendable.as_str()), ("3,000.00000000", "3,000.00000000", "0.00000000"));
+        w.scan_mut().pending.push(z0_wallet::scan::PendingSpend {
+            id: "aa".repeat(32),
+            inputs: vec!["12".repeat(64)],
+            nullifiers: Vec::new(),
+            outputs: vec!["ab".repeat(64)],
+            amount: 1_000 * 100_000_000,
+            fee: 0,
+            change: 0,
+            to: "bond #2".into(),
+            reference_height: 1,
+            valid_until_height: 100,
+            created_unix: 0,
+            mined_height: None,
+            registration: false,
+        });
+        assert_eq!(WalletView::new(&w, Path::new("w.json")).staked, "4,000.00000000");
+        // A withdrawal leaves the stakes when its note is in the balance, not before.
+        w.staking_mut().bonds[3].exit = Some(z0_wallet::stake::StakeSubmission { id: String::new(), reference_height: 0, fee: 0, created_unix: 0, output: Some("ef".repeat(64)) });
+        w.staking_mut().bonds[3].exited_height = Some(20_000);
+        assert_eq!(WalletView::new(&w, Path::new("w.json")).staked, "4,000.00000000");
+        w.scan_mut().notes.push(z0_wallet::Note {
+            height: 20_000,
+            block_id: String::new(),
+            index: 0,
+            role: z0_wallet::NoteRole::Payment,
+            amount: 1_000 * 100_000_000 - 1_000,
+            commitment: "ef".repeat(64),
+            serial: String::new(),
+            blinding: String::new(),
+            opening: None,
+            spent_height: None,
+            key: None,
+        });
+        let b = WalletView::new(&w, Path::new("w.json"));
+        assert_eq!((b.staked.as_str(), b.total.as_str()), ("3,000.00000000", "3,999.99999000"));
+        w.staking_mut().bonds[3].exit = None;
+        w.staking_mut().bonds[3].exited_height = None;
         // Once the unbonding is over the stake can be withdrawn.
         let late = StakingInfo { height: 17 * 1440, epoch: 17, context: None, ..info };
         let v = StakeView::new(&w, Some(&late), &running);
@@ -1638,8 +1697,10 @@ mod tests {
         // Daemon status lines.
         let r: Result<StepReport, WalletError> = Ok(StepReport { height: 13_000, epoch: 9, submitted: vec![(0, 9, 123_456_789)], ..Default::default() });
         let d = DaemonStatus::from_step(&r, Some(9));
-        assert_eq!(d.text, "Auto attest on. Attested 1 bond in epoch 9. Epoch 9 is skipped after a restore.");
+        assert_eq!(d.text, "Auto attest on. Attested 1 bond in epoch 9. Restore check on epoch 9: attested late in its window unless it is already on chain.");
         assert!(!d.problem);
+        let skipped = DaemonStatus::from_step(&Ok(StepReport { epoch: 9, active_bonds: 1, skipped: vec![(0, 9)], ..Default::default() }), Some(9));
+        assert_eq!(skipped.text, "Auto attest on. Restore barrier: epoch 9 is skipped.");
         let votes = |msgs: &[&str]| StepReport {
             height: 11_846,
             epoch: 9,
@@ -1698,6 +1759,7 @@ mod tests {
     fn sync_labels() {
         assert_eq!(SyncStatus::Synced { tip: 1000, new_notes: 0, rewound: 0 }.label(), "Up to date at height 1,000");
         assert_eq!(SyncStatus::Synced { tip: 7, new_notes: 1, rewound: 2 }.label(), "Synced to height 7, 1 new note, 2 blocks rewound (reorg)");
+        assert_eq!(SyncStatus::Checking { blocks: 5_120 }.label(), "Checking payments, 5,120 blocks left");
         assert!(SyncStatus::Failed("x".into()).label().starts_with("Sync failed"));
         assert_eq!(
             SyncStatus::Unchecked { tip: 7, blocks: 1_204 }.label(),

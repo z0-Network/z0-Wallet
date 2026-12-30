@@ -144,6 +144,7 @@ fn show_stake(s: &WalletState, v: &StakeView) {
     s.set_auto_attest(v.auto_attest);
     s.set_daemon_text(i18n::t(v.daemon.text.as_str()).into());
     s.set_daemon_problem(v.daemon.problem);
+    s.set_attest_notice(v.notice);
     s.set_voter_address(v.voter.as_str().into());
     s.set_stake_reused(i18n::t(v.reused.as_str()).into());
 }
@@ -359,6 +360,7 @@ fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
     s.set_total(v.total.as_str().into());
     s.set_spendable(v.spendable.as_str().into());
     s.set_immature(v.immature.as_str().into());
+    s.set_staked(v.staked.as_str().into());
     s.set_miner(v.miner.as_str().into());
     s.set_development(v.development.as_str().into());
     s.set_staking(v.staking.as_str().into());
@@ -420,6 +422,24 @@ fn show_node_mode(s: &WalletState) {
     s.set_node_light(mode == NodeMode::Public || (mode == NodeMode::Builtin && !ready));
 }
 
+/// Save how the wallet reaches the chain. The page shows the choice at once: the worker may
+/// still be busy with the node it leaves.
+fn save_node(ui: &AppWindow, worker: &worker::Worker, node: NodeConfig) {
+    let theme = LOCAL.with(|l| {
+        let mut l = l.borrow_mut();
+        l.settings.node = node.clone();
+        l.local = Default::default();
+        l.settings.theme
+    });
+    let s = ui.global::<WalletState>();
+    s.set_node_url(node.url.as_str().into());
+    s.set_token_file(node.token_file.display().to_string().into());
+    s.set_public_urls(node.public_urls.join(", ").into());
+    show_node_mode(&s);
+    s.set_node_edit(false);
+    worker.send(Command::SaveSettings { node, theme });
+}
+
 fn refresh_age(ui: &AppWindow) {
     let age = LOCAL.with(|l| l.borrow().last_sync.map(|t| format::age(t.elapsed().as_secs())));
     ui.global::<WalletState>().set_last_sync(i18n::t(&age.unwrap_or_default()).into());
@@ -454,7 +474,7 @@ fn apply(ui: &AppWindow, ev: Event) {
         Event::Sync(st) => {
             s.set_sync_state(match st {
                 SyncStatus::Idle => SyncState::Idle,
-                SyncStatus::Syncing => SyncState::Syncing,
+                SyncStatus::Syncing | SyncStatus::Checking { .. } => SyncState::Syncing,
                 SyncStatus::Synced { .. } | SyncStatus::Unchecked { .. } => SyncState::Synced,
                 SyncStatus::Failed(_) | SyncStatus::ReceiveFailed { .. } => SyncState::Failed,
             });
@@ -638,6 +658,7 @@ fn main() -> Result<(), slint::PlatformError> {
 
     let settings_path = platform::settings_path();
     z0_wallet_gui::log::open(settings_path.with_file_name("wallet.log"));
+    z0_wallet_gui::log::log_panics();
     z0_wallet_gui::log::line(&format!("wallet {} started", env!("CARGO_PKG_VERSION")));
     let (settings, settings_warning) = Settings::load(&settings_path);
     let bundle = Bundle::find();
@@ -903,13 +924,11 @@ fn main() -> Result<(), slint::PlatformError> {
         let (weak, w) = (ui.as_weak(), worker.clone());
         s.on_save_settings(move |url, token| {
             let Some(ui) = weak.upgrade() else { return };
-            ui.global::<WalletState>().set_node_edit(false);
             match normalize_url(&url) {
                 Err(e) => toast(&ui, &e, true),
                 Ok(url) => {
-                    let theme = LOCAL.with(|l| l.borrow().settings.theme);
-                    let public_urls = LOCAL.with(|l| l.borrow().settings.node.public_urls.clone());
-                    w.send(Command::SaveSettings { node: NodeConfig { url, token_file: path(&token), public: false, public_urls, builtin: false, accept_peers: LOCAL.with(|l| l.borrow().settings.node.accept_peers) }, theme });
+                    let node = LOCAL.with(|l| l.borrow().settings.node.clone());
+                    save_node(&ui, &w, NodeConfig { url, token_file: path(&token), public: false, builtin: false, ..node });
                 }
             }
         });
@@ -918,16 +937,12 @@ fn main() -> Result<(), slint::PlatformError> {
         let (weak, w) = (ui.as_weak(), worker.clone());
         s.on_save_public(move |text| {
             let Some(ui) = weak.upgrade() else { return };
-            ui.global::<WalletState>().set_node_edit(false);
             match z0_wallet::light::parse_node_list(&text) {
                 Err(e) => toast(&ui, &e.to_string(), true),
                 Ok(urls) if urls.is_empty() => toast(&ui, "Add at least one public node.", true),
                 Ok(urls) => {
-                    let (node, theme) = LOCAL.with(|l| {
-                        let l = l.borrow();
-                        (l.settings.node.clone(), l.settings.theme)
-                    });
-                    w.send(Command::SaveSettings { node: NodeConfig { public: true, public_urls: urls, builtin: false, ..node }, theme });
+                    let node = LOCAL.with(|l| l.borrow().settings.node.clone());
+                    save_node(&ui, &w, NodeConfig { public: true, public_urls: urls, builtin: false, ..node });
                 }
             }
         });
@@ -935,14 +950,9 @@ fn main() -> Result<(), slint::PlatformError> {
     {
         let (weak, w) = (ui.as_weak(), worker.clone());
         s.on_save_builtin(move || {
-            if let Some(ui) = weak.upgrade() {
-                ui.global::<WalletState>().set_node_edit(false);
-            }
-            let (node, theme) = LOCAL.with(|l| {
-                let l = l.borrow();
-                (l.settings.node.clone(), l.settings.theme)
-            });
-            w.send(Command::SaveSettings { node: NodeConfig { builtin: true, public: false, ..node }, theme });
+            let Some(ui) = weak.upgrade() else { return };
+            let node = LOCAL.with(|l| l.borrow().settings.node.clone());
+            save_node(&ui, &w, NodeConfig { builtin: true, public: false, ..node });
         });
     }
     {
@@ -1107,7 +1117,27 @@ fn main() -> Result<(), slint::PlatformError> {
     }
     {
         let w = worker.clone();
-        s.on_set_auto_attest(move |on, pass| w.send(Command::SetAutoAttest { on, pass: (on && !pass.is_empty()).then(|| Secret::new(&pass)) }));
+        let weak = ui.as_weak();
+        s.on_set_auto_attest(move |on, pass| {
+            // Shown at once: during a stake there is no new Stake view until the wallet is back.
+            if let Some(ui) = weak.upgrade().filter(|_| !on) {
+                let s = ui.global::<WalletState>();
+                s.set_auto_attest(false);
+                s.set_attest_notice(false);
+                s.set_daemon_text(SharedString::new());
+            }
+            w.send(Command::SetAutoAttest { on, pass: (on && !pass.is_empty()).then(|| Secret::new(&pass)) });
+        });
+    }
+    {
+        let w = worker.clone();
+        let weak = ui.as_weak();
+        s.on_dismiss_attest_notice(move || {
+            if let Some(ui) = weak.upgrade() {
+                ui.global::<WalletState>().set_attest_notice(false);
+            }
+            w.send(Command::DismissAttestNotice);
+        });
     }
     {
         let w = worker.clone();
@@ -1221,8 +1251,8 @@ fn main() -> Result<(), slint::PlatformError> {
     }
 
     // Closing the window hides it while the tray icon can bring it back; Quit in the tray menu
-    // ends the app. Signed out or hidden, the node and auto attest keep running; Quit stops
-    // them, so it asks first while bonds attest.
+    // ends the app. Locked or hidden, the node and auto attest keep running; signing out stops
+    // the node unless bonds attest. Quit stops both, so it asks first while bonds attest.
     ui.global::<WalletState>().on_quit_now(|| {
         let _ = slint::quit_event_loop();
     });
@@ -1254,6 +1284,8 @@ fn main() -> Result<(), slint::PlatformError> {
     ui.show()?;
     let r = slint::run_event_loop_until_quit();
     let _ = ui.hide();
+    // Without a tray, as on macOS, this is ().
+    #[allow(dropping_copy_types)]
     drop(tray);
     drop(age_timer);
     // The UI callbacks hold the other handles: once the window is gone the worker can be

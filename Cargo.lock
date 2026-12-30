@@ -2095,6 +2095,8 @@ version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
 dependencies = [
+ "allocator-api2",
+ "equivalent",
  "foldhash 0.2.0",
 ]
 
@@ -3070,11 +3072,11 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "lru"
-version = "0.16.4"
+version = "0.18.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f66e8d5d03f609abc3a39e6f08e4164ebf1447a732906d39eb9b99b7919ef39"
+checksum = "5d2f2f9b4ba7e6b24d95e7e899329d35be83bcded72c8540cdd5368932d1d90a"
 dependencies = [
- "hashbrown 0.16.1",
+ "hashbrown 0.17.2",
 ]
 
 [[package]]
@@ -4427,9 +4429,9 @@ dependencies = [
 
 [[package]]
 name = "rqrr"
-version = "0.10.1"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ffbe87d9e8db95652c25ded2418150e00b08c2fde09e23ec15896d2c470c6631"
+checksum = "8d084c50c5cfa397a081850da329566c8667b0b6c4e81da16abff1fef27de93b"
 dependencies = [
  "g2p",
  "lru",
@@ -4537,12 +4539,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
-name = "ryu"
-version = "1.0.23"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
-
-[[package]]
 name = "salsa20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4640,15 +4636,15 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.145"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "402a6f66d8c709116cf22f558eab210f5a50187f702eb4d7e5ef38d9a7f1c79c"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",
- "ryu",
  "serde",
  "serde_core",
+ "zmij",
 ]
 
 [[package]]
@@ -5284,9 +5280,9 @@ dependencies = [
 
 [[package]]
 name = "tiny_http"
-version = "0.12.0"
+version = "0.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "389915df6413a2e74fb181895f933386023c71110878cd0825588928e64cdc82"
+checksum = "22826deb6e42ee87fd85d2a0a786edcfe5038beadc483f9ad4b5c51dba37e215"
 dependencies = [
  "ascii",
  "chunked_transfer",
@@ -5574,6 +5570,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "02d1a66277ed75f640d608235660df48c8e3c19f3b4edb6a263315626cc3c01d"
 dependencies = [
  "base64 0.22.1",
+ "flate2",
  "log",
  "once_cell",
  "rustls",
@@ -6653,8 +6650,8 @@ dependencies = [
 
 [[package]]
 name = "z0-address"
-version = "2.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v2.0.0#20fab195effe76dfc430fc8752f24ac05197c03a"
+version = "3.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v3.0.0#970f6fa016d9736d38e35631a689e30ac7ffae41"
 dependencies = [
  "blake2b_simd",
  "z0-relation",
@@ -6662,13 +6659,13 @@ dependencies = [
 
 [[package]]
 name = "z0-core"
-version = "2.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v2.0.0#20fab195effe76dfc430fc8752f24ac05197c03a"
+version = "3.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v3.0.0#970f6fa016d9736d38e35631a689e30ac7ffae41"
 
 [[package]]
 name = "z0-crypto"
-version = "2.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v2.0.0#20fab195effe76dfc430fc8752f24ac05197c03a"
+version = "3.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v3.0.0#970f6fa016d9736d38e35631a689e30ac7ffae41"
 dependencies = [
  "aes-gcm",
  "getrandom 0.4.3",
@@ -6681,9 +6678,10 @@ dependencies = [
 
 [[package]]
 name = "z0-ledger"
-version = "2.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v2.0.0#20fab195effe76dfc430fc8752f24ac05197c03a"
+version = "3.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v3.0.0#970f6fa016d9736d38e35631a689e30ac7ffae41"
 dependencies = [
+ "argon2",
  "getrandom 0.4.3",
  "ml-dsa",
  "sha3",
@@ -6696,8 +6694,8 @@ dependencies = [
 
 [[package]]
 name = "z0-mining"
-version = "2.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v2.0.0#20fab195effe76dfc430fc8752f24ac05197c03a"
+version = "3.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v3.0.0#970f6fa016d9736d38e35631a689e30ac7ffae41"
 dependencies = [
  "scrypt",
  "sha2",
@@ -6709,8 +6707,8 @@ dependencies = [
 
 [[package]]
 name = "z0-node"
-version = "2.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v2.0.0#20fab195effe76dfc430fc8752f24ac05197c03a"
+version = "3.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v3.0.0#970f6fa016d9736d38e35631a689e30ac7ffae41"
 dependencies = [
  "aes-gcm",
  "getrandom 0.4.3",
@@ -6722,6 +6720,7 @@ dependencies = [
  "serde_json",
  "sha3",
  "tiny_http",
+ "windows-sys 0.61.2",
  "x25519-dalek",
  "z0-address",
  "z0-crypto",
@@ -6735,8 +6734,8 @@ dependencies = [
 
 [[package]]
 name = "z0-qpow"
-version = "2.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v2.0.0#20fab195effe76dfc430fc8752f24ac05197c03a"
+version = "3.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v3.0.0#970f6fa016d9736d38e35631a689e30ac7ffae41"
 dependencies = [
  "primitive-types",
  "qp-poseidon-core",
@@ -6744,8 +6743,8 @@ dependencies = [
 
 [[package]]
 name = "z0-relation"
-version = "2.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v2.0.0#20fab195effe76dfc430fc8752f24ac05197c03a"
+version = "3.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v3.0.0#970f6fa016d9736d38e35631a689e30ac7ffae41"
 dependencies = [
  "getrandom 0.4.3",
  "sha3",
@@ -6756,8 +6755,8 @@ dependencies = [
 
 [[package]]
 name = "z0-stake"
-version = "2.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v2.0.0#20fab195effe76dfc430fc8752f24ac05197c03a"
+version = "3.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v3.0.0#970f6fa016d9736d38e35631a689e30ac7ffae41"
 dependencies = [
  "getrandom 0.4.3",
  "sha3",
@@ -6769,8 +6768,8 @@ dependencies = [
 
 [[package]]
 name = "z0-wallet"
-version = "2.0.0"
-source = "git+https://github.com/z0-Network/z0?tag=v2.0.0#20fab195effe76dfc430fc8752f24ac05197c03a"
+version = "3.0.0"
+source = "git+https://github.com/z0-Network/z0?tag=v3.0.0#970f6fa016d9736d38e35631a689e30ac7ffae41"
 dependencies = [
  "aes-gcm",
  "argon2",
@@ -6798,7 +6797,7 @@ dependencies = [
 
 [[package]]
 name = "z0-wallet-gui"
-version = "2.1.0"
+version = "3.0.0"
 dependencies = [
  "arboard",
  "hex",
@@ -6829,9 +6828,9 @@ dependencies = [
 
 [[package]]
 name = "zbus"
-version = "5.19.0"
+version = "5.19.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5db4be7c075cb421e4b7ee645541604239bd243ba7c357511f4ff3a74b555907"
+checksum = "2da099b19fd41254aef284ef9072100ec53f8f456bad64bd819155c333253b0b"
 dependencies = [
  "async-broadcast",
  "async-executor",
@@ -6888,9 +6887,9 @@ dependencies = [
 
 [[package]]
 name = "zbus_macros"
-version = "5.19.0"
+version = "5.19.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2990635d09ade6df1868f72f8cac69a876a90981e8bd3c40b1be413f8dc88f40"
+checksum = "6dc816465340e04d4ee24d162b2884cc783a034fa2ab235a7542a6cc6250abdb"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -7026,6 +7025,12 @@ name = "zlib-rs"
 version = "0.6.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "aa76918995d776d9dd34d371030be228d021137449771493d56e29f77e4148ac"
+
+[[package]]
+name = "zmij"
+version = "1.0.23"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
 
 [[package]]
 name = "zune-core"

@@ -64,6 +64,16 @@ msgstr "bu dönemde etkin bond yok"
 msgid "restore barrier: epoch {} is skipped"
 msgstr "geri yükleme sınırı: {} dönemi atlanır"
 
+#: src/model.rs
+#, c-format
+msgid "Restore barrier: epoch {} is skipped."
+msgstr "Geri yükleme sınırı: {} dönemi atlanır."
+
+#: src/model.rs
+#, c-format
+msgid "Restore check on epoch {}: attested late in its window unless it is already on chain."
+msgstr "{} dönemi için geri yükleme denetimi: zincirde değilse penceresinin sonlarında tasdik edilir."
+
 #: src/format.rs:123
 msgid "Miner"
 msgstr "Madenci"
@@ -633,6 +643,11 @@ msgstr "Düğüm senkronize oluyor"
 msgid "Node syncing {}%"
 msgstr "Düğüm %{} senkronize oluyor"
 
+#: src/platform/node.rs
+#, c-format
+msgid "Loading chain {}%"
+msgstr "Zincir yükleniyor %{}"
+
 #: src/settings.rs:140
 #, c-format
 msgid "Could not read settings ({}). Using defaults."
@@ -817,6 +832,10 @@ msgstr "Otomatik tasdik açıldı. {}."
 #, c-format
 msgid "Auto attest is on. {}."
 msgstr "Otomatik tasdik açık. {}."
+
+#: src/worker.rs
+msgid "Auto attest is on. Don't run this wallet on two computers at the same time."
+msgstr "Otomatik tasdik açık. Bu cüzdanı aynı anda iki bilgisayarda çalıştırmayın."
 
 #: src/worker.rs:669
 msgid "Preparing its note"
@@ -1064,6 +1083,10 @@ msgstr "Onaylanıyor"
 #: ui/pages/balance.slint:177 ui/pages/balance.slint:190 ui/pages/stake.slint:412
 msgid "Maturing"
 msgstr "Olgunlaşan"
+
+#: ui/pages/balance.slint
+msgid "Staked"
+msgstr "Stake edilen"
 
 #: ui/pages/balance.slint:180
 #, c-format
@@ -2758,6 +2781,33 @@ msgstr "Bu cüzdan kanıtlarken aynı kurtarma ifadesine sahip başka bir cüzda
 msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr "Bond {} bu kurtarma ifadesinden iki kez oluşturuldu. İkisi tek bir oyu paylaşır ve yalnızca biri çekilebilir."
 
+#: src/model.rs
+#, c-format
+msgid "Checking payments, {} blocks left"
+msgstr "Ödemeler denetleniyor, {} blok kaldı"
+
+#: src/worker.rs
+msgid "Still checking earlier payments. Try again when the sync is done"
+msgstr "Önceki ödemeler hâlâ denetleniyor. Eşitleme bitince yeniden deneyin"
+
+#: src/worker.rs
+msgid "pa2-prover is missing from the wallet's folder. Restore it from your antivirus's quarantine or unpack the wallet again"
+msgstr "cüzdan klasöründe pa2-prover yok. Antivirüs karantinasından geri yükleyin veya cüzdanı yeniden çıkarın"
+
+#: src/worker.rs
+msgid "the wallet stopped on an internal error. Close and open it again"
+msgstr "cüzdan bir iç hata nedeniyle durdu. Kapatıp yeniden açın"
+
+#: src/platform/node.rs
+#, c-format
+msgid "Port {} is used by another program"
+msgstr "{} numaralı bağlantı noktasını başka bir program kullanıyor"
+
+#: src/platform/node.rs
+#, c-format
+msgid "z0d is already running (process {})"
+msgstr "z0d zaten çalışıyor (işlem {})"
+
 #: ui/pages/balance.slint
 msgid "Open in the explorer"
 msgstr "Gezginde aç"
@@ -2785,3 +2835,11 @@ msgstr "Gezgin açılamadı."
 #: src/worker.rs
 msgid "The explorer address must start with https:// or http://"
 msgstr "Gezgin adresi https:// veya http:// ile başlamalıdır"
+
+#: src/worker.rs
+msgid "Another computer attests for this wallet. Turn auto attest on here only if it is off there."
+msgstr "Başka bir bilgisayar bu cüzdan için tasdik yapıyor. Otomatik tasdiki burada yalnızca orada kapalıysa açın."
+
+#: src/model.rs
+msgid "Auto attest goes on when the wallet has synced."
+msgstr "Otomatik tasdik, cüzdan eşitlendiğinde devam eder."

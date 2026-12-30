@@ -64,6 +64,16 @@ msgstr "немає активного бонду в цій епосі"
 msgid "restore barrier: epoch {} is skipped"
 msgstr "бар'єр відновлення: епоха {} пропускається"
 
+#: src/model.rs
+#, c-format
+msgid "Restore barrier: epoch {} is skipped."
+msgstr "Бар'єр відновлення: епоха {} пропускається."
+
+#: src/model.rs
+#, c-format
+msgid "Restore check on epoch {}: attested late in its window unless it is already on chain."
+msgstr "Перевірка відновлення для епохи {}: атестується наприкінці свого вікна, якщо її ще немає в ланцюзі."
+
 #: src/format.rs:123
 msgid "Miner"
 msgstr "Майнер"
@@ -633,6 +643,11 @@ msgstr "Вузол синхронізується"
 msgid "Node syncing {}%"
 msgstr "Вузол синхронізується {}%"
 
+#: src/platform/node.rs
+#, c-format
+msgid "Loading chain {}%"
+msgstr "Завантаження ланцюга {}%"
+
 #: src/settings.rs:140
 #, c-format
 msgid "Could not read settings ({}). Using defaults."
@@ -817,6 +832,10 @@ msgstr "Автоатестація ввімкнена. {}."
 #, c-format
 msgid "Auto attest is on. {}."
 msgstr "Автоатестація ввімкнена. {}."
+
+#: src/worker.rs
+msgid "Auto attest is on. Don't run this wallet on two computers at the same time."
+msgstr "Автоатестація ввімкнена. Не запускайте цей гаманець на двох комп'ютерах одночасно."
 
 #: src/worker.rs:669
 msgid "Preparing its note"
@@ -1064,6 +1083,10 @@ msgstr "Підтверджується"
 #: ui/pages/balance.slint:177 ui/pages/balance.slint:190 ui/pages/stake.slint:412
 msgid "Maturing"
 msgstr "Дозріває"
+
+#: ui/pages/balance.slint
+msgid "Staked"
+msgstr "У стейку"
 
 #: ui/pages/balance.slint:180
 #, c-format
@@ -2760,6 +2783,33 @@ msgstr "Інший гаманець із цією фразою відновле�
 msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr "Бонд {} створено двічі з цією фразою відновлення. Обидва ділять один голос, і вивести можна лише один із них."
 
+#: src/model.rs
+#, c-format
+msgid "Checking payments, {} blocks left"
+msgstr "Перевірка платежів, залишилося блоків: {}"
+
+#: src/worker.rs
+msgid "Still checking earlier payments. Try again when the sync is done"
+msgstr "Ще перевіряються попередні платежі. Повторіть, коли синхронізація завершиться"
+
+#: src/worker.rs
+msgid "pa2-prover is missing from the wallet's folder. Restore it from your antivirus's quarantine or unpack the wallet again"
+msgstr "у папці гаманця немає pa2-prover. Відновіть його з карантину антивіруса або розпакуйте гаманець знову"
+
+#: src/worker.rs
+msgid "the wallet stopped on an internal error. Close and open it again"
+msgstr "гаманець зупинився через внутрішню помилку. Закрийте його й відкрийте знову"
+
+#: src/platform/node.rs
+#, c-format
+msgid "Port {} is used by another program"
+msgstr "Порт {} зайнятий іншою програмою"
+
+#: src/platform/node.rs
+#, c-format
+msgid "z0d is already running (process {})"
+msgstr "z0d уже запущено (процес {})"
+
 #: ui/pages/balance.slint
 msgid "Open in the explorer"
 msgstr "Відкрити в оглядачі"
@@ -2787,3 +2837,11 @@ msgstr "Не вдалося відкрити оглядач."
 #: src/worker.rs
 msgid "The explorer address must start with https:// or http://"
 msgstr "Адреса оглядача має починатися з https:// або http://"
+
+#: src/worker.rs
+msgid "Another computer attests for this wallet. Turn auto attest on here only if it is off there."
+msgstr "Інший комп'ютер атестує для цього гаманця. Вмикайте автоатестацію тут, лише якщо там вона вимкнена."
+
+#: src/model.rs
+msgid "Auto attest goes on when the wallet has synced."
+msgstr "Автоатестація продовжиться, коли гаманець синхронізується."

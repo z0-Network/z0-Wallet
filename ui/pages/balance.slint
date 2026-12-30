@@ -154,7 +154,7 @@ component Hero inherits Rectangle {
                 }
             }
         }
-        // Spendable vs maturing.
+        // The spendable share.
         Rectangle {
             height: 8px;
             border-radius: Theme.radius-small;
@@ -175,6 +175,7 @@ component Hero inherits Rectangle {
             Legend { dot: #ffffff; label: @tr("Spendable"); value: WalletState.spendable; }
             if WalletState.confirming-text != "" : Legend { dot: #ffffffaa; label: @tr("Confirming"); value: WalletState.confirming; }
             Legend { dot: #ffffff66; label: @tr("Maturing"); value: WalletState.immature; }
+            if WalletState.staked != "" : Legend { dot: #ffffff88; label: @tr("Staked"); value: WalletState.staked; }
             if WalletState.queued-count > 0 : Legend { dot: #ffffff40; label: @tr("Queued"); value: WalletState.queued-out; }
             Rectangle { horizontal-stretch: 1; }
             if WalletState.network-notice-title != "" : Text {
@@ -189,6 +190,7 @@ component Hero inherits Rectangle {
             Legend { dot: #ffffff; label: @tr("Spendable"); value: WalletState.spendable; }
             if WalletState.confirming-text != "" : Legend { dot: #ffffffaa; label: @tr("Confirming"); value: WalletState.confirming; }
             Legend { dot: #ffffff66; label: @tr("Maturing"); value: WalletState.immature; }
+            if WalletState.staked != "" : Legend { dot: #ffffff88; label: @tr("Staked"); value: WalletState.staked; }
             if WalletState.queued-count > 0 : Legend { dot: #ffffff40; label: @tr("Queued"); value: WalletState.queued-out; }
         }
         if root.narrow : HorizontalLayout {

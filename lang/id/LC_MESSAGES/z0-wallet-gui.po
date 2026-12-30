@@ -64,6 +64,16 @@ msgstr "tidak ada bond aktif di epoch ini"
 msgid "restore barrier: epoch {} is skipped"
 msgstr "batas pemulihan: epoch {} dilewati"
 
+#: src/model.rs
+#, c-format
+msgid "Restore barrier: epoch {} is skipped."
+msgstr "Batas pemulihan: epoch {} dilewati."
+
+#: src/model.rs
+#, c-format
+msgid "Restore check on epoch {}: attested late in its window unless it is already on chain."
+msgstr "Pemeriksaan pemulihan pada epoch {}: diatestasi di akhir jendelanya kecuali sudah ada di rantai."
+
 #: src/format.rs:123
 msgid "Miner"
 msgstr "Penambang"
@@ -633,6 +643,11 @@ msgstr "Node menyinkronkan"
 msgid "Node syncing {}%"
 msgstr "Node menyinkronkan {}%"
 
+#: src/platform/node.rs
+#, c-format
+msgid "Loading chain {}%"
+msgstr "Memuat rantai {}%"
+
 #: src/settings.rs:140
 #, c-format
 msgid "Could not read settings ({}). Using defaults."
@@ -817,6 +832,10 @@ msgstr "Atestasi otomatis aktif. {}."
 #, c-format
 msgid "Auto attest is on. {}."
 msgstr "Atestasi otomatis aktif. {}."
+
+#: src/worker.rs
+msgid "Auto attest is on. Don't run this wallet on two computers at the same time."
+msgstr "Atestasi otomatis aktif. Jangan jalankan dompet ini di dua komputer sekaligus."
 
 #: src/worker.rs:669
 msgid "Preparing its note"
@@ -1064,6 +1083,10 @@ msgstr "Mengonfirmasi"
 #: ui/pages/balance.slint:177 ui/pages/balance.slint:190 ui/pages/stake.slint:412
 msgid "Maturing"
 msgstr "Mematangkan"
+
+#: ui/pages/balance.slint
+msgid "Staked"
+msgstr "Di-stake"
 
 #: ui/pages/balance.slint:180
 #, c-format
@@ -2756,6 +2779,33 @@ msgstr "Dompet lain dengan frasa pemulihan ini mengambil bond #{} saat dompet in
 msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr "Bond {} dibuat dua kali dari frasa pemulihan ini. Keduanya berbagi satu suara, dan hanya satu yang dapat ditarik."
 
+#: src/model.rs
+#, c-format
+msgid "Checking payments, {} blocks left"
+msgstr "Memeriksa pembayaran, {} blok tersisa"
+
+#: src/worker.rs
+msgid "Still checking earlier payments. Try again when the sync is done"
+msgstr "Pembayaran sebelumnya masih diperiksa. Coba lagi setelah sinkronisasi selesai"
+
+#: src/worker.rs
+msgid "pa2-prover is missing from the wallet's folder. Restore it from your antivirus's quarantine or unpack the wallet again"
+msgstr "pa2-prover tidak ada di folder dompet. Pulihkan dari karantina antivirus atau ekstrak dompet lagi"
+
+#: src/worker.rs
+msgid "the wallet stopped on an internal error. Close and open it again"
+msgstr "dompet berhenti karena kesalahan internal. Tutup dan buka lagi"
+
+#: src/platform/node.rs
+#, c-format
+msgid "Port {} is used by another program"
+msgstr "Port {} digunakan oleh program lain"
+
+#: src/platform/node.rs
+#, c-format
+msgid "z0d is already running (process {})"
+msgstr "z0d sudah berjalan (proses {})"
+
 #: ui/pages/balance.slint
 msgid "Open in the explorer"
 msgstr "Buka di explorer"
@@ -2783,3 +2833,11 @@ msgstr "Explorer tidak dapat dibuka."
 #: src/worker.rs
 msgid "The explorer address must start with https:// or http://"
 msgstr "Alamat explorer harus diawali https:// atau http://"
+
+#: src/worker.rs
+msgid "Another computer attests for this wallet. Turn auto attest on here only if it is off there."
+msgstr "Komputer lain mengatestasi untuk dompet ini. Aktifkan atestasi otomatis di sini hanya jika di sana sudah nonaktif."
+
+#: src/model.rs
+msgid "Auto attest goes on when the wallet has synced."
+msgstr "Atestasi otomatis berlanjut setelah dompet tersinkron."

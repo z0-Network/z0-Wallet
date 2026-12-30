@@ -45,8 +45,7 @@ pub struct NodeConfig {
     pub url: String,
     /// z0d's `<data_dir>/rpc-token`.
     pub token_file: PathBuf,
-    /// Light wallet: reach the chain through `public_urls` instead of the own node. Sending and
-    /// receiving work; staking needs an own node.
+    /// Light wallet: reach the chain through `public_urls` instead of the own node.
     #[serde(default)]
     pub public: bool,
     /// Public light-wallet nodes (`z0d --public-rpc`), tried in order.
@@ -114,6 +113,13 @@ pub struct Settings {
     /// settings without that choice; cleared once the user closes it.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub peers_notice: bool,
+    /// The note that auto attest turned itself on; cleared once the user closes it.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub attest_notice: bool,
+    /// The wallet whose auto attest was turned off while a stake or a merge had it open, until
+    /// the choice is in its file.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub attest_off: Option<PathBuf>,
     /// The block explorer that payment ids open in.
     pub explorer: String,
 }
@@ -139,6 +145,8 @@ impl Default for Settings {
             auto_lock_minutes: crate::AUTO_LOCK_MINUTES,
             tidy: crate::tidy::TidySettings::default(),
             peers_notice: false,
+            attest_notice: false,
+            attest_off: None,
             explorer: crate::EXPLORER_URL.into(),
         }
     }

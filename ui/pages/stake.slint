@@ -64,7 +64,7 @@ component BondLine inherits Rectangle {
 }
 
 export component StakePage inherits Rectangle {
-    property <bool> narrow: root.width < 860px;
+    property <bool> narrow: root.width < 1040px;
     property <string> amount;
     property <RecipientCheck> plan: WalletState.check-stake(root.amount);
     property <bool> can-edit: WalletState.stake-enabled && !WalletState.stake-running;
@@ -294,6 +294,14 @@ export component StakePage inherits Rectangle {
                             root.attest-pass = "";
                             root.enabling = false;
                         }
+                    }
+                }
+                if WalletState.attest-notice : Banner {
+                    kind: 0;
+                    text: @tr("Auto attest is on. Don't run this wallet on two computers at the same time.");
+                    VerticalLayout {
+                        alignment: center;
+                        ZButton { text: @tr("OK"); small: true; clicked => { WalletState.dismiss-attest-notice(); } }
                     }
                 }
                 if WalletState.daemon-text != "" : Caption {

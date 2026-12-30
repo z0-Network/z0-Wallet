@@ -10,7 +10,7 @@
 # on the manifest's parameters, not on the fixture. Programs default to those the manifest lists.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-sib=$(cd "$here/../../.." && pwd)
+root=$(cd "$here/../.." && pwd)
 prover=$(realpath "${1:?sa2-prover}")
 keys=$(cd "${2:?key package}" && pwd)
 out=$(mkdir -p "${3:?out dir}" && cd "$3" && pwd)
@@ -19,7 +19,7 @@ manifest=$(python3 -c 'import hashlib,sys; print(hashlib.sha3_512(open(sys.argv[
 binding=$(awk '$1 == "binding" {print $2}' "$keys/manifest.txt")
 programs=("$@")
 [ ${#programs[@]} -gt 0 ] || mapfile -t programs < <(awk '$NF ~ /^vk_[a-z0-9]+\.bin$/ {print $1}' "$keys/manifest.txt")
-fixtures="$sib/stake-air/bench/fixtures/note3"
+fixtures="$root/circuits/stake-air/bench/fixtures/note3"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 for p in "${programs[@]}"; do

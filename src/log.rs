@@ -22,6 +22,16 @@ pub fn open(path: PathBuf) {
     *PATH.lock().unwrap_or_else(|e| e.into_inner()) = Some(path);
 }
 
+/// Log where a thread panicked (not the message: it could hold wallet data).
+pub fn log_panics() {
+    let before = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        let at = info.location().map_or_else(String::new, |l| format!(" at {}:{}", l.file(), l.line()));
+        line(&format!("panic in {}{at}", std::thread::current().name().unwrap_or("a thread")));
+        before(info);
+    }));
+}
+
 /// Append one line, stamped with the UTC time. Without [`open`] nothing is written.
 pub fn line(text: &str) {
     let guard = PATH.lock().unwrap_or_else(|e| e.into_inner());

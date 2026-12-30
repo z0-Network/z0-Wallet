@@ -64,6 +64,16 @@ msgstr "brak aktywnego bondu w tej epoce"
 msgid "restore barrier: epoch {} is skipped"
 msgstr "bariera przywracania: epoka {} jest pomijana"
 
+#: src/model.rs
+#, c-format
+msgid "Restore barrier: epoch {} is skipped."
+msgstr "Bariera przywracania: epoka {} jest pomijana."
+
+#: src/model.rs
+#, c-format
+msgid "Restore check on epoch {}: attested late in its window unless it is already on chain."
+msgstr "Kontrola przywracania dla epoki {}: poświadczana późno w swoim oknie, chyba że jest już w łańcuchu."
+
 #: src/format.rs:123
 msgid "Miner"
 msgstr "Koparka"
@@ -633,6 +643,11 @@ msgstr "Węzeł synchronizuje"
 msgid "Node syncing {}%"
 msgstr "Węzeł synchronizuje {}%"
 
+#: src/platform/node.rs
+#, c-format
+msgid "Loading chain {}%"
+msgstr "Wczytywanie łańcucha {}%"
+
 #: src/settings.rs:140
 #, c-format
 msgid "Could not read settings ({}). Using defaults."
@@ -817,6 +832,10 @@ msgstr "Auto-atestacja włączona. {}."
 #, c-format
 msgid "Auto attest is on. {}."
 msgstr "Auto-atestacja jest włączona. {}."
+
+#: src/worker.rs
+msgid "Auto attest is on. Don't run this wallet on two computers at the same time."
+msgstr "Auto-atestacja jest włączona. Nie uruchamiaj tego portfela na dwóch komputerach jednocześnie."
 
 #: src/worker.rs:669
 msgid "Preparing its note"
@@ -1064,6 +1083,10 @@ msgstr "Potwierdzanie"
 #: ui/pages/balance.slint:177 ui/pages/balance.slint:190 ui/pages/stake.slint:412
 msgid "Maturing"
 msgstr "Dojrzewające"
+
+#: ui/pages/balance.slint
+msgid "Staked"
+msgstr "W stake"
 
 #: ui/pages/balance.slint:180
 #, c-format
@@ -2760,6 +2783,33 @@ msgstr "Inny portfel z tą frazą odzyskiwania zajął bond #{}, gdy ten tworzy�
 msgid "Bond {} was made twice from this recovery phrase. Both share one vote, and only one of them can be withdrawn."
 msgstr "Bond {} został utworzony dwa razy z tej frazy odzyskiwania. Oba dzielą jeden głos i tylko jeden z nich można wypłacić."
 
+#: src/model.rs
+#, c-format
+msgid "Checking payments, {} blocks left"
+msgstr "Sprawdzanie płatności, pozostało bloków: {}"
+
+#: src/worker.rs
+msgid "Still checking earlier payments. Try again when the sync is done"
+msgstr "Trwa sprawdzanie wcześniejszych płatności. Spróbuj ponownie po zakończeniu synchronizacji"
+
+#: src/worker.rs
+msgid "pa2-prover is missing from the wallet's folder. Restore it from your antivirus's quarantine or unpack the wallet again"
+msgstr "w folderze portfela brakuje pa2-prover. Przywróć go z kwarantanny antywirusa albo rozpakuj portfel ponownie"
+
+#: src/worker.rs
+msgid "the wallet stopped on an internal error. Close and open it again"
+msgstr "portfel zatrzymał się z powodu błędu wewnętrznego. Zamknij go i otwórz ponownie"
+
+#: src/platform/node.rs
+#, c-format
+msgid "Port {} is used by another program"
+msgstr "Port {} jest używany przez inny program"
+
+#: src/platform/node.rs
+#, c-format
+msgid "z0d is already running (process {})"
+msgstr "z0d już działa (proces {})"
+
 #: ui/pages/balance.slint
 msgid "Open in the explorer"
 msgstr "Otwórz w eksploratorze"
@@ -2787,3 +2837,11 @@ msgstr "Nie udało się otworzyć eksploratora."
 #: src/worker.rs
 msgid "The explorer address must start with https:// or http://"
 msgstr "Adres eksploratora musi zaczynać się od https:// lub http://"
+
+#: src/worker.rs
+msgid "Another computer attests for this wallet. Turn auto attest on here only if it is off there."
+msgstr "Inny komputer atestuje dla tego portfela. Włącz tu auto-atestację tylko wtedy, gdy tam jest wyłączona."
+
+#: src/model.rs
+msgid "Auto attest goes on when the wallet has synced."
+msgstr "Auto-atestacja będzie kontynuowana po zsynchronizowaniu portfela."

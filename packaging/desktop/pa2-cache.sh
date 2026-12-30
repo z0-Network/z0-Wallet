@@ -13,7 +13,7 @@
 # those the manifest lists. About 14 GB of memory for the largest shape.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-sib=$(cd "$here/../../.." && pwd)
+root=$(cd "$here/../.." && pwd)
 prover=$(realpath "${1:?pa2-prover}")
 keys=$(cd "${2:?key package}" && pwd)
 out=$(mkdir -p "${3:?out dir}" && cd "$3" && pwd)
@@ -25,8 +25,8 @@ note=$(awk '$1 == "note" {print $2}' "$keys/manifest.txt")
 [ "${maturity:-0}" -ge 10080 ] || maturity=10080
 shapes=("$@")
 [ ${#shapes[@]} -gt 0 ] || mapfile -t shapes < <(awk '$NF ~ /^vk_[0-9]+x2\.bin$/ {print $1 "x" $2}' "$keys/manifest.txt")
-(cd "$sib/payment-air/pqzk" && cargo build --release --locked --offline --example make_input)
-make_input="${CARGO_TARGET_DIR:-$sib/payment-air/pqzk/target}/release/examples/make_input"
+(cd "$root/circuits/payment-air/pqzk" && cargo build --release --locked --offline --example make_input)
+make_input="${CARGO_TARGET_DIR:-$root/circuits/payment-air/pqzk/target}/release/examples/make_input"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 for s in "${shapes[@]}"; do
