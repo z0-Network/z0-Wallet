@@ -54,7 +54,7 @@ rfd = { version = "=0.17.2", default-features = false, features = ["xdg-portal"]
 tray-icon = { version = "=0.28.0", default-features = false, features = ["ksni"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-zbus = { version = "=5.19.1", default-features = false, features = ["blocking-api", "async-io"] }
+zbus = { version = "=5.19.2", default-features = false, features = ["blocking-api", "async-io"] }
 
 # Windows: the recovery words go on the clipboard excluded from clipboard history, cloud sync
 # and monitors (the same arboard Slint's winit backend uses there).
