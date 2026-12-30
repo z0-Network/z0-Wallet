@@ -55,6 +55,15 @@ export component PhraseDialog inherits Rectangle {
     property <string> b;
     property <string> c;
     visible: WalletState.phrase-words.length > 0;
+    // Signing out empties the words from outside; the quiz answers go with them.
+    changed visible => {
+        if (!self.visible) {
+            root.wrong = false;
+            root.a = "";
+            root.b = "";
+            root.c = "";
+        }
+    }
     background: Theme.scrim;
     TouchArea { }
 

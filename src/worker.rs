@@ -554,7 +554,7 @@ fn registration_view(wallet: &Wallet, rpc: &mut dyn z0_wallet::NodeRpc, short: &
     let Some(burn) = z0_wallet::registry_burn(wallet, &info)? else {
         return Ok(RegistrationView::default());
     };
-    let entry = rpc.call("resolveaddress", serde_json::json!({ "address": short }))?;
+    let entry = z0_wallet::send::own_registry_entry(wallet, rpc)?;
     let flag = |k: &str| entry.get(k).and_then(serde_json::Value::as_bool);
     let found = flag("found").ok_or_else(|| WalletError::Format("node: resolveaddress answer".into()))?;
     if found && entry.get("capability").and_then(serde_json::Value::as_str) != Some(wallet.capability_hex()) {

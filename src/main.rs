@@ -284,6 +284,12 @@ fn show_registration(s: &WalletState, v: &model::RegistrationView) {
     }
 }
 
+/// Forget the recovery phrase in the UI model, which closes its sheet.
+fn close_phrase(ui: &AppWindow) {
+    ui.global::<WalletState>().set_phrase_words(ModelRc::default());
+    ui.set_phrase_step(0);
+}
+
 fn show_wallet(ui: &AppWindow, v: Option<WalletView>) {
     let s = ui.global::<WalletState>();
     let Some(v) = v else {
@@ -449,7 +455,12 @@ fn refresh_age(ui: &AppWindow) {
 fn apply(ui: &AppWindow, ev: Event) {
     let s = ui.global::<WalletState>();
     match ev {
-        Event::Wallet(v) => show_wallet(ui, v),
+        Event::Wallet(v) => {
+            if v.is_none() {
+                close_phrase(ui);
+            }
+            show_wallet(ui, v);
+        }
         Event::Contacts { shown, all } => {
             s.set_contacts(contact_model(&shown));
             s.set_contact_labels(strings(all.iter().map(|c| format!("{}    {}", c.label, c.fingerprint))));
@@ -849,8 +860,7 @@ fn main() -> Result<(), slint::PlatformError> {
         let weak = ui.as_weak();
         s.on_phrase_done(move || {
             let Some(ui) = weak.upgrade() else { return };
-            // Forget the words in the UI model.
-            ui.global::<WalletState>().set_phrase_words(ModelRc::default());
+            close_phrase(&ui);
         });
     }
     {
