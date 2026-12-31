@@ -639,7 +639,7 @@ msgstr ""
 
 #: src/platform/node.rs:458
 #, c-format
-msgid "Node syncing {}%"
+msgid "Node syncing {}%, {} blocks left"
 msgstr ""
 
 #: src/platform/node.rs
@@ -2840,4 +2840,17 @@ msgstr ""
 
 #: src/model.rs
 msgid "Auto attest goes on when the wallet has synced."
+msgstr ""
+
+#: src/main.rs
+msgid "Node offline"
+msgstr ""
+
+#: src/main.rs
+msgid "No new blocks"
+msgstr ""
+
+#: src/platform/node.rs
+#, c-format
+msgid "No new blocks for {} min, reconnecting"
 msgstr ""

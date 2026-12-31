@@ -640,8 +640,8 @@ msgstr "Nœud en synchronisation"
 
 #: src/platform/node.rs:458
 #, c-format
-msgid "Node syncing {}%"
-msgstr "Nœud en synchronisation {}%"
+msgid "Node syncing {}%, {} blocks left"
+msgstr "Nœud en synchronisation {}%, {} blocs restants"
 
 #: src/platform/node.rs
 #, c-format
@@ -2843,3 +2843,16 @@ msgstr "Un autre ordinateur atteste pour ce portefeuille. N'activez l'attestatio
 #: src/model.rs
 msgid "Auto attest goes on when the wallet has synced."
 msgstr "L'attestation auto reprend une fois le portefeuille synchronisé."
+
+#: src/main.rs
+msgid "Node offline"
+msgstr "Nœud hors ligne"
+
+#: src/main.rs
+msgid "No new blocks"
+msgstr "Aucun nouveau bloc"
+
+#: src/platform/node.rs
+#, c-format
+msgid "No new blocks for {} min, reconnecting"
+msgstr "Aucun nouveau bloc depuis {} min, reconnexion"

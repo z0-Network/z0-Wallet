@@ -640,8 +640,8 @@ msgstr "Node menyinkronkan"
 
 #: src/platform/node.rs:458
 #, c-format
-msgid "Node syncing {}%"
-msgstr "Node menyinkronkan {}%"
+msgid "Node syncing {}%, {} blocks left"
+msgstr "Node menyinkronkan {}%, sisa {} blok"
 
 #: src/platform/node.rs
 #, c-format
@@ -2841,3 +2841,16 @@ msgstr "Komputer lain mengatestasi untuk dompet ini. Aktifkan atestasi otomatis 
 #: src/model.rs
 msgid "Auto attest goes on when the wallet has synced."
 msgstr "Atestasi otomatis berlanjut setelah dompet tersinkron."
+
+#: src/main.rs
+msgid "Node offline"
+msgstr "Node offline"
+
+#: src/main.rs
+msgid "No new blocks"
+msgstr "Tidak ada blok baru"
+
+#: src/platform/node.rs
+#, c-format
+msgid "No new blocks for {} min, reconnecting"
+msgstr "Tidak ada blok baru selama {} mnt, menghubungkan ulang"

@@ -640,8 +640,8 @@ msgstr "Knoten synchronisiert"
 
 #: src/platform/node.rs:458
 #, c-format
-msgid "Node syncing {}%"
-msgstr "Knoten synchronisiert {}%"
+msgid "Node syncing {}%, {} blocks left"
+msgstr "Knoten synchronisiert {}%, noch {} Blöcke"
 
 #: src/platform/node.rs
 #, c-format
@@ -2843,3 +2843,16 @@ msgstr "Ein anderer Computer attestiert für diese Wallet. Schalten Sie Auto-Att
 #: src/model.rs
 msgid "Auto attest goes on when the wallet has synced."
 msgstr "Auto-Attest läuft weiter, sobald die Wallet synchronisiert ist."
+
+#: src/main.rs
+msgid "Node offline"
+msgstr "Knoten offline"
+
+#: src/main.rs
+msgid "No new blocks"
+msgstr "Keine neuen Blöcke"
+
+#: src/platform/node.rs
+#, c-format
+msgid "No new blocks for {} min, reconnecting"
+msgstr "Seit {} Min. keine neuen Blöcke, verbinde neu"

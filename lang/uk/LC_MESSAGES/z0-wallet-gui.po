@@ -640,8 +640,8 @@ msgstr "Вузол синхронізується"
 
 #: src/platform/node.rs:458
 #, c-format
-msgid "Node syncing {}%"
-msgstr "Вузол синхронізується {}%"
+msgid "Node syncing {}%, {} blocks left"
+msgstr "Вузол синхронізується {}%, залишилось блоків: {}"
 
 #: src/platform/node.rs
 #, c-format
@@ -2845,3 +2845,16 @@ msgstr "Інший комп'ютер атестує для цього гаман
 #: src/model.rs
 msgid "Auto attest goes on when the wallet has synced."
 msgstr "Автоатестація продовжиться, коли гаманець синхронізується."
+
+#: src/main.rs
+msgid "Node offline"
+msgstr "Вузол не в мережі"
+
+#: src/main.rs
+msgid "No new blocks"
+msgstr "Немає нових блоків"
+
+#: src/platform/node.rs
+#, c-format
+msgid "No new blocks for {} min, reconnecting"
+msgstr "Немає нових блоків {} хв, перепідключення"

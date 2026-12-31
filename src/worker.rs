@@ -476,6 +476,8 @@ pub struct Core {
     registry_seen: Option<usize>,
     /// Bond indices of the open wallet's phrase with two bonds in the registry.
     reused: Vec<u32>,
+    /// The last error of the search for bonds, logged once.
+    registry_error: Option<String>,
     /// The last error of the search for payments, logged once.
     receive_error: Option<String>,
     /// The queued payments wait for the passphrase again (old when the wallet was signed in).
@@ -702,6 +704,7 @@ impl Core {
             bonds_searched: false,
             registry_seen: None,
             reused: Vec::new(),
+            registry_error: None,
             receive_error: None,
             queue_held: false,
             unix_clock: unix_now,
@@ -952,7 +955,13 @@ impl Core {
         if let Some(size) = stake::registry_size(rpc).ok().filter(|s| Some(*s) != self.registry_seen) {
             if let Some(keys) = self.held.as_ref().map(|h| h.keys.clone()) {
                 let from = self.registry_seen.filter(|s| *s <= size).unwrap_or(0);
-                if let Ok(n) = stake::recover_bonds_from(&mut o.wallet, &keys, rpc, &o.path, from) {
+                let found = stake::recover_bonds_from(&mut o.wallet, &keys, rpc, &o.path, from);
+                let error = found.as_ref().err().map(ToString::to_string);
+                if let Some(e) = error.as_ref().filter(|_| error != self.registry_error) {
+                    crate::log::line(&format!("staking: search for bonds failed: {e}"));
+                }
+                self.registry_error = error;
+                if let Ok(n) = found {
                     self.registry_seen = Some(size);
                     if let Ok(reused) = stake::reused_indices(&o.wallet, &keys, rpc) {
                         if !reused.is_empty() && reused != self.reused {
@@ -1302,8 +1311,19 @@ impl Core {
     fn hold(&mut self, held: Held, now: Instant, out: &mut Vec<Event>) -> String {
         let Some(o) = self.open.as_mut() else { return String::new() };
         o.keys = Some(held.keys.clone());
+        let foreign = stake::set_aside_foreign_files(&o.wallet, &o.path);
+        if !matches!(foreign, Ok(false)) {
+            crate::log::line(&format!("staking: files of another wallet file set aside: {foreign:?}"));
+        }
         // It ran here before; in a wallet file from elsewhere the choice counts as the default.
-        let resume = o.wallet.staking().auto_attest && stake::daemon_log_path(&o.path).exists();
+        let resume = o.wallet.staking().auto_attest && stake::daemon_log_path(&o.path).exists() && !matches!(foreign, Ok(true));
+        if matches!(foreign, Ok(true)) {
+            self.stop_daemon();
+            // Without its files the wallet may have missed rewards.
+            if let Some(o) = self.open.as_mut().filter(|o| !o.wallet.staking().bonds.is_empty()) {
+                o.wallet.scan_mut().reset();
+            }
+        }
         self.held = Some(held);
         self.warm_prover();
         // Payments queued long ago wait until the user confirms them again.
@@ -2254,6 +2274,7 @@ impl Core {
         self.prep = None;
         self.bonds_searched = false;
         self.registry_seen = None;
+        self.registry_error = None;
         self.reused.clear();
         let book = AddressBook::load_or_new(&path, &wallet)?;
         let notices: Vec<String> = wallet.migration_notice().into_iter().map(str::to_string).collect();
@@ -2363,7 +2384,11 @@ impl Core {
                     out.push(Event::Done { op: Op::SignOut, result: Ok("Signed out. The queued payments wait for the next sign-in.".into()) });
                 }
             }
-            Command::SyncNow => self.sched.request_now(now),
+            Command::SyncNow => {
+                // Search the whole registry again too.
+                self.registry_seen = None;
+                self.sched.request_now(now);
+            }
             Command::ExportBackup { pass, backup, recovery_key } => {
                 let r = match &self.open {
                     None => Err(WalletError::Format("no wallet is open".into())),
@@ -3322,11 +3347,13 @@ mod tests {
         ready: AtomicBool,
         /// Another computer's votes are on the chain.
         foreign: AtomicBool,
+        /// The node lists its bonds (none).
+        registry: AtomicBool,
         epoch: std::sync::atomic::AtomicU64,
     }
     impl Staked {
         fn new(ready: bool, foreign: bool) -> Self {
-            Self(std::sync::Arc::new(Shown { ready: ready.into(), foreign: foreign.into(), epoch: 20.into() }))
+            Self(std::sync::Arc::new(Shown { ready: ready.into(), foreign: foreign.into(), registry: false.into(), epoch: 20.into() }))
         }
     }
     impl NodeRpc for Staked {
@@ -3338,6 +3365,7 @@ mod tests {
                     "eligible_weight": 0, "next_epoch_eligible_weight": 0, "attestation_context": null, "open_epochs": [], "open_bonds": true})),
                 "getvote" if self.0.foreign.load(Ordering::Relaxed) => Ok(serde_json::json!({"height": 1})),
                 "getvote" => Ok(Value::Null),
+                "getbonds" if self.0.registry.load(Ordering::Relaxed) => Ok(serde_json::json!({"bonds": [], "total": 0, "slashed": [], "forfeited": []})),
                 _ => GenesisRpc.call(method, params),
             }
         }
@@ -3456,6 +3484,53 @@ mod tests {
             assert!(done(&ev, Op::Stake).is_ok() && c.is_staking(), "{ev:?}");
             assert_eq!(saved_choice(&path), (true, false));
         }
+    }
+
+    #[test]
+    fn auto_attest_starts_over_the_staking_files_of_a_replaced_wallet() {
+        let d = dir("replaced");
+        let path = staked_wallet(&d);
+        let node = Staked::new(true, false);
+        for key in [None, Some("07".repeat(32))] {
+            let mut c = staker(&node, &d, false);
+            sign_in(&mut c, &path);
+            synced(&mut c);
+            assert!(c.is_staking());
+            c.shutdown();
+            let mut w = Wallet::open(&path, STAKER.as_bytes()).unwrap();
+            w.staking_mut().keystore_key = key;
+            w.save(&path).unwrap();
+
+            let mut c = staker(&node, &d, false);
+            let said = sign_in(&mut c, &path);
+            assert!(!said.contains("could not start"), "{said}");
+            let v = stake_view(&synced(&mut c));
+            assert!(c.is_staking() && !v.daemon.problem, "{v:?}");
+            c.shutdown();
+            let w = Wallet::open(&path, STAKER.as_bytes()).unwrap();
+            let key = stake::stored_keystore_key(&w).unwrap().unwrap();
+            assert_eq!(stake::read_keystore(&path, &key, &w.chain_id()).unwrap().bonds.len(), 1);
+        }
+    }
+
+    #[test]
+    fn a_failed_search_for_bonds_is_repeated() {
+        let d = dir("search-again");
+        let path = staked_wallet(&d);
+        let node = Staked::new(true, false);
+        node.0.registry.store(true, Ordering::Relaxed);
+        // A folder in place of the keystore: it can be neither read nor written.
+        std::fs::create_dir(stake::keystore_path(&path)).unwrap();
+        let mut c = staker(&node, &d, false);
+        sign_in(&mut c, &path);
+        c.tick(Instant::now() + Duration::from_secs(1));
+        assert!(c.registry_error.is_some() && c.registry_seen.is_none());
+
+        std::fs::remove_dir(stake::keystore_path(&path)).unwrap();
+        synced(&mut c);
+        assert!(c.registry_error.is_none() && c.registry_seen.is_some());
+        c.handle(Command::SyncNow, Instant::now());
+        assert!(c.registry_seen.is_none(), "Sync now searches the whole registry");
     }
 
     #[test]

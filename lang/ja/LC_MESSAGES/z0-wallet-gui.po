@@ -640,8 +640,8 @@ msgstr "ノード同期中"
 
 #: src/platform/node.rs:458
 #, c-format
-msgid "Node syncing {}%"
-msgstr "ノード同期中 {}%"
+msgid "Node syncing {}%, {} blocks left"
+msgstr "ノード同期中 {}%、残り {} ブロック"
 
 #: src/platform/node.rs
 #, c-format
@@ -2841,3 +2841,16 @@ msgstr "別のコンピューターがこのウォレットの証明を行って
 #: src/model.rs
 msgid "Auto attest goes on when the wallet has synced."
 msgstr "ウォレットの同期が終わると自動証明を続けます。"
+
+#: src/main.rs
+msgid "Node offline"
+msgstr "ノードはオフラインです"
+
+#: src/main.rs
+msgid "No new blocks"
+msgstr "新しいブロックがありません"
+
+#: src/platform/node.rs
+#, c-format
+msgid "No new blocks for {} min, reconnecting"
+msgstr "{} 分間新しいブロックがありません。再接続しています"

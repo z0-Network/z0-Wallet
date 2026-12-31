@@ -640,8 +640,8 @@ msgstr "Node đang đồng bộ"
 
 #: src/platform/node.rs:458
 #, c-format
-msgid "Node syncing {}%"
-msgstr "Node đang đồng bộ {}%"
+msgid "Node syncing {}%, {} blocks left"
+msgstr "Node đang đồng bộ {}%, còn {} khối"
 
 #: src/platform/node.rs
 #, c-format
@@ -2841,3 +2841,16 @@ msgstr "Một máy tính khác đang chứng thực cho ví này. Chỉ bật t�
 #: src/model.rs
 msgid "Auto attest goes on when the wallet has synced."
 msgstr "Tự chứng thực sẽ tiếp tục khi ví đồng bộ xong."
+
+#: src/main.rs
+msgid "Node offline"
+msgstr "Nút ngoại tuyến"
+
+#: src/main.rs
+msgid "No new blocks"
+msgstr "Không có khối mới"
+
+#: src/platform/node.rs
+#, c-format
+msgid "No new blocks for {} min, reconnecting"
+msgstr "Không có khối mới trong {} phút, đang kết nối lại"

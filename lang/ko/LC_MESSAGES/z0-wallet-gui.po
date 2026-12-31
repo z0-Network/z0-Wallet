@@ -640,8 +640,8 @@ msgstr "노드 동기화 중"
 
 #: src/platform/node.rs:458
 #, c-format
-msgid "Node syncing {}%"
-msgstr "노드 동기화 중 {}%"
+msgid "Node syncing {}%, {} blocks left"
+msgstr "노드 동기화 중 {}%, 남은 블록 {}개"
 
 #: src/platform/node.rs
 #, c-format
@@ -2841,3 +2841,16 @@ msgstr "다른 컴퓨터가 이 지갑을 위해 증명하고 있습니다. 그�
 #: src/model.rs
 msgid "Auto attest goes on when the wallet has synced."
 msgstr "지갑 동기화가 끝나면 자동 증명이 계속됩니다."
+
+#: src/main.rs
+msgid "Node offline"
+msgstr "노드 오프라인"
+
+#: src/main.rs
+msgid "No new blocks"
+msgstr "새 블록 없음"
+
+#: src/platform/node.rs
+#, c-format
+msgid "No new blocks for {} min, reconnecting"
+msgstr "{}분 동안 새 블록 없음, 다시 연결하는 중"

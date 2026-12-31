@@ -214,6 +214,8 @@ export global WalletState {
     // Node and sync
     in property <NodeState> node-state;
     in property <string> node-text: @tr("Connecting");
+    // What is wrong with the node in a few words, or empty.
+    in property <string> node-alert;
     in property <SyncState> sync-state;
     in property <string> sync-text: @tr("Not synced yet");
     in property <string> last-sync;

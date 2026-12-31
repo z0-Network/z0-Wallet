@@ -640,8 +640,8 @@ msgstr "Węzeł synchronizuje"
 
 #: src/platform/node.rs:458
 #, c-format
-msgid "Node syncing {}%"
-msgstr "Węzeł synchronizuje {}%"
+msgid "Node syncing {}%, {} blocks left"
+msgstr "Węzeł synchronizuje {}%, pozostało bloków: {}"
 
 #: src/platform/node.rs
 #, c-format
@@ -2845,3 +2845,16 @@ msgstr "Inny komputer atestuje dla tego portfela. Włącz tu auto-atestację tyl
 #: src/model.rs
 msgid "Auto attest goes on when the wallet has synced."
 msgstr "Auto-atestacja będzie kontynuowana po zsynchronizowaniu portfela."
+
+#: src/main.rs
+msgid "Node offline"
+msgstr "Węzeł offline"
+
+#: src/main.rs
+msgid "No new blocks"
+msgstr "Brak nowych bloków"
+
+#: src/platform/node.rs
+#, c-format
+msgid "No new blocks for {} min, reconnecting"
+msgstr "Brak nowych bloków od {} min, ponowne łączenie"

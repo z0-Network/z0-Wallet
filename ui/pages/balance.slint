@@ -2,7 +2,7 @@
 // state, and the activity list (reward notes and received payments, newest first).
 import { ListView } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
-import { WalletState, SyncState, NoteRow } from "../state.slint";
+import { WalletState, SyncState, NodeState, NoteRow } from "../state.slint";
 import { Card, Icon, Heading, Muted, Caption, FieldLabel, PageHeader, Amount, Pill, NodeIndicator, ZButton, ButtonKind,
     EmptyState, Skeleton, Dots, SectionTitle, StatusDot, IconButton, Banner } from "../components.slint";
 
@@ -423,7 +423,7 @@ export component BalancePage inherits Rectangle {
     callback open-receive;
     callback open-stake;
     property <bool> narrow: root.width < 760px;
-    property <bool> syncing: WalletState.sync-state == SyncState.syncing;
+    property <bool> syncing: WalletState.sync-state == SyncState.syncing && WalletState.node-state != NodeState.offline;
     property <bool> first-sync: WalletState.tip-height == "";
 
     VerticalLayout {
@@ -488,10 +488,10 @@ export component BalancePage inherits Rectangle {
             }
             InfoCard {
                 icon: @image-url("../icons/server.svg");
-                tone: WalletState.sync-state == SyncState.failed ? Theme.danger : Theme.accent-text;
+                tone: WalletState.sync-state == SyncState.failed || WalletState.node-alert != "" ? Theme.danger : Theme.accent-text;
                 label: @tr("YOUR NODE");
                 amount: false;
-                value: WalletState.sync-text;
+                value: WalletState.node-alert != "" ? WalletState.node-alert : WalletState.sync-text;
                 note: WalletState.node-text;
             }
         }
@@ -505,12 +505,13 @@ export component BalancePage inherits Rectangle {
                     horizontal-stretch: 1;
                     alignment: center;
                     Text {
-                        text: WalletState.sync-text;
-                        color: WalletState.sync-state == SyncState.failed ? Theme.danger : Theme.text;
+                        text: WalletState.node-alert != "" ? WalletState.node-alert : WalletState.sync-text;
+                        color: WalletState.sync-state == SyncState.failed || WalletState.node-alert != "" ? Theme.danger : Theme.text;
                         font-weight: 600;
                         font-size: Theme.size-small;
                         wrap: word-wrap;
                                             }
+                    if WalletState.node-alert != "" : Caption { text: WalletState.node-text; }
                 }
             }
             Caption { text: @tr("Maturing rewards unlock {} after their block.", WalletState.maturity-span); }

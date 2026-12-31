@@ -415,6 +415,12 @@ fn show_node_text(s: &WalletState) {
         (false, _) => format!("{label}. {local}"),
     };
     s.set_node_text(i18n::t(&text).into());
+    let alert = match s.get_node_state() {
+        NodeState::Offline => "Node offline",
+        _ if LOCAL.with(|l| l.borrow().local.is_stuck()) => "No new blocks",
+        _ => "",
+    };
+    s.set_node_alert(i18n::t(alert).into());
 }
 
 /// Whether the wallet uses the public nodes now (staking is off there).
