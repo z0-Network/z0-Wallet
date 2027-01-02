@@ -4139,7 +4139,7 @@ mod tests {
         let d = dir("long-search");
         let t0 = Instant::now();
         let mut c = core(Box::new(Slow(Duration::from_millis(30))));
-        c.sync_step = Duration::from_millis(100);
+        c.sync_step = Duration::from_millis(1);
         let wp = d.join("w.json");
         c.handle(Command::Create { path: wp.clone(), pass: Secret::new("a good passphrase"), backup: None }, t0);
         let (mut left, mut longest) = (Vec::new(), Duration::ZERO);
